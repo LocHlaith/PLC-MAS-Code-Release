@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localHasValidHistory : BOOL;\n    localPreviousAutomatic : BOOL;\n    localPreviousModeCode : USINT;\n    localPhase : UINT;\n    localPeriod : UINT;\nEND_VAR",
+      "implementation": "Green := FALSE;\nRed := FALSE;\nYellow := FALSE;\nError := (NOT Reset) AND (NOT Automatic) AND (ModeCode > USINT#3);\n\nIF Reset OR Error THEN\n    localHasValidHistory := FALSE;\n    localPhase := UINT#0;\n    RETURN;\nEND_IF;\n\nIF Automatic THEN\n    localPeriod := UINT#300;\nELSE\n    CASE ModeCode OF\n        USINT#1:\n            localPeriod := UINT#200;\n        USINT#2, USINT#3:\n            localPeriod := UINT#100;\n    ELSE\n        localPeriod := UINT#1;\n    END_CASE;\nEND_IF;\n\n(* A new indication starts at tick zero. Each subsequent scan advances one tick. *)\nIF (NOT localHasValidHistory)\n    OR (Automatic <> localPreviousAutomatic)\n    OR ((NOT Automatic) AND (ModeCode <> localPreviousModeCode)) THEN\n    localPhase := UINT#0;\nELSE\n    localPhase := (localPhase + UINT#1) MOD localPeriod;\nEND_IF;\n\nlocalHasValidHistory := TRUE;\nlocalPreviousAutomatic := Automatic;\nlocalPreviousModeCode := ModeCode;\n\nIF Automatic THEN\n    Green := localPhase < UINT#100;\n    Red := (localPhase >= UINT#100) AND (localPhase < UINT#200);\n    Yellow := localPhase >= UINT#200;\nELSE\n    CASE ModeCode OF\n        USINT#1:\n            Green := TRUE;\n            Red := localPhase >= UINT#100;\n        USINT#2:\n            Red := TRUE;\n            Yellow := localPhase >= UINT#50;\n        USINT#3:\n            Yellow := TRUE;\n            Green := localPhase >= UINT#50;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

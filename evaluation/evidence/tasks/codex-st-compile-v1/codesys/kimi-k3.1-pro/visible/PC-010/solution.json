@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := 0;\nEND_VAR\nVAR\n    localElapsed : UINT := UINT#100;\n    localPreviousPump : BOOL;\n    localRequest : BOOL;\nEND_VAR",
+      "implementation": "localPreviousPump := Pump;\nlocalRequest := Demand OR Manual;\n\nIF localPreviousPump THEN\n    IF localElapsed < UINT#200 THEN\n        localElapsed := localElapsed + UINT#1;\n    END_IF;\nELSE\n    IF localElapsed < UINT#100 THEN\n        localElapsed := localElapsed + UINT#1;\n    END_IF;\nEND_IF;\n\nIF NOT Permit THEN\n    Pump := FALSE;\nELSIF localPreviousPump THEN\n    Pump := localRequest OR (localElapsed < UINT#200);\nELSE\n    Pump := localRequest AND (localElapsed >= UINT#100);\nEND_IF;\n\nIF Pump AND NOT localPreviousPump THEN\n    IF Starts < UINT#65535 THEN\n        Starts := Starts + UINT#1;\n    END_IF;\nEND_IF;\n\nIF Pump <> localPreviousPump THEN\n    localElapsed := UINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

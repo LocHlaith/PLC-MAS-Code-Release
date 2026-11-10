@@ -1,0 +1,47 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_left:INT; fv_seed_right:INT; fv_seed_run_left:BOOL; fv_seed_run_right:BOOL;
+Left : Bool;
+    Right : Bool;
+    Permit : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_006";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_l : INT := 10;
+fv_pre_RunLeft : Bool;
+fv_r : INT := 10;
+fv_pre_RunRight : Bool;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR ((#fv_candidate.RunLeft = FALSE) AND (#fv_candidate.RunRight = FALSE));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.LeftOffTicks := #fv_seed_left;
+#fv_l := #fv_seed_left;
+#fv_candidate.RightOffTicks := #fv_seed_right;
+#fv_r := #fv_seed_right;
+#fv_candidate.RunLeft := #fv_seed_run_left;
+#fv_candidate.RunRight := #fv_seed_run_right;
+#fv_seed_domain := #fv_seed_left >= 0 AND #fv_seed_left <= 10 AND #fv_seed_right >= 0 AND #fv_seed_right <= 10;
+#fv_pre_RunLeft := #fv_candidate.RunLeft;
+#fv_pre_RunRight := #fv_candidate.RunRight;
+IF #fv_pre_RunLeft THEN #fv_l := 0; ELSIF #fv_l < 10 THEN #fv_l := #fv_l + 1; END_IF;
+IF #fv_pre_RunRight THEN #fv_r := 0; ELSIF #fv_r < 10 THEN #fv_r := #fv_r + 1; END_IF;
+#fv_candidate.Left := #Left;
+#fv_candidate.Right := #Right;
+#fv_candidate.Permit := #Permit;
+#fv_candidate();
+#fv_p02 := #fv_candidate.Conflict = (#Left AND #Right);
+#fv_p03 := (#fv_candidate.RunLeft = (#Permit AND #Left AND NOT #Right AND #fv_r >= 10)) AND (#fv_candidate.RunRight = (#Permit AND #Right AND NOT #Left AND #fv_l >= 10));
+#fv_p04 := NOT (#fv_candidate.RunLeft AND #fv_candidate.RunRight);
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR ((((#fv_p00) AND (#fv_p02)) AND ((#fv_p03) AND (#fv_p04))) AND (#fv_candidate.LeftOffTicks = #fv_l AND #fv_candidate.RightOffTicks = #fv_r AND #fv_l >= 0 AND #fv_l <= 10 AND #fv_r >= 0 AND #fv_r <= 10)));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

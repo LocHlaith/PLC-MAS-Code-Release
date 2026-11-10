@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "notes": "Reset takes priority over requests. Store and Retrieve edge history is updated during reset, so a request held through reset needs a new rising edge.",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    localPreviousStore : BOOL;\n    localPreviousRetrieve : BOOL;\n    localStoreEdge : BOOL;\n    localRetrieveEdge : BOOL;\n    localSlotIndex : INT;\nEND_VAR",
+      "implementation": "localStoreEdge := Store AND NOT localPreviousStore;\nlocalRetrieveEdge := Retrieve AND NOT localPreviousRetrieve;\nlocalPreviousStore := Store;\nlocalPreviousRetrieve := Retrieve;\n\nSelectedSlot := USINT#0;\nStatus := WORD#0;\n\nIF Reset THEN\n    FOR localSlotIndex := 1 TO 9 DO\n        Occupied[localSlotIndex] := FALSE;\n    END_FOR;\nELSIF localStoreEdge AND localRetrieveEdge THEN\n    Status := WORD#16#8003;\nELSIF localStoreEdge THEN\n    FOR localSlotIndex := 9 TO 1 BY -1 DO\n        IF NOT Occupied[localSlotIndex] THEN\n            Occupied[localSlotIndex] := TRUE;\n            SelectedSlot := INT_TO_USINT(localSlotIndex);\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF SelectedSlot = USINT#0 THEN\n        Status := WORD#16#8001;\n    END_IF;\nELSIF localRetrieveEdge THEN\n    FOR localSlotIndex := 1 TO 9 DO\n        IF Occupied[localSlotIndex] THEN\n            Occupied[localSlotIndex] := FALSE;\n            SelectedSlot := INT_TO_USINT(localSlotIndex);\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF SelectedSlot = USINT#0 THEN\n        Status := WORD#16#8002;\n    END_IF;\nEND_IF;\n\nCount := USINT#0;\nFOR localSlotIndex := 1 TO 9 DO\n    IF Occupied[localSlotIndex] THEN\n        Count := Count + USINT#1;\n    END_IF;\nEND_FOR;\nFree := USINT#9 - Count;"
+    }
+  ],
+  "duts": []
+}

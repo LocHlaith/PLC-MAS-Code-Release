@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Calculate_Moving_Average",
+  "pous": [
+    {
+      "name": "FB_Calculate_Moving_Average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Calculate_Moving_Average\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    sampleBuffer : ARRAY[0..99] OF LREAL;\n    writeIndex : INT;\n    storedCount : INT;\n    previousTrigger : BOOL;\n    localIndex : INT;\n    localPosition : INT;\n    localSampleCount : INT;\n    localSum : LREAL;\nEND_VAR",
+      "implementation": "error := (windowSize < 1) OR (windowSize > 100);\n\nIF error THEN\n    status := WORD#16#8200;\n    windowSizeReached := FALSE;\nELSE\n    status := WORD#16#0000;\nEND_IF;\n\nIF reset THEN\n    writeIndex := 0;\n    storedCount := 0;\n    localSampleCount := 0;\n    localPosition := 0;\n    localSum := LREAL#0.0;\n    average := LREAL#0.0;\n    windowSizeReached := FALSE;\n\n    FOR localIndex := 0 TO 99 DO\n        sampleBuffer[localIndex] := LREAL#0.0;\n    END_FOR;\nELSIF NOT error THEN\n    IF cyclicExecution OR (trigger AND NOT previousTrigger) THEN\n        sampleBuffer[writeIndex] := value;\n        writeIndex := writeIndex + 1;\n\n        IF writeIndex >= 100 THEN\n            writeIndex := 0;\n        END_IF;\n\n        IF storedCount < 100 THEN\n            storedCount := storedCount + 1;\n        END_IF;\n\n        IF storedCount < windowSize THEN\n            localSampleCount := storedCount;\n        ELSE\n            localSampleCount := windowSize;\n        END_IF;\n\n        localSum := LREAL#0.0;\n\n        FOR localIndex := 0 TO localSampleCount - 1 DO\n            localPosition := writeIndex - localSampleCount + localIndex;\n\n            IF localPosition < 0 THEN\n                localPosition := localPosition + 100;\n            END_IF;\n\n            localSum := localSum + sampleBuffer[localPosition];\n        END_FOR;\n\n        average := localSum / INT_TO_LREAL(localSampleCount);\n        windowSizeReached := storedCount >= windowSize;\n    END_IF;\nEND_IF;\n\npreviousTrigger := trigger;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

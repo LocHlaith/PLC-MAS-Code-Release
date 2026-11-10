@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    Index : INT;\n    ValidTable : BOOL;\nEND_VAR",
+      "implementation": "ValidTable := TRUE;\n\nFOR Index := 0 TO 4 DO\n    IF NOT ((ABS(X[Index]) <= LREAL#1000000.0) AND (ABS(Y[Index]) <= LREAL#1000000.0)) THEN\n        ValidTable := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR Index := 0 TO 3 DO\n    IF (X[Index + 1] - X[Index]) < LREAL#0.001 THEN\n        ValidTable := FALSE;\n    END_IF;\nEND_FOR;\n\nIF NOT ValidTable THEN\n    Value := LREAL#0.0;\n    Clamped := FALSE;\n    Error := TRUE;\n    RETURN;\nEND_IF;\n\nError := FALSE;\n\nIF InputValue < X[0] THEN\n    Value := Y[0];\n    Clamped := TRUE;\n    RETURN;\nELSIF InputValue > X[4] THEN\n    Value := Y[4];\n    Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nClamped := FALSE;\n\nFOR Index := 0 TO 3 DO\n    IF InputValue = X[Index] THEN\n        Value := Y[Index];\n        RETURN;\n    ELSIF (InputValue > X[Index]) AND (InputValue < X[Index + 1]) THEN\n        Value := Y[Index] + ((InputValue - X[Index]) * (Y[Index + 1] - Y[Index]) / (X[Index + 1] - X[Index]));\n        RETURN;\n    END_IF;\nEND_FOR;\n\nValue := Y[4];"
+    }
+  ],
+  "duts": [],
+  "notes": "No known platform incompatibilities. Uses only IEC Structured Text and the ABS built-in. The calibration table is validated on every invocation."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "notes": "Fresh per-call summary with no retained state: Bins, Outside and Error are fully reassigned every call. Bin [30,40] is closed at both ends, so 40 maps to Bins[3] and 0 maps to Bins[0]. Count > 16 clears all counts, sets Error and skips the scan; Count = 0 yields all-zero counts with Error FALSE. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localLimit : DINT;\nEND_VAR",
+      "implementation": "Bins[0] := 0;\nBins[1] := 0;\nBins[2] := 0;\nBins[3] := 0;\nOutside := 0;\nError := FALSE;\n\nIF Count > 16 THEN\n    Error := TRUE;\nELSE\n    localLimit := USINT_TO_DINT(Count) - 1;\n    FOR localIndex := 0 TO localLimit DO\n        IF Values[localIndex] < 0 OR Values[localIndex] > 40 THEN\n            Outside := Outside + 1;\n        ELSIF Values[localIndex] <= 9 THEN\n            Bins[0] := Bins[0] + 1;\n        ELSIF Values[localIndex] <= 19 THEN\n            Bins[1] := Bins[1] + 1;\n        ELSIF Values[localIndex] <= 29 THEN\n            Bins[2] := Bins[2] + 1;\n        ELSE\n            Bins[3] := Bins[3] + 1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

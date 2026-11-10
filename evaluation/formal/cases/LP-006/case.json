@@ -1,0 +1,23 @@
+{
+  "task_id": "LP-006",
+  "entry_point": "FB_LP_006",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-006/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "4cd3bb19557a773f3a1734bcf77e8d41681f32496c03c70426f6bb4859594bf9",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Compare finite LREAL sort operands by their IEEE encodings so subnormals retain mathematical order under the target execution profile.",
+    "Recompute Median and Count only on accepted sample edges; preserve their exact encodings on every other non-reset call.",
+    "Clamp the newly computed even-count average to its two central operands using exact order, preserving exact bounds even with flushed subnormal arithmetic."
+  ],
+  "reference_sha256": "8436fc40bd7ec6faa05879fed0de6cdc83183077b929a2ded965dc32c8b6dbdf",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

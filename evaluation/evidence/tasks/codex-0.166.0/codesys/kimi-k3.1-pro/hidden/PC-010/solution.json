@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    RunTicks : UDINT;\n    StopTicks : UDINT := 100;\nEND_VAR",
+      "implementation": "IF NOT Permit THEN\n    IF Pump THEN\n        Pump := FALSE;\n        RunTicks := 0;\n        StopTicks := 0;\n    ELSIF StopTicks < 100 THEN\n        StopTicks := StopTicks + 1;\n    END_IF;\nELSIF Pump THEN\n    IF RunTicks < 200 THEN\n        RunTicks := RunTicks + 1;\n    END_IF;\n\n    IF (RunTicks >= 200) AND NOT (Demand OR Manual) THEN\n        Pump := FALSE;\n        RunTicks := 0;\n        StopTicks := 0;\n    END_IF;\nELSE\n    IF StopTicks < 100 THEN\n        StopTicks := StopTicks + 1;\n    END_IF;\n\n    IF (Demand OR Manual) AND (StopTicks >= 100) THEN\n        Pump := TRUE;\n        RunTicks := 0;\n        StopTicks := 0;\n        IF Starts < UINT#65535 THEN\n            Starts := Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Timing uses the specified 10 ms invocation interval: 200 ticks for minimum running time and 100 ticks for minimum stopped time. The stopped timer initializes at 100 ticks so a fresh instance is ready to start. No external libraries or platform-specific features are required."
+}

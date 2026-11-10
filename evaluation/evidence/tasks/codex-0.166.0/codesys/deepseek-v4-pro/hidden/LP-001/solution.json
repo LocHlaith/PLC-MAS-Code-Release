@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "No platform incompatibilities. The block compares only bits selected by Mask; with Mask=0 it reports MismatchCount=0 and Match=TRUE, satisfying the 'no bits selected' requirement.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    MaskedDiff : DWORD;\n    i : INT;\nEND_VAR",
+      "implementation": "MaskedDiff := (Actual XOR Expected) AND Mask;\n\nMismatchCount := 0;\nFOR i := 0 TO 31 DO\n    IF (SHR(MaskedDiff, i) AND 16#00000001) <> 16#00000000 THEN\n        MismatchCount := MismatchCount + 1;\n    END_IF\nEND_FOR;\n\nMatch := (MismatchCount = 0);"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,283 @@
+{
+  "task_id": "CP-006",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "20f5dff4150bca3d24d61c2c19ec10cb3937fbf66570599b5a881b829e4ee7bf",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 5
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 7
+    }
+  ],
+  "assertions": 68,
+  "passed_assertions": 46,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T01",
+      "expression": "subject1.BLOWER_RUN"
+    },
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T01",
+      "expression": "subject1.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T02",
+      "expression": "subject2.BLOWER_RUN"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 999,
+      "case_id": "T02",
+      "expression": "subject2.BLOWER_RUN"
+    },
+    {
+      "expected": "1",
+      "actual": "'2'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1000,
+      "case_id": "T02",
+      "expression": "subject2.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1000,
+      "case_id": "T03",
+      "expression": "subject3.BLOWER_RUN"
+    },
+    {
+      "expected": "1",
+      "actual": "'2'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1000,
+      "case_id": "T03",
+      "expression": "subject3.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 501,
+      "case_id": "T04",
+      "expression": "subject4.BLOWER_RUN"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 502,
+      "case_id": "T05",
+      "expression": "subject5.BLOWER_RUN"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 750,
+      "case_id": "T06",
+      "expression": "subject6.BLOWER_RUN"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 498,
+      "case_id": "T07",
+      "expression": "subject7.BLOWER_RUN"
+    },
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 498,
+      "case_id": "T07",
+      "expression": "subject7.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T07",
+      "expression": "subject7.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 998,
+      "case_id": "T07",
+      "expression": "subject7.BLOWER_RUN"
+    },
+    {
+      "expected": "1",
+      "actual": "'2'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 999,
+      "case_id": "T07",
+      "expression": "subject7.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T08",
+      "expression": "subject8.BLOWER_RUN"
+    },
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T08",
+      "expression": "subject8.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 500,
+      "case_id": "T08",
+      "expression": "subject8.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 999,
+      "case_id": "T08",
+      "expression": "subject8.BLOWER_RUN"
+    },
+    {
+      "expected": "1",
+      "actual": "'2'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1000,
+      "case_id": "T08",
+      "expression": "subject8.AERATION_BLOWER_CYCLE_COUNT"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1000,
+      "case_id": "T09",
+      "expression": "subject9.BLOWER_RUN"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1001,
+      "case_id": "T10",
+      "expression": "subject10.BLOWER_RUN"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n\tLeft: BOOL;\n\tRight: BOOL;\n\tPermit: BOOL;\nEND_VAR\nVAR_OUTPUT\n\tRunLeft: BOOL;\n\tRunRight: BOOL;\n\tConflict: BOOL;\nEND_VAR\nVAR\n\tlocalLeftOffMs: DINT := 100;\n\tlocalRightOffMs: DINT := 100;\nEND_VAR",
+      "implementation": "IF RunLeft THEN\n\tlocalLeftOffMs := 0;\nELSIF localLeftOffMs < 100 THEN\n\tlocalLeftOffMs := localLeftOffMs + 10;\nEND_IF;\n\nIF RunRight THEN\n\tlocalRightOffMs := 0;\nELSIF localRightOffMs < 100 THEN\n\tlocalRightOffMs := localRightOffMs + 10;\nEND_IF;\n\nConflict := Left AND Right;\n\nIF Permit THEN\n\tIF Left AND Right THEN\n\t\tRunLeft := FALSE;\n\t\tRunRight := FALSE;\n\tELSIF Left THEN\n\t\tRunLeft := localRightOffMs >= 100;\n\t\tRunRight := FALSE;\n\tELSIF Right THEN\n\t\tRunRight := localLeftOffMs >= 100;\n\t\tRunLeft := FALSE;\n\tELSE\n\t\tRunLeft := FALSE;\n\t\tRunRight := FALSE;\n\tEND_IF;\nELSE\n\tRunLeft := FALSE;\n\tRunRight := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Off-time counters initialize to 100 ms so a fresh instance is immediately ready in either direction."
+}

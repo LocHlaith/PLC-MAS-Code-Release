@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "Entry name is derived from the task title. Each invocation parses independently. Leading zeros are accepted. No unsupported features.",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_ipv4_parsing_with_format_and_range_checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ipText : STRING[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR_TEMP\n    textLength : INT;\n    characterIndex : INT;\n    characterCode : BYTE;\n    octetValue : UDINT;\n    addressValue : UDINT;\n    separatorCount : INT;\n    segmentHasDigits : BOOL;\n    validText : BOOL;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(#ipText);\n#octetValue := UDINT#0;\n#addressValue := UDINT#0;\n#separatorCount := INT#0;\n#segmentHasDigits := FALSE;\n#validText := #textLength > INT#0;\n\nFOR #characterIndex := INT#1 TO #textLength DO\n    #characterCode := CHAR_TO_BYTE(#ipText[#characterIndex]);\n\n    IF (#characterCode >= BYTE#16#30) AND (#characterCode <= BYTE#16#39) THEN\n        #octetValue := (#octetValue * UDINT#10) + (BYTE_TO_UDINT(#characterCode) - UDINT#48);\n        #segmentHasDigits := TRUE;\n        IF #octetValue > UDINT#255 THEN\n            #validText := FALSE;\n            EXIT;\n        END_IF;\n    ELSIF #characterCode = BYTE#16#2E THEN\n        IF (NOT #segmentHasDigits) OR (#separatorCount >= INT#3) THEN\n            #validText := FALSE;\n            EXIT;\n        END_IF;\n        #addressValue := (#addressValue * UDINT#256) + #octetValue;\n        #separatorCount := #separatorCount + INT#1;\n        #octetValue := UDINT#0;\n        #segmentHasDigits := FALSE;\n    ELSE\n        #validText := FALSE;\n        EXIT;\n    END_IF;\nEND_FOR;\n\nIF #validText AND #segmentHasDigits AND (#separatorCount = INT#3) THEN\n    #ipValue := (#addressValue * UDINT#256) + #octetValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

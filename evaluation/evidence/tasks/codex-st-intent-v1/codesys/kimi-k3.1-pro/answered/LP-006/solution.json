@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := LREAL#0.0;\n    Count : USINT := USINT#0;\nEND_VAR\nVAR\n    localSamples : ARRAY[0..4] OF LREAL;\n    localSorted : ARRAY[0..4] OF LREAL;\n    localWritePosition : INT := 0;\n    localPreviousSample : BOOL := FALSE;\n    localSampleRising : BOOL;\n    localIndex : INT;\n    localSortIndex : INT;\n    localTemp : LREAL;\nEND_VAR",
+      "implementation": "localSampleRising := Sample AND NOT localPreviousSample;\nlocalPreviousSample := Sample;\n\nIF Reset THEN\n    Count := USINT#0;\n    Median := LREAL#0.0;\n    localWritePosition := 0;\nELSIF localSampleRising THEN\n    localSamples[localWritePosition] := Value;\n\n    IF Count < USINT#5 THEN\n        Count := Count + USINT#1;\n    END_IF;\n\n    IF localWritePosition = 4 THEN\n        localWritePosition := 0;\n    ELSE\n        localWritePosition := localWritePosition + 1;\n    END_IF;\n\n    FOR localIndex := 0 TO USINT_TO_INT(Count) - 1 DO\n        localSorted[localIndex] := localSamples[localIndex];\n    END_FOR;\n\n    FOR localIndex := 0 TO USINT_TO_INT(Count) - 2 DO\n        FOR localSortIndex := localIndex + 1 TO USINT_TO_INT(Count) - 1 DO\n            IF localSorted[localSortIndex] < localSorted[localIndex] THEN\n                localTemp := localSorted[localIndex];\n                localSorted[localIndex] := localSorted[localSortIndex];\n                localSorted[localSortIndex] := localTemp;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    CASE Count OF\n        1:\n            Median := localSorted[0];\n        2:\n            Median := (localSorted[0] + localSorted[1]) / LREAL#2.0;\n        3:\n            Median := localSorted[1];\n        4:\n            Median := (localSorted[1] + localSorted[2]) / LREAL#2.0;\n        5:\n            Median := localSorted[2];\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Because no clarification was available, Reset is assumed to dominate a simultaneous Sample rising edge: Value is discarded and the edge is consumed, requiring Sample to fall and rise again before acceptance. Reset clears the logical window, outputs, and replacement position; inactive array contents need not be erased because they are never included after Reset. Sorting uses a separate copy so acquisition order remains available for oldest-sample replacement. No platform-specific dependencies or known incompatibilities are introduced."
+}

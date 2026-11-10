@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Filling_Line_Control\"\nVERSION : 0.1\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    stage : USINT;\n    previousCleaningConfirmButton : BOOL;\n    previousFillingConfirmButton : BOOL;\n    previousCappingConfirmButton : BOOL;\n    previousPackingConfirmButton : BOOL;\n    previousFinishedButton : BOOL;\nEND_VAR",
+      "implementation": "CASE #stage OF\n    0:\n        IF #bottleSensor THEN\n            #stage := 1;\n        END_IF;\n    1:\n        IF #cleaningConfirmButton AND NOT #previousCleaningConfirmButton THEN\n            #stage := 2;\n        END_IF;\n    2:\n        IF #fillingConfirmButton AND NOT #previousFillingConfirmButton THEN\n            #stage := 3;\n        END_IF;\n    3:\n        IF #cappingConfirmButton AND NOT #previousCappingConfirmButton THEN\n            #stage := 4;\n        END_IF;\n    4:\n        IF #packingConfirmButton AND NOT #previousPackingConfirmButton THEN\n            #stage := 5;\n        END_IF;\n    5:\n        IF #finishedButton AND NOT #previousFinishedButton THEN\n            #stage := 0;\n        END_IF;\nEND_CASE;\n\n#previousCleaningConfirmButton := #cleaningConfirmButton;\n#previousFillingConfirmButton := #fillingConfirmButton;\n#previousCappingConfirmButton := #cappingConfirmButton;\n#previousPackingConfirmButton := #packingConfirmButton;\n#previousFinishedButton := #finishedButton;\n\n#Pump_Motor := #stage = 1;\n#Filling_Valve := #stage = 2;\n#Capping_Machine := #stage = 3;\n#Packing_Machine := #stage = 4;\n#Completion_Light := #stage = 5;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements stages 0 through 5 as idle, cleaning, filling, capping, packing, and complete. Confirmation histories update on every invocation, so rising edges are accepted only in their corresponding stage and are otherwise consumed. Outputs are derived exclusively from the current stage. No unsupported features are required."
+}

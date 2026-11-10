@@ -1,0 +1,115 @@
+FUNCTION_BLOCK "FB_LP_012"
+VERSION : '1.0'
+VAR_INPUT
+    Text : STRING[16];
+END_VAR
+VAR_OUTPUT
+    Value : INT;
+    Error : BOOL;
+END_VAR
+VAR_TEMP
+    len : INT;
+    idx : INT;
+    ch : CHAR;
+    negative : BOOL;
+    digits : BOOL;
+    valid : BOOL;
+    mag : DINT;
+    digit : DINT;
+END_VAR
+BEGIN
+#Value := 0;
+#Error := FALSE;
+#valid := TRUE;
+#negative := FALSE;
+#digits := FALSE;
+#mag := DINT#0;
+#idx := 1;
+#len := LEN(#Text);
+
+IF #len < 1 THEN
+    #valid := FALSE;
+ELSE
+    #ch := #Text[1];
+    IF #ch = '-' THEN
+        #negative := TRUE;
+        #idx := 2;
+    ELSIF #ch = '+' THEN
+        #negative := FALSE;
+        #idx := 2;
+    ELSE
+        #negative := FALSE;
+        #idx := 1;
+    END_IF;
+
+    IF #idx > #len THEN
+        #valid := FALSE;
+    END_IF;
+
+    WHILE #valid AND (#idx <= #len) DO
+        #ch := #Text[#idx];
+        IF #ch = '0' THEN
+            #digit := DINT#0;
+        ELSIF #ch = '1' THEN
+            #digit := DINT#1;
+        ELSIF #ch = '2' THEN
+            #digit := DINT#2;
+        ELSIF #ch = '3' THEN
+            #digit := DINT#3;
+        ELSIF #ch = '4' THEN
+            #digit := DINT#4;
+        ELSIF #ch = '5' THEN
+            #digit := DINT#5;
+        ELSIF #ch = '6' THEN
+            #digit := DINT#6;
+        ELSIF #ch = '7' THEN
+            #digit := DINT#7;
+        ELSIF #ch = '8' THEN
+            #digit := DINT#8;
+        ELSIF #ch = '9' THEN
+            #digit := DINT#9;
+        ELSE
+            #valid := FALSE;
+            #digit := DINT#0;
+        END_IF;
+
+        IF #valid THEN
+            #digits := TRUE;
+            #mag := #mag * DINT#10 + #digit;
+            IF #mag > DINT#32768 THEN
+                #valid := FALSE;
+            END_IF;
+        END_IF;
+
+        #idx := #idx + 1;
+    END_WHILE;
+
+    IF #valid AND NOT #digits THEN
+        #valid := FALSE;
+    END_IF;
+
+    IF #valid THEN
+        IF #negative THEN
+            IF #mag > DINT#32768 THEN
+                #valid := FALSE;
+            END_IF;
+        ELSE
+            IF #mag > DINT#32767 THEN
+                #valid := FALSE;
+            END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+
+IF #valid THEN
+    IF #negative THEN
+        #Value := DINT_TO_INT(-#mag);
+    ELSE
+        #Value := DINT_TO_INT(#mag);
+    END_IF;
+    #Error := FALSE;
+ELSE
+    #Value := 0;
+    #Error := TRUE;
+END_IF;
+END_FUNCTION_BLOCK

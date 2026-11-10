@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_004\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localLatch : BOOL;\nEND_VAR",
+      "implementation": "Error := OnLimit <= OffLimit;\n\nIF Reset OR Error THEN\n    localLatch := FALSE;\nELSIF Temperature > OnLimit THEN\n    localLatch := TRUE;\nELSIF Temperature < OffLimit THEN\n    localLatch := FALSE;\nEND_IF\n\nDemand := localLatch;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses direct LREAL comparison as specified; all numeric inputs are guaranteed finite. Demand is latched in an internal variable so the previous decision is retained between the upper and lower thresholds, and is cleared by Reset or an unusable limit configuration."
+}

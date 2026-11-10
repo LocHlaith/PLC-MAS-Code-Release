@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "The entry-point name is derived from the task title. The clarification changes the planned emergency-stop behavior by clearing completed qualification along with pending debounce time. A held TRUE viscosity input starts a fresh attempt on the first permitted call. Each call with VFD_RUN TRUE credits its full CycleTime. DebounceTime is applied live while qualification is pending. Once qualified, viscosity remains qualified until a FALSE viscosity sample or an emergency stop. Runtime saturates at the maximum LTIME value.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    localViscosityOk : BOOL;\n    localEStopPermits : BOOL;\n    localDebounceMs : ULINT;\n    localCycleMs : ULINT;\n    localDebounceElapsedMs : ULINT := ULINT#0;\n    localViscosityQualified : BOOL := FALSE;\n    localCycleNs : ULINT;\n    localRuntimeNs : ULINT;\nEND_VAR\nVAR CONSTANT\n    localNanosecondsPerMillisecond : ULINT := ULINT#1000000;\n    localMaxRuntimeNs : ULINT := ULINT#16#FFFFFFFFFFFFFFFF;\n    localMaintenanceThreshold : LTIME := LTIME#20d20h;\nEND_VAR",
+      "implementation": "localViscosityOk := VISCOSITY_OK;\nlocalEStopPermits := PASTE_E_STOP_NC;\nlocalDebounceMs := UDINT_TO_ULINT(TIME_TO_UDINT(DebounceTime));\nlocalCycleMs := UDINT_TO_ULINT(TIME_TO_UDINT(CycleTime));\n\nIF NOT localEStopPermits OR NOT localViscosityOk THEN\n    localViscosityQualified := FALSE;\n    localDebounceElapsedMs := ULINT#0;\nELSIF NOT localViscosityQualified THEN\n    // The pending total and the current interval each fit in TIME, so their sum fits in ULINT.\n    localDebounceElapsedMs := localDebounceElapsedMs + localCycleMs;\n    localViscosityQualified := localDebounceElapsedMs >= localDebounceMs;\nEND_IF;\n\nVFD_RUN := localEStopPermits AND localViscosityQualified;\nIF VFD_RUN THEN\n    localCycleNs := localCycleMs * localNanosecondsPerMillisecond;\n    localRuntimeNs := LTIME_TO_ULINT(PUMP_RUNTIME_ACC);\n    IF localCycleNs > (localMaxRuntimeNs - localRuntimeNs) THEN\n        localRuntimeNs := localMaxRuntimeNs;\n    ELSE\n        localRuntimeNs := localRuntimeNs + localCycleNs;\n    END_IF;\n    PUMP_RUNTIME_ACC := ULINT_TO_LTIME(localRuntimeNs);\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= localMaintenanceThreshold;"
+    }
+  ],
+  "duts": []
+}

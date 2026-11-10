@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Uses the specified 10 ms scan period. Protection lasts 300 off-scans including the trip scan. Equal temperatures preserve the previous heater state.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL := 0.0;\n    SetTempDisplay : REAL := 0.0;\n    HeaterStatus : BOOL := FALSE;\n    OverheatProtection : BOOL := FALSE;\n    HeaterOutput : BOOL := FALSE;\nEND_VAR\nVAR\n    HeatingScanCount : UINT := 0;\n    CoolingScanCount : UINT := 0;\n    NextHeaterOutput : BOOL := FALSE;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\n(* Update protection using the preceding scan's state. *)\nIF OverheatProtection THEN\n    IF CoolingScanCount < UINT#300 THEN\n        CoolingScanCount := CoolingScanCount + UINT#1;\n    ELSE\n        OverheatProtection := FALSE;\n        CoolingScanCount := UINT#0;\n    END_IF;\nELSIF HeaterOutput AND (HeatingScanCount >= UINT#500) THEN\n    OverheatProtection := TRUE;\n    CoolingScanCount := UINT#1;\nELSE\n    OverheatProtection := FALSE;\n    CoolingScanCount := UINT#0;\nEND_IF;\n\n(* Equality holds the previous command; protection and faults force off. *)\nNextHeaterOutput := HeaterOutput;\nIF OverheatProtection\n    OR (TemperatureSensorInput < REAL#0.0)\n    OR (TemperatureSensorInput > REAL#100.0) THEN\n    NextHeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    NextHeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    NextHeaterOutput := FALSE;\nEND_IF;\n\n(* Count consecutive on-scans before publishing the new command. *)\nIF NextHeaterOutput THEN\n    IF HeaterOutput THEN\n        HeatingScanCount := HeatingScanCount + UINT#1;\n    ELSE\n        HeatingScanCount := UINT#1;\n    END_IF;\nELSE\n    HeatingScanCount := UINT#0;\nEND_IF;\n\nHeaterOutput := NextHeaterOutput;\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

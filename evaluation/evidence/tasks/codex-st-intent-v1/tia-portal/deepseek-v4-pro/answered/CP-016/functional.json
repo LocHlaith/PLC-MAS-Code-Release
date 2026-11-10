@@ -1,0 +1,77 @@
+{
+  "task_id": "CP-016",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "a47412f19399ff45dbec8884a93cac4db2ff121cabdb62300cb5917e28dcb121",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 10
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 22
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 34
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 18
+    }
+  ],
+  "assertions": 146,
+  "passed_assertions": 145,
+  "failed_assertions": [
+    {
+      "case_id": "T03",
+      "tick": 2,
+      "expression": "#subject3.conveyorRight",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0028",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[28]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[28]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

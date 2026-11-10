@@ -1,0 +1,23 @@
+{
+  "task_id": "CP-009",
+  "entry_point": "FB_Calculate_Moving_Average",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-009/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "01ab49ebae2d1fad2b46b295822a4f5fb15091d1f78be3677131c89b89610e56",
+  "reference": "reference.scl",
+  "specification_version": "2.0.1",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Compute the exact signed window sum in two 66-limb integer accumulators, divide by the accepted count, and pack the nearest-even binary64 mean once; no magnitude-scaled error allowance or floating intermediate sum.",
+    "Preserve all finite sample bits through standard-access AT views, including subnormals, cancellation, signed zero and maximum-value windows."
+  ],
+  "reference_sha256": "acd099c721b9697e8061ec293fc1a05d1cd7aaf115b55848f11f6aa7ec2702cc",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

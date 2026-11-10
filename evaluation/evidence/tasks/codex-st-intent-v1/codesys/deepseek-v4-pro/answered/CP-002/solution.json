@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    localValue : DWORD;\n    localChange : DWORD;\n    localIndex : INT;\n    previousValue : DWORD;\nEND_VAR",
+      "implementation": "localValue := value;\nlocalChange := localValue XOR previousValue;\nrisingBits := localChange AND localValue;\nfallingBits := localChange AND previousValue;\nhasChanged := localChange <> DWORD#0;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\nnoOfRisingBits := 0;\nnoOfFallingBits := 0;\nFOR localIndex := 0 TO 31 DO\n    IF (SHR(risingBits, localIndex) AND DWORD#16#00000001) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + 1;\n    END_IF;\n    IF (SHR(fallingBits, localIndex) AND DWORD#16#00000001) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + 1;\n    END_IF;\nEND_FOR;\npreviousValue := localValue;"
+    }
+  ],
+  "duts": [],
+  "notes": "The previous value is kept in an instance-local VAR, so its history persists across calls and begins at zero on a fresh instance. Counts and change/edge flags are recomputed each call and clear to FALSE/0 on an unchanged input."
+}

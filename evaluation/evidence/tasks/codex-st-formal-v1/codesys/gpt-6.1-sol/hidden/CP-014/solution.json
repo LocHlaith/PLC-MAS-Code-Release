@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "Assumption: leading zeros are accepted without a separate 15-character limit, provided all four segments satisfy the syntax and numeric range requirements.",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localLength : INT;\n    localIndex : INT;\n    localByte : BYTE;\n    localOctet : UINT;\n    localCandidate : UINT;\n    localPeriodCount : INT;\n    localSegmentHasDigit : BOOL;\n    localValid : BOOL;\n    localAddress : UDINT;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalLength := Standard.LEN(ipText);\nlocalIndex := INT#0;\nlocalByte := BYTE#0;\nlocalOctet := UINT#0;\nlocalCandidate := UINT#0;\nlocalPeriodCount := INT#0;\nlocalSegmentHasDigit := FALSE;\nlocalValid := localLength > INT#0;\nlocalAddress := UDINT#0;\n\nWHILE (localIndex < localLength) AND localValid DO\n    localByte := ipText[localIndex];\n\n    IF (localByte >= BYTE#48) AND (localByte <= BYTE#57) THEN\n        localCandidate := (localOctet * UINT#10) + (BYTE_TO_UINT(localByte) - UINT#48);\n        IF localCandidate > UINT#255 THEN\n            localValid := FALSE;\n        ELSE\n            localOctet := localCandidate;\n            localSegmentHasDigit := TRUE;\n        END_IF;\n    ELSIF localByte = BYTE#46 THEN\n        IF (NOT localSegmentHasDigit) OR (localPeriodCount >= INT#3) THEN\n            localValid := FALSE;\n        ELSE\n            localAddress := (localAddress * UDINT#256) + UINT_TO_UDINT(localOctet);\n            localPeriodCount := localPeriodCount + INT#1;\n            localOctet := UINT#0;\n            localSegmentHasDigit := FALSE;\n        END_IF;\n    ELSE\n        localValid := FALSE;\n    END_IF;\n\n    localIndex := localIndex + INT#1;\nEND_WHILE;\n\nIF localValid AND (localPeriodCount = INT#3) AND localSegmentHasDigit THEN\n    ipValue := (localAddress * UDINT#256) + UINT_TO_UDINT(localOctet);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

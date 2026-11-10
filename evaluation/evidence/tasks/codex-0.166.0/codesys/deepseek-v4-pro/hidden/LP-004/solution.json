@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "notes": "Pure IEC 61131-3 Structured Text using only standard built-in comparisons and assignments. Reset and an invalid limit configuration (OnLimit not greater than OffLimit) clear Demand; otherwise Demand is latched above OnLimit and cleared below OffLimit, holding its previous value between thresholds. No platform-specific incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_004\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\n",
+      "implementation": "Error := NOT (OnLimit > OffLimit);\n\nIF Reset OR Error THEN\n    Demand := FALSE;\nELSIF Temperature > OnLimit THEN\n    Demand := TRUE;\nELSIF Temperature < OffLimit THEN\n    Demand := FALSE;\nEND_IF;\n"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_FillingLine",
+  "pous": [
+    {
+      "name": "FB_FillingLine",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_FillingLine\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    q : INT := 0;\n    prevCleaningConfirm : BOOL := FALSE;\n    prevFillingConfirm : BOOL := FALSE;\n    prevCappingConfirm : BOOL := FALSE;\n    prevPackingConfirm : BOOL := FALSE;\n    prevFinished : BOOL := FALSE;\nEND_VAR",
+      "implementation": "CASE q OF\n  0:\n    IF bottleSensor THEN\n      q := 1;\n    END_IF\n  1:\n    IF cleaningConfirmButton AND NOT prevCleaningConfirm THEN\n      q := 2;\n    END_IF\n  2:\n    IF fillingConfirmButton AND NOT prevFillingConfirm THEN\n      q := 3;\n    END_IF\n  3:\n    IF cappingConfirmButton AND NOT prevCappingConfirm THEN\n      q := 4;\n    END_IF\n  4:\n    IF packingConfirmButton AND NOT prevPackingConfirm THEN\n      q := 5;\n    END_IF\n  5:\n    IF finishedButton AND NOT prevFinished THEN\n      q := 0;\n    END_IF\nEND_CASE\n\nPump_Motor := (q = 1);\nFilling_Valve := (q = 2);\nCapping_Machine := (q = 3);\nPacking_Machine := (q = 4);\nCompletion_Light := (q = 5);\n\nprevCleaningConfirm := cleaningConfirmButton;\nprevFillingConfirm := fillingConfirmButton;\nprevCappingConfirm := cappingConfirmButton;\nprevPackingConfirm := packingConfirmButton;\nprevFinished := finishedButton;"
+    }
+  ],
+  "duts": [],
+  "notes": "No task ID was supplied in the context, so the entry-point POU was named FB_FillingLine. A single INT phase state (0 idle, 1 clean, 2 fill, 3 cap, 4 pack, 5 complete) is used with per-button rising-edge history, consuming out-of-phase edges and completing one transition per call."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_DualWordEdgeDetection",
+  "notes": "Implements per-bit rising and falling edge detection on a DWORD input using a retained previous value. Bit counts are computed by iterating all 32 bit positions with a shifted mask. No external libraries are required.",
+  "pous": [
+    {
+      "name": "FB_DualWordEdgeDetection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_DualWordEdgeDetection\"\nVERSION : 0.1\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    prevValue : DWORD;\nEND_VAR\nVAR_TEMP\n    bitIndex : INT;\n    bitMask : DWORD;\nEND_VAR",
+      "implementation": "#risingBits := #value AND NOT #prevValue;\n#fallingBits := #prevValue AND NOT #value;\n#hasRisingEdges := (#risingBits <> 16#00000000);\n#hasFallingEdges := (#fallingBits <> 16#00000000);\n#hasChanged := (#value <> #prevValue);\n\n#noOfRisingBits := 0;\n#noOfFallingBits := 0;\n#bitMask := 16#00000001;\n\nFOR #bitIndex := 0 TO 31 DO\n    IF (#risingBits AND #bitMask) <> 16#00000000 THEN\n        #noOfRisingBits := #noOfRisingBits + 1;\n    END_IF;\n    IF (#fallingBits AND #bitMask) <> 16#00000000 THEN\n        #noOfFallingBits := #noOfFallingBits + 1;\n    END_IF;\n    #bitMask := SHL(IN := #bitMask, N := 1);\nEND_FOR;\n\n#prevValue := #value;"
+    }
+  ],
+  "duts": []
+}

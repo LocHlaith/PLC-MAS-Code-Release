@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\nVERSION : 0.1\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    lIdx : INT;\n    lLast : INT;\nEND_VAR",
+      "implementation": "IF #Count > 16 THEN\n    #Error := TRUE;\n    #Bins[0] := 0;\n    #Bins[1] := 0;\n    #Bins[2] := 0;\n    #Bins[3] := 0;\n    #Outside := 0;\nELSE\n    #Error := FALSE;\n    #Bins[0] := 0;\n    #Bins[1] := 0;\n    #Bins[2] := 0;\n    #Bins[3] := 0;\n    #Outside := 0;\n    #lLast := USINT_TO_INT(#Count) - 1;\n    FOR #lIdx := 0 TO #lLast DO\n        IF #Values[#lIdx] >= 0 AND #Values[#lIdx] < 10 THEN\n            #Bins[0] := #Bins[0] + 1;\n        ELSIF #Values[#lIdx] >= 10 AND #Values[#lIdx] < 20 THEN\n            #Bins[1] := #Bins[1] + 1;\n        ELSIF #Values[#lIdx] >= 20 AND #Values[#lIdx] < 30 THEN\n            #Bins[2] := #Bins[2] + 1;\n        ELSIF #Values[#lIdx] >= 30 AND #Values[#lIdx] <= 40 THEN\n            #Bins[3] := #Bins[3] + 1;\n        ELSE\n            #Outside := #Outside + 1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the fixed-bin inspection histogram as a fresh per-call summary for the 10 ms invocation. No unsupported features were required; no CODESYS/OSCAT/LGF or other libraries are referenced."
+}

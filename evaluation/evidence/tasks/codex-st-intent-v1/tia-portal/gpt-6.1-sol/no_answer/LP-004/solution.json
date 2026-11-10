@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "notes": "Uses the requested Siemens TIA Portal V21 target instead of the benchmark's CODESYS V3 target. Reset is level-sensitive. No timers or external dependencies are required.",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL := FALSE;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    demandState : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    temperatureSample : LREAL;\n    onLimitSample : LREAL;\n    offLimitSample : LREAL;\n    resetSample : BOOL;\nEND_VAR",
+      "implementation": "#temperatureSample := #Temperature;\n#onLimitSample := #OnLimit;\n#offLimitSample := #OffLimit;\n#resetSample := #Reset;\n\n#Error := (#onLimitSample <= #offLimitSample);\n\nIF #resetSample OR #Error THEN\n    #demandState := FALSE;\nELSIF #temperatureSample > #onLimitSample THEN\n    #demandState := TRUE;\nELSIF #temperatureSample < #offLimitSample THEN\n    #demandState := FALSE;\nEND_IF;\n\n#Demand := #demandState;"
+    }
+  ],
+  "duts": []
+}

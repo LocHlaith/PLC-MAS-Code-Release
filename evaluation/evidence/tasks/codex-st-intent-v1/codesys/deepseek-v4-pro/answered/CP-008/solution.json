@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_AnalogBatchProcessing",
+  "notes": "No task ID was supplied in the prompt, so a descriptive entry-point name FB_AnalogBatchProcessing was chosen in place of FB_<task ID>. ARRAY[*] VAR_IN_OUT with LOWER_BOUND/UPPER_BOUND is supported by the CODESYS V3.5 SP22 template. Disabled channels are skipped without writing retVal/outputValue; successful channels write retVal := 0. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_AnalogBatchProcessing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AnalogBatchProcessing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localAnalogIdx : DINT;\n    localChannelIdx : DINT;\n    localAnalogLower : DINT;\n    localChannelLower : DINT;\n    localAnalogLen : DINT;\n    localChannelLen : DINT;\n    localEffectiveCount : DINT;\n    localRaw : INT;\n    localEnable : BOOL;\n    localMode : INT;\n    localBipolar : BOOL;\n    localHiLIM : REAL;\n    localLoLIM : REAL;\nEND_VAR",
+      "implementation": "localAnalogLower := LOWER_BOUND(analogValues, 1);\nlocalChannelLower := LOWER_BOUND(channels, 1);\nlocalAnalogLen := UPPER_BOUND(analogValues, 1) - localAnalogLower + 1;\nlocalChannelLen := UPPER_BOUND(channels, 1) - localChannelLower + 1;\n\nlocalEffectiveCount := count;\nIF localEffectiveCount < 0 THEN\n    localEffectiveCount := 0;\nEND_IF;\nIF localEffectiveCount > localAnalogLen THEN\n    localEffectiveCount := localAnalogLen;\nEND_IF;\nIF localEffectiveCount > localChannelLen THEN\n    localEffectiveCount := localChannelLen;\nEND_IF;\n\nFOR localIndex := 0 TO localEffectiveCount - 1 DO\n    localAnalogIdx := localAnalogLower + localIndex;\n    localChannelIdx := localChannelLower + localIndex;\n\n    localRaw := analogValues[localAnalogIdx];\n    localEnable := channels[localChannelIdx].enable;\n    localMode := channels[localChannelIdx].measuringMode;\n    localBipolar := channels[localChannelIdx].bipolar;\n    localHiLIM := channels[localChannelIdx].hiLIM;\n    localLoLIM := channels[localChannelIdx].loLIM;\n\n    IF localEnable THEN\n        IF localMode < 0 OR localMode > 2 THEN\n            channels[localChannelIdx].retVal := WORD#16#8001;\n        ELSIF localMode = 0 THEN\n            IF localHiLIM <= localLoLIM THEN\n                channels[localChannelIdx].retVal := WORD#16#8002;\n            ELSIF localBipolar THEN\n                channels[localChannelIdx].outputValue := localLoLIM + ((INT_TO_REAL(localRaw) + 27648.0) / 55296.0) * (localHiLIM - localLoLIM);\n                channels[localChannelIdx].retVal := 0;\n            ELSE\n                channels[localChannelIdx].outputValue := localLoLIM + (INT_TO_REAL(localRaw) / 27648.0) * (localHiLIM - localLoLIM);\n                channels[localChannelIdx].retVal := 0;\n            END_IF;\n        ELSIF localMode = 1 THEN\n            channels[localChannelIdx].outputValue := INT_TO_REAL(localRaw) / 10.0;\n            channels[localChannelIdx].retVal := 0;\n        ELSE\n            channels[localChannelIdx].outputValue := INT_TO_REAL(localRaw) / 100.0;\n            channels[localChannelIdx].retVal := 0;\n        END_IF;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

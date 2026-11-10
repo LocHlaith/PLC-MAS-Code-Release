@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\n\nIF #Error OR #Reset THEN\n    #Demand := FALSE;\nELSIF #Temperature > #OnLimit THEN\n    #Demand := TRUE;\nELSIF #Temperature < #OffLimit THEN\n    #Demand := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented for Siemens TIA Portal V21 SCL as directed by the experimental platform condition. Demand uses the FB output's retained state and starts FALSE for a fresh instance. Error is recomputed every invocation; invalid limits or Reset clear Demand with priority over threshold switching. Strict comparisons leave Demand unchanged at equality and throughout the hysteresis band. No timers, edge detection, external libraries, or system functions are used. Compilation and behavioral testing are owned by the external harness and are not claimed here."
+}

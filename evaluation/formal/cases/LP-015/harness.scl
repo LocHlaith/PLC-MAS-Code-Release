@@ -1,0 +1,31 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Packed : WORD;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_LP_015";
+fv_first : BOOL := TRUE;
+fv_digit_0 : UINT;
+fv_digit_1 : UINT;
+fv_digit_2 : UINT;
+fv_digit_3 : UINT;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (TRUE);
+#fv_digit_0 := (WORD_TO_UINT(#Packed) / 1) MOD 16;
+#fv_digit_1 := (WORD_TO_UINT(#Packed) / 16) MOD 16;
+#fv_digit_2 := (WORD_TO_UINT(#Packed) / 256) MOD 16;
+#fv_digit_3 := (WORD_TO_UINT(#Packed) / 4096) MOD 16;
+#fv_candidate.Packed := #Packed;
+#fv_candidate();
+#fv_p01 := #fv_candidate.Error = (#fv_digit_0 > 9 OR #fv_digit_1 > 9 OR #fv_digit_2 > 9 OR #fv_digit_3 > 9);
+#fv_p02 := ((NOT (#fv_digit_0 > 9 OR #fv_digit_1 > 9 OR #fv_digit_2 > 9 OR #fv_digit_3 > 9)) OR (#fv_candidate.BatchNumber = 0)) AND ((NOT (NOT (#fv_digit_0 > 9 OR #fv_digit_1 > 9 OR #fv_digit_2 > 9 OR #fv_digit_3 > 9))) OR (#fv_candidate.BatchNumber = #fv_digit_0 * 1 + #fv_digit_1 * 10 + #fv_digit_2 * 100 + #fv_digit_3 * 1000));
+#fv_ok := ((#fv_p00)) AND ((#fv_p01) AND (#fv_p02));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

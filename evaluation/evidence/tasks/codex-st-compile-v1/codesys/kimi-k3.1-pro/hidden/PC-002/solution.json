@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL;\nEND_VAR\nVAR\n    localButtonPrevious : BOOL;\nEND_VAR",
+      "implementation": "IF Reset OR NOT Available THEN\n    Requested := FALSE;\nELSIF Button AND NOT localButtonPrevious THEN\n    Requested := NOT Requested;\nEND_IF;\n\nlocalButtonPrevious := Button;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

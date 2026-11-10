@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      mode : Bool;\n      start : Bool;\n      stop : Bool;\n   END_VAR\n\n   VAR_IN_OUT\n      pumpGroup : Array[1..5] of \"ST_Pump\";\n   END_VAR\n\n   VAR\n      enabled : Bool;\n      previousStart : Bool;\n   END_VAR\n\n   VAR_TEMP\n      startRise : Bool;\n      pumpIndex : Int;\n      otherIndex : Int;\n      higherPriorityCount : Int;\n   END_VAR",
+      "implementation": "#startRise := #start AND NOT #previousStart;\n#previousStart := #start;\n\nIF #stop THEN\n   #enabled := FALSE;\nELSIF #startRise THEN\n   #enabled := TRUE;\nEND_IF;\n\nFOR #pumpIndex := 1 TO 5 DO\n   IF #mode THEN\n      #higherPriorityCount := 0;\n\n      FOR #otherIndex := 1 TO 5 DO\n         IF (#pumpGroup[#otherIndex].priority > #pumpGroup[#pumpIndex].priority)\n            OR ((#pumpGroup[#otherIndex].priority = #pumpGroup[#pumpIndex].priority)\n               AND (#otherIndex < #pumpIndex)) THEN\n            #higherPriorityCount := #higherPriorityCount + 1;\n         END_IF;\n      END_FOR;\n\n      #pumpGroup[#pumpIndex].RunComd := #enabled AND (#higherPriorityCount < 3);\n   ELSE\n      #pumpGroup[#pumpIndex].RunComd := #enabled AND #pumpGroup[#pumpIndex].selection;\n   END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\n   STRUCT\n      priority : Int;\n      selection : Bool;\n      RunComd : Bool;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Implements a rising-edge start latch with dominant level stop. Manual mode follows selection while enabled. Automatic mode selects exactly three distinct pumps by descending priority, resolving ties by ascending pump index. Only RunComd is written. No unsupported features or external libraries are required."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    localSamples : ARRAY[0..4] OF LREAL;\n    localSortedSamples : ARRAY[0..4] OF LREAL;\n    localPreviousSample : BOOL;\n    localIndex : INT;\n    localPass : INT;\n    localMiddle : INT;\n    localTemporary : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Median := LREAL#0.0;\n    Count := USINT#0;\n    FOR localIndex := 0 TO 4 DO\n        localSamples[localIndex] := LREAL#0.0;\n        localSortedSamples[localIndex] := LREAL#0.0;\n    END_FOR;\nELSIF Sample AND NOT localPreviousSample THEN\n    IF Count < USINT#5 THEN\n        localSamples[USINT_TO_INT(Count)] := Value;\n        Count := Count + USINT#1;\n    ELSE\n        FOR localIndex := 0 TO 3 DO\n            localSamples[localIndex] := localSamples[localIndex + 1];\n        END_FOR;\n        localSamples[4] := Value;\n    END_IF;\n\n    FOR localIndex := 0 TO 4 DO\n        IF localIndex < USINT_TO_INT(Count) THEN\n            localSortedSamples[localIndex] := localSamples[localIndex];\n        ELSE\n            localSortedSamples[localIndex] := LREAL#0.0;\n        END_IF;\n    END_FOR;\n\n    FOR localPass := 0 TO 3 DO\n        FOR localIndex := 0 TO 3 DO\n            IF localIndex + 1 < USINT_TO_INT(Count) THEN\n                IF localSortedSamples[localIndex] > localSortedSamples[localIndex + 1] THEN\n                    localTemporary := localSortedSamples[localIndex];\n                    localSortedSamples[localIndex] := localSortedSamples[localIndex + 1];\n                    localSortedSamples[localIndex + 1] := localTemporary;\n                END_IF;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    localMiddle := USINT_TO_INT(Count) / 2;\n    IF (USINT_TO_INT(Count) MOD 2) = 0 THEN\n        Median := (localSortedSamples[localMiddle - 1] + localSortedSamples[localMiddle]) / LREAL#2.0;\n    ELSE\n        Median := localSortedSamples[localMiddle];\n    END_IF;\nEND_IF;\n\nlocalPreviousSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over sampling. Sample edge history continues to track the input while Reset is active."
+}

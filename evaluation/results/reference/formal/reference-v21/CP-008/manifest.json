@@ -1,0 +1,24 @@
+{
+  "task_id": "CP-008",
+  "original_candidate": "E:\\course\\genai\\PLC-MAS\\evaluation\\formal\\cases\\CP-008\\reference.scl",
+  "candidate_sha256": "811646c86d9f0900eb4e7925c5958e30e7c7c57e785bd97f8b5bcb0706037f88",
+  "question_sha256": "9bfdc3e3abf685ddbe311412a7079dcd04ce43d08d66ff660969e9a6fd6fd1b7",
+  "evaluation_prompt_sha256": "577fc8987c467d91bda4f8938792f7d5d94bf4f7c9246c34bfe677bef60a2a9f",
+  "specification_version": "2.1",
+  "required_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "entry_point": "FB_analog_batch_processing",
+  "bindings": {},
+  "inputs": {
+    "candidate.scl": "811646c86d9f0900eb4e7925c5958e30e7c7c57e785bd97f8b5bcb0706037f88",
+    "plan.json": "fda8c86d8fe35db574ec6c71383c1959461b4a9155a420077dabac8bc907533c",
+    "proof.md": "4dac1f9cd9b08ba3202ab4113b75136d6474a4e8d1ec402c0cb21a7bd197be9f",
+    "task.json": "b4320fb7ba336c294262dc95994c2851fd0461b37d17470e48d52b72b3540b35",
+    "lemmas/arbitrary-channel-and-output-bit.scl": "d3f53f9a5dd90f95e67bcfa3d3efa5ed6a69143ffed09bf479ff92ab3cfe0e34"
+  }
+}

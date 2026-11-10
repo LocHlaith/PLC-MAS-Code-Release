@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_WeldGapAlarm",
+  "pous": [
+    {
+      "name": "FB_WeldGapAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_WeldGapAlarm\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localInitElapsed : TIME := T#0s;\n    localDebounceAccum : TIME := T#0s;\nEND_VAR",
+      "implementation": "Weld_Soft_Start_Active := localInitElapsed < T#5s;\n\nIF NOT Weld_E_Stop_NC THEN\n    Operator_Alert := FALSE;\n    localDebounceAccum := T#0s;\nELSIF Weld_Soft_Start_Active THEN\n    Operator_Alert := FALSE;\n    localDebounceAccum := T#0s;\nELSIF Gap_Exceeded THEN\n    localDebounceAccum := localDebounceAccum + T#10ms;\n    IF localDebounceAccum >= DebounceTime THEN\n        localDebounceAccum := DebounceTime;\n        Operator_Alert := TRUE;\n    ELSE\n        Operator_Alert := FALSE;\n    END_IF;\nELSE\n    Operator_Alert := FALSE;\n    localDebounceAccum := T#0s;\nEND_IF;\n\nlocalInitElapsed := localInitElapsed + T#10ms;\nIF localInitElapsed > T#5s THEN\n    localInitElapsed := T#5s;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No POU name was supplied by the question, so the function block is provisionally named FB_WeldGapAlarm. The initialization clock is evaluated before advancing so the first call is at elapsed zero and monitoring resumes on the call whose elapsed time is 5000 ms; the gap-debounce accumulator includes the current qualifying sample before comparison. The emergency stop clears the alert and the debounce accumulator but does not pause or reset the soft-start timer. Both timers are saturated to avoid wrap-around."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "Timing uses exact 10 ms invocation ticks. The opening scan starts the refill timer at zero.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := USINT#0;\nEND_VAR\nVAR\n    PreviousAcknowledge : BOOL := FALSE;\n    LowSampleCount : UINT := UINT#0;\n    ElapsedOpenTicks : UINT := UINT#0;\nEND_VAR\nVAR_TEMP\n    AcknowledgeRise : BOOL;\nEND_VAR",
+      "implementation": "#AcknowledgeRise := #Acknowledge AND NOT #PreviousAcknowledge;\n#PreviousAcknowledge := #Acknowledge;\n\nIF #Leak THEN\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := USINT#1;\n    #LowSampleCount := UINT#0;\n    #ElapsedOpenTicks := UINT#0;\n\nELSIF #Alarm THEN\n    #Valve := FALSE;\n    #LowSampleCount := UINT#0;\n    #ElapsedOpenTicks := UINT#0;\n    IF #AcknowledgeRise AND NOT #LowLevel THEN\n        #Alarm := FALSE;\n        #Cause := USINT#0;\n    END_IF;\n\nELSIF NOT #LowLevel THEN\n    #Valve := FALSE;\n    #Alarm := FALSE;\n    #Cause := USINT#0;\n    #LowSampleCount := UINT#0;\n    #ElapsedOpenTicks := UINT#0;\n\nELSIF NOT #Valve THEN\n    IF #LowSampleCount < UINT#20 THEN\n        #LowSampleCount := #LowSampleCount + UINT#1;\n    END_IF;\n    #Valve := (#LowSampleCount = UINT#20);\n    #Alarm := FALSE;\n    #Cause := USINT#0;\n    #ElapsedOpenTicks := UINT#0;\n\nELSE\n    #ElapsedOpenTicks := #ElapsedOpenTicks + UINT#1;\n    IF #ElapsedOpenTicks >= UINT#3000 THEN\n        #Valve := FALSE;\n        #Alarm := TRUE;\n        #Cause := USINT#2;\n    ELSE\n        #Valve := TRUE;\n        #Alarm := FALSE;\n        #Cause := USINT#0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,92 @@
+FUNCTION_BLOCK FV_PumpControl
+VAR_INPUT
+ mode : BOOL;
+ start : BOOL;
+ stop : BOOL;
+ selection : BOOL;
+ autoSelected : BOOL;
+END_VAR
+VAR_OUTPUT
+ RunComd : BOOL;
+END_VAR
+VAR
+ enabled : BOOL;
+ previousStart : BOOL := FALSE;
+END_VAR
+VAR_TEMP
+ startRise : BOOL;
+END_VAR
+BEGIN
+#startRise := #start AND NOT #previousStart;
+IF #stop THEN
+    #enabled := FALSE;
+ELSIF #startRise THEN
+    #enabled := TRUE;
+END_IF;
+#previousStart := #start;
+
+IF NOT #mode THEN
+ #RunComd := #enabled AND #selection;
+ELSE
+ #RunComd := #enabled AND #autoSelected;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+ mode : BOOL;
+ start : BOOL;
+ stop : BOOL;
+ selection : BOOL;
+ autoSelected : BOOL;
+ a1 : BOOL;
+ a2 : BOOL;
+ a3 : BOOL;
+ a4 : BOOL;
+ a5 : BOOL;
+END_VAR
+VAR_OUTPUT
+ fv_ok : BOOL;
+END_VAR
+VAR
+ subject : FV_PumpControl;
+ enabledSpec : BOOL;
+ previousStartSpec : BOOL;
+ first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+ better : INT;
+ initialized : BOOL;
+ selectedSpec : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.enabled AND NOT #subject.RunComd AND NOT #subject.previousStart);
+IF #stop THEN #enabledSpec := FALSE;
+ELSE #enabledSpec := #enabledSpec OR (#start AND NOT #previousStartSpec);
+END_IF;
+#subject.mode := #mode; #subject.start := #start; #subject.stop := #stop;
+#subject.selection := #selection; #subject.autoSelected := #autoSelected;
+#subject();
+#better := 0;
+IF #a1 THEN #better := #better + 1; END_IF;
+IF #a2 THEN #better := #better + 1; END_IF;
+IF #a3 THEN #better := #better + 1; END_IF;
+IF #a4 THEN #better := #better + 1; END_IF;
+IF #a5 THEN #better := #better + 1; END_IF;
+#selectedSpec := NOT (
+    (#a1 AND #a2 AND #a3) OR
+    (#a1 AND #a2 AND #a4) OR
+    (#a1 AND #a2 AND #a5) OR
+    (#a1 AND #a3 AND #a4) OR
+    (#a1 AND #a3 AND #a5) OR
+    (#a1 AND #a4 AND #a5) OR
+    (#a2 AND #a3 AND #a4) OR
+    (#a2 AND #a3 AND #a5) OR
+    (#a2 AND #a4 AND #a5) OR
+    (#a3 AND #a4 AND #a5));
+#fv_ok := #initialized AND #subject.enabled = #enabledSpec AND #subject.previousStart = #start AND
+ #subject.RunComd = (#enabledSpec AND ((NOT #mode AND #selection) OR (#mode AND #autoSelected))) AND
+ #better >= 0 AND #better <= 5 AND ((#better < 3) = #selectedSpec);
+#previousStartSpec := #start;
+#first := FALSE;
+END_FUNCTION_BLOCK

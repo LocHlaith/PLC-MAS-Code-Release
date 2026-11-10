@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "Standard SCL only; no external libraries or system functions. Reflected-binary Gray decoding is computed bitwise and returned as an unsigned 16-bit value. The loop uses an ascending counter with a computed bit index because TIA SCL does not accept DOWNTO.",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Gray : Word;\n    Width : USInt;\nEND_VAR\nVAR_OUTPUT\n    Position : UInt;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    i : Int;\n    j : Int;\n    iWidth : Int;\n    dwMask : DWord;\n    wMask : Word;\n    resultWord : Word;\n    grayBit : Bool;\n    binBit : Bool;\n    higher : Bool;\nEND_VAR",
+      "implementation": "IF (Width >= USINT#1) AND (Width <= USINT#16) THEN\n    iWidth := USINT_TO_INT(Width);\n    dwMask := SHL(IN := DWORD#1, N := iWidth) - DWORD#1;\n    wMask := DWORD_TO_WORD(dwMask);\n    IF Gray <= wMask THEN\n        Error := FALSE;\n        higher := FALSE;\n        resultWord := WORD#0;\n        FOR i := 0 TO iWidth - 1 DO\n            j := iWidth - 1 - i;\n            grayBit := (Gray AND SHL(IN := WORD#1, N := j)) <> WORD#0;\n            binBit := higher XOR grayBit;\n            IF binBit THEN\n                resultWord := resultWord OR SHL(IN := WORD#1, N := j);\n            END_IF;\n            higher := binBit;\n        END_FOR;\n        Position := WORD_TO_UINT(resultWord);\n    ELSE\n        Error := TRUE;\n        Position := UINT#0;\n    END_IF;\nELSE\n    Error := TRUE;\n    Position := UINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

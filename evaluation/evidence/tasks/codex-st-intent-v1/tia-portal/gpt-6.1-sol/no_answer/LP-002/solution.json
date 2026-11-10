@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "Uses the explicitly requested Siemens TIA Portal V21 SCL target in place of the benchmark's CODESYS syntax. Validation and decoding use the current inputs on every 10 ms invocation.",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT := UINT#0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    grayValue : UDINT;\n    activeLimit : UDINT;\n    bitWeight : UDINT;\n    decodedValue : UDINT;\n    prefixParity : BOOL;\n    activeWidth : INT;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#Position := UINT#0;\n#Error := TRUE;\n\nIF (#Width >= USINT#1) AND (#Width <= USINT#16) THEN\n    #activeWidth := USINT_TO_INT(#Width);\n    #grayValue := WORD_TO_UDINT(#Gray);\n    #activeLimit := UDINT#1;\n\n    FOR #bitIndex := 1 TO #activeWidth DO\n        #activeLimit := #activeLimit * UDINT#2;\n    END_FOR;\n\n    IF #grayValue < #activeLimit THEN\n        #decodedValue := UDINT#0;\n        #prefixParity := FALSE;\n        #bitWeight := #activeLimit / UDINT#2;\n\n        FOR #bitIndex := 1 TO #activeWidth DO\n            IF ((#grayValue / #bitWeight) MOD UDINT#2) <> UDINT#0 THEN\n                #prefixParity := NOT #prefixParity;\n            END_IF;\n\n            IF #prefixParity THEN\n                #decodedValue := #decodedValue + #bitWeight;\n            END_IF;\n\n            IF #bitIndex < #activeWidth THEN\n                #bitWeight := #bitWeight / UDINT#2;\n            END_IF;\n        END_FOR;\n\n        #Position := UDINT_TO_UINT(#decodedValue);\n        #Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

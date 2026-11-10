@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeatingTicks : DINT;\n    CoolingTicks : DINT;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\nIF #OverheatProtection THEN\n    #HeaterOutput := FALSE;\n    #HeatingTicks := 0;\n    IF #CoolingTicks < 300 THEN\n        #CoolingTicks := #CoolingTicks + 1;\n    END_IF;\n    IF #CoolingTicks >= 300 THEN\n        #OverheatProtection := FALSE;\n        #CoolingTicks := 0;\n    END_IF;\nELSE\n    IF #HeaterOutput THEN\n        #HeatingTicks := #HeatingTicks + 1;\n    ELSE\n        #HeatingTicks := 0;\n    END_IF;\n\n    IF #HeaterOutput AND (#HeatingTicks > 500) THEN\n        #OverheatProtection := TRUE;\n        #HeaterOutput := FALSE;\n        #HeatingTicks := 0;\n        #CoolingTicks := 0;\n    ELSE\n        IF (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0) THEN\n            #HeaterOutput := FALSE;\n            #HeatingTicks := 0;\n        ELSE\n            IF #TemperatureSensorInput < #SetTemperature THEN\n                #HeaterOutput := TRUE;\n            ELSE\n                #HeaterOutput := FALSE;\n                #HeatingTicks := 0;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks. Heating starts with a zero tick count, remains on through 5000 ms, and trips at 5010 ms. An earned timeout takes priority over a simultaneous sensor-fault or temperature-based stop request. Cooling continues through sensor faults; at 3000 ms protection clears with the heater off, and normal control resumes on the next call. Equality with SetTemperature turns the heater off. Sensor values of exactly 0 and 100 are valid. Displays echo the sampled inputs on every call, including invalid temperatures. Analog-module acquisition and scaling are external to this block because TemperatureSensorInput already represents the actual temperature as REAL."
+}

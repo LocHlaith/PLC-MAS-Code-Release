@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AERATION_BLOWER_DELAYED_START",
+  "pous": [
+    {
+      "name": "FB_AERATION_BLOWER_DELAYED_START",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_AERATION_BLOWER_DELAYED_START\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      DO_LOW : BOOL;\n      AERATION_E_STOP_NC : BOOL;\n   END_VAR\n\n   VAR_OUTPUT\n      BLOWER_RUN : BOOL := FALSE;\n      AERATION_BLOWER_CYCLE_COUNT : UINT := 0;\n   END_VAR\n\n   VAR\n      StartDelayTicks : UINT := 0;\n      PreviousBlowerRun : BOOL := FALSE;\n   END_VAR\n",
+      "implementation": "IF #DO_LOW AND #AERATION_E_STOP_NC THEN\n    IF NOT #BLOWER_RUN THEN\n        IF #StartDelayTicks < UINT#500 THEN\n            #StartDelayTicks := #StartDelayTicks + UINT#1;\n        END_IF;\n\n        IF #StartDelayTicks >= UINT#500 THEN\n            #BLOWER_RUN := TRUE;\n        END_IF;\n    END_IF;\nELSE\n    #BLOWER_RUN := FALSE;\n    #StartDelayTicks := 0;\nEND_IF;\n\nIF #BLOWER_RUN AND NOT #PreviousBlowerRun THEN\n    #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\n#PreviousBlowerRun := #BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "The 5-second delay uses 500 consecutive qualifying 10 ms invocations. Any loss of demand or emergency-stop activation immediately disables the blower and clears the delay accumulator. Instance start values initialize the blower, cycle count, and edge history. No unsupported features are used."
+}

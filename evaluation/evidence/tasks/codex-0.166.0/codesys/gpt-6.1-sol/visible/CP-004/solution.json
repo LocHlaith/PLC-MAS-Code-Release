@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_JamPumpDebouncingAndRuntimeMaintenance",
+  "notes": "No task ID was supplied, so a descriptive entry-point name is used.",
+  "pous": [
+    {
+      "name": "FB_JamPumpDebouncingAndRuntimeMaintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_JamPumpDebouncingAndRuntimeMaintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    DebounceElapsed : LTIME := LTIME#0ns;\n    DebounceLimit : LTIME;\n    CycleInterval : LTIME;\nEND_VAR\nVAR CONSTANT\n    RuntimeMaximum : LTIME := LTIME#9223372036854775807ns;\n    MaintenanceThreshold : LTIME := LTIME#500h;\nEND_VAR",
+      "implementation": "CycleInterval := TIME_TO_LTIME(CycleTime);\nDebounceLimit := TIME_TO_LTIME(DebounceTime);\n\n(* Each permitted sample contributes its represented interval. *)\nIF (NOT PASTE_E_STOP_NC) OR (NOT VISCOSITY_OK) THEN\n    DebounceElapsed := LTIME#0ns;\nELSIF DebounceElapsed >= DebounceLimit THEN\n    DebounceElapsed := DebounceLimit;\nELSIF CycleInterval >= (DebounceLimit - DebounceElapsed) THEN\n    DebounceElapsed := DebounceLimit;\nELSE\n    DebounceElapsed := DebounceElapsed + CycleInterval;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC\n           AND VISCOSITY_OK\n           AND (DebounceElapsed >= DebounceLimit);\n\n(* Check remaining capacity before addition to prevent overflow. *)\nIF VFD_RUN THEN\n    IF CycleInterval >= (RuntimeMaximum - PUMP_RUNTIME_ACC) THEN\n        PUMP_RUNTIME_ACC := RuntimeMaximum;\n    ELSE\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + CycleInterval;\n    END_IF;\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= MaintenanceThreshold;"
+    }
+  ],
+  "duts": []
+}

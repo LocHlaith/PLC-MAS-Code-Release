@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\nVERSION : 0.1\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool;\n    RunRight : Bool;\n    Conflict : Bool;\nEND_VAR\nVAR\n    initialized : Bool;\n    leftOffTicks : DInt;\n    rightOffTicks : DInt;\nEND_VAR\nVAR_TEMP\n    requestedLeft : Bool;\n    requestedRight : Bool;\n    permitActive : Bool;\nEND_VAR",
+      "implementation": "#requestedLeft := #Left;\n#requestedRight := #Right;\n#permitActive := #Permit;\n\nIF NOT #initialized THEN\n    #RunLeft := FALSE;\n    #RunRight := FALSE;\n    #Conflict := FALSE;\n    #leftOffTicks := 10;\n    #rightOffTicks := 10;\n    #initialized := TRUE;\nEND_IF;\n\nIF #RunLeft THEN\n    #leftOffTicks := 0;\nELSIF #leftOffTicks < 10 THEN\n    #leftOffTicks := #leftOffTicks + 1;\nEND_IF;\n\nIF #RunRight THEN\n    #rightOffTicks := 0;\nELSIF #rightOffTicks < 10 THEN\n    #rightOffTicks := #rightOffTicks + 1;\nEND_IF;\n\n#Conflict := #requestedLeft AND #requestedRight;\n#RunLeft := FALSE;\n#RunRight := FALSE;\n\nIF #permitActive AND NOT #Conflict THEN\n    IF #requestedLeft AND (#rightOffTicks >= 10) THEN\n        #RunLeft := TRUE;\n    ELSIF #requestedRight AND (#leftOffTicks >= 10) THEN\n        #RunRight := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements 100 ms as 10 exact 10 ms scan ticks. Both directions are initially qualified. Off-time counters saturate at 10 ticks, restart at zero when a contactor is commanded, and continue advancing while Permit is FALSE. No external libraries or unsupported features are used."
+}

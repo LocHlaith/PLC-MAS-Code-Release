@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    localTimerTicks : UINT;\n    localPrevRun : BOOL;\n    localCycleCount : UINT;\nEND_VAR\n",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF localTimerTicks < 500 THEN\n        localTimerTicks := localTimerTicks + 1;\n    END_IF;\nELSE\n    localTimerTicks := 0;\nEND_IF;\n\nBLOWER_RUN := localTimerTicks >= 500;\n\nIF BLOWER_RUN AND (NOT localPrevRun) THEN\n    IF localCycleCount < 65535 THEN\n        localCycleCount := localCycleCount + 1;\n    END_IF;\nEND_IF;\n\nAERATION_BLOWER_CYCLE_COUNT := localCycleCount;\nlocalPrevRun := BLOWER_RUN;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "None."
+}

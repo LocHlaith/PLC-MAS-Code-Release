@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    PreviousAdvance : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Pattern := 0;\nELSIF Advance AND NOT PreviousAdvance THEN\n    IF Pattern >= 4 THEN\n        Pattern := 0;\n    ELSE\n        Pattern := Pattern + 1;\n    END_IF;\nEND_IF;\n\nPreviousAdvance := Advance;\n\nCASE Pattern OF\n    1:\n        Green := TRUE;\n        Red := FALSE;\n        Yellow := FALSE;\n    2:\n        Green := FALSE;\n        Red := TRUE;\n        Yellow := FALSE;\n    3:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := TRUE;\n    4:\n        Green := TRUE;\n        Red := TRUE;\n        Yellow := TRUE;\nELSE\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over Advance. No platform-specific dependencies or known incompatibilities."
+}

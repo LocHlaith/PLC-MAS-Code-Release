@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_012\nVAR_INPUT\n    Enqueue : BOOL;\n    Dispatch : BOOL;\n    JobId : UINT;\n    Priority : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Count : USINT := 0;\n    DispatchedId : UINT := 0;\n    Status : WORD := 0;\nEND_VAR\nVAR\n    previousEnqueue : BOOL := FALSE;\n    previousDispatch : BOOL := FALSE;\n    enqueueRise : BOOL;\n    dispatchRise : BOOL;\n    queuedIds : ARRAY [1..4] OF UINT;\n    queuedPriorities : ARRAY [1..4] OF USINT;\n    queueCount : INT := 0;\n    duplicateId : BOOL;\n    bestIndex : INT;\n    i : INT;\nEND_VAR",
+      "implementation": "enqueueRise := Enqueue AND NOT previousEnqueue;\ndispatchRise := Dispatch AND NOT previousDispatch;\npreviousEnqueue := Enqueue;\npreviousDispatch := Dispatch;\n\nDispatchedId := UINT#0;\nStatus := WORD#0;\n\nIF Reset THEN\n    queueCount := 0;\n    FOR i := 1 TO 4 DO\n        queuedIds[i] := UINT#0;\n        queuedPriorities[i] := USINT#0;\n    END_FOR;\n\nELSIF enqueueRise AND dispatchRise THEN\n    Status := WORD#16#8003;\n\nELSIF enqueueRise THEN\n    duplicateId := (JobId = UINT#0);\n    FOR i := 1 TO queueCount DO\n        IF queuedIds[i] = JobId THEN\n            duplicateId := TRUE;\n        END_IF;\n    END_FOR;\n\n    IF duplicateId THEN\n        Status := WORD#16#8004;\n    ELSIF queueCount = 4 THEN\n        Status := WORD#16#8001;\n    ELSE\n        queueCount := queueCount + 1;\n        queuedIds[queueCount] := JobId;\n        queuedPriorities[queueCount] := Priority;\n    END_IF;\n\nELSIF dispatchRise THEN\n    IF queueCount = 0 THEN\n        Status := WORD#16#8002;\n    ELSE\n        bestIndex := 1;\n        FOR i := 2 TO queueCount DO\n            IF queuedPriorities[i] < queuedPriorities[bestIndex] THEN\n                bestIndex := i;\n            END_IF;\n        END_FOR;\n\n        DispatchedId := queuedIds[bestIndex];\n        FOR i := bestIndex TO (queueCount - 1) DO\n            queuedIds[i] := queuedIds[i + 1];\n            queuedPriorities[i] := queuedPriorities[i + 1];\n        END_FOR;\n        queuedIds[queueCount] := UINT#0;\n        queuedPriorities[queueCount] := USINT#0;\n        queueCount := queueCount - 1;\n    END_IF;\nEND_IF;\n\nCount := INT_TO_USINT(queueCount);"
+    }
+  ],
+  "duts": []
+}

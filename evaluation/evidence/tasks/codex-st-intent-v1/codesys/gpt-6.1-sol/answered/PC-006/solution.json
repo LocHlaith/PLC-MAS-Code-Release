@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Off-time uses the specified 10 ms invocation interval, starting at zero when a command turns off. Both directions are qualified at startup.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    localInitialized : BOOL := FALSE;\n    localLeftOffTicks : UINT := UINT#0;\n    localRightOffTicks : UINT := UINT#0;\n    localPreviousRunLeft : BOOL := FALSE;\n    localPreviousRunRight : BOOL := FALSE;\nEND_VAR",
+      "implementation": "localPreviousRunLeft := RunLeft;\nlocalPreviousRunRight := RunRight;\n\nIF NOT localInitialized THEN\n    localLeftOffTicks := UINT#10;\n    localRightOffTicks := UINT#10;\n    localInitialized := TRUE;\nELSE\n    (* Credit the completed interval using the preceding command levels. *)\n    IF localPreviousRunLeft THEN\n        localLeftOffTicks := UINT#0;\n    ELSIF localLeftOffTicks < UINT#10 THEN\n        localLeftOffTicks := localLeftOffTicks + UINT#1;\n    END_IF;\n\n    IF localPreviousRunRight THEN\n        localRightOffTicks := UINT#0;\n    ELSIF localRightOffTicks < UINT#10 THEN\n        localRightOffTicks := localRightOffTicks + UINT#1;\n    END_IF;\nEND_IF;\n\nConflict := Left AND Right;\nRunLeft := FALSE;\nRunRight := FALSE;\n\nIF Permit AND NOT Conflict THEN\n    IF Left THEN\n        RunLeft := localRightOffTicks >= UINT#10;\n    ELSIF Right THEN\n        RunRight := localLeftOffTicks >= UINT#10;\n    END_IF;\nEND_IF;\n\n(* An energized command or a falling transition has zero off-time. *)\nIF RunLeft OR localPreviousRunLeft THEN\n    localLeftOffTicks := UINT#0;\nEND_IF;\nIF RunRight OR localPreviousRunRight THEN\n    localRightOffTicks := UINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

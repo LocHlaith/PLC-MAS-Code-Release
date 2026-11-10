@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    packedSample : WORD;\n    thousandsDigit : UINT;\n    hundredsDigit : UINT;\n    tensDigit : UINT;\n    unitsDigit : UINT;\nEND_VAR",
+      "implementation": "#packedSample := #Packed;\n#thousandsDigit := WORD_TO_UINT(SHR(IN := #packedSample, N := 12) AND WORD#16#000F);\n#hundredsDigit := WORD_TO_UINT(SHR(IN := #packedSample, N := 8) AND WORD#16#000F);\n#tensDigit := WORD_TO_UINT(SHR(IN := #packedSample, N := 4) AND WORD#16#000F);\n#unitsDigit := WORD_TO_UINT(#packedSample AND WORD#16#000F);\n\n#Error := (#thousandsDigit > UINT#9)\n    OR (#hundredsDigit > UINT#9)\n    OR (#tensDigit > UINT#9)\n    OR (#unitsDigit > UINT#9);\n\nIF #Error THEN\n    #BatchNumber := UINT#0;\nELSE\n    #BatchNumber := (#thousandsDigit * UINT#1000)\n        + (#hundredsDigit * UINT#100)\n        + (#tensDigit * UINT#10)\n        + #unitsDigit;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

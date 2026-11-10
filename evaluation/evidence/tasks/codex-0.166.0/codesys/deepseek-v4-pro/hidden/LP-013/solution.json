@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n\tValues : ARRAY[0..15] OF INT;\n\tCount : USINT;\nEND_VAR\nVAR_OUTPUT\n\tBins : ARRAY[0..3] OF USINT;\n\tOutside : USINT;\n\tError : BOOL;\nEND_VAR\nVAR\n\ti : USINT;\nEND_VAR",
+      "implementation": "FOR i := 0 TO 3 DO\n\tBins[i] := 0;\nEND_FOR\n\nOutside := 0;\n\nIF Count > 16 THEN\n\tError := TRUE;\nELSE\n\tError := FALSE;\n\tFOR i := 0 TO 15 DO\n\t\tIF i < Count THEN\n\t\t\tIF Values[i] < 0 THEN\n\t\t\t\tOutside := Outside + 1;\n\t\t\tELSIF Values[i] < 10 THEN\n\t\t\t\tBins[0] := Bins[0] + 1;\n\t\t\tELSIF Values[i] < 20 THEN\n\t\t\t\tBins[1] := Bins[1] + 1;\n\t\t\tELSIF Values[i] < 30 THEN\n\t\t\t\tBins[2] := Bins[2] + 1;\n\t\t\tELSIF Values[i] <= 40 THEN\n\t\t\t\tBins[3] := Bins[3] + 1;\n\t\t\tELSE\n\t\t\t\tOutside := Outside + 1;\n\t\t\tEND_IF\n\t\tEND_IF\n\tEND_FOR\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only IEC built-ins and the Standard library. The four displayed bins are interpreted as [0,10), [10,20), [20,30), and [30,40] (last bound inclusive). Each call resets all outputs, reports Error when Count exceeds 16 with all counts cleared, and otherwise summarizes exactly the first Count measurements; inputs are only read, so the original order is preserved."
+}

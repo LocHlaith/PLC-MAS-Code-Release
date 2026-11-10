@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      LowLevel : Bool;\n      Leak : Bool;\n      Acknowledge : Bool;\n   END_VAR\n\n   VAR_OUTPUT\n      Valve : Bool;\n      Alarm : Bool;\n      Cause : USInt;\n   END_VAR\n\n   VAR\n      PreviousAcknowledge : Bool;\n      LowSampleCount : UInt;\n      RefillTickCount : UInt;\n   END_VAR\n\n   VAR_TEMP\n      AcknowledgeRising : Bool;\n   END_VAR",
+      "implementation": "#AcknowledgeRising := #Acknowledge AND NOT #PreviousAcknowledge;\n#PreviousAcknowledge := #Acknowledge;\n\nIF #Leak THEN\n   #Valve := FALSE;\n   #Alarm := TRUE;\n   #Cause := USINT#1;\n   #LowSampleCount := UINT#0;\n   #RefillTickCount := UINT#0;\nELSE\n   IF #Alarm THEN\n      #Valve := FALSE;\n      #LowSampleCount := UINT#0;\n      #RefillTickCount := UINT#0;\n\n      IF #AcknowledgeRising AND NOT #LowLevel THEN\n         #Alarm := FALSE;\n         #Cause := USINT#0;\n      END_IF;\n   ELSE\n      IF NOT #LowLevel THEN\n         #Valve := FALSE;\n         #LowSampleCount := UINT#0;\n         #RefillTickCount := UINT#0;\n      ELSE\n         IF #Valve THEN\n            IF #RefillTickCount < UINT#3000 THEN\n               #RefillTickCount := #RefillTickCount + UINT#1;\n            END_IF;\n\n            IF #RefillTickCount >= UINT#3000 THEN\n               #Valve := FALSE;\n               #Alarm := TRUE;\n               #Cause := USINT#2;\n               #LowSampleCount := UINT#0;\n               #RefillTickCount := UINT#0;\n            END_IF;\n         ELSE\n            #RefillTickCount := UINT#0;\n\n            IF #LowSampleCount < UINT#20 THEN\n               #LowSampleCount := #LowSampleCount + UINT#1;\n            END_IF;\n\n            IF #LowSampleCount >= UINT#20 THEN\n               #Valve := TRUE;\n               #RefillTickCount := UINT#0;\n            END_IF;\n         END_IF;\n      END_IF;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the synthetic 10 ms invocation interval: 20 consecutive low-level samples qualify refill, and 3000 subsequent low-level samples after valve opening produce the 30-second timeout. Leak handling has priority over acknowledgment and timeout handling. Acknowledgment requires a rising edge while no leak is present and low-level demand is withdrawn. No unsupported features or external libraries are required."
+}

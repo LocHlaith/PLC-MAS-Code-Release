@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "notes": "Reset takes priority. Input histories update on every call, including during Reset.",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT := 0;\n    Free : USINT := 9;\n    SelectedSlot : USINT := 0;\n    Status : WORD := WORD#0;\nEND_VAR\nVAR\n    PreviousStore : BOOL := FALSE;\n    PreviousRetrieve : BOOL := FALSE;\n    StoreEdge : BOOL;\n    RetrieveEdge : BOOL;\n    SlotIndex : INT;\nEND_VAR",
+      "implementation": "StoreEdge := Store AND NOT PreviousStore;\nRetrieveEdge := Retrieve AND NOT PreviousRetrieve;\nPreviousStore := Store;\nPreviousRetrieve := Retrieve;\n\nSelectedSlot := USINT#0;\nStatus := WORD#0;\n\nIF Reset THEN\n    FOR SlotIndex := 1 TO 9 DO\n        Occupied[SlotIndex] := FALSE;\n    END_FOR;\nELSIF StoreEdge AND RetrieveEdge THEN\n    Status := WORD#16#8003;\nELSIF StoreEdge THEN\n    FOR SlotIndex := 9 TO 1 BY -1 DO\n        IF NOT Occupied[SlotIndex] THEN\n            Occupied[SlotIndex] := TRUE;\n            SelectedSlot := INT_TO_USINT(SlotIndex);\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF SelectedSlot = USINT#0 THEN\n        Status := WORD#16#8001;\n    END_IF;\nELSIF RetrieveEdge THEN\n    FOR SlotIndex := 1 TO 9 DO\n        IF Occupied[SlotIndex] THEN\n            Occupied[SlotIndex] := FALSE;\n            SelectedSlot := INT_TO_USINT(SlotIndex);\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF SelectedSlot = USINT#0 THEN\n        Status := WORD#16#8002;\n    END_IF;\nEND_IF;\n\nCount := USINT#0;\nFOR SlotIndex := 1 TO 9 DO\n    IF Occupied[SlotIndex] THEN\n        Count := Count + USINT#1;\n    END_IF;\nEND_FOR;\nFree := USINT#9 - Count;"
+    }
+  ],
+  "duts": []
+}

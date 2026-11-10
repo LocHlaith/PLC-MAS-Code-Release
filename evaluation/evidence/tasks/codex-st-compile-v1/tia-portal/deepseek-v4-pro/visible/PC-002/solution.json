@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\nVERSION : 0.1\nVAR_INPUT\n    Button : Bool;\n    Available : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Requested : Bool;\nEND_VAR\nVAR\n    lastButton : Bool;\n    state : Bool;\nEND_VAR",
+      "implementation": "IF #Reset OR NOT #Available THEN\n    #state := FALSE;\nELSE\n    #state := #state XOR (#Button AND NOT #lastButton);\nEND_IF;\n\n#Requested := #state;\n#lastButton := #Button;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the requested toggle-latch semantics using persistent static VARs (#lastButton for edge history and #state for the latched request), which default to FALSE on a fresh instance. No external libraries or hardware resources are required."
+}

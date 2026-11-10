@@ -1,0 +1,263 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION INT_TO_USINT : USINT
+VAR_INPUT in : INT; END_VAR
+BEGIN
+//#BUILTIN
+END_FUNCTION
+FUNCTION_BLOCK "FB_PC_012"
+VERSION : '0.1'
+VAR_INPUT
+  Enqueue : Bool;
+  Dispatch : Bool;
+  JobId : USINT;
+  Priority : USInt;
+  Reset : Bool;
+END_VAR
+VAR_OUTPUT
+  Count : USInt;
+  DispatchedId : USINT;
+  Status : Word;
+END_VAR
+VAR
+  QueueIds : Array[0..3] of USINT;
+  QueuePrios : Array[0..3] of USInt;
+  QLen : Int;
+  InitDone : Bool;
+  PrevEnqueue : Bool;
+  PrevDispatch : Bool;
+END_VAR
+VAR_TEMP
+  e : Bool;
+  d : Bool;
+  i : Int;
+  found : Bool;
+  minIndex : Int;
+  minPrio : USInt;
+END_VAR
+BEGIN
+IF NOT #InitDone THEN
+    #QueueIds[0] := 0;
+    #QueuePrios[0] := 0;
+    #QueueIds[1] := 0;
+    #QueuePrios[1] := 0;
+    #QueueIds[2] := 0;
+    #QueuePrios[2] := 0;
+    #QueueIds[3] := 0;
+    #QueuePrios[3] := 0;
+
+  #QLen := 0;
+  #DispatchedId := 0;
+  #Status := 0;
+  #InitDone := TRUE;
+END_IF;
+
+#e := #Enqueue AND NOT #PrevEnqueue;
+#d := #Dispatch AND NOT #PrevDispatch;
+
+IF #Reset THEN
+  #QLen := 0;
+    #QueueIds[0] := 0;
+    #QueuePrios[0] := 0;
+    #QueueIds[1] := 0;
+    #QueuePrios[1] := 0;
+    #QueueIds[2] := 0;
+    #QueuePrios[2] := 0;
+    #QueueIds[3] := 0;
+    #QueuePrios[3] := 0;
+
+  #DispatchedId := 0;
+  #Status := 0;
+ELSIF #e AND #d THEN
+  #DispatchedId := 0;
+  #Status := W#16#8003;
+ELSIF #e THEN
+  #DispatchedId := 0;
+  IF #JobId = 0 THEN
+    #Status := W#16#8004;
+  ELSE
+    #found := FALSE;
+    IF #QLen>0 THEN
+      IF #QueueIds[0] = #JobId THEN
+        #found := TRUE;
+      END_IF;
+    END_IF;
+    IF #QLen>1 THEN
+      IF #QueueIds[1] = #JobId THEN
+        #found := TRUE;
+      END_IF;
+    END_IF;
+    IF #QLen>2 THEN
+      IF #QueueIds[2] = #JobId THEN
+        #found := TRUE;
+      END_IF;
+    END_IF;
+    IF #QLen>3 THEN
+      IF #QueueIds[3] = #JobId THEN
+        #found := TRUE;
+      END_IF;
+    END_IF;
+
+    IF #found THEN
+      #Status := W#16#8004;
+    ELSIF #QLen >= 4 THEN
+      #Status := W#16#8001;
+    ELSE
+      IF #QLen=0 THEN #QueueIds[0] := #JobId; #QueuePrios[0] := #Priority; END_IF;
+      IF #QLen=1 THEN #QueueIds[1] := #JobId; #QueuePrios[1] := #Priority; END_IF;
+      IF #QLen=2 THEN #QueueIds[2] := #JobId; #QueuePrios[2] := #Priority; END_IF;
+      IF #QLen=3 THEN #QueueIds[3] := #JobId; #QueuePrios[3] := #Priority; END_IF;
+
+      #QLen := #QLen + 1;
+      #Status := 0;
+    END_IF;
+  END_IF;
+ELSIF #d THEN
+  #DispatchedId := 0;
+  IF #QLen = 0 THEN
+    #Status := W#16#8002;
+  ELSE
+    #minIndex := 0;
+    #minPrio := #QueuePrios[0];
+    IF #QLen>1 THEN
+      IF #QueuePrios[1] < #minPrio THEN
+        #minIndex := 1;
+        #minPrio := #QueuePrios[1];
+      END_IF;
+    END_IF;
+    IF #QLen>2 THEN
+      IF #QueuePrios[2] < #minPrio THEN
+        #minIndex := 2;
+        #minPrio := #QueuePrios[2];
+      END_IF;
+    END_IF;
+    IF #QLen>3 THEN
+      IF #QueuePrios[3] < #minPrio THEN
+        #minIndex := 3;
+        #minPrio := #QueuePrios[3];
+      END_IF;
+    END_IF;
+
+    IF #minIndex=0 THEN #DispatchedId := #QueueIds[0]; END_IF;
+    IF #minIndex=1 THEN #DispatchedId := #QueueIds[1]; END_IF;
+    IF #minIndex=2 THEN #DispatchedId := #QueueIds[2]; END_IF;
+    IF #minIndex=3 THEN #DispatchedId := #QueueIds[3]; END_IF;
+
+    IF #minIndex<=0 AND #QLen>=2 THEN
+      #QueueIds[0] := #QueueIds[1];
+      #QueuePrios[0] := #QueuePrios[1];
+    END_IF;
+    IF #minIndex<=1 AND #QLen>=3 THEN
+      #QueueIds[1] := #QueueIds[2];
+      #QueuePrios[1] := #QueuePrios[2];
+    END_IF;
+    IF #minIndex<=2 AND #QLen>=4 THEN
+      #QueueIds[2] := #QueueIds[3];
+      #QueuePrios[2] := #QueuePrios[3];
+    END_IF;
+
+    #QLen := #QLen - 1;
+    #Status := 0;
+  END_IF;
+ELSE
+  #DispatchedId := 0;
+  #Status := 0;
+END_IF;
+
+#Count := INT_TO_USINT(#QLen);
+#PrevEnqueue := #Enqueue;
+#PrevDispatch := #Dispatch;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Enqueue : BOOL; Dispatch : BOOL; Reset : BOOL;
+    JobId : USINT; Priority : USINT;
+    oldE : BOOL; oldD : BOOL;
+    n : INT;
+    oldId0 : USINT; pr0 : USINT;
+    oldId1 : USINT; pr1 : USINT;
+    oldId2 : USINT; pr2 : USINT;
+    oldId3 : USINT; pr3 : USINT;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_PC_012";
+END_VAR
+VAR_TEMP
+    admissible : BOOL;
+    e : BOOL; d : BOOL;
+    duplicate : BOOL;
+    expectedLength : INT;
+    expectedStatus : WORD;
+    expectedDispatched : USINT;
+    chosen : INT;
+    ei0 : USINT; ep0 : USINT;
+    ei1 : USINT; ep1 : USINT;
+    ei2 : USINT; ep2 : USINT;
+    ei3 : USINT; ep3 : USINT;
+END_VAR
+BEGIN
+#admissible := #n>=0 AND #n<=4 AND #JobId<=5 AND #Priority<=4;
+#admissible := #admissible AND #oldId0<=5 AND #pr0<=4 AND (#n<=0 OR #oldId0<>0);
+#admissible := #admissible AND #oldId1<=5 AND #pr1<=4 AND (#n<=1 OR #oldId1<>0);
+#admissible := #admissible AND #oldId2<=5 AND #pr2<=4 AND (#n<=2 OR #oldId2<>0);
+#admissible := #admissible AND #oldId3<=5 AND #pr3<=4 AND (#n<=3 OR #oldId3<>0);
+#admissible := #admissible AND (#n<=1 OR #oldId0<>#oldId1);
+#admissible := #admissible AND (#n<=2 OR #oldId0<>#oldId2);
+#admissible := #admissible AND (#n<=3 OR #oldId0<>#oldId3);
+#admissible := #admissible AND (#n<=2 OR #oldId1<>#oldId2);
+#admissible := #admissible AND (#n<=3 OR #oldId1<>#oldId3);
+#admissible := #admissible AND (#n<=3 OR #oldId2<>#oldId3);
+#subject.InitDone := TRUE; #subject.QLen := #n; #subject.PrevEnqueue := #oldE; #subject.PrevDispatch := #oldD;
+#subject.QueueIds[0] := #oldId0; #subject.QueuePrios[0] := #pr0;
+#ei0 := #oldId0; #ep0 := #pr0;
+#subject.QueueIds[1] := #oldId1; #subject.QueuePrios[1] := #pr1;
+#ei1 := #oldId1; #ep1 := #pr1;
+#subject.QueueIds[2] := #oldId2; #subject.QueuePrios[2] := #pr2;
+#ei2 := #oldId2; #ep2 := #pr2;
+#subject.QueueIds[3] := #oldId3; #subject.QueuePrios[3] := #pr3;
+#ei3 := #oldId3; #ep3 := #pr3;
+#subject.Enqueue := #Enqueue; #subject.Dispatch := #Dispatch; #subject.Reset := #Reset;
+#subject.JobId := #JobId; #subject.Priority := #Priority;
+#e := #Enqueue AND NOT #oldE; #d := #Dispatch AND NOT #oldD;
+#duplicate := (#n>0 AND #oldId0=#JobId) OR (#n>1 AND #oldId1=#JobId) OR (#n>2 AND #oldId2=#JobId) OR (#n>3 AND #oldId3=#JobId);
+#expectedLength := #n; #expectedStatus := 0; #expectedDispatched := 0; #chosen := -1;
+IF #Reset THEN
+    #expectedLength := 0;
+ELSIF #e AND #d THEN
+    #expectedStatus := 16#8003;
+ELSIF #e THEN
+    IF #JobId=0 OR #duplicate THEN #expectedStatus := 16#8004;
+    ELSIF #n=4 THEN #expectedStatus := 16#8001;
+    ELSE
+        IF #n=0 THEN #ei0:=#JobId; #ep0:=#Priority; END_IF;
+        IF #n=1 THEN #ei1:=#JobId; #ep1:=#Priority; END_IF;
+        IF #n=2 THEN #ei2:=#JobId; #ep2:=#Priority; END_IF;
+        IF #n=3 THEN #ei3:=#JobId; #ep3:=#Priority; END_IF;
+        #expectedLength:=#n+1;
+    END_IF;
+ELSIF #d THEN
+    IF #n=0 THEN #expectedStatus:=16#8002;
+    ELSE
+        IF #n>0 AND (#n<=1 OR #pr0<=#pr1) AND (#n<=2 OR #pr0<=#pr2) AND (#n<=3 OR #pr0<=#pr3) THEN #chosen:=0; #expectedDispatched:=#oldId0; END_IF;
+        IF #n>1 AND (#n<=0 OR #pr1<#pr0) AND (#n<=2 OR #pr1<=#pr2) AND (#n<=3 OR #pr1<=#pr3) THEN #chosen:=1; #expectedDispatched:=#oldId1; END_IF;
+        IF #n>2 AND (#n<=0 OR #pr2<#pr0) AND (#n<=1 OR #pr2<#pr1) AND (#n<=3 OR #pr2<=#pr3) THEN #chosen:=2; #expectedDispatched:=#oldId2; END_IF;
+        IF #n>3 AND (#n<=0 OR #pr3<#pr0) AND (#n<=1 OR #pr3<#pr1) AND (#n<=2 OR #pr3<#pr2) THEN #chosen:=3; #expectedDispatched:=#oldId3; END_IF;
+        IF #chosen<=0 THEN #ei0:=#oldId1; #ep0:=#pr1; END_IF;
+        IF #chosen<=1 THEN #ei1:=#oldId2; #ep1:=#pr2; END_IF;
+        IF #chosen<=2 THEN #ei2:=#oldId3; #ep2:=#pr3; END_IF;
+        #expectedLength:=#n-1;
+    END_IF;
+END_IF;
+#subject();
+#fv_ok := NOT #admissible OR (#subject.InitDone AND #subject.QLen=#expectedLength AND #subject.Count=INT_TO_USINT(#expectedLength)
+    AND #subject.QLen>=0 AND #subject.QLen<=4 AND #subject.DispatchedId=#expectedDispatched AND #subject.Status=#expectedStatus
+    AND #subject.PrevEnqueue=#Enqueue AND #subject.PrevDispatch=#Dispatch
+    AND (#expectedLength<=0 OR (#subject.QueueIds[0]=#ei0 AND #subject.QueuePrios[0]=#ep0))
+    AND (#expectedLength<=1 OR (#subject.QueueIds[1]=#ei1 AND #subject.QueuePrios[1]=#ep1))
+    AND (#expectedLength<=2 OR (#subject.QueueIds[2]=#ei2 AND #subject.QueuePrios[2]=#ep2))
+    AND (#expectedLength<=3 OR (#subject.QueueIds[3]=#ei3 AND #subject.QueuePrios[3]=#ep3))
+);
+END_FUNCTION_BLOCK

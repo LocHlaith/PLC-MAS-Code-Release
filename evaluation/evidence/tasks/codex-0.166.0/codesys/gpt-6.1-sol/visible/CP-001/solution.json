@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "notes": "No task ID was supplied; the entry-point name is derived from the task title.",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Filling_Line_Control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    stage : USINT := 0;\n    cleaningEdge : R_TRIG;\n    fillingEdge : R_TRIG;\n    cappingEdge : R_TRIG;\n    packingEdge : R_TRIG;\n    finishedEdge : R_TRIG;\nEND_VAR",
+      "implementation": "(* Sample every confirmation each call, including outside its phase. *)\ncleaningEdge(CLK := cleaningConfirmButton);\nfillingEdge(CLK := fillingConfirmButton);\ncappingEdge(CLK := cappingConfirmButton);\npackingEdge(CLK := packingConfirmButton);\nfinishedEdge(CLK := finishedButton);\n\n(* CASE permits at most one stage transition per call. *)\nCASE stage OF\n    0:\n        IF bottleSensor THEN\n            stage := 1;\n        END_IF;\n    1:\n        IF cleaningEdge.Q THEN\n            stage := 2;\n        END_IF;\n    2:\n        IF fillingEdge.Q THEN\n            stage := 3;\n        END_IF;\n    3:\n        IF cappingEdge.Q THEN\n            stage := 4;\n        END_IF;\n    4:\n        IF packingEdge.Q THEN\n            stage := 5;\n        END_IF;\n    5:\n        IF finishedEdge.Q THEN\n            stage := 0;\n        END_IF;\nEND_CASE;\n\nPump_Motor := (stage = 1);\nFilling_Valve := (stage = 2);\nCapping_Machine := (stage = 3);\nPacking_Machine := (stage = 4);\nCompletion_Light := (stage = 5);"
+    }
+  ],
+  "duts": []
+}

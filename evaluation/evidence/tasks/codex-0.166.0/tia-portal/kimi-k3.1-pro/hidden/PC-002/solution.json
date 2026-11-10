@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\nVERSION : 0.1\n   VAR_INPUT\n      Button : BOOL;\n      Available : BOOL;\n      Reset : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      Requested : BOOL := FALSE;\n   END_VAR\n   VAR\n      ButtonPrev : BOOL := FALSE;\n   END_VAR",
+      "implementation": "   IF #Reset OR NOT #Available THEN\n      #Requested := FALSE;\n   ELSIF #Button AND NOT #ButtonPrev THEN\n      #Requested := NOT #Requested;\n   END_IF;\n\n   #ButtonPrev := #Button;"
+    }
+  ],
+  "duts": [],
+  "notes": "Tracks the previous button state so only FALSE-to-TRUE presses toggle the request. Button history updates even during reset or unavailability, preventing a held button from creating a request when availability returns. Boolean state starts FALSE."
+}

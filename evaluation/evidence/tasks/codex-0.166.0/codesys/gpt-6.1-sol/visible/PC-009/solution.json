@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "Timing uses exact 10 ms invocation counts. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := USINT#0;\nEND_VAR\nVAR\n    PreviousAcknowledge : BOOL := FALSE;\n    AcknowledgeRise : BOOL := FALSE;\n    LowSamples : USINT := USINT#0;\n    RefillTicks : UINT := UINT#0;\nEND_VAR",
+      "implementation": "AcknowledgeRise := Acknowledge AND NOT PreviousAcknowledge;\nPreviousAcknowledge := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := USINT#1;\n    LowSamples := USINT#0;\n    RefillTicks := UINT#0;\n\nELSIF Alarm THEN\n    Valve := FALSE;\n    LowSamples := USINT#0;\n    RefillTicks := UINT#0;\n    IF AcknowledgeRise AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := USINT#0;\n    END_IF;\n\nELSIF NOT LowLevel THEN\n    Valve := FALSE;\n    Alarm := FALSE;\n    Cause := USINT#0;\n    LowSamples := USINT#0;\n    RefillTicks := UINT#0;\n\nELSIF NOT Valve THEN\n    IF LowSamples < USINT#20 THEN\n        LowSamples := LowSamples + USINT#1;\n    END_IF;\n    Valve := (LowSamples = USINT#20);\n    Alarm := FALSE;\n    Cause := USINT#0;\n    (* Elapsed filling time is zero on the opening invocation. *)\n    RefillTicks := UINT#0;\n\nELSE\n    (* Each subsequent open-valve invocation adds 10 ms. *)\n    RefillTicks := RefillTicks + UINT#1;\n    IF RefillTicks >= UINT#3000 THEN\n        Valve := FALSE;\n        Alarm := TRUE;\n        Cause := USINT#2;\n    ELSE\n        Valve := TRUE;\n        Alarm := FALSE;\n        Cause := USINT#0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

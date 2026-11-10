@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_MovingAverage",
+  "pous": [
+    {
+      "name": "FB_MovingAverage",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_MovingAverage\"\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    buffer : ARRAY[0..99] OF LREAL;\n    count : INT := 0;\n    total : LREAL := 0.0;\n    lastTrigger : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    remove : INT;\n    doSample : BOOL;\nEND_VAR",
+      "implementation": "IF #reset THEN\n    #count := 0;\n    #total := 0.0;\n    #average := 0.0;\n    #windowSizeReached := FALSE;\nEND_IF;\n\nIF (#windowSize < 1) OR (#windowSize > 100) THEN\n    #error := TRUE;\n    #status := 16#8200;\n    #average := 0.0;\n    #windowSizeReached := FALSE;\n    #count := 0;\n    #total := 0.0;\n    #lastTrigger := #trigger;\n    RETURN;\nEND_IF;\n\n#error := FALSE;\n#status := 16#0000;\n\nIF #count > #windowSize THEN\n    #remove := #count - #windowSize;\n    FOR #i := 0 TO #windowSize - 1 DO\n        #buffer[#i] := #buffer[#i + #remove];\n    END_FOR;\n    #total := 0.0;\n    FOR #i := 0 TO #windowSize - 1 DO\n        #total := #total + #buffer[#i];\n    END_FOR;\n    #count := #windowSize;\nEND_IF;\n\n#doSample := FALSE;\nIF #cyclicExecution THEN\n    #doSample := TRUE;\nELSIF (#trigger AND NOT #lastTrigger) THEN\n    #doSample := TRUE;\nEND_IF;\n\nIF #doSample THEN\n    IF #count < #windowSize THEN\n        #buffer[#count] := #value;\n        #count := #count + 1;\n        #total := #total + #value;\n    ELSE\n        #total := #total - #buffer[0];\n        IF #windowSize > 1 THEN\n            FOR #i := 0 TO #windowSize - 2 DO\n                #buffer[#i] := #buffer[#i + 1];\n            END_FOR;\n        END_IF;\n        #buffer[#windowSize - 1] := #value;\n        #total := #total + #value;\n    END_IF;\nEND_IF;\n\nIF #count = 0 THEN\n    #average := 0.0;\nELSE\n    #average := #total / INT_TO_LREAL(#count);\nEND_IF;\n\n#windowSizeReached := (#count >= #windowSize);\n\n#lastTrigger := #trigger;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a Siemens SCL function block with no CODESYS/OSCAT/LGF dependencies. An internal 100-element LREAL buffer holds the newest window samples and is maintained without narrowing the specified interface. An out-of-range windowSize reports status 16#8200 with error TRUE and suppresses sampling; otherwise status is 16#0000. Dynamic window-size changes within the valid range are handled by trimming the buffer to the newest samples."
+}

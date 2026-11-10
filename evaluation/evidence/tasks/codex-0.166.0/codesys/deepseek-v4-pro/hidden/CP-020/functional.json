@@ -1,0 +1,443 @@
+{
+  "task_id": "CP-020",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "4521b965578f1b2f1d2d24fec0242133f1623ec8d66663f08af9a38565193251",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 13
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 40
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 14
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 11
+    }
+  ],
+  "assertions": 164,
+  "passed_assertions": 126,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T01",
+      "expression": "subject1.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T01",
+      "expression": "subject1.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T01",
+      "expression": "subject1.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 8,
+      "case_id": "T01",
+      "expression": "subject1.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 10,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 12,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 18,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 20,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 26,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 28,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T03",
+      "expression": "subject3.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T03",
+      "expression": "subject3.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T04",
+      "expression": "subject4.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T04",
+      "expression": "subject4.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T05",
+      "expression": "subject5.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T05",
+      "expression": "subject5.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T05",
+      "expression": "subject5.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 8,
+      "case_id": "T05",
+      "expression": "subject5.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T06",
+      "expression": "subject6.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T06",
+      "expression": "subject6.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T06",
+      "expression": "subject6.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 8,
+      "case_id": "T06",
+      "expression": "subject6.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T07",
+      "expression": "subject7.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T07",
+      "expression": "subject7.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T07",
+      "expression": "subject7.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 8,
+      "case_id": "T07",
+      "expression": "subject7.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T08",
+      "expression": "subject8.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T08",
+      "expression": "subject8.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T08",
+      "expression": "subject8.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 8,
+      "case_id": "T08",
+      "expression": "subject8.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T09",
+      "expression": "subject9.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T09",
+      "expression": "subject9.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T09",
+      "expression": "subject9.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 8,
+      "case_id": "T09",
+      "expression": "subject9.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T10",
+      "expression": "subject10.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T10",
+      "expression": "subject10.MotorForward"
+    }
+  ]
+}

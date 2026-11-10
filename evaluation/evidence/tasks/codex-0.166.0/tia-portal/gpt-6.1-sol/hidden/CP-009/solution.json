@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_calculate_moving_average",
+  "notes": "Before the window fills, the mean uses the samples collected so far. Reset clears history and suppresses sampling. Changing to a different valid window size starts a new history. Invalid sizes report 16#8200 and preserve the previous calculation unless reset is asserted. Trigger history is updated every scan.",
+  "pous": [
+    {
+      "name": "FB_calculate_moving_average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_calculate_moving_average\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    samples : ARRAY[0..99] OF LREAL;\n    sampleCount : INT := 0;\n    nextIndex : INT := 0;\n    configuredWindow : INT := 0;\n    runningSum : LREAL := LREAL#0.0;\n    previousTrigger : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    takeSample : BOOL;\nEND_VAR",
+      "implementation": "#takeSample := #cyclicExecution OR (#trigger AND NOT #previousTrigger);\n#previousTrigger := #trigger;\n\n#error := (#windowSize < 1) OR (#windowSize > 100);\nIF #error THEN\n    #status := W#16#8200;\nELSE\n    #status := W#16#0000;\nEND_IF;\n\nIF #reset THEN\n    // The count and index make all previous buffer contents inaccessible.\n    #sampleCount := 0;\n    #nextIndex := 0;\n    #configuredWindow := 0;\n    #runningSum := LREAL#0.0;\n    #average := LREAL#0.0;\n    #windowSizeReached := FALSE;\nELSIF NOT #error THEN\n    IF #configuredWindow <> #windowSize THEN\n        #sampleCount := 0;\n        #nextIndex := 0;\n        #runningSum := LREAL#0.0;\n        #average := LREAL#0.0;\n        #windowSizeReached := FALSE;\n        #configuredWindow := #windowSize;\n    END_IF;\n\n    IF #takeSample THEN\n        IF #sampleCount < #configuredWindow THEN\n            #sampleCount := #sampleCount + 1;\n        ELSE\n            #runningSum := #runningSum - #samples[#nextIndex];\n        END_IF;\n\n        #samples[#nextIndex] := #value;\n        #runningSum := #runningSum + #value;\n\n        #nextIndex := #nextIndex + 1;\n        IF #nextIndex >= #configuredWindow THEN\n            #nextIndex := 0;\n        END_IF;\n\n        #average := #runningSum / INT_TO_LREAL(#sampleCount);\n    END_IF;\n\n    #windowSizeReached := (#sampleCount = #configuredWindow);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

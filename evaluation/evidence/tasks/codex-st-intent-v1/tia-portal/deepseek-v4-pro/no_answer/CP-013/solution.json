@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "notes": "No task ID was supplied, so the entry-point block is named FB_office_hvac_multi_mode_energy_saving_control per the fallback rule. With the 10 ms invocation, 30 seconds equals 3000 consecutive qualifying calls; SUPPLY_FAN_RUN enables on the call where the persistent tick counter reaches 3000 and remains TRUE while the gate holds. No library helpers are required and no unsupported features were encountered.",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_office_hvac_multi_mode_energy_saving_control\"\nVERSION : 0.1\nVAR_INPUT\n    OCCUPANCY_DETECTED : Bool;\n    ENERGY_SAVING_MODE : Bool;\n    HVAC_MODE_SELECTOR : Int;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : Bool;\n    TEMP_SETPOINT_ADJUST : Int;\nEND_VAR\nVAR\n    FanDelayTicks : Int;\nEND_VAR\n",
+      "implementation": "#SUPPLY_FAN_RUN := FALSE;\n#TEMP_SETPOINT_ADJUST := 0;\nIF (#OCCUPANCY_DETECTED = TRUE) AND (#HVAC_MODE_SELECTOR <> 3) THEN\n    IF #FanDelayTicks < 3000 THEN\n        #FanDelayTicks := #FanDelayTicks + 1;\n    END_IF;\n    IF #FanDelayTicks >= 3000 THEN\n        #SUPPLY_FAN_RUN := TRUE;\n    END_IF;\nELSE\n    #FanDelayTicks := 0;\nEND_IF;\nCASE #HVAC_MODE_SELECTOR OF\n    3:\n        #TEMP_SETPOINT_ADJUST := 4;\n    1:\n        IF #OCCUPANCY_DETECTED = TRUE THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF #OCCUPANCY_DETECTED = TRUE THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    0:\n        IF #OCCUPANCY_DETECTED = TRUE THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            IF #ENERGY_SAVING_MODE = TRUE THEN\n                #TEMP_SETPOINT_ADJUST := 3;\n            ELSE\n                #TEMP_SETPOINT_ADJUST := 2;\n            END_IF;\n        END_IF;\nEND_CASE;\n"
+    }
+  ],
+  "duts": []
+}

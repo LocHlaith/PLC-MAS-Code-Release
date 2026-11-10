@@ -1,0 +1,24 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "4dcffc4dcc52b66b535bd31b8cbd722ff18cac6cce12ae1a62dd0aa92f20471d",
+  "evaluation_prompt_sha256": "2b3dcf412c54b07cfb0bb0777e50329566a73ba8c6d7034e77e21b989666553f",
+  "proof_sha256": "c7253c94a23fcf42834034cf8a7dab67d43ae8d8ae3c0f5960a7400d7cca770a",
+  "termination_argument": "Two route-capture loops bounded by8; all other control loop-free; active route invariant makes every lookup/index increment safe.",
+  "lemmas": [
+    {
+      "file": "arbitrary-related-route-step.scl",
+      "sha256": "a70d91e159a630afbd8e7bea34d700f488b76e31bd15a37d55da0c509f36c9c1",
+      "timeout": 30,
+      "solver": "sat-induction",
+      "max_k": 100,
+      "sat_timeout_seconds": 60
+    }
+  ]
+}

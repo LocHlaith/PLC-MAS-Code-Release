@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    localPrevAcknowledge : BOOL;\n    localAckRising : BOOL;\n    localSampleCount : USINT;\n    localFillTicks : UINT;\nEND_VAR",
+      "implementation": "localAckRising := Acknowledge AND NOT localPrevAcknowledge;\nlocalPrevAcknowledge := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := 1;\n    localSampleCount := 0;\n    localFillTicks := 0;\nELSIF Alarm THEN\n    Valve := FALSE;\n    IF localAckRising AND NOT Leak AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := 0;\n        localSampleCount := 0;\n        localFillTicks := 0;\n    END_IF;\nELSIF NOT LowLevel THEN\n    Valve := FALSE;\n    Cause := 0;\n    localSampleCount := 0;\n    localFillTicks := 0;\nELSIF NOT Valve THEN\n    Cause := 0;\n    localSampleCount := localSampleCount + 1;\n    IF localSampleCount >= 20 THEN\n        Valve := TRUE;\n        localFillTicks := 0;\n    END_IF;\nELSE\n    Cause := 0;\n    localFillTicks := localFillTicks + 1;\n    IF localFillTicks >= 300 THEN\n        Valve := FALSE;\n        Alarm := TRUE;\n        Cause := 2;\n        localSampleCount := 0;\n        localFillTicks := 0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks: the 30 second fill timeout triggers at 300 ticks after the valve-opening transition. Leak is arbitrated before acknowledgment and before the fill timeout. The valve opens on the twentieth consecutive LowLevel sample, and the fill counter starts at zero on that transition. Acknowledgment clears the fault only on a rising edge while Leak and LowLevel are both FALSE. No platform incompatibilities were identified."
+}

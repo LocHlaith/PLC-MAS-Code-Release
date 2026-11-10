@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\nVERSION : 0.1\nVAR_INPUT\n    Tick : Bool;\n    Signals : Array[1..5] of Bool;\n    Reset : Bool;\nEND_VAR\n\nVAR_OUTPUT\n    Data : Array[1..20] of Bool;\n    Frames : USInt;\n    Finished : Bool;\nEND_VAR\n\nVAR\n    PrevTick : Bool;\nEND_VAR\n\nVAR_TEMP\n    BaseIdx : Int;\n    Idx : Int;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #Idx := 1 TO 20 DO\n        #Data[#Idx] := FALSE;\n    END_FOR;\n    #Frames := 0;\nELSE\n    IF #Tick AND NOT #PrevTick AND #Frames < 4 THEN\n        #BaseIdx := 5 * USINT_TO_INT(#Frames);\n        FOR #Idx := 1 TO 5 DO\n            #Data[#BaseIdx + #Idx] := #Signals[#Idx];\n        END_FOR;\n        #Frames := #Frames + 1;\n    END_IF;\nEND_IF;\n\n#Finished := (#Frames = 4);\n#PrevTick := #Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the specified 10 ms snapshot recorder. A rising edge on Tick is detected against persistent VAR PrevTick, which is updated every invocation including Reset so a blocked edge is consumed and not replayed. Data, Frames and Finished live in FB static storage, so the completed recording persists until Reset. The destination frame slice is computed from Frames before it is incremented, matching the pre(Frames) indexing convention. No unsupported features were required."
+}

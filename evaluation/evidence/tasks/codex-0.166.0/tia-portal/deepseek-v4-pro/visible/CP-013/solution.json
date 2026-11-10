@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "Implements the 10 ms scan semantics as a 3000-tick delay (3000 x 10 ms = 30 s). Mode changes among 0,1,2 preserve the fan-delay counter; occupancy loss or mode 3 resets it. Valid HVAC_MODE_SELECTOR domain 0..3 is assumed. Outputs initialize to FALSE/0 via FB VAR defaults and are recomputed on each normal scan. No external libraries required.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Office_HVAC_Multi_mode_Energy_Saving_Control\"\nVERSION : '1.0'\nVAR_INPUT\n    OCCUPANCY_DETECTED : Bool;\n    ENERGY_SAVING_MODE : Bool;\n    HVAC_MODE_SELECTOR : Int;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : Bool;\n    TEMP_SETPOINT_ADJUST : Int;\nEND_VAR\nVAR\n    b : Int;\nEND_VAR",
+      "implementation": "IF (#OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3)) THEN\n    IF (#b < 3000) THEN\n        #b := #b + 1;\n    END_IF;\nELSE\n    #b := 0;\nEND_IF;\n\n#SUPPLY_FAN_RUN := (#b >= 3000);\n\nIF (#HVAC_MODE_SELECTOR = 3) THEN\n    #TEMP_SETPOINT_ADJUST := 4;\nELSIF #OCCUPANCY_DETECTED THEN\n    #TEMP_SETPOINT_ADJUST := 0;\nELSIF (#HVAC_MODE_SELECTOR = 0) THEN\n    IF #ENERGY_SAVING_MODE THEN\n        #TEMP_SETPOINT_ADJUST := 3;\n    ELSE\n        #TEMP_SETPOINT_ADJUST := 2;\n    END_IF;\nELSIF (#HVAC_MODE_SELECTOR = 1) THEN\n    #TEMP_SETPOINT_ADJUST := 1;\nELSE\n    #TEMP_SETPOINT_ADJUST := 4;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

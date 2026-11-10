@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "notes": "Implements the four-job queue with compact arrays. Stable ties are preserved by selecting the lowest occupied array slot among minimum priorities, then shifting entries left.",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_012\"\nVERSION : 0.1\nVAR_INPUT\n    Enqueue : Bool;\n    Dispatch : Bool;\n    JobId : UInt;\n    Priority : USInt;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Count : USInt;\n    DispatchedId : UInt;\n    Status : Word;\nEND_VAR\nVAR\n    qId : ARRAY[0..3] OF UInt;\n    qPri : ARRAY[0..3] OF USInt;\n    lastEnq : Bool;\n    lastDisp : Bool;\nEND_VAR\nVAR_TEMP\n    i : Int;\n    best : Int;\n    insert : Int;\n    dup : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #i := 0 TO 3 DO\n        #qId[#i] := 0;\n        #qPri[#i] := USINT#0;\n    END_FOR;\n    #DispatchedId := 0;\n    #Status := 0;\nELSIF (#Enqueue AND NOT #lastEnq) AND (#Dispatch AND NOT #lastDisp) THEN\n    #DispatchedId := 0;\n    #Status := 16#8003;\nELSIF (#Enqueue AND NOT #lastEnq) THEN\n    #DispatchedId := 0;\n    #dup := FALSE;\n    IF #JobId = 0 THEN\n        #dup := TRUE;\n    ELSE\n        FOR #i := 0 TO 3 DO\n            IF #qId[#i] = #JobId THEN\n                #dup := TRUE;\n            END_IF;\n        END_FOR;\n    END_IF;\n    IF #dup THEN\n        #Status := 16#8004;\n    ELSIF #qId[3] <> 0 THEN\n        #Status := 16#8001;\n    ELSE\n        #insert := -1;\n        FOR #i := 0 TO 3 DO\n            IF (#qId[#i] = 0) AND (#insert = -1) THEN\n                #insert := #i;\n            END_IF;\n        END_FOR;\n        #qId[#insert] := #JobId;\n        #qPri[#insert] := #Priority;\n        #Status := 0;\n    END_IF;\nELSIF (#Dispatch AND NOT #lastDisp) THEN\n    IF #qId[0] = 0 THEN\n        #DispatchedId := 0;\n        #Status := 16#8002;\n    ELSE\n        #best := -1;\n        FOR #i := 0 TO 3 DO\n            IF #qId[#i] <> 0 THEN\n                IF (#best = -1) OR (#qPri[#i] < #qPri[#best]) THEN\n                    #best := #i;\n                END_IF;\n            END_IF;\n        END_FOR;\n        #DispatchedId := #qId[#best];\n        FOR #i := #best TO 2 DO\n            #qId[#i] := #qId[#i + 1];\n            #qPri[#i] := #qPri[#i + 1];\n        END_FOR;\n        #qId[3] := 0;\n        #qPri[3] := USINT#0;\n        #Status := 0;\n    END_IF;\nELSE\n    #DispatchedId := 0;\n    #Status := 0;\nEND_IF;\n\n#Count := USINT#0;\nFOR #i := 0 TO 3 DO\n    IF #qId[#i] <> 0 THEN\n        #Count := #Count + USINT#1;\n    END_IF;\nEND_FOR;\n\n#lastEnq := #Enqueue;\n#lastDisp := #Dispatch;"
+    }
+  ],
+  "duts": []
+}

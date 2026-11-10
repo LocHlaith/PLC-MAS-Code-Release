@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : '1.0'\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    wordValue : UINT;\n    digit0 : UINT;\n    digit1 : UINT;\n    digit2 : UINT;\n    digit3 : UINT;\nEND_VAR",
+      "implementation": "#wordValue := WORD_TO_UINT(#Packed);\n#digit0 := #wordValue AND UINT#15;\n#digit1 := (#wordValue / UINT#16) AND UINT#15;\n#digit2 := (#wordValue / UINT#256) AND UINT#15;\n#digit3 := (#wordValue / UINT#4096) AND UINT#15;\nIF (#digit0 > UINT#9) OR (#digit1 > UINT#9) OR (#digit2 > UINT#9) OR (#digit3 > UINT#9) THEN\n    #Error := TRUE;\n    #BatchNumber := UINT#0;\nELSE\n    #Error := FALSE;\n    #BatchNumber := #digit3 * UINT#1000 + #digit2 * UINT#100 + #digit1 * UINT#10 + #digit0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No persistent state is required; the decode is stateless and uses only VAR_TEMP. No unsupported features were needed."
+}

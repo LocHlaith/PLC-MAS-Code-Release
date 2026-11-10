@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\nVERSION : 0.1\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    LastOwner : USINT := 4;\n    PreviousRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    PreviousOwner : USINT;\n    ReleaseRising : BOOL;\n    AllocationFound : BOOL;\n    StationIndex : INT;\n    SearchOffset : INT;\n    CandidateIndex : INT;\nEND_VAR",
+      "implementation": "#ReleaseRising := #Release AND NOT #PreviousRelease;\n#PreviousRelease := #Release;\n\n#PreviousOwner := #Owner;\n#Owner := 0;\n\nFOR #StationIndex := 1 TO 4 DO\n    #Grant[#StationIndex] := FALSE;\nEND_FOR;\n\nIF #Reset THEN\n    #LastOwner := 4;\nELSIF NOT #Enable THEN\n    IF #PreviousOwner > 0 THEN\n        #LastOwner := #PreviousOwner;\n    END_IF;\nELSIF #PreviousOwner > 0 THEN\n    #LastOwner := #PreviousOwner;\n    IF #Request[USINT_TO_INT(#PreviousOwner)] AND NOT #ReleaseRising THEN\n        #Owner := #PreviousOwner;\n    END_IF;\nELSE\n    #AllocationFound := FALSE;\n    FOR #SearchOffset := 1 TO 4 DO\n        #CandidateIndex := USINT_TO_INT(#LastOwner) + #SearchOffset;\n        IF #CandidateIndex > 4 THEN\n            #CandidateIndex := #CandidateIndex - 4;\n        END_IF;\n        IF (NOT #AllocationFound) AND #Request[#CandidateIndex] THEN\n            #Owner := INT_TO_USINT(#CandidateIndex);\n            #LastOwner := #Owner;\n            #AllocationFound := TRUE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF #Owner > 0 THEN\n    #Grant[USINT_TO_INT(#Owner)] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. LastOwner initializes to 4 so station 1 is first in the rotation. Release edge history updates on every invocation, including reset and disabled scans. Releasing or withdrawing an owner produces an unallocated scan before the next allocation."
+}

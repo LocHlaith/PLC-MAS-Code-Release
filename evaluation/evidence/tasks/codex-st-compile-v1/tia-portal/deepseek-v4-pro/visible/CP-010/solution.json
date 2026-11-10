@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\nVERSION : '0.1'\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    preHeaterOutput : BOOL;\n    preOverheatProtection : BOOL;\n    onScanCount : INT;\n    coolScanCount : INT;\nEND_VAR\nVAR_TEMP\n    trip : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n#trip := (NOT #preOverheatProtection) AND #preHeaterOutput AND (#onScanCount >= 500);\n#OverheatProtection := #trip OR (#preOverheatProtection AND (#coolScanCount < 300));\n\nIF (#preOverheatProtection AND (#coolScanCount < 300)) THEN\n    #coolScanCount := #coolScanCount + 1;\nELSIF #trip THEN\n    #coolScanCount := 1;\nELSE\n    #coolScanCount := 0;\nEND_IF;\n\nIF (#OverheatProtection OR (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0)) THEN\n    #HeaterOutput := FALSE;\nELSIF (#TemperatureSensorInput < #SetTemperature) THEN\n    #HeaterOutput := TRUE;\nELSIF (#TemperatureSensorInput > #SetTemperature) THEN\n    #HeaterOutput := FALSE;\nELSE\n    #HeaterOutput := #preHeaterOutput;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;\n\nIF (#HeaterOutput AND #preHeaterOutput) THEN\n    #onScanCount := #onScanCount + 1;\nELSIF #HeaterOutput THEN\n    #onScanCount := 1;\nELSE\n    #onScanCount := 0;\nEND_IF;\n\n#preHeaterOutput := #HeaterOutput;\n#preOverheatProtection := #OverheatProtection;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the specified 10 ms synthetic scan semantics with persistent on-scan and cooling-scan counters. Equality between sensor and set temperature holds the previous heater demand. No unsupported features were narrowed or substituted."
+}

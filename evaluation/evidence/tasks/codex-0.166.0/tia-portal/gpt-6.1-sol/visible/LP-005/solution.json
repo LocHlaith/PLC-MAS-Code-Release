@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "notes": "Reset takes priority and consumes any simultaneous Sample edge. No external helpers are required.",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL := LREAL#0.0;\n    Maximum : LREAL := LREAL#0.0;\n    Valid : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousSample : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    SampleRise : BOOL;\nEND_VAR",
+      "implementation": "#SampleRise := #Sample AND NOT #PreviousSample;\n#PreviousSample := #Sample;\n\nIF #Reset THEN\n    #Minimum := LREAL#0.0;\n    #Maximum := LREAL#0.0;\n    #Valid := FALSE;\nELSIF #SampleRise THEN\n    IF NOT #Valid THEN\n        #Minimum := #Value;\n        #Maximum := #Value;\n    ELSE\n        IF #Value < #Minimum THEN\n            #Minimum := #Value;\n        END_IF;\n        IF #Value > #Maximum THEN\n            #Maximum := #Value;\n        END_IF;\n    END_IF;\n    #Valid := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\nVERSION : 0.1\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    PreviousFlow : LREAL;\n    ContinuityValid : BOOL;\nEND_VAR\nVAR_TEMP\n    CandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := LREAL#0.0;\n    #Error := FALSE;\n    #PreviousFlow := LREAL#0.0;\n    #ContinuityValid := FALSE;\nELSIF NOT #Enable THEN\n    #Error := FALSE;\n    #ContinuityValid := FALSE;\nELSIF (#Flow < LREAL#0.0) OR (#Flow > LREAL#1000.0) THEN\n    #Error := TRUE;\n    #ContinuityValid := FALSE;\nELSE\n    #Error := FALSE;\n    IF NOT #ContinuityValid THEN\n        #PreviousFlow := #Flow;\n        #ContinuityValid := TRUE;\n    ELSE\n        #CandidateVolume := #Volume + ((#PreviousFlow + ((#Flow - #PreviousFlow) / LREAL#2.0)) * LREAL#0.01);\n        IF #CandidateVolume > LREAL#1.0E9 THEN\n            #Error := TRUE;\n            #ContinuityValid := FALSE;\n        ELSE\n            #Volume := #CandidateVolume;\n            #PreviousFlow := #Flow;\n            #ContinuityValid := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in TIA Portal V21 SCL for the configured S7-1500 as directed by the invocation environment; the original CODESYS wording changes only the source dialect, not the public interface or behavior. Uses a fixed 0.01-second interval, gives Reset dominant priority, and breaks continuity on disable, invalid flow, or overflow. Fresh-state initialization uses the specified zero/FALSE defaults. No system functions or external dependencies are required."
+}

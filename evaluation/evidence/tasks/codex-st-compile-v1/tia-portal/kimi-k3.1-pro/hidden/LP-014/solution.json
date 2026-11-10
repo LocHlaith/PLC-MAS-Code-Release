@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    curveValid : BOOL;\n    segmentFound : BOOL;\n    pointIndex : INT;\nEND_VAR",
+      "implementation": "#Value := LREAL#0.0;\n#Clamped := FALSE;\n#Error := FALSE;\n#curveValid := TRUE;\n\nFOR #pointIndex := 0 TO 4 DO\n    IF NOT ((#X[#pointIndex] >= -LREAL#1000000.0) AND (#X[#pointIndex] <= LREAL#1000000.0)) THEN\n        #curveValid := FALSE;\n    END_IF;\n    IF NOT ((#Y[#pointIndex] >= -LREAL#1000000.0) AND (#Y[#pointIndex] <= LREAL#1000000.0)) THEN\n        #curveValid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR #pointIndex := 0 TO 3 DO\n    IF NOT ((#X[#pointIndex + 1] - #X[#pointIndex]) >= LREAL#0.001) THEN\n        #curveValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF NOT #curveValid THEN\n    #Error := TRUE;\nELSE\n    IF #InputValue < #X[0] THEN\n        #Value := #Y[0];\n        #Clamped := TRUE;\n    ELSIF #InputValue > #X[4] THEN\n        #Value := #Y[4];\n        #Clamped := TRUE;\n    ELSE\n        #segmentFound := FALSE;\n        FOR #pointIndex := 0 TO 3 DO\n            IF (NOT #segmentFound) AND (#InputValue <= #X[#pointIndex + 1]) THEN\n                IF #InputValue = #X[#pointIndex] THEN\n                    #Value := #Y[#pointIndex];\n                ELSIF #InputValue = #X[#pointIndex + 1] THEN\n                    #Value := #Y[#pointIndex + 1];\n                ELSE\n                    #Value := #Y[#pointIndex] + (#InputValue - #X[#pointIndex]) * (#Y[#pointIndex + 1] - #Y[#pointIndex]) / (#X[#pointIndex + 1] - #X[#pointIndex]);\n                END_IF;\n                #segmentFound := TRUE;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements finite-coordinate and spacing validation, bounded endpoint clamping, exact calibration-point handling, and piecewise linear interpolation without external libraries or system functions."
+}

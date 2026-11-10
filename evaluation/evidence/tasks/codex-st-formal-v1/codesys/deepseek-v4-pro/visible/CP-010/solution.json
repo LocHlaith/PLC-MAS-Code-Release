@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Encodes the formal recurrences P00-P04 on fixed 10 ms ticks (no CycleTime input supplied). No clarification answers were provided. Trip fires when previous protection is inactive, the heater was previously on, and the completed on-scan count is >= 500; cooling holds while the previous protection is active and the cooling count is < 300, lifting at count 300 with a reset to 0. Equality between sensor and setpoint holds the previous HeaterOutput; a fault (<0 or >100) forces the heater off while the cooling latch continues. Internal counters use signed DINT rather than the plan's suggested unsigned type; values stay within the 0..500 and 0..300 bounds, so behavior is unchanged.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localPrevHeater : BOOL := FALSE;\n    localPrevProtection : BOOL := FALSE;\n    localOnScanCount : DINT := 0;\n    localCoolingCount : DINT := 0;\n    localTrip : BOOL := FALSE;\nEND_VAR",
+      "implementation": "localTrip := (NOT localPrevProtection) AND localPrevHeater AND (localOnScanCount >= 500);\nOverheatProtection := localTrip OR (localPrevProtection AND (localCoolingCount < 300));\nIF localPrevProtection AND (localCoolingCount < 300) THEN\n    localCoolingCount := localCoolingCount + 1;\nELSIF localTrip THEN\n    localCoolingCount := 1;\nELSE\n    localCoolingCount := 0;\nEND_IF;\nIF OverheatProtection OR (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0) THEN\n    HeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    HeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    HeaterOutput := FALSE;\nELSE\n    HeaterOutput := localPrevHeater;\nEND_IF;\nIF HeaterOutput AND localPrevHeater THEN\n    localOnScanCount := localOnScanCount + 1;\nELSIF HeaterOutput THEN\n    localOnScanCount := 1;\nELSE\n    localOnScanCount := 0;\nEND_IF;\nCurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nHeaterStatus := HeaterOutput;\nlocalPrevProtection := OverheatProtection;\nlocalPrevHeater := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

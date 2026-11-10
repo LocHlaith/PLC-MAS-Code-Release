@@ -1,0 +1,377 @@
+[
+  {
+    "id": "llm4plc",
+    "arxiv": "2401.05443",
+    "category": "PLC"
+  },
+  {
+    "id": "agents4plc",
+    "arxiv": "2410.14209",
+    "category": "PLC"
+  },
+  {
+    "id": "chatgpt_plc",
+    "arxiv": "2305.15809",
+    "category": "PLC"
+  },
+  {
+    "id": "pid_to_st",
+    "arxiv": "2311.10401",
+    "category": "PLC"
+  },
+  {
+    "id": "st_online_feedback",
+    "arxiv": "2410.22159",
+    "category": "PLC"
+  },
+  {
+    "id": "graphic_plc",
+    "arxiv": "2410.15200",
+    "category": "PLC"
+  },
+  {
+    "id": "ld_to_sfc",
+    "arxiv": "2509.12593",
+    "category": "PLC"
+  },
+  {
+    "id": "vendor_aware_plc",
+    "arxiv": "2511.09122",
+    "category": "PLC"
+  },
+  {
+    "id": "semaplc",
+    "arxiv": "2608.18565",
+    "category": "PLC"
+  },
+  {
+    "id": "plcworld",
+    "arxiv": "2610.02982",
+    "category": "PLC"
+  },
+  {
+    "id": "cyclebench",
+    "arxiv": "2610.28675",
+    "category": "PLC"
+  },
+  {
+    "id": "plant_aware",
+    "arxiv": "2610.28160",
+    "category": "PLC"
+  },
+  {
+    "id": "react",
+    "arxiv": "2210.03629",
+    "category": "AGENT"
+  },
+  {
+    "id": "toolformer",
+    "arxiv": "2302.04761",
+    "category": "AGENT"
+  },
+  {
+    "id": "reflexion",
+    "arxiv": "2303.11366",
+    "category": "AGENT"
+  },
+  {
+    "id": "self_refine",
+    "arxiv": "2303.17651",
+    "category": "AGENT"
+  },
+  {
+    "id": "tree_of_thoughts",
+    "arxiv": "2305.10601",
+    "category": "AGENT"
+  },
+  {
+    "id": "cot",
+    "arxiv": "2201.11903",
+    "category": "AGENT"
+  },
+  {
+    "id": "self_consistency",
+    "arxiv": "2203.11171",
+    "category": "AGENT"
+  },
+  {
+    "id": "least_to_most",
+    "arxiv": "2205.10625",
+    "category": "AGENT"
+  },
+  {
+    "id": "plan_solve",
+    "arxiv": "2305.04091",
+    "category": "AGENT"
+  },
+  {
+    "id": "agent_survey",
+    "arxiv": "2309.07864",
+    "category": "AGENT"
+  },
+  {
+    "id": "llm_agent_survey",
+    "arxiv": "2308.11432",
+    "category": "AGENT"
+  },
+  {
+    "id": "llmcompiler",
+    "arxiv": "2312.04511",
+    "category": "AGENT"
+  },
+  {
+    "id": "lats",
+    "arxiv": "2310.04406",
+    "category": "AGENT"
+  },
+  {
+    "id": "voyager",
+    "arxiv": "2305.16291",
+    "category": "AGENT"
+  },
+  {
+    "id": "generative_agents",
+    "arxiv": "2304.03442",
+    "category": "AGENT"
+  },
+  {
+    "id": "memgpt",
+    "arxiv": "2310.08560",
+    "category": "AGENT"
+  },
+  {
+    "id": "autogen",
+    "arxiv": "2308.08155",
+    "category": "MAS"
+  },
+  {
+    "id": "metagpt",
+    "arxiv": "2308.00352",
+    "category": "MAS"
+  },
+  {
+    "id": "chatdev",
+    "arxiv": "2307.07924",
+    "category": "MAS"
+  },
+  {
+    "id": "camel",
+    "arxiv": "2303.17760",
+    "category": "MAS"
+  },
+  {
+    "id": "debate",
+    "arxiv": "2305.14325",
+    "category": "MAS"
+  },
+  {
+    "id": "more_agents",
+    "arxiv": "2402.05120",
+    "category": "MAS"
+  },
+  {
+    "id": "agentscope",
+    "arxiv": "2402.14034",
+    "category": "MAS"
+  },
+  {
+    "id": "agentverse",
+    "arxiv": "2308.10848",
+    "category": "MAS"
+  },
+  {
+    "id": "aflow",
+    "arxiv": "2410.10762",
+    "category": "MAS"
+  },
+  {
+    "id": "adas",
+    "arxiv": "2408.08435",
+    "category": "MAS"
+  },
+  {
+    "id": "mas_failures",
+    "arxiv": "2503.13657",
+    "category": "MAS"
+  },
+  {
+    "id": "mas_survey",
+    "arxiv": "2402.01680",
+    "category": "MAS"
+  },
+  {
+    "id": "magis",
+    "arxiv": "2403.17927",
+    "category": "MAS"
+  },
+  {
+    "id": "swe_agent",
+    "arxiv": "2405.15793",
+    "category": "HARNESS"
+  },
+  {
+    "id": "openhands",
+    "arxiv": "2407.16741",
+    "category": "HARNESS"
+  },
+  {
+    "id": "swe_search",
+    "arxiv": "2410.20285",
+    "category": "HARNESS"
+  },
+  {
+    "id": "harness_anatomy",
+    "arxiv": "2609.00006",
+    "category": "HARNESS"
+  },
+  {
+    "id": "harness_effects",
+    "arxiv": "2609.32459",
+    "category": "HARNESS"
+  },
+  {
+    "id": "code_harness",
+    "arxiv": "2605.18747",
+    "category": "HARNESS"
+  },
+  {
+    "id": "longharness",
+    "arxiv": "2610.13075",
+    "category": "HARNESS"
+  },
+  {
+    "id": "harness_tests",
+    "arxiv": "2610.04921",
+    "category": "HARNESS"
+  },
+  {
+    "id": "humaneval",
+    "arxiv": "2107.03374",
+    "category": "CODE"
+  },
+  {
+    "id": "mbpp",
+    "arxiv": "2108.07732",
+    "category": "CODE"
+  },
+  {
+    "id": "alphacode",
+    "arxiv": "2203.07814",
+    "category": "CODE"
+  },
+  {
+    "id": "code_rl",
+    "arxiv": "2207.01780",
+    "category": "CODE"
+  },
+  {
+    "id": "codet",
+    "arxiv": "2207.10397",
+    "category": "CODE"
+  },
+  {
+    "id": "self_debug",
+    "arxiv": "2304.05128",
+    "category": "CODE"
+  },
+  {
+    "id": "evalplus",
+    "arxiv": "2305.01210",
+    "category": "CODE"
+  },
+  {
+    "id": "swe_bench",
+    "arxiv": "2310.06770",
+    "category": "CODE"
+  },
+  {
+    "id": "livecodebench",
+    "arxiv": "2403.07974",
+    "category": "CODE"
+  },
+  {
+    "id": "bigcodebench",
+    "arxiv": "2406.15877",
+    "category": "CODE"
+  },
+  {
+    "id": "agentbench",
+    "arxiv": "2308.03688",
+    "category": "CODE"
+  },
+  {
+    "id": "tau_bench",
+    "arxiv": "2406.12045",
+    "category": "CODE"
+  },
+  {
+    "id": "agentless",
+    "arxiv": "2407.01489",
+    "category": "CODE"
+  },
+  {
+    "id": "intercode",
+    "arxiv": "2306.14898",
+    "category": "CODE"
+  },
+  {
+    "id": "rag",
+    "arxiv": "2005.11401",
+    "category": "RAG"
+  },
+  {
+    "id": "dpr",
+    "arxiv": "2004.04906",
+    "category": "RAG"
+  },
+  {
+    "id": "self_rag",
+    "arxiv": "2310.11511",
+    "category": "RAG"
+  },
+  {
+    "id": "rag_survey",
+    "arxiv": "2312.10997",
+    "category": "RAG"
+  },
+  {
+    "id": "lost_middle",
+    "arxiv": "2307.03172",
+    "category": "RAG"
+  },
+  {
+    "id": "repo_coder",
+    "arxiv": "2303.12570",
+    "category": "RAG"
+  },
+  {
+    "id": "repoformer",
+    "arxiv": "2403.10059",
+    "category": "RAG"
+  },
+  {
+    "id": "swe_rebench",
+    "arxiv": "2505.20411",
+    "category": "RAG"
+  },
+  {
+    "id": "spec2control_preprint",
+    "arxiv": "2510.04519",
+    "category": "PLC"
+  },
+  {
+    "id": "clarifygpt",
+    "arxiv": "2310.10996",
+    "category": "CODE"
+  },
+  {
+    "id": "clarifycoder",
+    "arxiv": "2504.16331",
+    "category": "CODE"
+  },
+  {
+    "id": "clarifycodebench",
+    "arxiv": "2607.00711",
+    "category": "CODE"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "acd099c721b9697e8061ec293fc1a05d1cd7aaf115b55848f11f6aa7ec2702cc",
+  "evaluation_prompt_sha256": "58a189fb93cf314b88b6f1c25048bf21a75f286c6ec410526167af15be25a8b0",
+  "proof_sha256": "94a2c65db7691bcae0d4709ca7688a5ed89e389126c39980eca4568a654e9241",
+  "lemmas": [
+    {
+      "file": "window-control-and-mean-bit.scl",
+      "sha256": "4ac237b4cbc2168fbeb340262e7eed36c854ef27f2e9d0c31806cf107b238721",
+      "timeout": 30,
+      "solver": "sat-induction",
+      "max_k": 100,
+      "sat_timeout_seconds": 60
+    },
+    {
+      "file": "nearest-even-decision.scl",
+      "sha256": "d7cf531b69f29063c18aca5062c9032e93f26538e3f53b23e07b6f7a9cdd7f01",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "All history and exact integer helper loops have explicit finite bounds; carry index advances and top-limb scan halves to termination. Every bigint operation has a proved machine range."
+}

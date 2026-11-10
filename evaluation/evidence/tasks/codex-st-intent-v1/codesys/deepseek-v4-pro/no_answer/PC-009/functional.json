@@ -1,0 +1,113 @@
+{
+  "task_id": "PC-009",
+  "collection": "process_control",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "cf16e7d703317d7f96d05516afffb1f9b12c6fde47d462aee1810e7b42ff4e37",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 13
+    }
+  ],
+  "assertions": 95,
+  "passed_assertions": 90,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3019,
+      "case_id": "T04",
+      "expression": "subject4.Valve"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3020,
+      "case_id": "T04",
+      "expression": "subject4.Alarm"
+    },
+    {
+      "expected": "0",
+      "actual": "'2'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3020,
+      "case_id": "T04",
+      "expression": "subject4.Cause"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3019,
+      "case_id": "T05",
+      "expression": "subject5.Valve"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3019,
+      "case_id": "T06",
+      "expression": "subject6.Valve"
+    }
+  ]
+}

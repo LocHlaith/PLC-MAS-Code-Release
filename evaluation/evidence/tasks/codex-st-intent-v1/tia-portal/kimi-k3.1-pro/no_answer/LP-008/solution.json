@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : 0.1\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    CrcRegister : WORD;\n    ByteValue : WORD;\n    ByteIndex : INT;\n    LastByteIndex : INT;\n    BitIndex : INT;\nEND_VAR",
+      "implementation": "IF #Length > USINT#32 THEN\n    #Checksum := WORD#16#0000;\n    #Error := TRUE;\nELSE\n    #Error := FALSE;\n    #CrcRegister := WORD#16#FFFF;\n\n    IF #Length > USINT#0 THEN\n        #LastByteIndex := USINT_TO_INT(#Length) - 1;\n\n        FOR #ByteIndex := 0 TO #LastByteIndex DO\n            #ByteValue := BYTE_TO_WORD(#Data[#ByteIndex]);\n            #ByteValue := SHL(IN := #ByteValue, N := 8);\n            #CrcRegister := #CrcRegister XOR #ByteValue;\n\n            FOR #BitIndex := 1 TO 8 DO\n                IF (#CrcRegister AND WORD#16#8000) <> WORD#16#0000 THEN\n                    #CrcRegister := SHL(IN := #CrcRegister, N := 1) XOR WORD#16#1021;\n                ELSE\n                    #CrcRegister := SHL(IN := #CrcRegister, N := 1);\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    #Checksum := #CrcRegister;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as Siemens TIA Portal V21 SCL for the configured S7-1500, as directed by the invocation environment; the original request for native CODESYS V3 source syntax is not simultaneously supported. The public interface and CRC behavior are preserved. CRC state is temporary and initialized on every valid call, Length 0 returns 16#FFFF, and Length greater than 32 returns zero with Error TRUE without reading Data. No external libraries, helper POUs, or persistent calculation state are used. No compilation or behavioral test success is claimed."
+}

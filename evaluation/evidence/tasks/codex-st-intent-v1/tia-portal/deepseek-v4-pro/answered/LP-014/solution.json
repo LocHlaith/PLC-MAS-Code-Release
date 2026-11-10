@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    tableOk : BOOL;\n    i : DINT;\n    ratio : LREAL;\n    deltaX : LREAL;\n    deltaY : LREAL;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n#tableOk := TRUE;\n\nFOR #i := 0 TO 4 DO\n    IF (NOT (#X[#i] = #X[#i])) OR (ABS(#X[#i]) > LREAL#1000000.0) OR (NOT (#Y[#i] = #Y[#i])) OR (ABS(#Y[#i]) > LREAL#1000000.0) THEN\n        #tableOk := FALSE;\n    END_IF;\nEND_FOR;\n\nIF #tableOk THEN\n    FOR #i := 0 TO 3 DO\n        IF (#X[#i + 1] - #X[#i]) < LREAL#0.001 THEN\n            #tableOk := FALSE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF NOT #tableOk THEN\n    #Value := LREAL#0.0;\n    #Clamped := FALSE;\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\nIF #InputValue < #X[0] THEN\n    #Value := #Y[0];\n    #Clamped := TRUE;\nELSIF #InputValue > #X[4] THEN\n    #Value := #Y[4];\n    #Clamped := TRUE;\nELSE\n    #Clamped := FALSE;\n    FOR #i := 0 TO 3 DO\n        IF (#InputValue >= #X[#i]) AND (#InputValue <= #X[#i + 1]) THEN\n            #deltaX := #X[#i + 1] - #X[#i];\n            #deltaY := #Y[#i + 1] - #Y[#i];\n            #ratio := (#InputValue - #X[#i]) / #deltaX;\n            #Value := #Y[#i] + #ratio * #deltaY;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Adapted the CODESYS ST contract to TIA Portal V21 SCL for the S7-1500. Non-finite coordinates are detected via IEEE NaN self-comparison and the 1.0E6 magnitude bound, which also excludes infinities. Clamping uses strict endpoint comparisons, so a reading equal to an endpoint interpolates to the endpoint ordinate with Clamped clear, matching the 'strictly outside' contract. No retained state; every output is recomputed from the current sampled inputs. No unsupported features required."
+}

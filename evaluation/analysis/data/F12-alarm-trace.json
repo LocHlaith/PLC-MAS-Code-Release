@@ -1,0 +1,46 @@
+{
+  "source": "evaluation\\results\\codex-st-formal-v1\\gpt-6.1-sol\\reasoning-max\\formal-specification-hidden\\clarification-answered\\codesys\\functional\\CP-003\\result.json",
+  "sha256": "add6b413426c821b1a0388ab391ca58a05a9124ad29d031f03b0be88b916e5f5",
+  "checks": [
+    {
+      "expected": "TRUE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": true,
+      "tick": 1,
+      "case_id": "T01",
+      "expression": "subject1.hiAlarm"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": true,
+      "tick": 2,
+      "case_id": "T01",
+      "expression": "subject1.hiAlarm"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": true,
+      "tick": 3,
+      "case_id": "T01",
+      "expression": "subject1.hiAlarm"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": true,
+      "tick": 4,
+      "case_id": "T01",
+      "expression": "subject1.hiAlarm"
+    }
+  ]
+}

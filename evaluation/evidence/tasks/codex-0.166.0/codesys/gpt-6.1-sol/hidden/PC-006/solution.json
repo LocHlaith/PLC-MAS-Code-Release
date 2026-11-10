@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Release timing uses exact 10 ms invocation ticks. Both directions are eligible at startup.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    leftOffTicks : UINT := UINT#10;\n    rightOffTicks : UINT := UINT#10;\nEND_VAR",
+      "implementation": "(* Update using the preceding call's commands. A command withdrawn\n   in this call starts its release interval at zero. *)\nIF RunLeft THEN\n    leftOffTicks := UINT#0;\nELSIF leftOffTicks < UINT#10 THEN\n    leftOffTicks := leftOffTicks + UINT#1;\nEND_IF;\n\nIF RunRight THEN\n    rightOffTicks := UINT#0;\nELSIF rightOffTicks < UINT#10 THEN\n    rightOffTicks := rightOffTicks + UINT#1;\nEND_IF;\n\nConflict := Left AND Right;\nRunLeft := FALSE;\nRunRight := FALSE;\n\nIF Permit AND NOT Conflict THEN\n    IF Left AND (rightOffTicks >= UINT#10) THEN\n        RunLeft := TRUE;\n    ELSIF Right AND (leftOffTicks >= UINT#10) THEN\n        RunRight := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

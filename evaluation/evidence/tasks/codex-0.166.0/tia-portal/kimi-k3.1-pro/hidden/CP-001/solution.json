@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Filling_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    cycleState : USInt;\nEND_VAR",
+      "implementation": "CASE #cycleState OF\n    0:\n        IF #bottleSensor THEN\n            #cycleState := 1;\n        END_IF;\n    1:\n        IF #cleaningConfirmButton THEN\n            #cycleState := 2;\n        END_IF;\n    2:\n        IF #fillingConfirmButton THEN\n            #cycleState := 3;\n        END_IF;\n    3:\n        IF #cappingConfirmButton THEN\n            #cycleState := 4;\n        END_IF;\n    4:\n        IF #packingConfirmButton THEN\n            #cycleState := 5;\n        END_IF;\n    5:\n        IF #finishedButton THEN\n            #cycleState := 0;\n        END_IF;\nELSE\n    #cycleState := 0;\nEND_CASE;\n\n#Pump_Motor := #cycleState = 1;\n#Filling_Valve := #cycleState = 2;\n#Capping_Machine := #cycleState = 3;\n#Packing_Machine := #cycleState = 4;\n#Completion_Light := #cycleState = 5;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements a retained six-state sequence: idle, cleaning, filling, capping, packing, and completion. Detection by bottleSensor latches the cycle so cleaning continues after the sensor clears. Each confirmation is accepted only in its corresponding state and advances at most one stage per 10 ms invocation. Completion_Light remains on until finishedButton returns the sequence to idle; all machine outputs are then off. No unsupported features are used."
+}

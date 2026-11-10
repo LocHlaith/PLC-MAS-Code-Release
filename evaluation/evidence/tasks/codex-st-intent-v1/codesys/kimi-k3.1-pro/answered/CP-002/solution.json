@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := DWORD#0;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "risingBits := value AND (NOT previousValue);\nfallingBits := (NOT value) AND previousValue;\nhasChanged := value <> previousValue;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\nnoOfRisingBits := USINT#0;\nnoOfFallingBits := USINT#0;\n\nFOR localIndex := 0 TO 31 DO\n    IF (risingBits AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + USINT#1;\n    END_IF;\n    IF (fallingBits AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + USINT#1;\n    END_IF;\nEND_FOR;\n\npreviousValue := value;"
+    }
+  ],
+  "duts": [],
+  "notes": "Outputs are recomputed on every invocation. The previous sample starts at zero, so a nonzero first sample reports its set bits as rising edges. No platform incompatibilities identified."
+}

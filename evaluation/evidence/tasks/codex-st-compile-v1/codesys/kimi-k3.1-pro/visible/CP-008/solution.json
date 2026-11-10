@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Analog_Batch_Processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localAnalogIndex : DINT;\n    localChannelIndex : DINT;\n    localRawValue : LREAL;\n    localLowerLimit : LREAL;\n    localSpan : LREAL;\n    localResult : LREAL;\nEND_VAR",
+      "implementation": "FOR localIndex := 0 TO count - 1 DO\n    localAnalogIndex := LOWER_BOUND(analogValues, 1) + localIndex;\n    localChannelIndex := LOWER_BOUND(channels, 1) + localIndex;\n\n    IF channels[localChannelIndex].enable THEN\n        IF (channels[localChannelIndex].measuringMode <> 0) AND\n           (channels[localChannelIndex].measuringMode <> 1) AND\n           (channels[localChannelIndex].measuringMode <> 2) THEN\n            channels[localChannelIndex].retVal := WORD#16#8001;\n        ELSIF channels[localChannelIndex].hiLIM <= channels[localChannelIndex].loLIM THEN\n            channels[localChannelIndex].retVal := WORD#16#8002;\n        ELSE\n            channels[localChannelIndex].retVal := WORD#0;\n            localRawValue := INT_TO_LREAL(analogValues[localAnalogIndex]);\n            localLowerLimit := REAL_TO_LREAL(channels[localChannelIndex].loLIM);\n            localSpan := REAL_TO_LREAL(channels[localChannelIndex].hiLIM) - localLowerLimit;\n\n            CASE channels[localChannelIndex].measuringMode OF\n                0:\n                    IF channels[localChannelIndex].bipolar THEN\n                        localResult := localLowerLimit + ((localRawValue + LREAL#27648.0) * localSpan / LREAL#55296.0);\n                    ELSE\n                        localResult := localLowerLimit + (localRawValue * localSpan / LREAL#27648.0);\n                    END_IF;\n                1:\n                    localResult := localRawValue / LREAL#10.0;\n                2:\n                    localResult := localRawValue / LREAL#100.0;\n            END_CASE;\n\n            channels[localChannelIndex].outputValue := LREAL_TO_REAL(localResult);\n        END_IF;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": ""
+}

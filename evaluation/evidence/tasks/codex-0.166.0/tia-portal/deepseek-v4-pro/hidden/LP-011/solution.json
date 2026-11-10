@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Bytes : Array[0..3] of Byte;\n    LittleEndian : Bool;\nEND_VAR\nVAR_OUTPUT\n    Value : DWord;\nEND_VAR",
+      "implementation": "IF #LittleEndian THEN\n    #Value := BYTE_TO_DWORD(#Bytes[0]) OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 8) OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 16) OR SHL(IN := BYTE_TO_DWORD(#Bytes[3]), N := 24);\nELSE\n    #Value := BYTE_TO_DWORD(#Bytes[3]) OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 8) OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 16) OR SHL(IN := BYTE_TO_DWORD(#Bytes[0]), N := 24);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features are required. The block is stateless between calls and assembles the 32-bit register each 10 ms scan from the caller-owned input array, using Siemens SCL BYTE_TO_DWORD conversions and the SHL built-in."
+}

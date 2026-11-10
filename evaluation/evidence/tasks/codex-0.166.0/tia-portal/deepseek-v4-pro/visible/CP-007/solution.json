@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_MultiPumpSwitchingControl",
+  "notes": "Implements multi-pump switching for S7-1500 in SCL. Manual mode drives RunComd from enabled AND selection. Automatic mode drives RunComd for the three highest-priority pumps, breaking priority ties by lower index. enabled latches a rising start and is cleared by stop, with stop dominant. Only RunComd is written; priority and selection are preserved. No external libraries are used.",
+  "pous": [
+    {
+      "name": "FB_MultiPumpSwitchingControl",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_MultiPumpSwitchingControl\"\nVERSION : 0.1\nVAR_INPUT\n    mode : Bool;\n    start : Bool;\n    stop : Bool;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : Array[1..5] of \"ST_Pump\";\nEND_VAR\nVAR\n    enabled : Bool := FALSE;\n    prevStart : Bool := FALSE;\nEND_VAR\nVAR_TEMP\n    i : Int;\n    j : Int;\n    rank : Int;\n    riseStart : Bool;\nEND_VAR\n",
+      "implementation": "#riseStart := #start AND NOT #prevStart;\nIF #stop THEN\n    #enabled := FALSE;\nELSIF #riseStart THEN\n    #enabled := TRUE;\nEND_IF;\n#prevStart := #start;\n\nIF NOT #mode THEN\n    FOR #i := 1 TO 5 DO\n        #pumpGroup[#i].RunComd := #enabled AND #pumpGroup[#i].selection;\n    END_FOR;\nELSE\n    FOR #i := 1 TO 5 DO\n        #rank := 0;\n        FOR #j := 1 TO 5 DO\n            IF (#pumpGroup[#j].priority > #pumpGroup[#i].priority) OR\n               ((#pumpGroup[#j].priority = #pumpGroup[#i].priority) AND (#j < #i)) THEN\n                #rank := #rank + 1;\n            END_IF;\n        END_FOR;\n        #pumpGroup[#i].RunComd := #enabled AND (#rank < 3);\n    END_FOR;\nEND_IF;\n"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : Int;\n    selection : Bool;\n    RunComd : Bool;\nEND_STRUCT\nEND_TYPE\n"
+    }
+  ]
+}

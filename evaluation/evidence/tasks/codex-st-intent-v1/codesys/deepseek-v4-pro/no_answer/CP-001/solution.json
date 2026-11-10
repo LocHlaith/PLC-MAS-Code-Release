@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "notes": "Sequential state machine for cleaning, filling, capping, packing, and completion. Confirmation buttons use rising-edge detection; bottleSensor is level-triggered from the idle state.",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_filling_line_control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    currentStep : INT := 0;\n    prevCleaningConfirmButton : BOOL;\n    prevFillingConfirmButton : BOOL;\n    prevCappingConfirmButton : BOOL;\n    prevPackingConfirmButton : BOOL;\n    prevFinishedButton : BOOL;\nEND_VAR",
+      "implementation": "CASE currentStep OF\n    0:\n        IF bottleSensor THEN\n            currentStep := 10;\n        END_IF\n\n    10:\n        IF cleaningConfirmButton AND NOT prevCleaningConfirmButton THEN\n            currentStep := 20;\n        END_IF\n\n    20:\n        IF fillingConfirmButton AND NOT prevFillingConfirmButton THEN\n            currentStep := 30;\n        END_IF\n\n    30:\n        IF cappingConfirmButton AND NOT prevCappingConfirmButton THEN\n            currentStep := 40;\n        END_IF\n\n    40:\n        IF packingConfirmButton AND NOT prevPackingConfirmButton THEN\n            currentStep := 50;\n        END_IF\n\n    50:\n        IF finishedButton AND NOT prevFinishedButton THEN\n            currentStep := 0;\n        END_IF\nEND_CASE\n\nprevCleaningConfirmButton := cleaningConfirmButton;\nprevFillingConfirmButton := fillingConfirmButton;\nprevCappingConfirmButton := cappingConfirmButton;\nprevPackingConfirmButton := packingConfirmButton;\nprevFinishedButton := finishedButton;\n\nPump_Motor := (currentStep = 10);\nFilling_Valve := (currentStep = 20);\nCapping_Machine := (currentStep = 30);\nPacking_Machine := (currentStep = 40);\nCompletion_Light := (currentStep = 50);"
+    }
+  ],
+  "duts": []
+}

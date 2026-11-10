@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "The entry-point name is derived from the task title. Leading zeros are accepted within the stated 15-character limit.",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localTextLength : INT;\n    localIndex : INT;\n    localCharacter : BYTE;\n    localDotCount : INT;\n    localHasDigit : BOOL;\n    localOctetValue : UDINT;\n    localPackedAddress : UDINT;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalTextLength := Standard.LEN(ipText);\nIF (localTextLength < INT#7) OR (localTextLength > INT#15) THEN\n    RETURN;\nEND_IF;\n\nlocalDotCount := INT#0;\nlocalHasDigit := FALSE;\nlocalOctetValue := UDINT#0;\nlocalPackedAddress := UDINT#0;\n\nFOR localIndex := INT#0 TO (localTextLength - INT#1) DO\n    localCharacter := ipText[localIndex];\n    IF (localCharacter >= BYTE#48) AND (localCharacter <= BYTE#57) THEN\n        localOctetValue := (localOctetValue * UDINT#10)\n                           + (BYTE_TO_UDINT(localCharacter) - UDINT#48);\n        IF localOctetValue > UDINT#255 THEN\n            RETURN;\n        END_IF;\n        localHasDigit := TRUE;\n    ELSIF localCharacter = BYTE#46 THEN\n        IF (NOT localHasDigit) OR (localDotCount = INT#3) THEN\n            RETURN;\n        END_IF;\n        localPackedAddress := (localPackedAddress * UDINT#256) + localOctetValue;\n        localDotCount := localDotCount + INT#1;\n        localOctetValue := UDINT#0;\n        localHasDigit := FALSE;\n    ELSE\n        RETURN;\n    END_IF;\nEND_FOR;\n\nIF localHasDigit AND (localDotCount = INT#3) THEN\n    ipValue := (localPackedAddress * UDINT#256) + localOctetValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

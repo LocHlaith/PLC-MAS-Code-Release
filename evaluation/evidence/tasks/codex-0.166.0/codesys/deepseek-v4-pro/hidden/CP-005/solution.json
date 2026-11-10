@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_weld_gap_alarm_and_startup_inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    InitElapsed : TIME;\n    DebounceElapsed : TIME;\nEND_VAR",
+      "implementation": "IF InitElapsed < T#5S THEN\n    InitElapsed := InitElapsed + T#10MS;\n    Weld_Soft_Start_Active := TRUE;\nELSE\n    Weld_Soft_Start_Active := FALSE;\nEND_IF\n\nIF Weld_E_Stop_NC = FALSE THEN\n    Operator_Alert := FALSE;\n    DebounceElapsed := T#0MS;\nELSIF Weld_Soft_Start_Active THEN\n    Operator_Alert := FALSE;\n    DebounceElapsed := T#0MS;\nELSIF Gap_Exceeded THEN\n    IF DebounceElapsed < DebounceTime THEN\n        DebounceElapsed := DebounceElapsed + T#10MS;\n    END_IF\n    IF DebounceElapsed >= DebounceTime THEN\n        Operator_Alert := TRUE;\n    ELSE\n        Operator_Alert := FALSE;\n    END_IF\nELSE\n    Operator_Alert := FALSE;\n    DebounceElapsed := T#0MS;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The function block uses the supplied 10 ms call interval for the 5 s power-up inhibition and for debounce timing. Debounce timing is cleared during the initialization period and whenever the emergency stop is active. Entry-point name follows FB_<task ID with hyphens replaced by underscores>."
+}

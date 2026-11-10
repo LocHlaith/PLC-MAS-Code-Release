@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Flexible_Processing_Control",
+  "pous": [
+    {
+      "name": "FB_Flexible_Processing_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Flexible_Processing_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    processLength : USINT;\n    sensor1 : BOOL;\n    sensor2 : BOOL;\n    sensor3 : BOOL;\n    sensor4 : BOOL;\n    sensor5 : BOOL;\n    station1Start : BOOL;\n    station2Complete : BOOL;\n    station3Complete : BOOL;\n    station4Complete : BOOL;\n    processSequence : ARRAY[1..8] OF USINT;\nEND_VAR\nVAR_OUTPUT\n    conveyorLeft : BOOL;\n    conveyorRight : BOOL;\nEND_VAR\nVAR\n    operatingState : USINT;\n    currentStation : USINT;\n    targetStation : USINT;\n    sequenceIndex : USINT;\nEND_VAR",
+      "implementation": "#conveyorLeft := FALSE;\n#conveyorRight := FALSE;\n\nCASE #operatingState OF\n    0:\n        IF #sensor1 AND #station1Start THEN\n            #currentStation := 1;\n            #sequenceIndex := 1;\n            #targetStation := #processSequence[#sequenceIndex];\n            #operatingState := 1;\n        END_IF;\n\n    1:\n        IF ((#targetStation = 2) AND #sensor2) OR\n           ((#targetStation = 3) AND #sensor3) OR\n           ((#targetStation = 4) AND #sensor4) OR\n           ((#targetStation = 5) AND #sensor5) THEN\n            #currentStation := #targetStation;\n            IF #targetStation = 5 THEN\n                #operatingState := 0;\n            ELSE\n                #operatingState := 2;\n            END_IF;\n        END_IF;\n\n    2:\n        IF ((#currentStation = 2) AND #station2Complete) OR\n           ((#currentStation = 3) AND #station3Complete) OR\n           ((#currentStation = 4) AND #station4Complete) THEN\n            IF #sequenceIndex < #processLength THEN\n                #sequenceIndex := #sequenceIndex + 1;\n                #targetStation := #processSequence[#sequenceIndex];\n                #operatingState := 1;\n            ELSE\n                #operatingState := 0;\n            END_IF;\n        END_IF;\n\n    ELSE\n        #operatingState := 0;\nEND_CASE;\n\nIF #operatingState = 1 THEN\n    IF #targetStation > #currentStation THEN\n        #conveyorRight := TRUE;\n    ELSIF #targetStation < #currentStation THEN\n        #conveyorLeft := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements a retained ready, moving, and waiting-for-completion state machine. The target station sensor stops the conveyor; processing completion advances to the next active sequence entry. Arrival at station 5 returns the block to ready for another start. Sequence validity is assumed as specified. No external libraries or unsupported features are used."
+}

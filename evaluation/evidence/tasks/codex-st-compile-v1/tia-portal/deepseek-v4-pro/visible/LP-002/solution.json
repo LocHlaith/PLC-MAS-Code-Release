@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Gray : Word;\n    Width : USInt;\nEND_VAR\n\nVAR_OUTPUT\n    Position : UInt;\n    Error : Bool;\nEND_VAR\n\nVAR_TEMP\n    resultWord : Word;\n    tempWord : Word;\n    mask : Word;\n    widthInt : Int;\n    i : Int;\nEND_VAR",
+      "implementation": "#Position := UINT#0;\n#Error := FALSE;\n\n#widthInt := USINT_TO_INT(#Width);\nIF (#widthInt < 1) OR (#widthInt > 16) THEN\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#mask := WORD#0;\nFOR #i := 1 TO #widthInt DO\n    #mask := SHL(IN := #mask, N := 1);\n    #mask := #mask OR WORD#1;\nEND_FOR;\n\nIF (#Gray AND (NOT #mask)) <> WORD#0 THEN\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#resultWord := #Gray;\n#tempWord := #Gray;\nFOR #i := 1 TO 15 DO\n    #tempWord := SHR(IN := #tempWord, N := 1);\n    #resultWord := #resultWord XOR #tempWord;\nEND_FOR;\n\n#Position := WORD_TO_UINT(#resultWord);"
+    }
+  ],
+  "duts": [],
+  "notes": "Core SCL only; no CODESYS/OSCAT/LGF or external dependencies. Invalid Width (not 1..16) or any Gray bit set at or above the active width (Gray >= 2^Width) sets Error TRUE and Position 0; otherwise Error is cleared and Position is the reflected-binary Gray decoding, computed by iteratively XORing right-shifted copies of the Gray word. All scratch state is VAR_TEMP, so a fresh instance retains no history. No unsupported features were required."
+}

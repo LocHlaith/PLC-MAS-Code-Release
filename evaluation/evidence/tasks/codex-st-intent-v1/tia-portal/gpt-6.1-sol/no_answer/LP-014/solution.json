@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "notes": "Uses TIA Portal V21 SCL instead of the benchmark's CODESYS V3 dialect, as required by the target override. Revalidates the current table on every 10 ms invocation. Assumes finite numeric inputs as specified and requires no external dependencies.",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL := LREAL#0.0;\n    Clamped : BOOL := FALSE;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    curveIndex : INT;\n    curveValid : BOOL;\n    knotFound : BOOL;\n    intervalWidth : LREAL;\n    fraction : LREAL;\nEND_VAR",
+      "implementation": "#curveValid := TRUE;\n#knotFound := FALSE;\n#Value := LREAL#0.0;\n#Clamped := FALSE;\n\nFOR #curveIndex := 0 TO 4 DO\n    IF (#X[#curveIndex] < LREAL#-1000000.0)\n        OR (#X[#curveIndex] > LREAL#1000000.0)\n        OR (#Y[#curveIndex] < LREAL#-1000000.0)\n        OR (#Y[#curveIndex] > LREAL#1000000.0) THEN\n        #curveValid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR #curveIndex := 0 TO 3 DO\n    #intervalWidth := #X[#curveIndex + 1] - #X[#curveIndex];\n    IF #intervalWidth < LREAL#0.001 THEN\n        #curveValid := FALSE;\n    END_IF;\nEND_FOR;\n\n#Error := NOT #curveValid;\n\nIF #curveValid THEN\n    IF #InputValue < #X[0] THEN\n        #Value := #Y[0];\n        #Clamped := TRUE;\n    ELSIF #InputValue > #X[4] THEN\n        #Value := #Y[4];\n        #Clamped := TRUE;\n    ELSE\n        FOR #curveIndex := 0 TO 4 DO\n            IF #InputValue = #X[#curveIndex] THEN\n                #Value := #Y[#curveIndex];\n                #knotFound := TRUE;\n                EXIT;\n            END_IF;\n        END_FOR;\n\n        IF NOT #knotFound THEN\n            FOR #curveIndex := 0 TO 3 DO\n                IF (#InputValue > #X[#curveIndex])\n                    AND (#InputValue < #X[#curveIndex + 1]) THEN\n                    #intervalWidth := #X[#curveIndex + 1] - #X[#curveIndex];\n                    #fraction := (#InputValue - #X[#curveIndex]) / #intervalWidth;\n                    #Value := (LREAL#1.0 - #fraction) * #Y[#curveIndex]\n                        + #fraction * #Y[#curveIndex + 1];\n                    EXIT;\n                END_IF;\n            END_FOR;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

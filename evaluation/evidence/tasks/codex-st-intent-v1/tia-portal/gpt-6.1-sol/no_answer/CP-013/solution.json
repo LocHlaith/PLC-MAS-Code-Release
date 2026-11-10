@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "Entry name derives from the task title because no task ID was supplied. Normal calculation begins on the first invocation. Each uninterrupted qualifying run starts at elapsed time zero; the fan enables on qualifying call 3001 after 3000 synthetic 10 ms intervals.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Office_HVAC_Multi_mode_Energy_Saving_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    delayPhase : INT := 0;\n    elapsedIntervals : DINT := DINT#0;\nEND_VAR\nVAR_TEMP\n    sampledOccupancy : BOOL;\n    sampledEnergySaving : BOOL;\n    sampledMode : INT;\n    fanQualified : BOOL;\nEND_VAR",
+      "implementation": "#sampledOccupancy := #OCCUPANCY_DETECTED;\n#sampledEnergySaving := #ENERGY_SAVING_MODE;\n#sampledMode := #HVAC_MODE_SELECTOR;\n#fanQualified := #sampledOccupancy AND (#sampledMode <> 3);\n\nIF NOT #fanQualified THEN\n    #delayPhase := 0;\n    #elapsedIntervals := DINT#0;\nELSE\n    CASE #delayPhase OF\n        0:\n            #elapsedIntervals := DINT#0;\n            #delayPhase := 1;\n        1:\n            IF #elapsedIntervals < DINT#3000 THEN\n                #elapsedIntervals := #elapsedIntervals + DINT#1;\n            END_IF;\n            IF #elapsedIntervals >= DINT#3000 THEN\n                #delayPhase := 2;\n            END_IF;\n        2:\n            #elapsedIntervals := DINT#3000;\n        ELSE\n            #elapsedIntervals := DINT#0;\n            #delayPhase := 1;\n    END_CASE;\nEND_IF;\n\n#SUPPLY_FAN_RUN := (#delayPhase = 2);\n\nCASE #sampledMode OF\n    0:\n        IF #sampledOccupancy THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSIF #sampledEnergySaving THEN\n            #TEMP_SETPOINT_ADJUST := 3;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 2;\n        END_IF;\n    1:\n        IF #sampledOccupancy THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF #sampledOccupancy THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    3:\n        #TEMP_SETPOINT_ADJUST := 4;\n    ELSE\n        #TEMP_SETPOINT_ADJUST := 0;\nEND_CASE;"
+    }
+  ],
+  "duts": []
+}

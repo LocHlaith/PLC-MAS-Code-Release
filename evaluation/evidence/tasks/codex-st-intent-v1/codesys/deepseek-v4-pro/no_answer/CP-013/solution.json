@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_office_hvac_multi_mode_energy_saving_control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL;\n    TEMP_SETPOINT_ADJUST : INT;\nEND_VAR\nVAR\n    localQualified : BOOL;\n    localDelayCount : INT;\nEND_VAR",
+      "implementation": "localQualified := OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3);\n\nIF localQualified THEN\n    IF localDelayCount < 3000 THEN\n        localDelayCount := localDelayCount + 1;\n    END_IF;\n\n    IF localDelayCount >= 3000 THEN\n        SUPPLY_FAN_RUN := TRUE;\n    ELSE\n        SUPPLY_FAN_RUN := FALSE;\n    END_IF;\nELSE\n    SUPPLY_FAN_RUN := FALSE;\n    localDelayCount := 0;\nEND_IF;\n\nCASE HVAC_MODE_SELECTOR OF\n    0:\n        IF OCCUPANCY_DETECTED THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSIF ENERGY_SAVING_MODE THEN\n            TEMP_SETPOINT_ADJUST := 3;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 2;\n        END_IF;\n    1:\n        IF OCCUPANCY_DETECTED THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF OCCUPANCY_DETECTED THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    3:\n        TEMP_SETPOINT_ADJUST := 4;\n    ELSE\n        TEMP_SETPOINT_ADJUST := 0;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was specified, so the function block was named FB_office_hvac_multi_mode_energy_saving_control from the task title. The fan delay is implemented as a level-qualified 10 ms sample counter with a 3000-sample threshold, capped at 3000 to avoid overflow while the fan remains on. Valid HVAC_MODE_SELECTOR values are assumed; the CASE ELSE branch defaults the setpoint adjustment to 0."
+}

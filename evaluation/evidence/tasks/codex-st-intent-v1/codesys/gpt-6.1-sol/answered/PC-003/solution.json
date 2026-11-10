@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "notes": "Reset is level-sensitive. As clarified, Reset takes priority and consumes simultaneous Advance edges. Advance history is updated during reset, and lamps reflect the post-update Pattern.",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL := FALSE;\n    Red : BOOL := FALSE;\n    Yellow : BOOL := FALSE;\n    Pattern : USINT := USINT#0;\nEND_VAR\nVAR\n    localSelection : USINT := USINT#0;\n    localPreviousAdvance : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localSelection := USINT#0;\nELSIF Advance AND NOT localPreviousAdvance THEN\n    IF localSelection < USINT#4 THEN\n        localSelection := localSelection + USINT#1;\n    ELSE\n        localSelection := USINT#0;\n    END_IF;\nEND_IF;\n\nlocalPreviousAdvance := Advance;\n\nPattern := localSelection;\nGreen := (Pattern = USINT#1) OR (Pattern = USINT#4);\nRed := (Pattern = USINT#2) OR (Pattern = USINT#4);\nYellow := (Pattern = USINT#3) OR (Pattern = USINT#4);"
+    }
+  ],
+  "duts": []
+}

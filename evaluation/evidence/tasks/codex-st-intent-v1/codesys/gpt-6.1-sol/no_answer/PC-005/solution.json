@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "notes": "Assumed that Reset is level-sensitive and takes priority over a coincident Tick rise. Tick history updates on every call, including while Reset is active.",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    localPreviousTick : BOOL := FALSE;\n    localIndex : DINT;\n    localFrameOffset : DINT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    FOR localIndex := 1 TO 20 DO\n        Data[localIndex] := FALSE;\n    END_FOR;\n    Frames := USINT#0;\nELSIF Tick AND NOT localPreviousTick AND (Frames < USINT#4) THEN\n    localFrameOffset := USINT_TO_DINT(Frames) * DINT#5;\n    FOR localIndex := 1 TO 5 DO\n        Data[localFrameOffset + localIndex] := Signals[localIndex];\n    END_FOR;\n    Frames := Frames + USINT#1;\nEND_IF;\n\nlocalPreviousTick := Tick;\nFinished := (Frames = USINT#4);"
+    }
+  ],
+  "duts": []
+}

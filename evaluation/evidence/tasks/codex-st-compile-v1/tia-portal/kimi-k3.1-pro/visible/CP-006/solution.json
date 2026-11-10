@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Aeration_Blower_Delayed_Start\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    demandTicks : UINT;\nEND_VAR\nVAR_TEMP\n    wasRunning : BOOL;\nEND_VAR",
+      "implementation": "#wasRunning := #BLOWER_RUN;\n\nIF #DO_LOW AND #AERATION_E_STOP_NC THEN\n    IF #demandTicks < UINT#500 THEN\n        #demandTicks := #demandTicks + UINT#1;\n    END_IF;\nELSE\n    #demandTicks := UINT#0;\nEND_IF;\n\n#BLOWER_RUN := (#demandTicks = UINT#500);\n\nIF #BLOWER_RUN AND NOT #wasRunning THEN\n    IF #AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a retained 0..500 tick counter with one 10 ms interval contributed by each qualifying invocation. Demand loss or an active emergency stop resets the timer and run output immediately. Cycle counting uses the preceding BLOWER_RUN value and saturates at 65535. Fresh-instance defaults initialize the timer, run output, and cycle count to zero/FALSE."
+}

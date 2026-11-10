@@ -1,0 +1,54 @@
+FUNCTION_BLOCK "FB_LP_002"
+{ S7_Optimized_Access := 'false' }
+VERSION : 0.1
+VAR_INPUT
+    Gray : Word;
+    Width : USInt;
+END_VAR
+VAR_OUTPUT
+    Position : UInt;
+    Error : Bool;
+END_VAR
+VAR_TEMP
+    widthInt : Int;
+    i : Int;
+    mask : Word;
+    bit : Bool;
+    b : Bool;
+    prev : Bool;
+    valid : Bool;
+END_VAR
+VAR_TEMP
+decoded : DWORD;
+END_VAR
+BEGIN
+#valid := FALSE;
+CASE #Width OF
+1: #valid := #Gray < WORD#16#0002;
+2: #valid := #Gray < WORD#16#0004;
+3: #valid := #Gray < WORD#16#0008;
+4: #valid := #Gray < WORD#16#0010;
+5: #valid := #Gray < WORD#16#0020;
+6: #valid := #Gray < WORD#16#0040;
+7: #valid := #Gray < WORD#16#0080;
+8: #valid := #Gray < WORD#16#0100;
+9: #valid := #Gray < WORD#16#0200;
+10: #valid := #Gray < WORD#16#0400;
+11: #valid := #Gray < WORD#16#0800;
+12: #valid := #Gray < WORD#16#1000;
+13: #valid := #Gray < WORD#16#2000;
+14: #valid := #Gray < WORD#16#4000;
+15: #valid := #Gray < WORD#16#8000;
+16: #valid := TRUE;
+END_CASE;
+#Error := NOT #valid;
+#Position := 0;
+IF #valid THEN
+#decoded := WORD_TO_DWORD(#Gray);
+#decoded := #decoded XOR SHR(IN := #decoded, N := 1);
+#decoded := #decoded XOR SHR(IN := #decoded, N := 2);
+#decoded := #decoded XOR SHR(IN := #decoded, N := 4);
+#decoded := #decoded XOR SHR(IN := #decoded, N := 8);
+#Position := DINT_TO_UINT(DWORD_TO_DINT(#decoded));
+END_IF;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\nVERSION : 0.1\nVAR_INPUT\n    Automatic : Bool;\n    ModeCode : USInt;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Error : Bool;\nEND_VAR\nVAR\n    h : Bool;\n    p : Int;\n    prevAutomatic : Bool;\n    prevModeCode : USInt;\nEND_VAR\nVAR_TEMP\n    modeValid : Bool;\n    valid : Bool;\n    relevantChange : Bool;\n    period : Int;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Green := FALSE;\n    #Red := FALSE;\n    #Yellow := FALSE;\n    #Error := FALSE;\n    #h := FALSE;\n    #p := 0;\n    #prevAutomatic := #Automatic;\n    #prevModeCode := #ModeCode;\nELSE\n    #modeValid := (#ModeCode <= USINT#3);\n    #valid := #Automatic OR #modeValid;\n    #relevantChange := (#Automatic <> #prevAutomatic) OR ((NOT #Automatic) AND (#ModeCode <> #prevModeCode));\n    IF #valid THEN\n        #Error := FALSE;\n        IF #Automatic THEN\n            #period := 300;\n        ELSE\n            IF #ModeCode = USINT#1 THEN\n                #period := 200;\n            ELSIF (#ModeCode = USINT#2) OR (#ModeCode = USINT#3) THEN\n                #period := 100;\n            ELSE\n                #period := 1;\n            END_IF;\n        END_IF;\n        IF (NOT #h) OR #relevantChange THEN\n            #p := 0;\n        ELSE\n            #p := (#p + 1) MOD #period;\n        END_IF;\n        #h := TRUE;\n        IF #Automatic THEN\n            #Green := (#p < 100);\n            #Red := (#p >= 100) AND (#p < 200);\n            #Yellow := (#p >= 200) AND (#p < 300);\n        ELSE\n            #Green := (#ModeCode = USINT#1) OR ((#ModeCode = USINT#3) AND (#p >= 50));\n            #Red := (#ModeCode = USINT#2) OR ((#ModeCode = USINT#1) AND (#p >= 100));\n            #Yellow := (#ModeCode = USINT#3) OR ((#ModeCode = USINT#2) AND (#p >= 50));\n        END_IF;\n    ELSE\n        #Green := FALSE;\n        #Red := FALSE;\n        #Yellow := FALSE;\n        #Error := TRUE;\n        #h := FALSE;\n        #p := 0;\n    END_IF;\n    #prevAutomatic := #Automatic;\n    #prevModeCode := #ModeCode;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Timing uses the 10 ms invocation period: phase advances in ticks with period 300 for automatic, 200 for manual code 1, 100 for manual codes 2 and 3, and 1 for manual code 0. Persistent state (h, p) and previous input samples are stored in VAR; temporaries are initialized before use in VAR_TEMP."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localAddress : UDINT;\n    localSegmentValue : UDINT;\n    localSegmentCount : INT;\n    localSegmentDigits : INT;\n    localLength : INT;\n    localIndex : INT;\n    localByte : BYTE;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalAddress := UDINT#0;\nlocalSegmentValue := UDINT#0;\nlocalSegmentCount := 0;\nlocalSegmentDigits := 0;\nlocalValid := TRUE;\nlocalLength := Standard.LEN(ipText);\n\nIF localLength = 0 THEN\n    localValid := FALSE;\nEND_IF;\n\nIF localLength > 0 THEN\n    FOR localIndex := 0 TO localLength - 1 DO\n        IF localValid THEN\n            localByte := ipText[localIndex];\n\n            IF (localByte >= BYTE#48) AND (localByte <= BYTE#57) THEN\n                localSegmentDigits := localSegmentDigits + 1;\n\n                IF localSegmentValue > UDINT#25 THEN\n                    localValid := FALSE;\n                ELSE\n                    localSegmentValue := (localSegmentValue * UDINT#10) + (BYTE_TO_UDINT(localByte) - UDINT#48);\n                    IF localSegmentValue > UDINT#255 THEN\n                        localValid := FALSE;\n                    END_IF;\n                END_IF;\n            ELSIF localByte = BYTE#46 THEN\n                IF (localSegmentDigits = 0) OR (localSegmentCount >= 3) THEN\n                    localValid := FALSE;\n                ELSE\n                    localAddress := SHL(localAddress, 8) + localSegmentValue;\n                    localSegmentCount := localSegmentCount + 1;\n                    localSegmentValue := UDINT#0;\n                    localSegmentDigits := 0;\n                END_IF;\n            ELSE\n                localValid := FALSE;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF localValid AND (localSegmentCount = 3) AND (localSegmentDigits > 0) AND (localSegmentValue <= UDINT#255) THEN\n    ipValue := SHL(localAddress, 8) + localSegmentValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

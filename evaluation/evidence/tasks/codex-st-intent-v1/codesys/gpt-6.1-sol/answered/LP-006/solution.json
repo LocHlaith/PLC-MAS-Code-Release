@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Assumption: Reset is level-sensitive and takes priority over a coincident Sample rising edge. Sample history continues through Reset, so a held TRUE at reset release does not accept a measurement.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := LREAL#0.0;\n    Count : USINT := USINT#0;\nEND_VAR\nVAR\n    localPreviousSample : BOOL := FALSE;\n    localSampleRise : BOOL;\n    localWindow : ARRAY[1..5] OF LREAL;\n    localSorted : ARRAY[1..5] OF LREAL;\n    localActiveCount : INT;\n    localIndex : INT;\n    localSortIndex : INT;\n    localMiddle : INT;\n    localSortValue : LREAL;\nEND_VAR",
+      "implementation": "localSampleRise := Sample AND NOT localPreviousSample;\nlocalPreviousSample := Sample;\n\nIF Reset THEN\n    Count := USINT#0;\n    Median := LREAL#0.0;\nELSIF localSampleRise THEN\n    localActiveCount := USINT_TO_INT(Count);\n    IF localActiveCount < INT#5 THEN\n        localActiveCount := localActiveCount + INT#1;\n        Count := INT_TO_USINT(localActiveCount);\n        localWindow[localActiveCount] := Value;\n    ELSE\n        FOR localIndex := 1 TO 4 DO\n            localWindow[localIndex] := localWindow[localIndex + 1];\n        END_FOR;\n        localWindow[5] := Value;\n    END_IF;\n\n    FOR localIndex := 1 TO localActiveCount DO\n        localSorted[localIndex] := localWindow[localIndex];\n    END_FOR;\n\n    FOR localIndex := 2 TO localActiveCount DO\n        localSortValue := localSorted[localIndex];\n        localSortIndex := localIndex - 1;\n        WHILE localSortIndex >= 1 DO\n            IF localSorted[localSortIndex] > localSortValue THEN\n                localSorted[localSortIndex + 1] := localSorted[localSortIndex];\n                localSortIndex := localSortIndex - 1;\n            ELSE\n                EXIT;\n            END_IF;\n        END_WHILE;\n        localSorted[localSortIndex + 1] := localSortValue;\n    END_FOR;\n\n    localMiddle := localActiveCount / INT#2;\n    IF (localActiveCount MOD INT#2) = INT#0 THEN\n        Median := (localSorted[localMiddle] + localSorted[localMiddle + 1]) / LREAL#2.0;\n    ELSE\n        Median := localSorted[localMiddle + 1];\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

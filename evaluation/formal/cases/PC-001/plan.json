@@ -1,0 +1,17 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "harness_sha256": "897a3eb30f25efacfc729b3bed1b096b6f47d9a6d0514f88cbc968a6c3f33f9b",
+  "reviewed_source_sha256": "e79749be834a084238e263c8d4cf44b6e211d08381a975433681cfd5f7696db7",
+  "evaluation_prompt_sha256": "02d2d5588ecfcbc01be41412d1247137aaffee3a627c6f0776963925219e2c64",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; all paths reach the block end.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "2c59685008749b5e9bab55d28f813b61d0c8ffbd9b1e42c1a0ecebace671578f"
+}

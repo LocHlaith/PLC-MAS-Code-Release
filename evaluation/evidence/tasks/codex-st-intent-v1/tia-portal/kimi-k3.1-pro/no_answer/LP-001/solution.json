@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    MismatchBits : DWORD;\n    BitIndex : DINT;\n    MismatchTotal : DINT;\nEND_VAR",
+      "implementation": "#MismatchBits := (#Actual XOR #Expected) AND #Mask;\n#MismatchTotal := 0;\n\nFOR #BitIndex := 0 TO 31 DO\n    IF (#MismatchBits AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #MismatchTotal := #MismatchTotal + 1;\n    END_IF;\n    #MismatchBits := SHR(IN := #MismatchBits, N := 1);\nEND_FOR;\n\n#MismatchCount := DINT_TO_USINT(#MismatchTotal);\n#Match := (#MismatchTotal = 0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented for the specified TIA Portal V21 S7-1500 target, following the invocation platform instruction over the original CODESYS wording; no clarification answer was available. The comparison is recomputed completely on every invocation using DWORD-width XOR and AND operations. A logical right shift examines all 32 bits, including bit 31, and a DINT accumulator covers the possible count of 0 through 32 before explicit conversion to USINT. A zero mask produces MismatchCount=0 and Match=TRUE. No retained comparison history, external libraries, hardware dependencies, or Siemens system function blocks are used; SHR and DINT_TO_USINT are SCL built-ins. No compilation or behavioral test success is claimed."
+}

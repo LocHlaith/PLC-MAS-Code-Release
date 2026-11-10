@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "notes": "Reset has priority. Tick history is updated on every invocation, including reset and completed states.",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Tick : Bool;\n    Signals : Array[1..5] of Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Data : Array[1..20] of Bool;\n    Frames : USInt := 0;\n    Finished : Bool := FALSE;\nEND_VAR\nVAR\n    previousTick : Bool := FALSE;\nEND_VAR\nVAR_TEMP\n    elementIndex : Int;\n    frameOffset : Int;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #elementIndex := 1 TO 20 DO\n        #Data[#elementIndex] := FALSE;\n    END_FOR;\n    #Frames := USINT#0;\nELSIF #Tick AND NOT #previousTick AND (#Frames < USINT#4) THEN\n    #frameOffset := USINT_TO_INT(#Frames) * 5;\n    FOR #elementIndex := 1 TO 5 DO\n        #Data[#frameOffset + #elementIndex] := #Signals[#elementIndex];\n    END_FOR;\n    #Frames := #Frames + USINT#1;\nEND_IF;\n\n#Finished := (#Frames = USINT#4);\n#previousTick := #Tick;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Uses TIA Portal V21 SCL as requested, superseding the original CODESYS dialect. Demand and Manual are current level requests; withdrawn requests are not queued. Timing uses exact 10 ms invocation intervals, with elapsed time zero on each output transition.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    RunningTicks : UINT := UINT#0;\n    StoppedTicks : UINT := UINT#100;\nEND_VAR\nVAR_TEMP\n    RequestNow : BOOL;\n    PermitNow : BOOL;\nEND_VAR",
+      "implementation": "#RequestNow := #Demand OR #Manual;\n#PermitNow := #Permit;\n\n// Advance the state occupied during the preceding 10 ms interval.\nIF #Pump THEN\n    IF #RunningTicks < UINT#200 THEN\n        #RunningTicks := #RunningTicks + UINT#1;\n    END_IF;\nELSE\n    IF #StoppedTicks < UINT#100 THEN\n        #StoppedTicks := #StoppedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\n// Select at most one output transition per invocation.\nIF #Pump THEN\n    IF (NOT #PermitNow) OR ((#RunningTicks >= UINT#200) AND (NOT #RequestNow)) THEN\n        #Pump := FALSE;\n        #RunningTicks := UINT#0;\n        #StoppedTicks := UINT#0;\n    END_IF;\nELSE\n    IF #PermitNow AND #RequestNow AND (#StoppedTicks >= UINT#100) THEN\n        #Pump := TRUE;\n        #RunningTicks := UINT#0;\n        #StoppedTicks := UINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

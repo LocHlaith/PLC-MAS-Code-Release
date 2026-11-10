@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_Mode_Energy_Saving_Control",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_Mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Office_HVAC_Multi_Mode_Energy_Saving_Control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    FanStartCondition : BOOL;\n    RawAdjustment : INT;\n    FanDelay : TON;\nEND_VAR",
+      "implementation": "FanStartCondition := OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3);\nFanDelay(IN := FanStartCondition, PT := T#30S);\nSUPPLY_FAN_RUN := FanDelay.Q;\n\nCASE HVAC_MODE_SELECTOR OF\n    0:\n        IF OCCUPANCY_DETECTED THEN\n            RawAdjustment := 0;\n        ELSIF ENERGY_SAVING_MODE THEN\n            RawAdjustment := 3;\n        ELSE\n            RawAdjustment := 2;\n        END_IF;\n    1:\n        IF OCCUPANCY_DETECTED THEN\n            RawAdjustment := 0;\n        ELSE\n            RawAdjustment := 1;\n        END_IF;\n    2:\n        IF OCCUPANCY_DETECTED THEN\n            RawAdjustment := 0;\n        ELSE\n            RawAdjustment := 4;\n        END_IF;\n    3:\n        RawAdjustment := 4;\n    ELSE\n        RawAdjustment := 0;\nEND_CASE;\n\nIF RawAdjustment > 4 THEN\n    RawAdjustment := 4;\nEND_IF;\nIF RawAdjustment < -4 THEN\n    RawAdjustment := -4;\nEND_IF;\nTEMP_SETPOINT_ADJUST := RawAdjustment;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

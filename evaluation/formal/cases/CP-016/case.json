@@ -1,0 +1,20 @@
+{
+  "task_id": "CP-016",
+  "entry_point": "FB_Flexible_Processing_Control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-016/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "ccf97ea54b1fda7a5d8025394fe32a8b46904ebbcc962f03cbe3a55d4090bba6",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [],
+  "reference_sha256": "4dcffc4dcc52b66b535bd31b8cbd722ff18cac6cce12ae1a62dd0aa92f20471d",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

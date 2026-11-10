@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Store : Bool;\n    Retrieve : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Occupied : Array[1..9] of Bool;\n    Count : USInt;\n    Free : USInt;\n    SelectedSlot : USInt;\n    Status : Word;\nEND_VAR\nVAR\n    lastStore : Bool;\n    lastRetrieve : Bool;\nEND_VAR\nVAR_TEMP\n    idx : USInt;\n    slot : USInt;\nEND_VAR",
+      "implementation": "#SelectedSlot := 0;\n#Status := 16#0000;\n\nIF #Reset THEN\n    FOR #idx := 1 TO 9 DO\n        #Occupied[#idx] := FALSE;\n    END_FOR;\nELSE\n    IF (NOT #lastStore) AND #Store AND (NOT #lastRetrieve) AND #Retrieve THEN\n        #Status := 16#8003;\n    ELSIF (NOT #lastStore) AND #Store THEN\n        FOR #idx := 1 TO 9 DO\n            #slot := 10 - #idx;\n            IF NOT #Occupied[#slot] THEN\n                #Occupied[#slot] := TRUE;\n                #SelectedSlot := #slot;\n                EXIT;\n            END_IF;\n        END_FOR;\n        IF #SelectedSlot = 0 THEN\n            #Status := 16#8001;\n        END_IF;\n    ELSIF (NOT #lastRetrieve) AND #Retrieve THEN\n        FOR #idx := 1 TO 9 DO\n            IF #Occupied[#idx] THEN\n                #Occupied[#idx] := FALSE;\n                #SelectedSlot := #idx;\n                EXIT;\n            END_IF;\n        END_FOR;\n        IF #SelectedSlot = 0 THEN\n            #Status := 16#8002;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#lastStore := #Store;\n#lastRetrieve := #Retrieve;\n\n#Count := 0;\nFOR #idx := 1 TO 9 DO\n    IF #Occupied[#idx] THEN\n        #Count := #Count + 1;\n    END_IF;\nEND_FOR;\n#Free := 9 - #Count;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Reset is treated as level-sensitive: whenever it is TRUE the store is emptied and Status/SelectedSlot are cleared, taking precedence over concurrent Store/Retrieve edges. Store and Retrieve are FALSE-to-TRUE edge triggered using per-instance history that starts FALSE; conflicting simultaneous edges report 16#8003 with SelectedSlot 0 and unchanged occupancy. Count and Free are recomputed from Occupied on every call so they always describe the resulting store."
+}

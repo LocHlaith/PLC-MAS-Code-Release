@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : 0.1\n   VAR_INPUT\n      Data : ARRAY[0..31] OF BYTE;\n      Length : USINT;\n   END_VAR\n   VAR_OUTPUT\n      Checksum : WORD;\n      Error : BOOL;\n   END_VAR\n   VAR_TEMP\n      Crc : WORD;\n      ByteIndex : INT;\n      BitIndex : INT;\n   END_VAR",
+      "implementation": "#Error := #Length > 32;\n\nIF #Error THEN\n   #Checksum := WORD#16#0000;\nELSE\n   #Crc := WORD#16#FFFF;\n\n   IF #Length > 0 THEN\n      FOR #ByteIndex := 0 TO USINT_TO_INT(#Length) - 1 DO\n         #Crc := #Crc XOR SHL(IN := BYTE_TO_WORD(#Data[#ByteIndex]), N := 8);\n\n         FOR #BitIndex := 0 TO 7 DO\n            IF (#Crc AND WORD#16#8000) <> WORD#16#0000 THEN\n               #Crc := SHL(IN := #Crc, N := 1) XOR WORD#16#1021;\n            ELSE\n               #Crc := SHL(IN := #Crc, N := 1);\n            END_IF;\n         END_FOR;\n      END_FOR;\n   END_IF;\n\n   #Checksum := #Crc;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless per invocation. Processes at most the first 32 bytes using CRC-16 polynomial 16#1021, initial value 16#FFFF, MSB first, without reflection or final XOR. Invalid lengths return a zero checksum. No external libraries or unsupported features are required."
+}

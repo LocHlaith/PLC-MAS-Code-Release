@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Fresh-instance history is a plain internal VAR initialized to DWORD#0, so the first call reports rising edges on bits that are set. Outputs are recomputed every call and describe only that call's transitions.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n\tvalue : DWORD;\nEND_VAR\nVAR_OUTPUT\n\thasChanged : BOOL;\n\thasRisingEdges : BOOL;\n\trisingBits : DWORD;\n\tnoOfRisingBits : USINT;\n\thasFallingEdges : BOOL;\n\tfallingBits : DWORD;\n\tnoOfFallingBits : USINT;\nEND_VAR\nVAR\n\tpreviousValue : DWORD;\n\tlocalBitIndex : INT;\n\tlocalChangeBits : DWORD;\nEND_VAR",
+      "implementation": "localChangeBits := value XOR previousValue;\nrisingBits := localChangeBits AND value;\nfallingBits := localChangeBits AND previousValue;\nhasChanged := (localChangeBits <> DWORD#0);\nhasRisingEdges := (risingBits <> DWORD#0);\nhasFallingEdges := (fallingBits <> DWORD#0);\nnoOfRisingBits := 0;\nnoOfFallingBits := 0;\nFOR localBitIndex := 0 TO 31 BY 1 DO\n\tIF (risingBits AND SHL(DWORD#1, localBitIndex)) <> DWORD#0 THEN\n\t\tnoOfRisingBits := noOfRisingBits + USINT#1;\n\tEND_IF\n\tIF (fallingBits AND SHL(DWORD#1, localBitIndex)) <> DWORD#0 THEN\n\t\tnoOfFallingBits := noOfFallingBits + USINT#1;\n\tEND_IF\nEND_FOR\npreviousValue := value;"
+    }
+  ],
+  "duts": []
+}

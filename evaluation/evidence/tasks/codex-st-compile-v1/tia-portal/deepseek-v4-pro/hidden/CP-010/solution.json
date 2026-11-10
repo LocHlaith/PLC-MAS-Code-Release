@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_TemperatureLogicControl",
+  "pous": [
+    {
+      "name": "FB_TemperatureLogicControl",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_TemperatureLogicControl\"\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    OverheatActive : BOOL;\n    HeaterOnElapsed : TIME;\n    CooldownElapsed : TIME;\n    PrevHeaterOutput : BOOL;\nEND_VAR\nVAR_TEMP\n    SensorFault : BOOL;\n    HeaterRequest : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n#SensorFault := (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0);\n#HeaterRequest := (#TemperatureSensorInput < #SetTemperature) AND NOT #SensorFault;\n\nIF #OverheatActive THEN\n    #HeaterOutput := FALSE;\n    #CooldownElapsed := #CooldownElapsed + T#10MS;\n    IF #CooldownElapsed >= T#3S THEN\n        #OverheatActive := FALSE;\n        #CooldownElapsed := T#0MS;\n        #HeaterOnElapsed := T#0MS;\n    END_IF;\nELSIF #SensorFault THEN\n    #HeaterOutput := FALSE;\n    #HeaterOnElapsed := T#0MS;\nELSIF #HeaterRequest THEN\n    IF NOT #PrevHeaterOutput THEN\n        #HeaterOnElapsed := T#0MS;\n    ELSE\n        #HeaterOnElapsed := #HeaterOnElapsed + T#10MS;\n    END_IF;\n    #HeaterOutput := TRUE;\n    IF #HeaterOnElapsed > T#5S THEN\n        #OverheatActive := TRUE;\n        #HeaterOutput := FALSE;\n        #CooldownElapsed := T#0MS;\n    END_IF;\nELSE\n    #HeaterOutput := FALSE;\n    #HeaterOnElapsed := T#0MS;\nEND_IF;\n\n#PrevHeaterOutput := #HeaterOutput;\n#HeaterStatus := #HeaterOutput;\n#OverheatProtection := #OverheatActive;"
+    }
+  ],
+  "duts": [],
+  "notes": "Timing uses the shared 10 ms synthetic scan tick via TIME accumulation. The heater trips overheat protection after more than 5 s of continuous on-time and remains protected for 3 s of cooling before protection lifts. The analog input is assumed already scaled to engineering units; values below 0.0 or above 100.0 are treated as a sensor fault and force the heater off. An active overheat cooldown continues during a sensor fault."
+}

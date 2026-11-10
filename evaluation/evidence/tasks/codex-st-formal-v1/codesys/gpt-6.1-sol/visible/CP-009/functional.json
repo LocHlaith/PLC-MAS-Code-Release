@@ -1,0 +1,95 @@
+{
+  "task_id": "CP-009",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "15c7a5a1c6a6cbbdd83b5bc0c5ab2f6a47cda1b9c8098a393ca17881c577c0e8",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 8
+    }
+  ],
+  "assertions": 115,
+  "passed_assertions": 113,
+  "failed_assertions": [
+    {
+      "expected": {
+        "value": "1.7976931348623157e+308",
+        "kind": "LREAL",
+        "erratum": "E002"
+      },
+      "actual": "'9218868437227405312'",
+      "tolerance": 1e-06,
+      "executed": true,
+      "numeric_erratum": "E002",
+      "passed": false,
+      "tick": 10,
+      "actual_encoding": "LWORD",
+      "case_id": "T07",
+      "expression": "subject7.average"
+    },
+    {
+      "expected": {
+        "value": "1.7976931348623157e+308",
+        "kind": "LREAL",
+        "erratum": "E002"
+      },
+      "actual": "'9218868437227405312'",
+      "tolerance": 1e-06,
+      "executed": true,
+      "numeric_erratum": "E002",
+      "passed": false,
+      "tick": 11,
+      "actual_encoding": "LWORD",
+      "case_id": "T07",
+      "expression": "subject7.average"
+    }
+  ]
+}

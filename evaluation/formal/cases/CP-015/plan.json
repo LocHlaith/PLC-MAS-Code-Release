@@ -1,0 +1,20 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "harness_sha256": "34fdd0d456aba13d9bf140f3e1130bd8c355ff06dfa9740b97a8aa71b5f2f86f",
+  "reviewed_source_sha256": "27a6b2ef27359482bc1eec408cd318c19b7e174753e473134a21141d08fcc3c7",
+  "evaluation_prompt_sha256": "56a637a960a2ec886e876f19ab499320f42ee2786649b0c2dca1eb013eb89564",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free full reference; finite bounded phases and unconditional edge-history updates.",
+  "observer_definitions": {
+    "sequence": "Independent CASE recurrence from specification 2.1, with exact post-source phase/history correspondence."
+  },
+  "missing_obligations": [],
+  "proof_sha256": "24a50c431cb393b85e006b326b1cb1e15b8e136d82a65add01fc914480d1bc72"
+}

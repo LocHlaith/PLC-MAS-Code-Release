@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\nVERSION : 0.1\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL;\nEND_VAR\nVAR\n    ButtonPrevious : BOOL;\nEND_VAR\nVAR_TEMP\n    ButtonRising : BOOL;\nEND_VAR",
+      "implementation": "#ButtonRising := #Button AND NOT #ButtonPrevious;\n#ButtonPrevious := #Button;\n\nIF #Reset OR NOT #Available THEN\n    #Requested := FALSE;\nELSIF #ButtonRising THEN\n    #Requested := NOT #Requested;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset and loss of availability clear the request with priority. Button history updates on every invocation, including blocked scans, so a press while unavailable is discarded and restoring availability cannot create a request."
+}

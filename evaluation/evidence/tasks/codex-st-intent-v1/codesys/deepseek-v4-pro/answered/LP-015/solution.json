@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localUnits : UINT;\n    localTens : UINT;\n    localHundreds : UINT;\n    localThousands : UINT;\nEND_VAR",
+      "implementation": "localUnits := WORD_TO_UINT(Packed AND WORD#16#000F);\nlocalTens := WORD_TO_UINT(SHR(Packed AND WORD#16#00F0, 4));\nlocalHundreds := WORD_TO_UINT(SHR(Packed AND WORD#16#0F00, 8));\nlocalThousands := WORD_TO_UINT(SHR(Packed AND WORD#16#F000, 12));\n\nIF (localThousands > 9) OR (localHundreds > 9) OR (localTens > 9) OR (localUnits > 9) THEN\n    BatchNumber := 0;\n    Error := TRUE;\nELSE\n    BatchNumber := localThousands * 1000 + localHundreds * 100 + localTens * 10 + localUnits;\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Per-call combinational packed-BCD decode. The current WORD sample is decoded on every invocation with no edge detection or retained fault latching: a valid sample clears Error and rewrites BatchNumber, while an invalid sample sets Error TRUE and BatchNumber 0. All four nibbles, including the leading digit position, are validated against 9 before arithmetic. No platform incompatibilities were identified."
+}

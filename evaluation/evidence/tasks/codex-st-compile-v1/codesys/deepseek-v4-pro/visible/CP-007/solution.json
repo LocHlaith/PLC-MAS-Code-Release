@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_MultiPumpSwitchingControl",
+  "notes": "No entry-point name was specified in the task, so a descriptive function block name was used. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_MultiPumpSwitchingControl",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_MultiPumpSwitchingControl\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    enabled : BOOL;\n    startPrev : BOOL;\n    selected : ARRAY[1..5] OF BOOL;\n    i : INT;\n    round : INT;\n    bestIdx : INT;\n    bestPriority : INT;\nEND_VAR",
+      "implementation": "IF stop THEN\n    enabled := FALSE;\nELSIF start AND NOT startPrev THEN\n    enabled := TRUE;\nEND_IF;\nstartPrev := start;\n\nIF mode THEN\n    FOR i := 1 TO 5 DO\n        selected[i] := FALSE;\n    END_FOR;\n\n    FOR round := 1 TO 3 DO\n        bestIdx := 0;\n        bestPriority := -32768;\n        FOR i := 1 TO 5 DO\n            IF NOT selected[i] THEN\n                IF (pumpGroup[i].priority > bestPriority) OR ((pumpGroup[i].priority = bestPriority) AND (bestIdx = 0)) THEN\n                    bestIdx := i;\n                    bestPriority := pumpGroup[i].priority;\n                END_IF;\n            END_IF;\n        END_FOR;\n        selected[bestIdx] := TRUE;\n    END_FOR;\n\n    FOR i := 1 TO 5 DO\n        pumpGroup[i].RunComd := enabled AND selected[i];\n    END_FOR;\nELSE\n    FOR i := 1 TO 5 DO\n        pumpGroup[i].RunComd := enabled AND pumpGroup[i].selection;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\nVERSION : '1.0'\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    activeMask : WORD;\n    activeValue : WORD;\n    shiftCount : UINT;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n#Position := WORD_TO_UINT(WORD#16#0000);\nIF (#Width >= USINT#1) AND (#Width <= USINT#16) THEN\n    #shiftCount := UINT#16 - USINT_TO_UINT(#Width);\n    IF #shiftCount = UINT#0 THEN\n        #activeMask := WORD#16#FFFF;\n    ELSE\n        #activeMask := SHR(IN := WORD#16#FFFF, N := #shiftCount);\n    END_IF;\n    IF (#Gray AND #activeMask) = #Gray THEN\n        #activeValue := #Gray AND #activeMask;\n        #activeValue := #activeValue XOR SHR(IN := #activeValue, N := UINT#1);\n        #activeValue := #activeValue XOR SHR(IN := #activeValue, N := UINT#2);\n        #activeValue := #activeValue XOR SHR(IN := #activeValue, N := UINT#4);\n        #activeValue := #activeValue XOR SHR(IN := #activeValue, N := UINT#8);\n        #Position := WORD_TO_UINT(#activeValue);\n        #Error := FALSE;\n    ELSE\n        #Position := WORD_TO_UINT(WORD#16#0000);\n        #Error := TRUE;\n    END_IF;\nELSE\n    #Position := WORD_TO_UINT(WORD#16#0000);\n    #Error := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Clarification Q1 was unavailable, so the active Gray field is assumed to be the least-significant Width bits (positions 0..Width-1), with positions Width..15 treated as unused. The block is combinational: every 10 ms invocation samples Gray and Width once and recomputes Position and Error, so no retained history is required. No unsupported features were introduced."
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06"
+  ],
+  "reviewed_source_sha256": "806c255b16f3c197f618f02572c12ac988f42d6472dd38a89ec3b640398a15aa",
+  "evaluation_prompt_sha256": "4d4749de9083f582af9103ee6cf43684a28115a4de101d8b2b2acf97b25d6770",
+  "proof_sha256": "2436b5f037fd98599a356b74fd3d4cbc7f2035379515f90708542500641675e8",
+  "lemmas": [
+    {
+      "file": "arbitrary-related-conveyor-state.scl",
+      "sha256": "c0c5e3b072ec73ee14232e8052c6c58e9ec7768e80f938c87d8bc2f26d5fe86b",
+      "timeout": 30,
+      "solver": "sat-induction",
+      "max_k": 180,
+      "sat_timeout_seconds": 90
+    }
+  ],
+  "termination_argument": "Exact finite-loop expansion, initialization and post-state induction; see pinned proof.md."
+}

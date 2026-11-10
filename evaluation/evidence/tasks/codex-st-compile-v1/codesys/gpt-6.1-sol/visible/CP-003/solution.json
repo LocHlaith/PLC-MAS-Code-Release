@@ -1,0 +1,19 @@
+{
+  "entry_point": "FB_Alarm_Handling",
+  "notes": "The entry-point name is derived from the supplied task title.",
+  "pous": [
+    {
+      "name": "FB_Alarm_Handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Alarm_Handling\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL;\n    loAlarm : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR",
+      "implementation": "IF loLevel >= hiLevel THEN\n    status := WORD#16#8001;\nELSIF NOT (F_AlarmGapExceedsWindow(hiLevel, loLevel, hystWindow)) THEN\n    status := WORD#16#8002;\nELSE\n    status := WORD#16#0000;\nEND_IF;\n\nerror := status <> WORD#16#0000;\nIF error THEN\n    RETURN;\nEND_IF;\n\nIF Value > hiLevel THEN\n    hiAlarm := TRUE;\nELSIF F_AlarmGapExceedsWindow(hiLevel, Value, hystWindow) THEN\n    hiAlarm := FALSE;\nEND_IF;\n\nIF Value < loLevel THEN\n    loAlarm := TRUE;\nELSIF F_AlarmGapExceedsWindow(Value, loLevel, hystWindow) THEN\n    loAlarm := FALSE;\nEND_IF;"
+    },
+    {
+      "name": "F_AlarmGapExceedsWindow",
+      "kind": "function",
+      "declaration": "FUNCTION F_AlarmGapExceedsWindow : BOOL\nVAR_INPUT\n    upperValue : REAL;\n    lowerValue : REAL;\n    windowValue : REAL;\nEND_VAR\nVAR\n    localUpper : LREAL;\n    localLower : LREAL;\n    localWindow : LREAL;\n    localGap : LREAL;\nEND_VAR",
+      "implementation": "localUpper := REAL_TO_LREAL(upperValue);\nlocalLower := REAL_TO_LREAL(lowerValue);\nlocalWindow := REAL_TO_LREAL(windowValue);\nlocalGap := localUpper - localLower;\n\nIF localGap = localWindow THEN\n    (* One rearrangement cancels the larger gap term exactly, resolving a rounded tie. *)\n    F_AlarmGapExceedsWindow := ((localUpper - localWindow) > localLower)\n        OR ((localLower + localWindow) < localUpper);\nELSE\n    F_AlarmGapExceedsWindow := localGap > localWindow;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

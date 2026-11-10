@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_012\nVAR_INPUT\n    Enqueue : BOOL;\n    Dispatch : BOOL;\n    JobId : UINT;\n    Priority : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Count : USINT;\n    DispatchedId : UINT;\n    Status : WORD;\nEND_VAR\nVAR\n    JobIds : ARRAY[0..3] OF UINT;\n    Priorities : ARRAY[0..3] OF USINT;\n    PreviousEnqueue : BOOL;\n    PreviousDispatch : BOOL;\n    EnqueueRising : BOOL;\n    DispatchRising : BOOL;\n    DuplicateId : BOOL;\n    Index : INT;\n    BestIndex : INT;\nEND_VAR",
+      "implementation": "DispatchedId := 0;\nStatus := 16#0000;\n\nEnqueueRising := Enqueue AND NOT PreviousEnqueue;\nDispatchRising := Dispatch AND NOT PreviousDispatch;\nPreviousEnqueue := Enqueue;\nPreviousDispatch := Dispatch;\n\nIF Reset THEN\n    FOR Index := 0 TO 3 DO\n        JobIds[Index] := 0;\n        Priorities[Index] := 0;\n    END_FOR;\n    Count := 0;\nELSE\n    IF EnqueueRising AND DispatchRising THEN\n        Status := 16#8003;\n    ELSIF EnqueueRising THEN\n        IF JobId = 0 THEN\n            Status := 16#8004;\n        ELSE\n            DuplicateId := FALSE;\n            FOR Index := 0 TO 3 DO\n                IF JobIds[Index] = JobId THEN\n                    DuplicateId := TRUE;\n                END_IF;\n            END_FOR;\n\n            IF DuplicateId THEN\n                Status := 16#8004;\n            ELSIF Count >= 4 THEN\n                Status := 16#8001;\n            ELSE\n                JobIds[USINT_TO_INT(Count)] := JobId;\n                Priorities[USINT_TO_INT(Count)] := Priority;\n                Count := Count + 1;\n            END_IF;\n        END_IF;\n    ELSIF DispatchRising THEN\n        IF Count = 0 THEN\n            Status := 16#8002;\n        ELSE\n            BestIndex := 0;\n            FOR Index := 1 TO 3 DO\n                IF (Index < USINT_TO_INT(Count)) AND (Priorities[Index] < Priorities[BestIndex]) THEN\n                    BestIndex := Index;\n                END_IF;\n            END_FOR;\n\n            DispatchedId := JobIds[BestIndex];\n            FOR Index := BestIndex TO 2 DO\n                JobIds[Index] := JobIds[Index + 1];\n                Priorities[Index] := Priorities[Index + 1];\n            END_FOR;\n            JobIds[3] := 0;\n            Priorities[3] := 0;\n            Count := Count - 1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes precedence over operations on that call. Edge history is updated while Reset is active. No known platform incompatibilities."
+}

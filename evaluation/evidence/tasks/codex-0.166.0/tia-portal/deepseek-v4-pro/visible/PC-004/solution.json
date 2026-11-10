@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "notes": "Implemented as FUNCTION_BLOCK FB_PC_004 for S7-1500. Rising-edge detection uses a persistent prevSample flag that is refreshed on every invocation (including reset scans), so a Sample edge is consumed exactly once. ErrorCount saturates at 65535 using UINT#65535. No external libraries, system functions, or unsupported features are required.",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Sample : Bool;\n    LatencyMs : DInt;\n    NodeOK : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UInt;\n    MinLatencyMs : DInt;\n    MaxLatencyMs : DInt;\n    HaveValid : Bool;\nEND_VAR\nVAR\n    prevSample : Bool;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    ErrorCount := 0;\n    MinLatencyMs := 0;\n    MaxLatencyMs := 0;\n    HaveValid := FALSE;\nELSE\n    IF Sample AND NOT prevSample THEN\n        IF NodeOK AND (LatencyMs >= 1) AND (LatencyMs <= 60000) THEN\n            IF HaveValid THEN\n                IF LatencyMs < MinLatencyMs THEN\n                    MinLatencyMs := LatencyMs;\n                END_IF;\n                IF LatencyMs > MaxLatencyMs THEN\n                    MaxLatencyMs := LatencyMs;\n                END_IF;\n            ELSE\n                MinLatencyMs := LatencyMs;\n                MaxLatencyMs := LatencyMs;\n            END_IF;\n            HaveValid := TRUE;\n        ELSE\n            IF ErrorCount < UINT#65535 THEN\n                ErrorCount := ErrorCount + 1;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\nprevSample := Sample;"
+    }
+  ],
+  "duts": []
+}

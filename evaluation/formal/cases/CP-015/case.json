@@ -1,0 +1,22 @@
+{
+  "task_id": "CP-015",
+  "entry_point": "FB_material_proportioning_process_control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-015/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "cf525221a747d915d3e9c42824a13e5bb88472d8679a34f45e2ae13fbd010e7e",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Keep terminal drain command active independent of levelSensor; accept a fresh autoStart edge in idle or terminal drain and latch the new recipe, matching the revised upstream terminal-action requirement."
+  ],
+  "reference_sha256": "27a6b2ef27359482bc1eec408cd318c19b7e174753e473134a21141d08fcc3c7",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

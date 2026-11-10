@@ -1,0 +1,22 @@
+{
+  "task_id": "LP-002",
+  "entry_point": "FB_LP_002",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-002/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "5debd1694f54c9669acfe21fbb0936040ce92c1a974f8df421173f7acf3dba74",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Make the 16-bit shift result truncation explicit around the DWORD shift helper; all loop/index ranges remain unchanged.",
+    "The explicit width table rejects exactly Gray>=2^Width and widths outside 1..16. Successive XOR shifts at distances 1,2,4,8 give, for each output bit i, the XOR of all Gray bits j>=i. This is the required reflected-Gray prefix recurrence. The upper 16 bits stay zero, so conversion through DINT to UINT is exact."
+  ],
+  "reference_sha256": "cdf5e2538cf1e5b3e8e8dc8b934d178308a25681455d77190473a4ecc3f66e94",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

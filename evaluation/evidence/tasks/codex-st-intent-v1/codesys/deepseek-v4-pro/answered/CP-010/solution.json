@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Clarification answers were unavailable, so the plan defaults were applied: at setpoint equality the heater is OFF; a sensor fault preempts a new overheat latch on the same scan while an already-latched cooldown completes; HeaterStatus mirrors HeaterOutput. Timing uses exact 10 ms ticks with DINT millisecond counters. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    ContinuousRunTimeMs : DINT;\n    CooldownTimeMs : DINT;\n    PrevHeaterOn : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nIF OverheatProtection THEN\n    HeaterOutput := FALSE;\n    ContinuousRunTimeMs := 0;\n    CooldownTimeMs := CooldownTimeMs + 10;\n    IF CooldownTimeMs >= 3000 THEN\n        OverheatProtection := FALSE;\n        CooldownTimeMs := 0;\n    END_IF;\nEND_IF;\n\nIF NOT OverheatProtection THEN\n    IF (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0) THEN\n        HeaterOutput := FALSE;\n        ContinuousRunTimeMs := 0;\n    ELSIF TemperatureSensorInput < SetTemperature THEN\n        IF PrevHeaterOn THEN\n            ContinuousRunTimeMs := ContinuousRunTimeMs + 10;\n        ELSE\n            ContinuousRunTimeMs := 0;\n        END_IF;\n        HeaterOutput := TRUE;\n        IF ContinuousRunTimeMs > 5000 THEN\n            OverheatProtection := TRUE;\n            CooldownTimeMs := 0;\n            HeaterOutput := FALSE;\n            ContinuousRunTimeMs := 0;\n        END_IF;\n    ELSE\n        HeaterOutput := FALSE;\n        ContinuousRunTimeMs := 0;\n    END_IF;\nEND_IF;\n\nHeaterStatus := HeaterOutput;\nPrevHeaterOn := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

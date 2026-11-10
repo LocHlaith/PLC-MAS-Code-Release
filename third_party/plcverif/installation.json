@@ -1,0 +1,142 @@
+{
+  "recorded_at": "2026-11-08T09:01:20.022366+00:00",
+  "sources": {
+    "plcverif_cli": "https://plcverif-oss.web.cern.ch/releases/latest/cern.plcverif.cli/cern.plcverif.cli.cmdline.app.product-win32.win32.x86_64.zip",
+    "java": "https://download.java.net/java/GA/jdk25.0.2/b1e0dfa218384cb9959bdcb897162d4e/10/GPL/openjdk-25.0.2_windows-x64_bin.zip",
+    "nusmv": "https://nusmv.fbk.eu/distrib/2.7.0/NuSMV-2.7.0-win64.zip"
+  },
+  "files": {
+    "cli/plugins/cern.plcverif.base.common_1.0.0.202606301242.jar": {
+      "sha256": "cc7cbc945f9ea85dac6093e0bae5f7dc9236629711f49146fa31dffd78eb4eed",
+      "bytes": 151085
+    },
+    "cli/plugins/cern.plcverif.base.extensions_1.0.0.202606301242.jar": {
+      "sha256": "fa947d72531163be410d5dab69783f7f52b3aacf47e578403edaea4e023da216",
+      "bytes": 4945
+    },
+    "cli/plugins/cern.plcverif.base.interfaces_1.0.0.202606301242.jar": {
+      "sha256": "be2b856c48d34c93b62530afbf1a850240b3cefc32a65c43aec00ff0d92d204d",
+      "bytes": 31381
+    },
+    "cli/plugins/cern.plcverif.base.models.exprparser_1.0.0.202606301242.jar": {
+      "sha256": "5468bee8be681a21245e9d117f5011e3a446a5ce9328d7f719e58f99fd907f28",
+      "bytes": 214993
+    },
+    "cli/plugins/cern.plcverif.base.models_1.0.0.202606301242.jar": {
+      "sha256": "cf5f0f509b4ad3d5b1e3ecdb24dd8dfa56a491cb08de99675188c3ce9a5f3f31",
+      "bytes": 658030
+    },
+    "cli/plugins/cern.plcverif.base.platform_1.0.0.202606301242.jar": {
+      "sha256": "3a268261f64ddc29bbc8f75e3bbd61aad2a05db87cc274df3e12269041aaf5a8",
+      "bytes": 12783
+    },
+    "cli/plugins/cern.plcverif.cli.cmdline.app_1.0.0.202607060841.jar": {
+      "sha256": "4ccdd4c7bbdaa59fca541bd923c655f57e856d7536d4e8c3e30d618bec4a0cbb",
+      "bytes": 5464
+    },
+    "cli/plugins/cern.plcverif.cli.cmdline_1.0.0.202607060841.jar": {
+      "sha256": "f7972cee30a2881bd6ebfa55c13df2c6a534575014e93f0df0b8957865a739e7",
+      "bytes": 6483
+    },
+    "cli/plugins/cern.plcverif.library.backend.cbmc_1.0.0.202606301242.jar": {
+      "sha256": "96a717729fc405a1876c52c20ad50ec11915d86152dc8f7f55c79edb7fac3f7c",
+      "bytes": 108938
+    },
+    "cli/plugins/cern.plcverif.library.backend.esbmc_1.0.0.202606301242.jar": {
+      "sha256": "e3b6282c8b49ba55a77c8b439ca0917a502527e6031a125fb7887fac71620c0b",
+      "bytes": 110333
+    },
+    "cli/plugins/cern.plcverif.library.backend.nusmv_1.0.0.202606301242.jar": {
+      "sha256": "50b12f82b0a9e19013d5396ca60b787898ecc8d617394a8bd7dfbf371a63c340",
+      "bytes": 131520
+    },
+    "cli/plugins/cern.plcverif.library.backend.theta_1.0.0.202606301242.jar": {
+      "sha256": "cb850d1dbed3464624db0166242c9d09d7c1aac84f48413e43294c30481afef3",
+      "bytes": 109706
+    },
+    "cli/plugins/cern.plcverif.library.reduction.basic_1.0.0.202606301242.jar": {
+      "sha256": "456c874811038fb79b57d718b347ab9aa6dee8bb7a3b82460db14cf829894007",
+      "bytes": 118222
+    },
+    "cli/plugins/cern.plcverif.library.reporter.html_1.0.0.202606301242.jar": {
+      "sha256": "d4171ab052dc4fc1640384c8777e7bafbed62ddff377f8ddcbd0daba23ad24b1",
+      "bytes": 76540
+    },
+    "cli/plugins/cern.plcverif.library.reporter.plaintext_1.0.0.202606301242.jar": {
+      "sha256": "62513aeef28a8f97a5758dc665c318fe904ffd03a873c4d9431015fcf9057078",
+      "bytes": 32272
+    },
+    "cli/plugins/cern.plcverif.library.reporter.summary_1.0.0.202606301242.jar": {
+      "sha256": "35152fe91a86a1f55e0c6468154235e3c42c1b77e35ad5f944989131014f0d24",
+      "bytes": 11106
+    },
+    "cli/plugins/cern.plcverif.library.requirement.assertion_1.0.0.202606301242.jar": {
+      "sha256": "e76703f884ff01a3817f3368936688e009c48f62a5ca51e90fd582a3e7e0742d",
+      "bytes": 18107
+    },
+    "cli/plugins/cern.plcverif.library.requirement.pattern_1.0.0.202606301242.jar": {
+      "sha256": "b33b6ddb8c126f6c1cfa8d52ee6a96226fd58fccbabb91449fa3ccd8638750a2",
+      "bytes": 40198
+    },
+    "cli/plugins/cern.plcverif.library.summaryreporter.junit_1.0.0.202606301242.jar": {
+      "sha256": "ab25682d26a2e3690e5eb2ebdead4c39be0cb95e4df3a2989f335e69fd9ec3ce",
+      "bytes": 13832
+    },
+    "cli/plugins/cern.plcverif.plc.step7.cfa_1.0.0.202606301242.jar": {
+      "sha256": "f212196ab0ecbc8d66358e17cf532fea2cae5f162281919d63e8f36705186e16",
+      "bytes": 529912
+    },
+    "cli/plugins/cern.plcverif.plc.step7.datatypes_1.0.0.202606301242.jar": {
+      "sha256": "8af161d25f0290401741bce7d0c65974377f4ba1ba047581e9cdd4aa3202f712",
+      "bytes": 87241
+    },
+    "cli/plugins/cern.plcverif.plc.step7.extension_1.0.0.202606301242.jar": {
+      "sha256": "70cad98e5ef5c70e90bec77614a8b21e356351048a8bab75eb6128030e6afaea",
+      "bytes": 17576
+    },
+    "cli/plugins/cern.plcverif.plc.step7_1.0.0.202606301242.jar": {
+      "sha256": "60aaf9de79cd15c6b0284d5d9b15f85533720b2f7ccbae0bd59dfec6a103b6ea",
+      "bytes": 1706023
+    },
+    "cli/plugins/cern.plcverif.support.codegen_1.0.0.202606301242.jar": {
+      "sha256": "551c5b97cb95de15325300096bfe12b03d0f277f066d030345dd80e16e66999a",
+      "bytes": 118506
+    },
+    "cli/plugins/cern.plcverif.verif.extensions_1.0.0.202606301242.jar": {
+      "sha256": "33db199b53dad682f42cbc70fb519ff277ccc27be7ec6633ccb234bc1f5a5e20",
+      "bytes": 6401
+    },
+    "cli/plugins/cern.plcverif.verif.interfaces_1.0.0.202606301242.jar": {
+      "sha256": "915ec35fe00f690845233f8673d6b56e79134ad6e15a0044cd8a8435954bbd1a",
+      "bytes": 24757
+    },
+    "cli/plugins/cern.plcverif.verif.jobmock_1.0.0.202606301242.jar": {
+      "sha256": "133c7229033293d74e35a6b79873d2fe7ffda9352459f52542c83b721b8882a9",
+      "bytes": 10123
+    },
+    "cli/plugins/cern.plcverif.verif.job_1.0.0.202606301242.jar": {
+      "sha256": "686eedea4855f71c24f98f5ad2e1e8e104e6d145f13a01a4c6dad032c2ca9ab9",
+      "bytes": 58008
+    },
+    "cli/plugins/cern.plcverif.verif.summary.extensions_1.0.0.202606301242.jar": {
+      "sha256": "e289e24bcb8c5a9cb610bd8e1fe797df042599481c3a68b1f139507234821a93",
+      "bytes": 13129
+    },
+    "cli/plugins/cern.plcverif.verif.summary.job_1.0.0.202606301242.jar": {
+      "sha256": "d8931dd3a3a9910b190667ccd74b85a6dacc4c5bb77a45f45df3d07efa234a08",
+      "bytes": 10211
+    },
+    "java/jdk-25.0.2/release": {
+      "sha256": "d26c04834499b5f9f7b9ff32e7a36a56f7d384dc59408ca473c69d5853a16f62",
+      "bytes": 1249
+    },
+    "java/jdk-25.0.2/bin/java.exe": {
+      "sha256": "63267782812f84001922687feeaa93c3218c7a1f03409f0650dcdbef2e7bc8cb",
+      "bytes": 50336
+    },
+    "NuSMV-2.7.0-win64/bin/NuSMV.exe": {
+      "sha256": "54344f2ee1a55992478646c55b4f05ec2e3ebc7e5968bcb214960243f3745ec5",
+      "bytes": 7262293
+    }
+  }
+}

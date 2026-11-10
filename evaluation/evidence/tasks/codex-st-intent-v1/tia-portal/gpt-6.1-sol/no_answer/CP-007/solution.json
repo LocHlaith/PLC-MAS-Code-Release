@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "No explicit task ID or entry name was supplied; the entry name is derived from the task title. With clarification unavailable, start is level-sensitive and stop dominates. Run demand remains latched until stop, persists across mode changes, and uses live selection and priorities each call. Equal priorities favor lower pump indices. Inactive demand clears all RunComd fields, including on the first idle call. Decisions take effect on the current 10 ms invocation without additional delays.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR\n    runDemand : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    sampledMode : BOOL;\n    sampledStart : BOOL;\n    sampledStop : BOOL;\n    nextRunDemand : BOOL;\n    prioritySamples : ARRAY[1..5] OF INT;\n    selectionSamples : ARRAY[1..5] OF BOOL;\n    commandSamples : ARRAY[1..5] OF BOOL;\n    pumpIndex : INT;\n    otherIndex : INT;\n    higherRankCount : INT;\nEND_VAR",
+      "implementation": "#sampledMode := #mode;\n#sampledStart := #start;\n#sampledStop := #stop;\n\nFOR #pumpIndex := 1 TO 5 DO\n    #prioritySamples[#pumpIndex] := #pumpGroup[#pumpIndex].priority;\n    #selectionSamples[#pumpIndex] := #pumpGroup[#pumpIndex].selection;\n    #commandSamples[#pumpIndex] := FALSE;\nEND_FOR;\n\n#nextRunDemand := #runDemand;\nIF #sampledStop THEN\n    #nextRunDemand := FALSE;\nELSIF #sampledStart THEN\n    #nextRunDemand := TRUE;\nEND_IF;\n#runDemand := #nextRunDemand;\n\nIF #nextRunDemand THEN\n    IF #sampledMode THEN\n        FOR #pumpIndex := 1 TO 5 DO\n            #higherRankCount := 0;\n            FOR #otherIndex := 1 TO 5 DO\n                IF (#prioritySamples[#otherIndex] > #prioritySamples[#pumpIndex]) OR\n                   ((#prioritySamples[#otherIndex] = #prioritySamples[#pumpIndex]) AND\n                    (#otherIndex < #pumpIndex)) THEN\n                    #higherRankCount := #higherRankCount + 1;\n                END_IF;\n            END_FOR;\n            #commandSamples[#pumpIndex] := (#higherRankCount < 3);\n        END_FOR;\n    ELSE\n        FOR #pumpIndex := 1 TO 5 DO\n            #commandSamples[#pumpIndex] := #selectionSamples[#pumpIndex];\n        END_FOR;\n    END_IF;\nEND_IF;\n\nFOR #pumpIndex := 1 TO 5 DO\n    #pumpGroup[#pumpIndex].RunComd := #commandSamples[#pumpIndex];\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ]
+}

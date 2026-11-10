@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing\"\nVERSION : 0.1\nVAR_INPUT\n    ipText : STRING[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR_TEMP\n    idx : INT;\n    segCount : INT;\n    curValue : INT;\n    curDigits : INT;\n    digit : INT;\n    inSegment : BOOL;\n    ipTemp : UDINT;\nEND_VAR",
+      "implementation": "#ipValue := 0;\n#segCount := 0;\n#curValue := 0;\n#curDigits := 0;\n#digit := 0;\n#inSegment := FALSE;\n#ipTemp := UDINT#0;\n\nFOR #idx := 1 TO LEN(#ipText) DO\n    IF #ipText[#idx] = '.' THEN\n        IF NOT #inSegment THEN\n            RETURN;\n        END_IF;\n        IF #curValue > 255 THEN\n            RETURN;\n        END_IF;\n        #ipTemp := #ipTemp * UDINT#256 + INT_TO_UDINT(#curValue);\n        #segCount := #segCount + 1;\n        #inSegment := FALSE;\n        #curValue := 0;\n        #curDigits := 0;\n    ELSE\n        IF #ipText[#idx] = '0' THEN\n            #digit := 0;\n        ELSIF #ipText[#idx] = '1' THEN\n            #digit := 1;\n        ELSIF #ipText[#idx] = '2' THEN\n            #digit := 2;\n        ELSIF #ipText[#idx] = '3' THEN\n            #digit := 3;\n        ELSIF #ipText[#idx] = '4' THEN\n            #digit := 4;\n        ELSIF #ipText[#idx] = '5' THEN\n            #digit := 5;\n        ELSIF #ipText[#idx] = '6' THEN\n            #digit := 6;\n        ELSIF #ipText[#idx] = '7' THEN\n            #digit := 7;\n        ELSIF #ipText[#idx] = '8' THEN\n            #digit := 8;\n        ELSIF #ipText[#idx] = '9' THEN\n            #digit := 9;\n        ELSE\n            RETURN;\n        END_IF;\n        IF NOT #inSegment THEN\n            #inSegment := TRUE;\n            #curValue := 0;\n            #curDigits := 0;\n        END_IF;\n        #curDigits := #curDigits + 1;\n        IF #curDigits > 3 THEN\n            RETURN;\n        END_IF;\n        #curValue := #curValue * 10 + #digit;\n    END_IF;\nEND_FOR;\n\nIF NOT #inSegment THEN\n    RETURN;\nEND_IF;\nIF #curValue > 255 THEN\n    RETURN;\nEND_IF;\nIF #segCount <> 3 THEN\n    RETURN;\nEND_IF;\n#ipValue := #ipTemp * UDINT#256 + INT_TO_UDINT(#curValue);"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless function block that parses a dotted-decimal IPv4 string. It accepts exactly four dot-separated segments of 1..3 decimal digits, each with value 0..255, leading zeros allowed, and rejects whitespace, signs, empty segments, extra dots, over-length segments, and other characters. The result is assembled in network byte order into ipValue and ipValue stays 0 for any invalid input, including 0.0.0.0. No unsupported features are used."
+}

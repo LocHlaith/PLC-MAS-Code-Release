@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ProductionLine",
+  "pous": [
+    {
+      "name": "FB_ProductionLine",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_ProductionLine\"\nVERSION : 0.1\n   VAR_INPUT \n      Mode : BOOL;\n      ForwardButton : BOOL;\n      ReverseButton : BOOL;\n      SensorA : BOOL;\n      SensorB : BOOL;\n      SensorC : BOOL;\n      ButtonA : BOOL;\n      ButtonB : BOOL;\n      ButtonC : BOOL;\n   END_VAR\n   VAR_OUTPUT \n      MotorForward : BOOL;\n      MotorReverse : BOOL;\n      CompletionLight : BOOL;\n   END_VAR\n   VAR \n      moveToB : BOOL := FALSE;\n      moveToC : BOOL := FALSE;\n      completion : BOOL := FALSE;\n   END_VAR",
+      "implementation": "#MotorForward := FALSE;\n#MotorReverse := FALSE;\n#CompletionLight := FALSE;\nIF #Mode THEN\n    IF #SensorA AND #ButtonA THEN\n        #moveToB := TRUE;\n    END_IF;\n    IF #SensorB THEN\n        #moveToB := FALSE;\n    END_IF;\n    IF #SensorB AND #ButtonB THEN\n        #moveToC := TRUE;\n    END_IF;\n    IF #SensorC THEN\n        #moveToC := FALSE;\n    END_IF;\n    IF #SensorC AND #ButtonC THEN\n        #completion := TRUE;\n    END_IF;\n    IF NOT #SensorC THEN\n        #completion := FALSE;\n    END_IF;\n    #MotorForward := #moveToB OR #moveToC;\n    #CompletionLight := #completion;\nELSE\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Standard SCL only; no external libraries or unsupported features. Manual mode mutually interlocks the motor: MotorForward = ForwardButton AND NOT ReverseButton and MotorReverse = ReverseButton AND NOT ForwardButton, so both motor outputs are FALSE when both buttons are pressed. Automatic mode latches segment movement: SensorA AND ButtonA moves the product toward B until SensorB; SensorB AND ButtonB moves it toward C until SensorC; SensorC AND ButtonC sets CompletionLight, which is cleared when SensorC becomes FALSE. MotorReverse and CompletionLight are held FALSE in manual mode."
+}

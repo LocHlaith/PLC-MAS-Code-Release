@@ -1,0 +1,56 @@
+{
+  "status": "pass",
+  "messages": [
+    {
+      "severity": "Information",
+      "text": "No Offline Help installed"
+    },
+    {
+      "severity": "Text",
+      "text": "------ Build started: Application: PLCWinNT.Sim.PLCWinNT.Application -------"
+    },
+    {
+      "severity": "Text",
+      "text": "Typify code..."
+    },
+    {
+      "severity": "Text",
+      "text": "Compile complete -- 0 errors, 0 warnings"
+    },
+    {
+      "severity": "Text",
+      "text": "Additional code checks ..."
+    },
+    {
+      "severity": "Text",
+      "text": "Additional code checks complete -- 0 errors"
+    }
+  ],
+  "libraries": [
+    {
+      "qualified_only": false,
+      "namespace": "IoStandard",
+      "reference": "#IoStandard"
+    },
+    {
+      "qualified_only": false,
+      "namespace": "_3S_LICENSE",
+      "reference": "#3SLicense"
+    },
+    {
+      "qualified_only": true,
+      "namespace": "DED",
+      "reference": "#CAA Device Diagnosis"
+    },
+    {
+      "qualified_only": false,
+      "namespace": "BPLog",
+      "reference": "#BreakpointLogging"
+    },
+    {
+      "qualified_only": false,
+      "namespace": "Standard",
+      "reference": "Standard, 3.5.22.0 (System)"
+    }
+  ]
+}

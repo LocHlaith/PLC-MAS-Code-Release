@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    prevValid : BOOL := FALSE;\n    prevFlow : LREAL := 0.0;\n    total : LREAL := 0.0;\n    area : LREAL := 0.0;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    total := 0.0;\n    Error := FALSE;\n    prevValid := FALSE;\n    prevFlow := 0.0;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    prevValid := FALSE;\nELSIF (Flow < 0.0) OR (Flow > 1000.0) THEN\n    Error := TRUE;\n    prevValid := FALSE;\nELSIF NOT prevValid THEN\n    Error := FALSE;\n    prevValid := TRUE;\n    prevFlow := Flow;\nELSE\n    area := 0.005 * (prevFlow + Flow);\n    IF (total + area) > 1.0E9 THEN\n        Error := TRUE;\n        prevValid := FALSE;\n    ELSE\n        total := total + area;\n        Error := FALSE;\n        prevValid := TRUE;\n        prevFlow := Flow;\n    END_IF;\nEND_IF;\nVolume := total;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

@@ -1,0 +1,19 @@
+{
+  "entry_point": "FB_dual_word_edge_detection",
+  "notes": "Implements a dual-word edge detector sampled every 10 ms: risingBits = value AND (NOT prevValue), fallingBits = prevValue AND (NOT value), with prevValue persistent in the FB instance (starts at 0, giving the required first-invocation semantics). Bitwise NOT operates over the full 32-bit DWORD. Popcount uses helper FC_BitCount, which iterates 32 times and shifts the working copy right by one bit each step to test bit 0. hasChanged, hasRisingEdges and hasFallingEdges follow the contract. The entry-point name is derived from the task title because no explicit name was supplied. No unsupported features were required.",
+  "pous": [
+    {
+      "name": "FB_dual_word_edge_detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_dual_word_edge_detection\" { S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    prevValue : DWORD;\nEND_VAR",
+      "implementation": "#risingBits := #value AND (NOT #prevValue);\n#fallingBits := #prevValue AND (NOT #value);\n#noOfRisingBits := \"FC_BitCount\"(dwInput := #risingBits);\n#noOfFallingBits := \"FC_BitCount\"(dwInput := #fallingBits);\n#hasRisingEdges := (#risingBits <> DWORD#16#0000_0000);\n#hasFallingEdges := (#fallingBits <> DWORD#16#0000_0000);\n#hasChanged := (#value <> #prevValue);\n#prevValue := #value;"
+    },
+    {
+      "name": "FC_BitCount",
+      "kind": "function",
+      "declaration": "FUNCTION \"FC_BitCount\" : USINT { S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    dwInput : DWORD;\nEND_VAR\nVAR_TEMP\n    idx : INT;\n    acc : USINT;\n    tmp : DWORD;\nEND_VAR",
+      "implementation": "#acc := USINT#0;\n#tmp := #dwInput;\nFOR #idx := 0 TO 31 DO\n    IF ((#tmp AND DWORD#16#0000_0001) <> DWORD#16#0000_0000) THEN\n        #acc := #acc + USINT#1;\n    END_IF;\n    #tmp := SHR(IN := #tmp, N := UINT#1);\nEND_FOR;\n#FC_BitCount := #acc;"
+    }
+  ],
+  "duts": []
+}

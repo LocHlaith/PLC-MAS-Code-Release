@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_001\"\nVERSION : '1.0'\nVAR_INPUT\n    ContactOK : Array[1..3] of Bool;\n    Request : Bool;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : Array[1..3] of Bool;\n    Permit : Bool;\n    RunCommand : Bool;\n    FirstOpen : USInt;\nEND_VAR\n",
+      "implementation": "ActiveStop[1] := NOT ContactOK[1];\nActiveStop[2] := NOT ContactOK[2];\nActiveStop[3] := NOT ContactOK[3];\nPermit := ContactOK[1] AND ContactOK[2] AND ContactOK[3];\nRunCommand := Permit AND Request;\nIF NOT ContactOK[1] THEN\n    FirstOpen := 1;\nELSIF NOT ContactOK[2] THEN\n    FirstOpen := 2;\nELSIF NOT ContactOK[3] THEN\n    FirstOpen := 3;\nELSE\n    FirstOpen := 0;\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "No helper POU or DUT required. ActiveStop inverts each normally closed contact state; Permit is true only when all three contacts are healthy; RunCommand gates Request through Permit; FirstOpen reports the lowest open-contact index or 0 when the chain is healthy. No state is retained, so the 10 ms scan timing does not affect the purely combinational logic."
+}

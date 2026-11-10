@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Timing uses exact 10 ms invocation ticks without timers or external libraries.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    HaveValidSelection : BOOL := FALSE;\n    PreviousAutomatic : BOOL := FALSE;\n    PreviousModeCode : USINT := 0;\n    PhaseTicks : INT := 0;\nEND_VAR\nVAR_TEMP\n    PeriodTicks : INT;\nEND_VAR",
+      "implementation": "#Green := FALSE;\n#Red := FALSE;\n#Yellow := FALSE;\n#Error := FALSE;\n\nIF #Reset THEN\n    #HaveValidSelection := FALSE;\n    #PhaseTicks := 0;\nELSIF (NOT #Automatic) AND (#ModeCode > USINT#3) THEN\n    #Error := TRUE;\n    #HaveValidSelection := FALSE;\n    #PhaseTicks := 0;\nELSE\n    #PeriodTicks := 1;\n    IF #Automatic THEN\n        #PeriodTicks := 300;\n    ELSIF #ModeCode = USINT#1 THEN\n        #PeriodTicks := 200;\n    ELSIF (#ModeCode = USINT#2) OR (#ModeCode = USINT#3) THEN\n        #PeriodTicks := 100;\n    END_IF;\n\n    IF (NOT #HaveValidSelection)\n        OR (#Automatic <> #PreviousAutomatic)\n        OR ((NOT #Automatic) AND (#ModeCode <> #PreviousModeCode)) THEN\n        #PhaseTicks := 0;\n    ELSE\n        #PhaseTicks := (#PhaseTicks + 1) MOD #PeriodTicks;\n    END_IF;\n    #HaveValidSelection := TRUE;\n\n    IF #Automatic THEN\n        #Green := #PhaseTicks < 100;\n        #Red := (#PhaseTicks >= 100) AND (#PhaseTicks < 200);\n        #Yellow := (#PhaseTicks >= 200) AND (#PhaseTicks < 300);\n    ELSE\n        CASE #ModeCode OF\n            0:\n                #Green := FALSE;\n                #Red := FALSE;\n                #Yellow := FALSE;\n            1:\n                #Green := TRUE;\n                #Red := #PhaseTicks >= 100;\n            2:\n                #Red := TRUE;\n                #Yellow := #PhaseTicks >= 50;\n            3:\n                #Yellow := TRUE;\n                #Green := #PhaseTicks >= 50;\n        END_CASE;\n    END_IF;\nEND_IF;\n\n#PreviousAutomatic := #Automatic;\n#PreviousModeCode := #ModeCode;"
+    }
+  ],
+  "duts": []
+}

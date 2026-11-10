@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    e : UINT := UINT#100;\n    request : BOOL;\n    oldPump : BOOL;\n    threshold : UINT;\nEND_VAR",
+      "implementation": "request := Demand OR Manual;\noldPump := Pump;\n\nIF oldPump THEN\n    threshold := UINT#200;\nELSE\n    threshold := UINT#100;\nEND_IF;\n\nIF e < threshold THEN\n    e := e + UINT#1;\nEND_IF;\n\nIF NOT Permit THEN\n    Pump := FALSE;\nELSIF oldPump THEN\n    Pump := request OR (e < UINT#200);\nELSE\n    Pump := request AND (e >= UINT#100);\nEND_IF;\n\nIF Pump <> oldPump THEN\n    e := UINT#0;\nEND_IF;\n\nIF Pump AND NOT oldPump THEN\n    IF Starts < UINT#65535 THEN\n        Starts := Starts + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

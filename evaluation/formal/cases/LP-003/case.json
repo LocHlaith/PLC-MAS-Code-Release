@@ -1,0 +1,21 @@
+{
+  "task_id": "LP-003",
+  "entry_point": "FB_LP_003",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-003/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "3941c75070d54cd83368877b199bece70030244d9dff77d2964b8a96b8555879",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use raw IEEE finite-value ordering, including signed zero and subnormals, instead of floating comparisons susceptible to DAZ."
+  ],
+  "reference_sha256": "5d937b2b0cb22fc5e31996d7bfdae0a24b09dde430a4a9464c716693f1c7422e",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

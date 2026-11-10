@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Reset is level sensitive and keeps all lamps off while asserted. Error continues to report invalid manual codes during Reset. On release, the current valid selection starts immediately at phase age zero. Selection changes with Reset low also display the first phase on the same call.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR CONSTANT\n    localAutomaticSelection : USINT := USINT#4;\nEND_VAR\nVAR\n    localRequestedSelection : USINT;\n    localSelectionActive : BOOL;\n    localActiveSelection : USINT;\n    localPhase : UINT;\n    localElapsedTicks : UINT;\n    localPhaseDurationTicks : UINT;\nEND_VAR",
+      "implementation": "IF Automatic THEN\n    localRequestedSelection := localAutomaticSelection;\n    Error := FALSE;\nELSE\n    localRequestedSelection := ModeCode;\n    Error := (localRequestedSelection > USINT#3);\nEND_IF;\n\nGreen := FALSE;\nRed := FALSE;\nYellow := FALSE;\n\nIF Reset OR Error THEN\n    localSelectionActive := FALSE;\n    localPhase := UINT#0;\n    localElapsedTicks := UINT#0;\n    RETURN;\nEND_IF;\n\nIF (NOT localSelectionActive) OR (localRequestedSelection <> localActiveSelection) THEN\n    localSelectionActive := TRUE;\n    localActiveSelection := localRequestedSelection;\n    localPhase := UINT#0;\n    localElapsedTicks := UINT#0;\nELSIF localActiveSelection <> USINT#0 THEN\n    IF (localActiveSelection = localAutomaticSelection) OR (localActiveSelection = USINT#1) THEN\n        localPhaseDurationTicks := UINT#100;\n    ELSE\n        localPhaseDurationTicks := UINT#50;\n    END_IF;\n\n    localElapsedTicks := localElapsedTicks + UINT#1;\n    IF localElapsedTicks >= localPhaseDurationTicks THEN\n        localElapsedTicks := UINT#0;\n        IF localActiveSelection = localAutomaticSelection THEN\n            localPhase := (localPhase + UINT#1) MOD UINT#3;\n        ELSE\n            localPhase := (localPhase + UINT#1) MOD UINT#2;\n        END_IF;\n    END_IF;\nEND_IF;\n\nCASE localActiveSelection OF\n    USINT#1:\n        Green := TRUE;\n        Red := (localPhase = UINT#1);\n    USINT#2:\n        Red := TRUE;\n        Yellow := (localPhase = UINT#1);\n    USINT#3:\n        Yellow := TRUE;\n        Green := (localPhase = UINT#1);\n    localAutomaticSelection:\n        Green := (localPhase = UINT#0);\n        Red := (localPhase = UINT#1);\n        Yellow := (localPhase = UINT#2);\nEND_CASE;"
+    }
+  ],
+  "duts": []
+}

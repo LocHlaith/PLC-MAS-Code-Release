@@ -1,0 +1,20 @@
+{
+  "task_id": "PC-014",
+  "entry_point": "FB_PC_014",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/PC-014/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "a2f0bdf917a7945535c7d0550627d899f28db21ecf4404825da993cc12737cf3",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [],
+  "reference_sha256": "556b18df56cf0f62a616b9bb794ebe0aa8406ba750fc103237415d7588123faa",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

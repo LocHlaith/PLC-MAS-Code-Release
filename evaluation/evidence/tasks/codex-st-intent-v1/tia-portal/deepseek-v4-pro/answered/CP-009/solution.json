@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_calculate_moving_average",
+  "pous": [
+    {
+      "name": "FB_calculate_moving_average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_calculate_moving_average\"\nVERSION : '0.1'\nVAR_INPUT\n  cyclicExecution : Bool;\n  trigger : Bool;\n  value : LReal;\n  windowSize : Int;\n  reset : Bool;\nEND_VAR\nVAR_OUTPUT\n  average : LReal;\n  windowSizeReached : Bool;\n  error : Bool;\n  status : Word;\nEND_VAR\nVAR\n  buffer : Array[0..99] of LReal;\n  runningSum : LReal;\n  storedCount : Int;\n  writeIndex : Int;\n  prevTrigger : Bool;\nEND_VAR\nVAR_TEMP\n  sampleRequest : Bool;\n  prevTriggerOld : Bool;\nEND_VAR",
+      "implementation": "#prevTriggerOld := #prevTrigger;\n#prevTrigger := #trigger;\n\nIF (#windowSize < 1) OR (#windowSize > 100) THEN\n    #error := TRUE;\n    #status := 16#8200;\n    RETURN;\nEND_IF;\n\n#error := FALSE;\n#status := 16#0000;\n\nIF #reset THEN\n    #storedCount := 0;\n    #writeIndex := 0;\n    #runningSum := LREAL#0.0;\n    #average := LREAL#0.0;\n    #windowSizeReached := FALSE;\n    RETURN;\nEND_IF;\n\n#sampleRequest := FALSE;\nIF #cyclicExecution THEN\n    #sampleRequest := TRUE;\nELSIF (#trigger AND NOT #prevTriggerOld) THEN\n    #sampleRequest := TRUE;\nEND_IF;\n\nIF #sampleRequest THEN\n    IF #storedCount < #windowSize THEN\n        #buffer[#writeIndex] := #value;\n        #runningSum := #runningSum + #value;\n        #storedCount := #storedCount + 1;\n    ELSE\n        #runningSum := #runningSum - #buffer[#writeIndex] + #value;\n        #buffer[#writeIndex] := #value;\n    END_IF;\n    #writeIndex := (#writeIndex + 1) MOD #windowSize;\nEND_IF;\n\nIF #storedCount > 0 THEN\n    #average := #runningSum / INT_TO_LREAL(#storedCount);\nELSE\n    #average := LREAL#0.0;\nEND_IF;\n\n#windowSizeReached := #storedCount >= #windowSize;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry name was supplied, so the block is named FB_calculate_moving_average under the fallback rule. Assumptions carried from the unavailable clarification answers: an invalid windowSize takes precedence over reset and sampling in the same call; a valid reset clears the accumulator, drives average to 0.0, and suppresses any same-call sample; trigger is edge-sensitive using the previous call's retained trigger state, with the initial history FALSE. The running sum is maintained incrementally in LREAL and the INT sample count is widened to LREAL before division. No CODESYS/OSCAT/LGF libraries are used."
+}

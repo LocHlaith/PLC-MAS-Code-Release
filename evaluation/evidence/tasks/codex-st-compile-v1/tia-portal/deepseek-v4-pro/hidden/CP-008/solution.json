@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_AnalogBatchProcessing",
+  "pous": [
+    {
+      "name": "FB_AnalogBatchProcessing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_AnalogBatchProcessing\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF \"ST_AnalogChannel\";\nEND_VAR\nVAR_TEMP\n    lowerA : DINT;\n    upperA : DINT;\n    lowerC : DINT;\n    upperC : DINT;\n    countA : DINT;\n    countC : DINT;\n    limit : DINT;\n    i : DINT;\n    idxA : DINT;\n    idxC : DINT;\n    rawInt : INT;\n    rawReal : REAL;\n    span : REAL;\n    result : REAL;\nEND_VAR",
+      "implementation": "#lowerA := LOWER_BOUND(ARR := #analogValues, DIM := 1);\n#upperA := UPPER_BOUND(ARR := #analogValues, DIM := 1);\n#lowerC := LOWER_BOUND(ARR := #channels, DIM := 1);\n#upperC := UPPER_BOUND(ARR := #channels, DIM := 1);\n#countA := #upperA - #lowerA + 1;\n#countC := #upperC - #lowerC + 1;\n#limit := #count;\nIF #limit > #countA THEN\n    #limit := #countA;\nEND_IF;\nIF #limit > #countC THEN\n    #limit := #countC;\nEND_IF;\nIF #limit < 0 THEN\n    #limit := 0;\nEND_IF;\nFOR #i := 0 TO #limit - 1 DO\n    #idxA := #lowerA + #i;\n    #idxC := #lowerC + #i;\n    IF #channels[#idxC].enable THEN\n        CASE #channels[#idxC].measuringMode OF\n            0:\n                IF #channels[#idxC].hiLIM <= #channels[#idxC].loLIM THEN\n                    #channels[#idxC].retVal := 16#8002;\n                ELSE\n                    #rawInt := #analogValues[#idxA];\n                    #rawReal := INT_TO_REAL(#rawInt);\n                    #span := #channels[#idxC].hiLIM - #channels[#idxC].loLIM;\n                    IF #channels[#idxC].bipolar THEN\n                        #result := #channels[#idxC].loLIM + ((#rawReal + 27648.0) * #span) / 55296.0;\n                    ELSE\n                        #result := #channels[#idxC].loLIM + (#rawReal * #span) / 27648.0;\n                    END_IF;\n                    #channels[#idxC].outputValue := #result;\n                    #channels[#idxC].retVal := 16#0000;\n                END_IF;\n            1:\n                #channels[#idxC].outputValue := INT_TO_REAL(#analogValues[#idxA]) / 10.0;\n                #channels[#idxC].retVal := 16#0000;\n            2:\n                #channels[#idxC].outputValue := INT_TO_REAL(#analogValues[#idxA]) / 100.0;\n                #channels[#idxC].retVal := 16#0000;\n            ELSE\n                #channels[#idxC].retVal := 16#8001;\n        END_CASE;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE \"ST_AnalogChannel\"\nVERSION : 0.1\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Native SCL implementation with no unsupported features. Channels are matched by ordinal position starting at each array's own lower bound via LOWER_BOUND. Disabled channels are skipped without writes; retVal is written only for enabled channels (16#0000 on success, 16#8001 for an invalid measuringMode, 16#8002 for hiLIM <= loLIM). The hiLIM/loLIM validity check is applied to linear scaling (measuringMode 0) since the temperature modes do not use those limits. Scaling is linear without clamping for raw values outside the nominal input range."
+}

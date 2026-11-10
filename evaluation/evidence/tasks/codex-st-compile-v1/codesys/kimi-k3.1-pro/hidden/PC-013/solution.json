@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localLastOwner : USINT;\n    localReleasePrevious : BOOL;\n    localReleaseRising : BOOL;\n    localIndex : INT;\n    localOffset : INT;\n    localCandidate : INT;\nEND_VAR",
+      "implementation": "localReleaseRising := Release AND NOT localReleasePrevious;\nlocalReleasePrevious := Release;\n\nFOR localIndex := 1 TO 4 DO\n    Grant[localIndex] := FALSE;\nEND_FOR;\n\nIF Reset THEN\n    Owner := 0;\n    localLastOwner := 0;\nELSIF NOT Enable THEN\n    Owner := 0;\nELSE\n    IF Owner <> 0 THEN\n        IF Owner <= 4 THEN\n            localIndex := USINT_TO_INT(Owner);\n            IF (NOT Request[localIndex]) OR localReleaseRising THEN\n                Owner := 0;\n            END_IF;\n        ELSE\n            Owner := 0;\n        END_IF;\n    ELSE\n        FOR localOffset := 1 TO 4 DO\n            localCandidate := USINT_TO_INT(localLastOwner) + localOffset;\n            IF localCandidate > 4 THEN\n                localCandidate := localCandidate - 4;\n            END_IF;\n\n            IF (Owner = 0) AND Request[localCandidate] THEN\n                Owner := INT_TO_USINT(localCandidate);\n                localLastOwner := Owner;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;\n\nIF (Owner >= 1) AND (Owner <= 4) THEN\n    localIndex := USINT_TO_INT(Owner);\n    Grant[localIndex] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

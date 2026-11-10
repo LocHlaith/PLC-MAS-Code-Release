@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_weld_gap_alarm_and_startup_inhibition\"\nVERSION : 0.1\nVAR_INPUT\n    Gap_Exceeded : Bool;\n    Weld_E_Stop_NC : Bool;\n    DebounceTime : Time;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : Bool;\n    Weld_Soft_Start_Active : Bool;\nEND_VAR\nVAR\n    InitDone : Bool;\n    PowerUpElapsed : Time;\n    GapDebounceAcc : Time;\nEND_VAR",
+      "implementation": "IF NOT #InitDone THEN\n    #PowerUpElapsed := T#0ms;\n    #GapDebounceAcc := T#0ms;\n    #InitDone := TRUE;\nEND_IF;\n\n#Weld_Soft_Start_Active := #PowerUpElapsed < T#5s;\n\nIF NOT #Weld_E_Stop_NC THEN\n    #Operator_Alert := FALSE;\n    IF #GapDebounceAcc < #DebounceTime THEN\n        #GapDebounceAcc := T#0ms;\n    END_IF;\nELSIF #PowerUpElapsed < T#5s THEN\n    #Operator_Alert := FALSE;\n    #GapDebounceAcc := T#0ms;\nELSIF #Gap_Exceeded THEN\n    #GapDebounceAcc := #GapDebounceAcc + T#10ms;\n    IF #GapDebounceAcc >= #DebounceTime THEN\n        #GapDebounceAcc := #DebounceTime;\n        #Operator_Alert := TRUE;\n    ELSE\n        #Operator_Alert := FALSE;\n    END_IF;\nELSE\n    #Operator_Alert := FALSE;\n    #GapDebounceAcc := T#0ms;\nEND_IF;\n\n#PowerUpElapsed := #PowerUpElapsed + T#10ms;\nIF #PowerUpElapsed >= T#5s THEN\n    #PowerUpElapsed := T#5s;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit entry-point name was supplied, so the block is named FB_weld_gap_alarm_and_startup_inhibition per the FB_<task id> naming convention. Clarifications Q1 and Q2 were unavailable; per the public requirements, only incomplete debounce timing is cleared on emergency stop, so a previously complete qualification resumes Operator_Alert immediately when the stop releases with Gap_Exceeded still TRUE, and Weld_Soft_Start_Active reflects only the 5-second power-up timer and is not forced FALSE by the emergency stop. Timing is kept in native TIME and saturated at T#5s for the power-up clock and at DebounceTime for the debounce accumulator."
+}

@@ -1,0 +1,173 @@
+{
+  "task_id": "CP-014",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "ace2587c73d48c687017dc4c6f58a5bcc242037ea133be041b87f5135fd2ac91",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 2
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 2
+    }
+  ],
+  "assertions": 23,
+  "passed_assertions": 12,
+  "failed_assertions": [
+    {
+      "expected": "16#C0A80102",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T01",
+      "expression": "subject1.ipValue"
+    },
+    {
+      "expected": "16#01020304",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T01",
+      "expression": "subject1.ipValue"
+    },
+    {
+      "expected": "16#FFFFFFFF",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T03",
+      "expression": "subject3.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T04",
+      "expression": "subject4.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T05",
+      "expression": "subject5.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T06",
+      "expression": "subject6.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T07",
+      "expression": "subject7.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T08",
+      "expression": "subject8.ipValue"
+    },
+    {
+      "expected": "258",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T09",
+      "expression": "subject9.ipValue"
+    },
+    {
+      "expected": "16777216",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T10",
+      "expression": "subject10.ipValue"
+    }
+  ]
+}

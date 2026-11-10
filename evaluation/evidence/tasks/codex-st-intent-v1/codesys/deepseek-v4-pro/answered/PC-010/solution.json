@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    localRequest : BOOL;\n    readyToStart : BOOL := TRUE;\n    runTicks : DINT;\n    stopTicks : DINT;\n    minRunTicks : DINT := DINT#200;\n    minStopTicks : DINT := DINT#100;\n    maxStarts : UINT := UINT#16#FFFF;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\n\nIF Pump THEN\n    runTicks := runTicks + 1;\n    stopTicks := 0;\n    IF NOT Permit THEN\n        Pump := FALSE;\n        runTicks := 0;\n    ELSIF runTicks >= minRunTicks THEN\n        IF NOT localRequest THEN\n            Pump := FALSE;\n            runTicks := 0;\n        END_IF;\n    END_IF;\nELSE\n    stopTicks := stopTicks + 1;\n    runTicks := 0;\n    IF Permit THEN\n        IF localRequest THEN\n            IF readyToStart OR (stopTicks >= minStopTicks) THEN\n                readyToStart := FALSE;\n                Pump := TRUE;\n                stopTicks := 0;\n                IF Starts < maxStarts THEN\n                    Starts := Starts + 1;\n                END_IF;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

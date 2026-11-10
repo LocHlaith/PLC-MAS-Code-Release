@@ -1,0 +1,8 @@
+{
+  "kit": "C:\\Users\\39843\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Local\\PLC-MAS\\formal-work\\22762f38596642a0a51d5875a1fcfac7\\proposal-01\\native",
+  "candidate_sha256": "acb5dd951b33d921ccf83f45f83c6cb4e54824f7b3becdeacff25358a9d01e5e",
+  "original_candidate_sha256": "40bce488bf0bb8fa48e5cf08e7fb1efd315d5afa98e6c17be8c644d2d0300934",
+  "contract_sha256": "6a09b838bc3b5474117aae37bf4ff8dbada9a5c53b92acc35b5f77f5f45a5ae4",
+  "binding_sha256": "e3bd6d2913ec478cf3ee71982f6e8c18fc4fbf404faf833624d7d6021d3aac88",
+  "binding_required": true
+}

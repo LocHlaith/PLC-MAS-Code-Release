@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousButton : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ButtonSample : BOOL;\n    AvailableSample : BOOL;\n    ResetSample : BOOL;\n    ButtonRising : BOOL;\nEND_VAR",
+      "implementation": "#ButtonSample := #Button;\n#AvailableSample := #Available;\n#ResetSample := #Reset;\n#ButtonRising := #ButtonSample AND NOT #PreviousButton;\n#PreviousButton := #ButtonSample;\n\nIF #ResetSample OR NOT #AvailableSample THEN\n    #Requested := FALSE;\nELSIF #ButtonRising THEN\n    #Requested := NOT #Requested;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in TIA Portal V21 SCL for the configured S7-1500 target, as required by the invocation environment, rather than CODESYS V3. Requested and Button edge history initialize to FALSE. Button history is refreshed on every invocation, including during Reset and unavailability, so held or discarded presses cannot create delayed requests. Reset and loss of availability cancel the request with priority over a simultaneous Button rising edge. Because clarification Q1 was unavailable, a simultaneous Reset and rising edge is assumed to discard that edge; a release followed by a new rising edge is required. No external libraries, system functions, timers, or additional public parameters are used."
+}

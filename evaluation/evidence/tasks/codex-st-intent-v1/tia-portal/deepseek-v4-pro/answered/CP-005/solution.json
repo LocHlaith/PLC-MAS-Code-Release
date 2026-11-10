@@ -1,0 +1,13 @@
+{
+  "entry_point": "WeldGapAlarm",
+  "pous": [
+    {
+      "name": "WeldGapAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"WeldGapAlarm\"\nVERSION : '0.1'\nVAR_INPUT\n   Gap_Exceeded : Bool;\n   Weld_E_Stop_NC : Bool;\n   DebounceTime : Time;\nEND_VAR\nVAR_OUTPUT\n   Operator_Alert : Bool;\n   Weld_Soft_Start_Active : Bool;\nEND_VAR\nVAR\n   PowerUpElapsed : Time;\n   GapDebounce : Time;\nEND_VAR",
+      "implementation": "#Weld_Soft_Start_Active := #PowerUpElapsed < T#5s;\n\nIF #Weld_E_Stop_NC = FALSE THEN\n    #Operator_Alert := FALSE;\n    IF #GapDebounce < #DebounceTime THEN\n        #GapDebounce := T#0ms;\n    END_IF;\nELSIF #PowerUpElapsed < T#5s THEN\n    #Operator_Alert := FALSE;\n    #GapDebounce := T#0ms;\nELSIF #Gap_Exceeded = TRUE THEN\n    IF #GapDebounce < #DebounceTime THEN\n        IF #DebounceTime - #GapDebounce <= T#10ms THEN\n            #GapDebounce := #DebounceTime;\n        ELSE\n            #GapDebounce := #GapDebounce + T#10ms;\n        END_IF;\n    END_IF;\n    IF #GapDebounce >= #DebounceTime THEN\n        #Operator_Alert := TRUE;\n    ELSE\n        #Operator_Alert := FALSE;\n    END_IF;\nELSE\n    #Operator_Alert := FALSE;\n    #GapDebounce := T#0ms;\nEND_IF;\n\nIF #PowerUpElapsed < T#5s THEN\n    #PowerUpElapsed := #PowerUpElapsed + T#10ms;\n    IF #PowerUpElapsed > T#5s THEN\n        #PowerUpElapsed := T#5s;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Entry point name not specified in the task, so the descriptive block name WeldGapAlarm was chosen. The clarification transcript returned no answers for Q1 and Q2, so the strongest supported interpretation was implemented: an emergency stop clears only incomplete debounce timing, so a completed qualification is retained and Operator_Alert resumes immediately on release while Gap_Exceeded remains TRUE; Weld_Soft_Start_Active reflects only the power-up timer and is not forced by the emergency stop. DebounceTime is treated as a positive finite TIME, thresholds resolve equality at the stated duration (>=), and both elapsed accumulators saturate to prevent overflow. No CODESYS/OSCAT/LGF libraries or unsupported instructions are used."
+}

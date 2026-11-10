@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\nVAR\n    ElapsedTicks : UInt := 100;\nEND_VAR\nVAR_TEMP\n    PreviousPump : Bool;\n    RequestActive : Bool;\n    ElapsedNow : UInt;\n    ThresholdTicks : UInt;\nEND_VAR",
+      "implementation": "#PreviousPump := #Pump;\n#RequestActive := #Demand OR #Manual;\n\nIF #PreviousPump THEN\n    #ThresholdTicks := UINT#200;\nELSE\n    #ThresholdTicks := UINT#100;\nEND_IF;\n\n#ElapsedNow := #ElapsedTicks + UINT#1;\nIF #ElapsedNow > #ThresholdTicks THEN\n    #ElapsedNow := #ThresholdTicks;\nEND_IF;\n\nIF NOT #Permit THEN\n    #Pump := FALSE;\nELSIF #PreviousPump THEN\n    #Pump := #RequestActive OR (#ElapsedNow < UINT#200);\nELSE\n    #Pump := #RequestActive AND (#ElapsedNow >= UINT#100);\nEND_IF;\n\nIF #Pump <> #PreviousPump THEN\n    #ElapsedTicks := UINT#0;\nELSE\n    #ElapsedTicks := #ElapsedNow;\nEND_IF;\n\nIF #Pump AND NOT #PreviousPump THEN\n    IF #Starts < UINT#65535 THEN\n        #Starts := #Starts + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements exact 10 ms tick semantics with an initial stopped elapsed value of 100 ticks. Running and stopped elapsed values saturate at 200 and 100 ticks respectively, and reset to zero on an output transition. Permit loss overrides minimum running time. Starts increments only on an actual stopped-to-running transition and saturates at 65535. No unsupported features or external libraries are required."
+}

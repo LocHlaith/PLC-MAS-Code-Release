@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Aeration_Blower_Delayed_Start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    localStartTicks : UINT := UINT#0;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF localStartTicks < UINT#500 THEN\n        localStartTicks := localStartTicks + UINT#1;\n    END_IF;\nELSE\n    localStartTicks := UINT#0;\nEND_IF;\n\nIF (localStartTicks = UINT#500) AND NOT BLOWER_RUN THEN\n    IF AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\n\nBLOWER_RUN := (localStartTicks = UINT#500);"
+    }
+  ],
+  "duts": [],
+  "notes": "The 5-second delay uses 500 qualifying 10 ms invocations. The cycle count saturates at 65535. No task ID was supplied, so the entry-point name is derived from the task title."
+}

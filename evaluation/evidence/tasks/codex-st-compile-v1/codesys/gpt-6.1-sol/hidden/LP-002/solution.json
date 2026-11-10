@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localBinary : WORD;\nEND_VAR",
+      "implementation": "Position := UINT#0;\nError := TRUE;\n\nIF (Width < USINT#1) OR (Width > USINT#16) THEN\n    RETURN;\nEND_IF;\n\nIF SHR(WORD_TO_DWORD(Gray), USINT_TO_INT(Width)) <> DWORD#0 THEN\n    RETURN;\nEND_IF;\n\n(* Each XOR step doubles the span of Gray bits included in the parity. *)\nlocalBinary := Gray;\nlocalBinary := localBinary XOR SHR(localBinary, 1);\nlocalBinary := localBinary XOR SHR(localBinary, 2);\nlocalBinary := localBinary XOR SHR(localBinary, 4);\nlocalBinary := localBinary XOR SHR(localBinary, 8);\n\nPosition := WORD_TO_UINT(localBinary);\nError := FALSE;"
+    }
+  ],
+  "duts": []
+}

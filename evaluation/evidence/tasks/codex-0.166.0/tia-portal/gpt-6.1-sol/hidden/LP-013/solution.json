@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "notes": "Each invocation computes a fresh batch summary. No external dependencies.",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    measurement : INT;\nEND_VAR",
+      "implementation": "FOR #i := 0 TO 3 DO\n    #Bins[#i] := USINT#0;\nEND_FOR;\n#Outside := USINT#0;\n#Error := (#Count > USINT#16);\n\nIF NOT #Error THEN\n    IF #Count > USINT#0 THEN\n        FOR #i := 0 TO (USINT_TO_INT(#Count) - INT#1) DO\n            #measurement := #Values[#i];\n            IF (#measurement < INT#0) OR (#measurement > INT#40) THEN\n                #Outside := #Outside + USINT#1;\n            ELSIF #measurement < INT#10 THEN\n                #Bins[0] := #Bins[0] + USINT#1;\n            ELSIF #measurement < INT#20 THEN\n                #Bins[1] := #Bins[1] + USINT#1;\n            ELSIF #measurement < INT#30 THEN\n                #Bins[2] := #Bins[2] + USINT#1;\n            ELSE\n                #Bins[3] := #Bins[3] + USINT#1;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

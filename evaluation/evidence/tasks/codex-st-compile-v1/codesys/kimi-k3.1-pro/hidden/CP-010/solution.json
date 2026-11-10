@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Temperature_Logic_Control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localHeatingTickCount : UDINT;\n    localOverheatTickCount : UDINT;\n    localSensorFault : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nlocalSensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\nIF OverheatProtection THEN\n    HeaterOutput := FALSE;\n    localHeatingTickCount := UDINT#0;\n    localOverheatTickCount := localOverheatTickCount + UDINT#1;\n\n    IF localOverheatTickCount >= UDINT#300 THEN\n        OverheatProtection := FALSE;\n        localOverheatTickCount := UDINT#0;\n    END_IF;\nELSE\n    localOverheatTickCount := UDINT#0;\nEND_IF;\n\nIF localSensorFault THEN\n    HeaterOutput := FALSE;\n    localHeatingTickCount := UDINT#0;\nELSIF NOT OverheatProtection THEN\n    IF TemperatureSensorInput < SetTemperature THEN\n        IF HeaterOutput THEN\n            localHeatingTickCount := localHeatingTickCount + UDINT#1;\n\n            IF localHeatingTickCount >= UDINT#500 THEN\n                HeaterOutput := FALSE;\n                OverheatProtection := TRUE;\n                localHeatingTickCount := UDINT#0;\n                localOverheatTickCount := UDINT#0;\n            END_IF;\n        ELSE\n            HeaterOutput := TRUE;\n            localHeatingTickCount := UDINT#0;\n        END_IF;\n    ELSE\n        HeaterOutput := FALSE;\n        localHeatingTickCount := UDINT#0;\n    END_IF;\nELSE\n    HeaterOutput := FALSE;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "No known platform incompatibilities. Timing uses the specified 10 ms invocation period: 500 elapsed ticks after heater turn-on trigger overheating protection, and 300 elapsed ticks after triggering clear it. A sensor fault forces the heater off and resets continuous-heating timing while recovery timing continues. At temperature equality the heater remains off. After recovery, the heater can restart automatically when the valid temperature is below the setpoint."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "notes": "Uses the explicitly requested TIA SCL target instead of the benchmark's CODESYS format. Reset is assumed level-sensitive and dominant. Advance history updates during Reset, consuming reset-time edges. Each invocation represents one 10 ms scan; no timers are required.",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL := FALSE;\n    Red : BOOL := FALSE;\n    Yellow : BOOL := FALSE;\n    Pattern : USINT := USINT#0;\nEND_VAR\nVAR\n    SelectedPattern : USINT := USINT#0;\n    PreviousAdvance : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    SampledAdvance : BOOL;\n    SampledReset : BOOL;\n    AdvanceRising : BOOL;\nEND_VAR",
+      "implementation": "#SampledAdvance := #Advance;\n#SampledReset := #Reset;\n#AdvanceRising := #SampledAdvance AND NOT #PreviousAdvance;\n#PreviousAdvance := #SampledAdvance;\n\nIF #SampledReset THEN\n    #SelectedPattern := USINT#0;\nELSIF #AdvanceRising THEN\n    IF #SelectedPattern < USINT#4 THEN\n        #SelectedPattern := #SelectedPattern + USINT#1;\n    ELSE\n        #SelectedPattern := USINT#0;\n    END_IF;\nEND_IF;\n\n#Pattern := #SelectedPattern;\n#Green := (#SelectedPattern = USINT#1) OR (#SelectedPattern = USINT#4);\n#Red := (#SelectedPattern = USINT#2) OR (#SelectedPattern = USINT#4);\n#Yellow := (#SelectedPattern = USINT#3) OR (#SelectedPattern = USINT#4);"
+    }
+  ],
+  "duts": []
+}

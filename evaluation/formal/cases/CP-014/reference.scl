@@ -1,0 +1,57 @@
+FUNCTION_BLOCK "FB_IPv4_Parsing"
+VERSION : '1.0'
+VAR_INPUT
+    ipText : STRING[254];
+END_VAR
+VAR_OUTPUT
+    ipValue : UDINT;
+END_VAR
+VAR_TEMP
+    i : INT;
+    n : INT;
+    ch : CHAR;
+    digit : INT;
+    octet : UDINT;
+    digits : INT;
+    groups : INT;
+    valid : BOOL;
+END_VAR
+BEGIN
+#ipValue := 0;
+#octet := 0;
+#digits := 0;
+#groups := 0;
+#valid := TRUE;
+#i := 1;
+#n := LEN(#ipText);
+WHILE (#i <= #n) AND #valid DO
+    #ch := #ipText[#i];
+    IF #ch = '.' THEN
+        IF (#digits = 0) OR (#groups >= 3) THEN
+            #valid := FALSE;
+        ELSE
+            #ipValue := #ipValue * 256 + #octet;
+            #groups := #groups + 1;
+            #octet := 0;
+            #digits := 0;
+        END_IF;
+    ELSIF (#ch >= '0') AND (#ch <= '9') THEN
+        #digit := BYTE_TO_INT(CHAR_TO_BYTE(#ch)) - 48;
+        IF #digits >= 3 THEN
+            #valid := FALSE;
+        ELSE
+            #octet := #octet * 10 + INT_TO_UDINT(#digit);
+            #digits := #digits + 1;
+            IF #octet > 255 THEN #valid := FALSE; END_IF;
+        END_IF;
+    ELSE
+        #valid := FALSE;
+    END_IF;
+    #i := #i + 1;
+END_WHILE;
+IF #valid AND (#groups = 3) AND (#digits > 0) THEN
+    #ipValue := #ipValue * 256 + #octet;
+ELSE
+    #ipValue := 0;
+END_IF;
+END_FUNCTION_BLOCK

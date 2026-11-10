@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    localDifference : DWORD;\n    localBitIndex : INT;\nEND_VAR",
+      "implementation": "localDifference := (Actual XOR Expected) AND Mask;\nMatch := localDifference = DWORD#0;\nMismatchCount := USINT#0;\n\nFOR localBitIndex := 0 TO 31 DO\n    IF (localDifference AND SHL(DWORD#1, localBitIndex)) <> DWORD#0 THEN\n        MismatchCount := MismatchCount + USINT#1;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

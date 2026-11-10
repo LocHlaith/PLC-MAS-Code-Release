@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Packed : Word;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UInt;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    d0 : Int;\n    d1 : Int;\n    d2 : Int;\n    d3 : Int;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n#BatchNumber := 0;\n\n// Extract each packed-BCD nibble: d[i] = (Packed >> (4*i)) AND 15.\n#d0 := WORD_TO_INT(#Packed AND 16#000F);\n#d1 := WORD_TO_INT(SHR(IN := #Packed, N := 4) AND 16#000F);\n#d2 := WORD_TO_INT(SHR(IN := #Packed, N := 8) AND 16#000F);\n#d3 := WORD_TO_INT(SHR(IN := #Packed, N := 12) AND 16#000F);\n\n#Error := (#d0 > 9) OR (#d1 > 9) OR (#d2 > 9) OR (#d3 > 9);\n\nIF #Error THEN\n    #BatchNumber := 0;\nELSE\n    #BatchNumber := INT_TO_UINT(#d0 + 10 * #d1 + 100 * #d2 + 1000 * #d3);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Decodes four packed-BCD nibbles (units through thousands) into a UINT and flags any nibble above nine. Uses only standard SCL shift, bitwise AND, and integer conversion operations; no external libraries or platform-specific functions are required."
+}

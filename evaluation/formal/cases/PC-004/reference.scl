@@ -1,0 +1,44 @@
+FUNCTION_BLOCK "FB_PC_004"
+VAR_INPUT
+    Sample : Bool;
+    LatencyMs : DInt;
+    NodeOK : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+    ErrorCount : UInt;
+    MinLatencyMs : DInt;
+    MaxLatencyMs : DInt;
+    HaveValid : Bool;
+END_VAR
+VAR
+    prevSample : Bool;
+END_VAR
+BEGIN
+IF #Reset THEN
+    #ErrorCount := 0;
+    #MinLatencyMs := DINT#0;
+    #MaxLatencyMs := DINT#0;
+    #HaveValid := FALSE;
+ELSIF (#Sample AND NOT #prevSample) THEN
+    IF #NodeOK AND (#LatencyMs >= DINT#1) AND (#LatencyMs <= DINT#60000) THEN
+        IF #HaveValid THEN
+            IF #LatencyMs < #MinLatencyMs THEN
+                #MinLatencyMs := #LatencyMs;
+            END_IF;
+            IF #LatencyMs > #MaxLatencyMs THEN
+                #MaxLatencyMs := #LatencyMs;
+            END_IF;
+        ELSE
+            #MinLatencyMs := #LatencyMs;
+            #MaxLatencyMs := #LatencyMs;
+            #HaveValid := TRUE;
+        END_IF;
+    ELSE
+        IF #ErrorCount < 65535 THEN
+            #ErrorCount := #ErrorCount + 1;
+        END_IF;
+    END_IF;
+END_IF;
+#prevSample := #Sample;
+END_FUNCTION_BLOCK

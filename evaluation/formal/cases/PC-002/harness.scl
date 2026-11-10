@@ -1,0 +1,33 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Button : Bool;
+    Available : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_002";
+fv_first : BOOL := TRUE;
+fv_pre_Requested : Bool;
+fv_history_Button : Bool := FALSE;
+fv_expected : BOOL;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (NOT #fv_candidate.Requested);
+#fv_pre_Requested := #fv_candidate.Requested;
+#fv_expected := #fv_pre_Requested; IF #Reset OR NOT #Available THEN #fv_expected := FALSE; ELSIF (#Button) AND (NOT #fv_history_Button) THEN #fv_expected := NOT #fv_pre_Requested; END_IF;
+#fv_candidate.Button := #Button;
+#fv_candidate.Available := #Available;
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := (NOT (#Reset OR NOT #Available)) OR (NOT #fv_candidate.Requested);
+#fv_p02 := (NOT ((NOT #Reset) AND (#Available))) OR (#fv_candidate.Requested = #fv_expected);
+#fv_ok := ((#fv_p00)) AND ((#fv_p01) AND (#fv_p02));
+#fv_history_Button := #Button;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

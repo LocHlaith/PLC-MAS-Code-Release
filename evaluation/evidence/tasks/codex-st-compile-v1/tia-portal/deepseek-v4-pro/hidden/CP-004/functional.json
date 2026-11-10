@@ -1,0 +1,203 @@
+{
+  "task_id": "CP-004",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "12b46b604ad7742f8668706219ba21c04abef54c44ec0ac4f681aa2a4f7e6bcf",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 7
+    }
+  ],
+  "assertions": 80,
+  "passed_assertions": 70,
+  "failed_assertions": [
+    {
+      "case_id": "T04",
+      "tick": 60,
+      "expression": "#subject4.VFD_RUN",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0024",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[24]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[24]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T04",
+      "tick": 61,
+      "expression": "#subject4.PUMP_RUNTIME_ACC",
+      "expected": "LTIME#2ms",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0026",
+      "actual_type": "LTIME",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[26]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[26]",
+      "executed": true,
+      "passed": false,
+      "actual": "LT#31MS"
+    },
+    {
+      "case_id": "T05",
+      "tick": 10,
+      "expression": "#subject5.VFD_RUN",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0034",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[34]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[34]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 11,
+      "expression": "#subject5.PUMP_RUNTIME_ACC",
+      "expected": "LTIME#14ms",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0036",
+      "actual_type": "LTIME",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[36]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[36]",
+      "executed": true,
+      "passed": false,
+      "actual": "LT#42MS"
+    },
+    {
+      "case_id": "T06",
+      "tick": 6,
+      "expression": "#subject6.VFD_RUN",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0044",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[44]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[44]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 7,
+      "expression": "#subject6.PUMP_RUNTIME_ACC",
+      "expected": "LTIME#20ms",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0046",
+      "actual_type": "LTIME",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[46]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[46]",
+      "executed": true,
+      "passed": false,
+      "actual": "LT#40MS"
+    },
+    {
+      "case_id": "T07",
+      "tick": 4,
+      "expression": "#subject7.VFD_RUN",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0054",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[54]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[54]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 5,
+      "expression": "#subject7.PUMP_RUNTIME_ACC",
+      "expected": "LTIME#30ms",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0056",
+      "actual_type": "LTIME",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[56]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[56]",
+      "executed": true,
+      "passed": false,
+      "actual": "LT#45MS"
+    },
+    {
+      "case_id": "T08",
+      "tick": 4,
+      "expression": "#subject8.VFD_RUN",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0064",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[64]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[64]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 5,
+      "expression": "#subject8.PUMP_RUNTIME_ACC",
+      "expected": "LTIME#58ms",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0066",
+      "actual_type": "LTIME",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[66]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[66]",
+      "executed": true,
+      "passed": false,
+      "actual": "LT#87MS"
+    }
+  ]
+}

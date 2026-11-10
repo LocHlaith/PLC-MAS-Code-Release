@@ -1,0 +1,36 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Bytes : Array[0..3] of Byte;
+    LittleEndian : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_LP_011";
+fv_first : BOOL := TRUE;
+fv_value : UDINT;
+END_VAR
+VAR_CONSTANT
+fv_factor_0 : UDINT := 1;
+fv_factor_1 : UDINT := 256;
+fv_factor_2 : UDINT := 65536;
+fv_factor_3 : UDINT := 16777216;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (TRUE);
+IF #LittleEndian THEN #fv_value := (BYTE_TO_UDINT(#Bytes[0]) * #fv_factor_0) + (BYTE_TO_UDINT(#Bytes[1]) * #fv_factor_1) + (BYTE_TO_UDINT(#Bytes[2]) * #fv_factor_2) + (BYTE_TO_UDINT(#Bytes[3]) * #fv_factor_3); ELSE #fv_value := (BYTE_TO_UDINT(#Bytes[3]) * #fv_factor_0) + (BYTE_TO_UDINT(#Bytes[2]) * #fv_factor_1) + (BYTE_TO_UDINT(#Bytes[1]) * #fv_factor_2) + (BYTE_TO_UDINT(#Bytes[0]) * #fv_factor_3); END_IF;
+#fv_candidate.Bytes[0] := #Bytes[0];
+#fv_candidate.Bytes[1] := #Bytes[1];
+#fv_candidate.Bytes[2] := #Bytes[2];
+#fv_candidate.Bytes[3] := #Bytes[3];
+#fv_candidate.LittleEndian := #LittleEndian;
+#fv_candidate();
+#fv_p01 := DWORD_TO_UDINT(#fv_candidate.Value) = #fv_value;
+#fv_p02 := ((#fv_candidate.Bytes[0] = #Bytes[0]) AND (#fv_candidate.Bytes[1] = #Bytes[1])) AND ((#fv_candidate.Bytes[2] = #Bytes[2]) AND (#fv_candidate.Bytes[3] = #Bytes[3]));
+#fv_ok := ((#fv_p00)) AND ((#fv_p01) AND (#fv_p02));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

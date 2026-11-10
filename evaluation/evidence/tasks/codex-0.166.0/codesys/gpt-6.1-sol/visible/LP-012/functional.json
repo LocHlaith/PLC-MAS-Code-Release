@@ -1,0 +1,223 @@
+{
+  "task_id": "LP-012",
+  "collection": "library_primitives",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "0942305db38019e16fe37399bb876c0a045596afb9b87ca63b66fa610c0208f7",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 4
+    }
+  ],
+  "assertions": 44,
+  "passed_assertions": 28,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T01",
+      "expression": "subject1.Error"
+    },
+    {
+      "expected": "-32768",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T02",
+      "expression": "subject2.Value"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T02",
+      "expression": "subject2.Error"
+    },
+    {
+      "expected": "12",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T04",
+      "expression": "subject4.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T05",
+      "expression": "subject5.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T06",
+      "expression": "subject6.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T07",
+      "expression": "subject7.Error"
+    },
+    {
+      "expected": "32767",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T08",
+      "expression": "subject8.Value"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T08",
+      "expression": "subject8.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T08",
+      "expression": "subject8.Error"
+    },
+    {
+      "expected": "-32768",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.Value"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T09",
+      "expression": "subject9.Error"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T10",
+      "expression": "subject10.Error"
+    }
+  ]
+}

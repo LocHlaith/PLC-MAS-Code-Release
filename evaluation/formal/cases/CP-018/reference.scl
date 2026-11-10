@@ -1,0 +1,61 @@
+FUNCTION_BLOCK "FB_CP_018"
+VERSION : '1.0'
+VAR_INPUT
+    enqueue : BOOL;
+    dequeue : BOOL;
+    reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    elementCount : DINT;
+    status : WORD;
+END_VAR
+VAR_IN_OUT
+    item : BOOL;
+    buffer : ARRAY[*] OF BOOL;
+END_VAR
+VAR
+    previousEnqueue : BOOL;
+    previousDequeue : BOOL;
+    head : DINT;
+    tail : DINT;
+END_VAR
+VAR_TEMP
+    enqueueEdge : BOOL;
+    dequeueEdge : BOOL;
+    lower : DINT;
+    capacity : DINT;
+END_VAR
+BEGIN
+// The caller binding substitutes the same scalar type in item and buffer.
+// Actual positive capacity must fit DINT; array association stays fixed.
+#lower := LOWER_BOUND(ARR := #buffer, DIM := 1);
+#capacity := LINT_TO_DINT(DINT_TO_LINT(UPPER_BOUND(ARR := #buffer, DIM := 1)) - DINT_TO_LINT(#lower) + LINT#1);
+#enqueueEdge := #enqueue AND NOT #previousEnqueue;
+#dequeueEdge := #dequeue AND NOT #previousDequeue;
+#previousEnqueue := #enqueue;
+#previousDequeue := #dequeue;
+#status := WORD#0;
+IF #reset THEN
+    #elementCount := 0;
+    #head := 0;
+    #tail := 0;
+ELSIF #enqueueEdge THEN
+    IF #elementCount = #capacity THEN
+        #status := WORD#16#8002;
+    ELSE
+        #buffer[#lower + #tail] := #item;
+        #elementCount := #elementCount + 1;
+        IF #tail = #capacity - 1 THEN #tail := 0;
+        ELSE #tail := #tail + 1; END_IF;
+    END_IF;
+ELSIF #dequeueEdge THEN
+    IF #elementCount = 0 THEN
+        #status := WORD#16#8001;
+    ELSE
+        #item := #buffer[#lower + #head];
+        #elementCount := #elementCount - 1;
+        IF #head = #capacity - 1 THEN #head := 0;
+        ELSE #head := #head + 1; END_IF;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

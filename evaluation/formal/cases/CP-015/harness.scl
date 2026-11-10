@@ -1,0 +1,86 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+estop : BOOL;
+    opeMode : BOOL;
+    valveAStart : BOOL;
+    valveBStart : BOOL;
+    valveCStart : BOOL;
+    valveDStart : BOOL;
+    mixMotorStart : BOOL;
+    autoStart : BOOL;
+    processMode : BOOL;
+    levelSensor : INT;
+    mixMotorComplete : BOOL;
+END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR
+    subject : "FB_material_proportioning_process_control";
+    seen : BOOL;
+    previousMode : BOOL;
+    phase : INT;
+    recipe : BOOL;
+    history0 : BOOL;
+    history1 : BOOL;
+    history2 : BOOL;
+    history3 : BOOL;
+    history4 : BOOL;
+    history5 : BOOL;
+    command0 : BOOL;
+    command1 : BOOL;
+    command2 : BOOL;
+    command3 : BOOL;
+    command4 : BOOL;
+END_VAR
+VAR_TEMP initialized : BOOL; changed : BOOL; END_VAR
+BEGIN
+#initialized := #seen OR (#subject.q = 0 AND NOT #subject.modeLatch AND NOT #subject.notFirst AND NOT #subject.prevOpeMode AND NOT #subject.valveARun AND NOT #subject.valveBRun AND NOT #subject.valveCRun AND NOT #subject.valveDRun AND NOT #subject.mixMotorRun AND NOT #subject.prevValveAStart AND NOT #subject.prevValveBStart AND NOT #subject.prevValveCStart AND NOT #subject.prevValveDStart AND NOT #subject.prevMixMotorStart AND NOT #subject.prevAutoStart);
+#changed := #seen AND (#opeMode <> #previousMode);
+IF NOT #estop OR #changed THEN
+    #phase := 0; #recipe := FALSE;
+    #command0 := FALSE;
+    #command1 := FALSE;
+    #command2 := FALSE;
+    #command3 := FALSE;
+    #command4 := FALSE;
+ELSIF NOT #opeMode THEN
+    #phase := 0;
+    #command0 := #command0 XOR (#valveAStart AND NOT #history0);
+    #command1 := #command1 XOR (#valveBStart AND NOT #history1);
+    #command2 := #command2 XOR (#valveCStart AND NOT #history2);
+    #command3 := #command3 XOR (#valveDStart AND NOT #history3);
+    #command4 := #command4 XOR (#mixMotorStart AND NOT #history4);
+ELSE
+    CASE #phase OF
+    0: IF #autoStart AND NOT #history5 THEN #phase := 1; #recipe := #processMode; END_IF;
+    1: IF #levelSensor >= 50 THEN #phase := 2; END_IF;
+    2: IF #levelSensor >= 80 THEN IF #recipe THEN #phase := 3; ELSE #phase := 4; END_IF; END_IF;
+    3: IF #levelSensor >= 100 THEN #phase := 4; END_IF;
+    4: IF #mixMotorComplete THEN #phase := 5; END_IF;
+    5: IF #autoStart AND NOT #history5 THEN #phase := 1; #recipe := #processMode; END_IF;
+    END_CASE;
+    #command0 := #phase = 1; #command1 := #phase = 2;
+    #command2 := #phase = 3; #command3 := #phase = 5; #command4 := #phase = 4;
+END_IF;
+#subject.estop := #estop;
+#subject.opeMode := #opeMode;
+#subject.valveAStart := #valveAStart;
+#subject.valveBStart := #valveBStart;
+#subject.valveCStart := #valveCStart;
+#subject.valveDStart := #valveDStart;
+#subject.mixMotorStart := #mixMotorStart;
+#subject.autoStart := #autoStart;
+#subject.processMode := #processMode;
+#subject.levelSensor := #levelSensor;
+#subject.mixMotorComplete := #mixMotorComplete;
+#subject();
+#fv_ok := #initialized AND #subject.q = #phase AND #subject.modeLatch = #recipe AND
+ #subject.valveARun = #command0 AND #subject.valveBRun = #command1 AND #subject.valveCRun = #command2 AND #subject.valveDRun = #command3 AND #subject.mixMotorRun = #command4 AND #subject.notFirst AND #subject.prevOpeMode = #opeMode AND
+ #subject.prevValveAStart = #valveAStart AND #subject.prevValveBStart = #valveBStart AND #subject.prevValveCStart = #valveCStart AND #subject.prevValveDStart = #valveDStart AND #subject.prevMixMotorStart = #mixMotorStart AND #subject.prevAutoStart = #autoStart;
+#seen := TRUE; #previousMode := #opeMode;
+#history0 := #valveAStart;
+#history1 := #valveBStart;
+#history2 := #valveCStart;
+#history3 := #valveDStart;
+#history4 := #mixMotorStart;
+#history5 := #autoStart;
+END_FUNCTION_BLOCK

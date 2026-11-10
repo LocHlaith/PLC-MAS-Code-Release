@@ -1,0 +1,11 @@
+{
+  "task_id": "CP-006",
+  "verdict": "PROVED",
+  "native_result": "Satisfied",
+  "elapsed_seconds": 4.875,
+  "execution_sha256": "4be9cd288a9d5ba170251aa90887017489e9f98f213dbf9c4a45df807cbb2ed6",
+  "reason": "Native invariant plus reviewed complete-source and termination argument",
+  "candidate_sha256": "b67eb80eda566b9562bf939b02488ed88d8858e4cc364f15f7575df1bb4fe2bc",
+  "task_sha256": "02cf8bb975fb5b9d3875f5eb1b90f704fcab5e8141a15f5efd4dde16f68e777d",
+  "plan_sha256": "2ba5a015c8687c6c811a914e6f0190b9ec06e2e3bbf9ef591642a45674688b79"
+}

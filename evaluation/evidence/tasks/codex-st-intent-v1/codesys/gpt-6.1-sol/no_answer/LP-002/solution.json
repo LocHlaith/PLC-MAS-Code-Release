@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localBits : WORD;\n    localWidth : USINT;\nEND_VAR",
+      "implementation": "localBits := Gray;\nlocalWidth := Width;\n\nIF (localWidth < USINT#1) OR (localWidth > USINT#16) THEN\n    Error := TRUE;\nELSE\n    (* Widen the word so the unused-bit check can shift by 16. *)\n    Error := SHR(WORD_TO_DWORD(localBits), localWidth) <> DWORD#0;\nEND_IF;\n\nIF Error THEN\n    Position := UINT#0;\nELSE\n    (* Each XOR doubles the span of Gray bits contributing to the parity. *)\n    localBits := localBits XOR SHR(localBits, 1);\n    localBits := localBits XOR SHR(localBits, 2);\n    localBits := localBits XOR SHR(localBits, 4);\n    localBits := localBits XOR SHR(localBits, 8);\n    Position := WORD_TO_UINT(localBits);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

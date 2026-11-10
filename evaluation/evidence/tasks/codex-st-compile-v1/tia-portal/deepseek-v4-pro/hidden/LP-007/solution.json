@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    Curr : LREAL;\nEND_VAR\nVAR_TEMP\n    valid : BOOL;\n    tgt : LREAL;\n    d : LREAL;\n    step : LREAL;\nEND_VAR",
+      "implementation": "#valid := (#UpPerSecond > LREAL#0.0) AND (#UpPerSecond <= LREAL#10000.0) AND (#DownPerSecond > LREAL#0.0) AND (#DownPerSecond <= LREAL#10000.0);\n#Error := NOT #valid;\nIF #Reset THEN\n    #Curr := LREAL#0.0;\nELSIF #Enable AND #valid THEN\n    #tgt := #Target;\n    IF #tgt < LREAL#0.0 THEN\n        #tgt := LREAL#0.0;\n    ELSIF #tgt > LREAL#100.0 THEN\n        #tgt := LREAL#100.0;\n    END_IF;\n    #d := #tgt - #Curr;\n    IF #d > LREAL#0.0 THEN\n        #step := #UpPerSecond * LREAL#0.01;\n    ELSE\n        #step := #DownPerSecond * LREAL#0.01;\n    END_IF;\n    IF ABS(#d) <= #step THEN\n        #Curr := #tgt;\n    ELSIF #d > LREAL#0.0 THEN\n        #Curr := #Curr + #step;\n    ELSE\n        #Curr := #Curr - #step;\n    END_IF;\n    IF #Curr < LREAL#0.0 THEN\n        #Curr := LREAL#0.0;\n    END_IF;\n    IF #Curr > LREAL#100.0 THEN\n        #Curr := LREAL#100.0;\n    END_IF;\nEND_IF;\n#OutputValue := #Curr;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Target is clamped to the 0..100 output domain before ramping. Error is reported on every invocation whenever either configured rate is outside the valid range (greater than 0 and at most 10000 percent per second)."
+}

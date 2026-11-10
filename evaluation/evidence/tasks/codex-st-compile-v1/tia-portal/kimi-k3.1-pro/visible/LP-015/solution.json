@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    PackedValue : UINT;\n    UnitsDigit : UINT;\n    TensDigit : UINT;\n    HundredsDigit : UINT;\n    ThousandsDigit : UINT;\nEND_VAR",
+      "implementation": "#PackedValue := WORD_TO_UINT(#Packed);\n#UnitsDigit := #PackedValue MOD UINT#16;\n#TensDigit := (#PackedValue / UINT#16) MOD UINT#16;\n#HundredsDigit := (#PackedValue / UINT#256) MOD UINT#16;\n#ThousandsDigit := (#PackedValue / UINT#4096) MOD UINT#16;\n\n#Error := (#UnitsDigit > UINT#9) OR (#TensDigit > UINT#9) OR (#HundredsDigit > UINT#9) OR (#ThousandsDigit > UINT#9);\n\nIF #Error THEN\n    #BatchNumber := UINT#0;\nELSE\n    #BatchNumber := (#ThousandsDigit * UINT#1000) + (#HundredsDigit * UINT#100) + (#TensDigit * UINT#10) + #UnitsDigit;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Validates all four packed-BCD nibbles and decodes the current input on every invocation. Invalid readings produce Error TRUE and BatchNumber zero. No persistent state, external libraries, or unsupported features are used."
+}

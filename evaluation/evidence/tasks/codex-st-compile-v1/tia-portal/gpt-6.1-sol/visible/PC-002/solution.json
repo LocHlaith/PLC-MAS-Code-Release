@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "Button history updates on every invocation, including during reset and unavailability.",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Button : Bool;\n    Available : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Requested : Bool := FALSE;\nEND_VAR\nVAR\n    previousButton : Bool := FALSE;\nEND_VAR",
+      "implementation": "IF #Reset OR NOT #Available THEN\n    #Requested := FALSE;\nELSIF #Button AND NOT #previousButton THEN\n    #Requested := NOT #Requested;\nEND_IF;\n\n#previousButton := #Button;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\nVERSION : 0.1\nVAR_INPUT\n   Gray : Word;\n   Width : USInt;\nEND_VAR\nVAR_OUTPUT\n   Position : UInt;\n   Error : Bool;\nEND_VAR\nVAR_TEMP\n   widthUint : UInt;\n   maskWord : Word;\n   decodedWord : Word;\nEND_VAR",
+      "implementation": "#widthUint := USINT_TO_UINT(#Width);\nIF (#Width >= USINT#1) AND (#Width <= USINT#16) THEN\n    IF #widthUint = UINT#16 THEN\n        #maskWord := W#16#0000;\n    ELSE\n        #maskWord := SHL(IN := W#16#FFFF, N := #widthUint);\n    END_IF;\n    IF (#Gray AND #maskWord) <> W#16#0000 THEN\n        #Position := UINT#0;\n        #Error := TRUE;\n    ELSE\n        #decodedWord := #Gray;\n        #decodedWord := #decodedWord XOR SHR(IN := #decodedWord, N := UINT#1);\n        #decodedWord := #decodedWord XOR SHR(IN := #decodedWord, N := UINT#2);\n        #decodedWord := #decodedWord XOR SHR(IN := #decodedWord, N := UINT#4);\n        #decodedWord := #decodedWord XOR SHR(IN := #decodedWord, N := UINT#8);\n        #Position := WORD_TO_UINT(#decodedWord);\n        #Error := FALSE;\n    END_IF;\nELSE\n    #Position := UINT#0;\n    #Error := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Assumption: the active Gray field occupies the least-significant Width bits (positions 0..Width-1); bits at positions Width..15 are unused. Clarification Q1 was unavailable, so this follows the standard unsigned position encoding. Width 0 or greater than 16 is treated as malformed (Position=0, Error=TRUE). For Width=16 there are no unused bits, so no 16-position shift is issued. Decoding uses reflected-binary XOR folding by 1, 2, 4, and 8 bits. WORD_TO_UINT preserves the 16-bit bit pattern. Outputs are recomputed on every call; no retained state is used."
+}

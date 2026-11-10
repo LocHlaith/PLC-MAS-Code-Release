@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_production_line_control",
+  "pous": [
+    {
+      "name": "FB_automated_production_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_production_line_control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    q : INT := 0;\n    firstScan : BOOL := TRUE;\n    prevMode : BOOL := FALSE;\n    prevButtonA : BOOL := FALSE;\n    prevButtonB : BOOL := FALSE;\n    prevButtonC : BOOL := FALSE;\n    modeChanged : BOOL;\n    riseA : BOOL;\n    riseB : BOOL;\n    riseC : BOOL;\nEND_VAR",
+      "implementation": "modeChanged := NOT firstScan AND (Mode <> prevMode);\n\nIF modeChanged THEN\n    q := 0;\n    MotorForward := FALSE;\n    MotorReverse := FALSE;\n    CompletionLight := FALSE;\nELSIF Mode THEN\n    riseA := ButtonA AND NOT prevButtonA;\n    riseB := ButtonB AND NOT prevButtonB;\n    riseC := ButtonC AND NOT prevButtonC;\n\n    IF q = 0 AND SensorA AND riseA THEN\n        q := 1;\n    ELSIF q = 1 AND SensorB THEN\n        q := 2;\n    ELSIF q = 2 AND riseB THEN\n        q := 3;\n    ELSIF q = 3 AND SensorC THEN\n        q := 4;\n    ELSIF q = 4 AND riseC THEN\n        q := 5;\n    ELSIF q = 5 AND NOT SensorC THEN\n        q := 0;\n    END_IF;\n\n    MotorForward := (q = 1) OR (q = 3);\n    MotorReverse := FALSE;\n    CompletionLight := (q = 5);\nELSE\n    q := 0;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n    CompletionLight := FALSE;\nEND_IF;\n\nprevMode := Mode;\nprevButtonA := ButtonA;\nprevButtonB := ButtonB;\nprevButtonC := ButtonC;\nfirstScan := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "No DUTs are required. The function block tracks the sequence state, mode history, and button histories internally to implement mode-change clearing, rising-edge acknowledgments, and manual direction interlocking."
+}

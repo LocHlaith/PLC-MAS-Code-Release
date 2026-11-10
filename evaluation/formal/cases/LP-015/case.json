@@ -1,0 +1,21 @@
+{
+  "task_id": "LP-015",
+  "entry_point": "FB_LP_015",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-015/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "6cb6dcb6729dc6073be3199b9ed3e72a860a63a2869ab895d0b957fe655d1f51",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect.",
+    "Make the 16-bit shift input extension and output truncation explicit before nibble masking."
+  ],
+  "reference_sha256": "7f8b53842f4f47868f1bf950d9f46d2cca7026855839b2d99bc68a7a1374ff96",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

@@ -1,0 +1,42 @@
+FUNCTION_BLOCK "FB_PC_006"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '0.1'
+VAR_INPUT
+    Left : Bool;
+    Right : Bool;
+    Permit : Bool;
+END_VAR
+VAR_OUTPUT
+    RunLeft : Bool;
+    RunRight : Bool;
+    Conflict : Bool;
+END_VAR
+VAR
+    LeftOffTicks : Int := 10;
+    RightOffTicks : Int := 10;
+END_VAR
+BEGIN
+// Update off-counters from the outputs of the preceding invocation.
+IF #RunLeft THEN
+    #LeftOffTicks := 0;
+ELSE
+    #LeftOffTicks := #LeftOffTicks + 1;
+    IF #LeftOffTicks > 10 THEN
+        #LeftOffTicks := 10;
+    END_IF;
+END_IF;
+
+IF #RunRight THEN
+    #RightOffTicks := 0;
+ELSE
+    #RightOffTicks := #RightOffTicks + 1;
+    IF #RightOffTicks > 10 THEN
+        #RightOffTicks := 10;
+    END_IF;
+END_IF;
+
+#Conflict := #Left AND #Right;
+
+#RunLeft := #Permit AND #Left AND NOT #Right AND (#RightOffTicks >= 10);
+#RunRight := #Permit AND #Right AND NOT #Left AND (#LeftOffTicks >= 10);
+END_FUNCTION_BLOCK

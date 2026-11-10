@@ -1,0 +1,26 @@
+FUNCTION_BLOCK "FB_PC_002"
+VERSION : 0.1
+VAR_INPUT
+    Button : Bool;
+    Available : Bool;
+    Reset : Bool;
+END_VAR
+
+VAR_OUTPUT
+    Requested : Bool;
+END_VAR
+
+VAR
+    prevButton : Bool;
+END_VAR
+BEGIN
+IF #Reset OR NOT #Available THEN
+    #Requested := FALSE;
+ELSE
+    IF #Button AND NOT #prevButton THEN
+        #Requested := NOT #Requested;
+    END_IF;
+END_IF;
+
+#prevButton := #Button;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "notes": "LittleEndian is treated as a level selector sampled each call. The block is combinational: each invocation converts the four caller-owned bytes to DWORD lanes, shifts them by 0, 8, 16, and 24 bits, combines them with bitwise OR, and writes the unsigned 32-bit register to Value. No unsupported features are used.",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\nVERSION : '1.0'\nVAR_INPUT\n    Bytes : ARRAY[0..3] OF BYTE;\n    LittleEndian : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Value : DWORD;\nEND_VAR\nVAR_TEMP\n    b0 : DWORD;\n    b1 : DWORD;\n    b2 : DWORD;\n    b3 : DWORD;\nEND_VAR",
+      "implementation": "IF #LittleEndian THEN\n    #b0 := BYTE_TO_DWORD(#Bytes[0]);\n    #b1 := BYTE_TO_DWORD(#Bytes[1]);\n    #b2 := BYTE_TO_DWORD(#Bytes[2]);\n    #b3 := BYTE_TO_DWORD(#Bytes[3]);\nELSE\n    #b0 := BYTE_TO_DWORD(#Bytes[3]);\n    #b1 := BYTE_TO_DWORD(#Bytes[2]);\n    #b2 := BYTE_TO_DWORD(#Bytes[1]);\n    #b3 := BYTE_TO_DWORD(#Bytes[0]);\nEND_IF;\n#Value := SHL(IN := #b3, N := 24) OR SHL(IN := #b2, N := 16) OR SHL(IN := #b1, N := 8) OR #b0;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "notes": "No task ID was supplied, so the block name is derived from the task title. Invoke once every 10 ms. Confirmation histories update every invocation, and at most one stage transition occurs per invocation.",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Filling_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL := FALSE;\n    Filling_Valve : BOOL := FALSE;\n    Capping_Machine : BOOL := FALSE;\n    Packing_Machine : BOOL := FALSE;\n    Completion_Light : BOOL := FALSE;\nEND_VAR\nVAR\n    phase : USINT := 0;\n    previousCleaningConfirmButton : BOOL := FALSE;\n    previousFillingConfirmButton : BOOL := FALSE;\n    previousCappingConfirmButton : BOOL := FALSE;\n    previousPackingConfirmButton : BOOL := FALSE;\n    previousFinishedButton : BOOL := FALSE;\nEND_VAR",
+      "implementation": "CASE #phase OF\n    0:\n        IF #bottleSensor THEN\n            #phase := 1;\n        END_IF;\n    1:\n        IF #cleaningConfirmButton AND NOT #previousCleaningConfirmButton THEN\n            #phase := 2;\n        END_IF;\n    2:\n        IF #fillingConfirmButton AND NOT #previousFillingConfirmButton THEN\n            #phase := 3;\n        END_IF;\n    3:\n        IF #cappingConfirmButton AND NOT #previousCappingConfirmButton THEN\n            #phase := 4;\n        END_IF;\n    4:\n        IF #packingConfirmButton AND NOT #previousPackingConfirmButton THEN\n            #phase := 5;\n        END_IF;\n    5:\n        IF #finishedButton AND NOT #previousFinishedButton THEN\n            #phase := 0;\n        END_IF;\n    ELSE\n        #phase := 0;\nEND_CASE;\n\n#Pump_Motor := (#phase = 1);\n#Filling_Valve := (#phase = 2);\n#Capping_Machine := (#phase = 3);\n#Packing_Machine := (#phase = 4);\n#Completion_Light := (#phase = 5);\n\n#previousCleaningConfirmButton := #cleaningConfirmButton;\n#previousFillingConfirmButton := #fillingConfirmButton;\n#previousCappingConfirmButton := #cappingConfirmButton;\n#previousPackingConfirmButton := #packingConfirmButton;\n#previousFinishedButton := #finishedButton;"
+    }
+  ],
+  "duts": []
+}

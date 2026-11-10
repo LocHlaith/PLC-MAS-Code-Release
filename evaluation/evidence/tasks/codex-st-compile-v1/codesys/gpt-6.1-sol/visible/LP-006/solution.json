@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := LREAL#0.0;\n    Count : USINT := USINT#0;\nEND_VAR\nVAR\n    localPreviousSample : BOOL := FALSE;\n    localHistory : ARRAY[1..5] OF LREAL;\n    localSorted : ARRAY[1..5] OF LREAL;\n    localCount : INT := 0;\n    localIndex : INT;\n    localInsertIndex : INT;\n    localMiddle : INT;\n    localReading : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localCount := 0;\n    Median := LREAL#0.0;\nELSIF Sample AND NOT localPreviousSample THEN\n    IF localCount < 5 THEN\n        localCount := localCount + 1;\n    ELSE\n        FOR localIndex := 1 TO 4 DO\n            localHistory[localIndex] := localHistory[localIndex + 1];\n        END_FOR;\n    END_IF;\n    localHistory[localCount] := Value;\n\n    (* Build a sorted copy of the active window. *)\n    FOR localIndex := 1 TO localCount DO\n        localReading := localHistory[localIndex];\n        localInsertIndex := localIndex;\n        WHILE localInsertIndex > 1 DO\n            IF localSorted[localInsertIndex - 1] <= localReading THEN\n                EXIT;\n            END_IF;\n            localSorted[localInsertIndex] := localSorted[localInsertIndex - 1];\n            localInsertIndex := localInsertIndex - 1;\n        END_WHILE;\n        localSorted[localInsertIndex] := localReading;\n    END_FOR;\n\n    localMiddle := localCount / 2;\n    IF (localCount MOD 2) = 0 THEN\n        Median := (localSorted[localMiddle] + localSorted[localMiddle + 1]) * LREAL#0.5;\n    ELSE\n        Median := localSorted[localMiddle + 1];\n    END_IF;\nEND_IF;\n\n(* Track the Sample level on reset scans as well. *)\nlocalPreviousSample := Sample;\nCount := INT_TO_USINT(localCount);"
+    }
+  ],
+  "duts": []
+}

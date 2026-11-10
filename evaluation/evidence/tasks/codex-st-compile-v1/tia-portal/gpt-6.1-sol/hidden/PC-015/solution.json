@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_015",
+  "notes": "Uses exact 10 ms synthetic ticks. Completion starts on calls after entering a handshake state, and feedback is accepted at the 100-tick deadline. Input edge history is sampled on every call, including Reset.",
+  "pous": [
+    {
+      "name": "FB_PC_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Activate : BOOL;\n    Deactivate : BOOL;\n    ActiveFeedback : BOOL;\n    Healthy : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Command : BOOL := FALSE;\n    State : USINT := USINT#0;\n    Fault : BOOL := FALSE;\nEND_VAR\nVAR\n    previousActivate : BOOL := FALSE;\n    previousDeactivate : BOOL := FALSE;\n    elapsedTicks : UINT := UINT#0;\nEND_VAR\nVAR_TEMP\n    activateRise : BOOL;\n    deactivateRise : BOOL;\nEND_VAR",
+      "implementation": "#activateRise := #Activate AND NOT #previousActivate;\n#deactivateRise := #Deactivate AND NOT #previousDeactivate;\n#previousActivate := #Activate;\n#previousDeactivate := #Deactivate;\n\nIF #Reset THEN\n    #State := USINT#0;\n    #elapsedTicks := UINT#0;\nELSIF #State = USINT#4 THEN\n    #elapsedTicks := UINT#0;\nELSIF #deactivateRise AND (#State <> USINT#3) THEN\n    #State := USINT#3;\n    #elapsedTicks := UINT#0;\nELSE\n    CASE #State OF\n        USINT#0:\n            #elapsedTicks := UINT#0;\n            IF #activateRise THEN\n                IF #Healthy AND NOT #ActiveFeedback THEN\n                    #State := USINT#1;\n                ELSE\n                    #State := USINT#4;\n                END_IF;\n            END_IF;\n\n        USINT#1:\n            #elapsedTicks := #elapsedTicks + UINT#1;\n            IF NOT #Healthy THEN\n                #State := USINT#4;\n            ELSIF #ActiveFeedback THEN\n                #State := USINT#2;\n                #elapsedTicks := UINT#0;\n            ELSIF #elapsedTicks >= UINT#100 THEN\n                #State := USINT#4;\n            END_IF;\n\n        USINT#2:\n            #elapsedTicks := UINT#0;\n            IF (NOT #Healthy) OR (NOT #ActiveFeedback) THEN\n                #State := USINT#4;\n            END_IF;\n\n        USINT#3:\n            #elapsedTicks := #elapsedTicks + UINT#1;\n            IF NOT #ActiveFeedback THEN\n                #State := USINT#0;\n                #elapsedTicks := UINT#0;\n            ELSIF #elapsedTicks >= UINT#100 THEN\n                #State := USINT#4;\n            END_IF;\n\n        ELSE\n            #State := USINT#4;\n            #elapsedTicks := UINT#0;\n    END_CASE;\nEND_IF;\n\n#Command := (#State = USINT#1) OR (#State = USINT#2);\n#Fault := (#State = USINT#4);"
+    }
+  ],
+  "duts": []
+}

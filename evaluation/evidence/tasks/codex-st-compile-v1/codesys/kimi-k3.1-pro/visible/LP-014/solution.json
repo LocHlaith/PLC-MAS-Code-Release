@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localValid : BOOL;\n    localFound : BOOL;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "localValid := TRUE;\n\nFOR localIndex := 0 TO 4 DO\n    IF (ABS(X[localIndex]) > LREAL#1000000.0) OR (ABS(Y[localIndex]) > LREAL#1000000.0) THEN\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR localIndex := 0 TO 3 DO\n    IF (X[localIndex + 1] - X[localIndex]) < LREAL#0.001 THEN\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nError := NOT localValid;\nValue := LREAL#0.0;\nClamped := FALSE;\n\nIF localValid THEN\n    IF InputValue < X[0] THEN\n        Value := Y[0];\n        Clamped := TRUE;\n    ELSIF InputValue > X[4] THEN\n        Value := Y[4];\n        Clamped := TRUE;\n    ELSE\n        localFound := FALSE;\n        FOR localIndex := 0 TO 3 DO\n            IF (NOT localFound) AND (InputValue <= X[localIndex + 1]) THEN\n                Value := Y[localIndex] + (Y[localIndex + 1] - Y[localIndex]) * (InputValue - X[localIndex]) / (X[localIndex + 1] - X[localIndex]);\n                localFound := TRUE;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Table coordinates are checked against the specified magnitude limit; input finiteness is assumed per the execution contract."
+}

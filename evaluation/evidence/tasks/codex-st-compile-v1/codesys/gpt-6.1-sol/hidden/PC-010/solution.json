@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "The hold countdown uses the specified 10 ms call interval. It advances starting with the call after each Pump transition and continues while Permit is FALSE.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    localRequest : BOOL;\n    localHoldTicks : UINT := UINT#0;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\n\n(* Advance the hold before processing any new transition. *)\nIF localHoldTicks > UINT#0 THEN\n    localHoldTicks := localHoldTicks - UINT#1;\nEND_IF;\n\nIF Pump THEN\n    IF (NOT Permit) OR ((NOT localRequest) AND (localHoldTicks = UINT#0)) THEN\n        Pump := FALSE;\n        localHoldTicks := UINT#100; (* Minimum stopped period of 1 s. *)\n    END_IF;\nELSIF Permit AND localRequest AND (localHoldTicks = UINT#0) THEN\n    Pump := TRUE;\n    localHoldTicks := UINT#200; (* Minimum running period of 2 s. *)\n    IF Starts < UINT#65535 THEN\n        Starts := Starts + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

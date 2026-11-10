@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n\tValues : ARRAY[0..15] OF INT;\n\tCount : USINT;\nEND_VAR\nVAR_OUTPUT\n\tBins : ARRAY[0..3] OF USINT;\n\tOutside : USINT;\n\tError : BOOL;\nEND_VAR\nVAR\n\tlocalIndex : DINT;\n\tlocalLastIndex : DINT;\n\tlocalValue : INT;\n\tlocalBin0 : USINT;\n\tlocalBin1 : USINT;\n\tlocalBin2 : USINT;\n\tlocalBin3 : USINT;\n\tlocalOutside : USINT;\nEND_VAR",
+      "implementation": "Bins[0] := 0;\nBins[1] := 0;\nBins[2] := 0;\nBins[3] := 0;\nOutside := 0;\nError := FALSE;\nIF Count > 16 THEN\n\tError := TRUE;\nELSE\n\tlocalBin0 := 0;\n\tlocalBin1 := 0;\n\tlocalBin2 := 0;\n\tlocalBin3 := 0;\n\tlocalOutside := 0;\n\tlocalLastIndex := USINT_TO_DINT(Count) - 1;\n\tIF localLastIndex >= 0 THEN\n\t\tFOR localIndex := 0 TO localLastIndex BY 1 DO\n\t\t\tlocalValue := Values[localIndex];\n\t\t\tIF (localValue < 0) OR (localValue > 40) THEN\n\t\t\t\tlocalOutside := localOutside + 1;\n\t\t\tELSIF localValue < 10 THEN\n\t\t\t\tlocalBin0 := localBin0 + 1;\n\t\t\tELSIF localValue < 20 THEN\n\t\t\t\tlocalBin1 := localBin1 + 1;\n\t\t\tELSIF localValue < 30 THEN\n\t\t\t\tlocalBin2 := localBin2 + 1;\n\t\t\tELSE\n\t\t\t\tlocalBin3 := localBin3 + 1;\n\t\t\tEND_IF;\n\t\tEND_FOR;\n\tEND_IF;\n\tBins[0] := localBin0;\n\tBins[1] := localBin1;\n\tBins[2] := localBin2;\n\tBins[3] := localBin3;\n\tOutside := localOutside;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

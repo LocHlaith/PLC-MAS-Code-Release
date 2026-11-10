@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    localOccupied : ARRAY[1..9] OF BOOL;\n    localIndex : INT;\n    localCount : USINT;\n    localStoreEdge : BOOL;\n    localRetrieveEdge : BOOL;\n    lastStore : BOOL;\n    lastRetrieve : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    FOR localIndex := 1 TO 9 DO\n        localOccupied[localIndex] := FALSE;\n    END_FOR\n    FOR localIndex := 1 TO 9 DO\n        Occupied[localIndex] := localOccupied[localIndex];\n    END_FOR\n    Count := USINT#0;\n    Free := USINT#9;\n    SelectedSlot := USINT#0;\n    Status := WORD#0;\nELSE\n    localStoreEdge := Store AND NOT lastStore;\n    localRetrieveEdge := Retrieve AND NOT lastRetrieve;\n    SelectedSlot := USINT#0;\n    Status := WORD#0;\n    localCount := USINT#0;\n    FOR localIndex := 1 TO 9 DO\n        IF localOccupied[localIndex] THEN\n            localCount := localCount + USINT#1;\n        END_IF\n    END_FOR\n    IF localStoreEdge AND localRetrieveEdge THEN\n        Status := WORD#16#8003;\n    ELSIF localStoreEdge THEN\n        IF localCount >= USINT#9 THEN\n            Status := WORD#16#8001;\n        ELSE\n            FOR localIndex := 9 TO 1 BY -1 DO\n                IF NOT localOccupied[localIndex] THEN\n                    localOccupied[localIndex] := TRUE;\n                    SelectedSlot := INT_TO_USINT(localIndex);\n                    EXIT;\n                END_IF\n            END_FOR\n        END_IF\n    ELSIF localRetrieveEdge THEN\n        IF localCount = USINT#0 THEN\n            Status := WORD#16#8002;\n        ELSE\n            FOR localIndex := 1 TO 9 DO\n                IF localOccupied[localIndex] THEN\n                    localOccupied[localIndex] := FALSE;\n                    SelectedSlot := INT_TO_USINT(localIndex);\n                    EXIT;\n                END_IF\n            END_FOR\n        END_IF\n    END_IF\n    localCount := USINT#0;\n    FOR localIndex := 1 TO 9 DO\n        IF localOccupied[localIndex] THEN\n            localCount := localCount + USINT#1;\n        END_IF\n    END_FOR\n    Count := localCount;\n    Free := USINT#9 - localCount;\n    FOR localIndex := 1 TO 9 DO\n        Occupied[localIndex] := localOccupied[localIndex];\n    END_FOR\nEND_IF\nlastStore := Store;\nlastRetrieve := Retrieve;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

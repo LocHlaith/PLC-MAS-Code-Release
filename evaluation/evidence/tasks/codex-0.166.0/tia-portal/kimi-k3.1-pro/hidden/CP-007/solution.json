@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\nVERSION : 0.1\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR\n    runEnabled : BOOL;\n    previousStart : BOOL;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    j : INT;\n    higherPriorityCount : INT;\n    selected : ARRAY[1..5] OF BOOL;\nEND_VAR",
+      "implementation": "IF #stop THEN\n    #runEnabled := FALSE;\nELSIF #start AND NOT #previousStart THEN\n    #runEnabled := TRUE;\nEND_IF;\n\n#previousStart := #start;\n\nFOR #i := 1 TO 5 DO\n    #selected[#i] := FALSE;\nEND_FOR;\n\nIF #runEnabled THEN\n    IF #mode THEN\n        FOR #i := 1 TO 5 DO\n            #higherPriorityCount := 0;\n\n            FOR #j := 1 TO 5 DO\n                IF (#pumpGroup[#j].priority > #pumpGroup[#i].priority)\n                    OR ((#pumpGroup[#j].priority = #pumpGroup[#i].priority) AND (#j < #i)) THEN\n                    #higherPriorityCount := #higherPriorityCount + 1;\n                END_IF;\n            END_FOR;\n\n            IF #higherPriorityCount < 3 THEN\n                #selected[#i] := TRUE;\n            END_IF;\n        END_FOR;\n    ELSE\n        FOR #i := 1 TO 5 DO\n            #selected[#i] := #pumpGroup[#i].selection;\n        END_FOR;\n    END_IF;\nEND_IF;\n\nFOR #i := 1 TO 5 DO\n    #pumpGroup[#i].RunComd := #selected[#i];\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Stop has priority over start. A FALSE-to-TRUE start edge latches the run state, which remains active until stop. While active, manual commands follow all selection flags and automatic commands select exactly three pumps using descending priority. Equal priorities are resolved in favor of the lower array index. Selection, priority, and mode changes take effect on the next call. Only RunComd is written in pumpGroup. No unsupported platform features are required."
+}

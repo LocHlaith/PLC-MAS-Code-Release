@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : 0.1\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    PackedValue : UINT;\n    ThousandsDigit : UINT;\n    HundredsDigit : UINT;\n    TensDigit : UINT;\n    UnitsDigit : UINT;\nEND_VAR",
+      "implementation": "#PackedValue := WORD_TO_UINT(#Packed);\n#ThousandsDigit := #PackedValue / 4096;\n#HundredsDigit := (#PackedValue / 256) MOD 16;\n#TensDigit := (#PackedValue / 16) MOD 16;\n#UnitsDigit := #PackedValue MOD 16;\n\n#Error := (#ThousandsDigit > 9) OR (#HundredsDigit > 9) OR (#TensDigit > 9) OR (#UnitsDigit > 9);\n\nIF #Error THEN\n    #BatchNumber := 0;\nELSE\n    #BatchNumber := (#ThousandsDigit * 1000) + (#HundredsDigit * 100) + (#TensDigit * 10) + #UnitsDigit;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Validates all four packed-BCD nibbles on every invocation. Valid readings, including those with leading zeros, are decoded to 0..9999; invalid readings set Error and return BatchNumber zero. No retained state or external dependencies are used."
+}

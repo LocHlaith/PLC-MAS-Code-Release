@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Automatic : Bool;\n    ModeCode : USInt;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Error : Bool;\nEND_VAR\nVAR\n    Phase : DInt;\n    ValidHistory : Bool;\n    PreviousAutomatic : Bool;\n    PreviousModeCode : USInt;\nEND_VAR\nVAR_TEMP\n    RelevantChange : Bool;\n    Period : DInt;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Green := FALSE;\n    #Red := FALSE;\n    #Yellow := FALSE;\n    #Error := FALSE;\n    #ValidHistory := FALSE;\n    #Phase := 0;\nELSIF (NOT #Automatic) AND (#ModeCode > 3) THEN\n    #Green := FALSE;\n    #Red := FALSE;\n    #Yellow := FALSE;\n    #Error := TRUE;\n    #ValidHistory := FALSE;\n    #Phase := 0;\nELSE\n    #Error := FALSE;\n    #RelevantChange := (#Automatic <> #PreviousAutomatic) OR ((NOT #Automatic) AND (#ModeCode <> #PreviousModeCode));\n\n    IF (NOT #ValidHistory) OR #RelevantChange THEN\n        #Phase := 0;\n    ELSE\n        IF #Automatic THEN\n            #Period := 300;\n        ELSIF #ModeCode = 0 THEN\n            #Period := 1;\n        ELSIF #ModeCode = 1 THEN\n            #Period := 200;\n        ELSE\n            #Period := 100;\n        END_IF;\n\n        #Phase := #Phase + 1;\n        IF #Phase >= #Period THEN\n            #Phase := 0;\n        END_IF;\n    END_IF;\n\n    #ValidHistory := TRUE;\n\n    IF #Automatic THEN\n        #Green := #Phase < 100;\n        #Red := (#Phase >= 100) AND (#Phase < 200);\n        #Yellow := #Phase >= 200;\n    ELSIF #ModeCode = 0 THEN\n        #Green := FALSE;\n        #Red := FALSE;\n        #Yellow := FALSE;\n    ELSIF #ModeCode = 1 THEN\n        #Green := TRUE;\n        #Red := #Phase >= 100;\n        #Yellow := FALSE;\n    ELSIF #ModeCode = 2 THEN\n        #Green := FALSE;\n        #Red := TRUE;\n        #Yellow := #Phase >= 50;\n    ELSE\n        #Green := #Phase >= 50;\n        #Red := FALSE;\n        #Yellow := TRUE;\n    END_IF;\nEND_IF;\n\n#PreviousAutomatic := #Automatic;\n#PreviousModeCode := #ModeCode;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks for all timing. No external libraries, system functions, hardware addresses, or unsupported features are required."
+}

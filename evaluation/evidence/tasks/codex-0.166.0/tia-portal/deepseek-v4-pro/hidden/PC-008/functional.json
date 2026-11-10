@@ -1,0 +1,119 @@
+{
+  "task_id": "PC-008",
+  "collection": "process_control",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "a22319299d365592e11d9e58af11bffcf1794d1bc3baecd1d7ac024cb9d4ac3c",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 10
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 10
+    }
+  ],
+  "assertions": 85,
+  "passed_assertions": 81,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 405,
+      "expression": "#subject1.State",
+      "expected": "3",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0012",
+      "actual_type": "USINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[12]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[12]",
+      "executed": true,
+      "passed": false,
+      "actual": "2"
+    },
+    {
+      "case_id": "T01",
+      "tick": 405,
+      "expression": "#subject1.Fault",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0013",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[13]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[13]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T03",
+      "tick": 1003,
+      "expression": "#subject3.State",
+      "expected": "3",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0034",
+      "actual_type": "USINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[34]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[34]",
+      "executed": true,
+      "passed": false,
+      "actual": "1"
+    },
+    {
+      "case_id": "T03",
+      "tick": 1003,
+      "expression": "#subject3.Fault",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0035",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[35]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[35]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

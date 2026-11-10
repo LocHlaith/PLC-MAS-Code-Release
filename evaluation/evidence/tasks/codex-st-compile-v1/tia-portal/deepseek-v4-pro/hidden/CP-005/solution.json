@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_WeldGapAlarm",
+  "notes": "Implements the 10 ms synthetic scan semantics with per-call TIME accumulation. Power-up inhibition is a 5 s window counted from the first call; Weld_Soft_Start_Active reflects that window only. Emergency stop clears the alarm and incomplete debounce timing. No CODESYS, OSCAT or LGF dependencies.",
+  "pous": [
+    {
+      "name": "FB_WeldGapAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_WeldGapAlarm\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Gap_Exceeded : Bool;\n    Weld_E_Stop_NC : Bool;\n    DebounceTime : Time;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : Bool;\n    Weld_Soft_Start_Active : Bool;\nEND_VAR\nVAR\n    InitElapsed : Time;\n    DebounceElapsed : Time;\nEND_VAR\n",
+      "implementation": "// Advance the 5 s power-up initialization timer.\nIF #InitElapsed < T#5S THEN\n    #InitElapsed := #InitElapsed + T#10MS;\nEND_IF;\n\n// Soft-start status reflects only the 5 s power-up inhibition window.\n#Weld_Soft_Start_Active := #InitElapsed < T#5S;\n\n// Emergency stop has priority over initialization and normal monitoring.\nIF #Weld_E_Stop_NC = FALSE THEN\n    #Operator_Alert := FALSE;\n    #DebounceElapsed := T#0MS;\nELSIF #Weld_Soft_Start_Active THEN\n    #Operator_Alert := FALSE;\n    #DebounceElapsed := T#0MS;\nELSIF #Gap_Exceeded THEN\n    #DebounceElapsed := #DebounceElapsed + T#10MS;\n    IF #DebounceElapsed >= #DebounceTime THEN\n        #Operator_Alert := TRUE;\n    END_IF;\nELSE\n    #Operator_Alert := FALSE;\n    #DebounceElapsed := T#0MS;\nEND_IF;\n"
+    }
+  ],
+  "duts": []
+}

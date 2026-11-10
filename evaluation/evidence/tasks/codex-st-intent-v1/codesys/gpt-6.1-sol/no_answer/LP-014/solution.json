@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "notes": "Validation relies on the contract's finite-input guarantee. The spacing check compares the computed LREAL gap with LREAL#0.001 and accepts equality.",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR CONSTANT\n    localCoordinateLimit : LREAL := LREAL#1.0E6;\n    localMinimumSpacing : LREAL := LREAL#0.001;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localLowerIndex : DINT;\n    localWidth : LREAL;\n    localDistanceFromLower : LREAL;\n    localDistanceFromUpper : LREAL;\nEND_VAR",
+      "implementation": "Value := LREAL#0.0;\nClamped := FALSE;\nError := FALSE;\n\n(* Validate the full table before selecting an endpoint or segment. *)\nFOR localIndex := 0 TO 4 DO\n    IF (ABS(X[localIndex]) > localCoordinateLimit) OR\n       (ABS(Y[localIndex]) > localCoordinateLimit) THEN\n        Error := TRUE;\n        RETURN;\n    END_IF;\n\n    IF localIndex > 0 THEN\n        IF (X[localIndex] - X[localIndex - 1]) < localMinimumSpacing THEN\n            Error := TRUE;\n            RETURN;\n        END_IF;\n    END_IF;\nEND_FOR;\n\nIF InputValue <= X[0] THEN\n    Value := Y[0];\n    Clamped := InputValue < X[0];\n    RETURN;\nELSIF InputValue >= X[4] THEN\n    Value := Y[4];\n    Clamped := InputValue > X[4];\n    RETURN;\nEND_IF;\n\nFOR localIndex := 1 TO 4 DO\n    IF InputValue = X[localIndex] THEN\n        Value := Y[localIndex];\n        RETURN;\n    ELSIF InputValue < X[localIndex] THEN\n        localLowerIndex := localIndex - 1;\n        IF Y[localLowerIndex] = Y[localIndex] THEN\n            Value := Y[localLowerIndex];\n        ELSE\n            localWidth := X[localIndex] - X[localLowerIndex];\n            (* Direct distances preserve small weights near either knot. *)\n            localDistanceFromLower := InputValue - X[localLowerIndex];\n            localDistanceFromUpper := X[localIndex] - InputValue;\n\n            IF localWidth < LREAL#1.0 THEN\n                Value := (localDistanceFromUpper / localWidth) * Y[localLowerIndex]\n                       + (localDistanceFromLower / localWidth) * Y[localIndex];\n            ELSE\n                Value := ((localDistanceFromUpper * Y[localLowerIndex])\n                        + (localDistanceFromLower * Y[localIndex])) / localWidth;\n            END_IF;\n        END_IF;\n        RETURN;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

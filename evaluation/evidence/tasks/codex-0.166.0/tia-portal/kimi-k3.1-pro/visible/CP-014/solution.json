@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing_with_Format_and_Range_Checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      ipText : STRING[254];\n   END_VAR\n   VAR_OUTPUT\n      ipValue : UDINT;\n   END_VAR\n   VAR_TEMP\n      index : INT;\n      segment : INT;\n      digitCount : INT;\n      segmentValue : UINT;\n      textLength : INT;\n      character : CHAR;\n      valid : BOOL;\n   END_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#valid := TRUE;\n#index := 1;\n#textLength := LEN(#ipText);\n\nFOR #segment := 1 TO 4 DO\n   #digitCount := 0;\n   #segmentValue := UINT#0;\n\n   WHILE (#index <= #textLength) AND (#digitCount < 4) DO\n      #character := #ipText[#index];\n      IF #character = '.' THEN\n         EXIT;\n      END_IF;\n      IF (#character >= '0') AND (#character <= '9') THEN\n         IF #digitCount < 3 THEN\n            #segmentValue := (#segmentValue * UINT#10) + (CHAR_TO_UINT(#character) - CHAR_TO_UINT('0'));\n         END_IF;\n      ELSE\n         #valid := FALSE;\n      END_IF;\n      #digitCount := #digitCount + 1;\n      #index := #index + 1;\n   END_WHILE;\n\n   IF (#digitCount < 1) OR (#digitCount > 3) OR (#segmentValue > UINT#255) THEN\n      #valid := FALSE;\n   END_IF;\n\n   IF #segment < 4 THEN\n      IF #index > #textLength THEN\n         #valid := FALSE;\n      ELSE\n         IF #ipText[#index] = '.' THEN\n            #index := #index + 1;\n         ELSE\n            #valid := FALSE;\n         END_IF;\n      END_IF;\n   ELSE\n      IF #index <= #textLength THEN\n         #valid := FALSE;\n      END_IF;\n   END_IF;\n\n   IF #valid THEN\n      #ipValue := (#ipValue * UDINT#256) + UINT_TO_UDINT(#segmentValue);\n   END_IF;\nEND_FOR;\n\nIF NOT #valid THEN\n   #ipValue := UDINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless single-call parser using TIA STRING[254] syntax and SCL EXIT syntax. It accepts exactly four nonempty segments of one to three ASCII decimal digits, including leading zeros, and assembles valid values in network byte order. Malformed input, incorrect segment counts, nondigits, trailing text, and values above 255 produce zero. No persistent state or unsupported features are required."
+}

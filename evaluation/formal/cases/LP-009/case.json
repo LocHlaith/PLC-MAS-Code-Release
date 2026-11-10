@@ -1,0 +1,25 @@
+{
+  "task_id": "LP-009",
+  "entry_point": "FB_LP_009",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-009/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "46e211b9fd5485e39f53932b0e9bcf431d3fba8c4fc3141cc89e1364f6aada42",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Compare exact available capacity with a TwoSum flow expansion, so a rounded-away positive increment at capacity is rejected.",
+    "Replace strict capacity decisions with exact ordered positive-term comparisons and exact near-cap subtraction, including tiny nonzero flows at capacity."
+  ],
+  "reference_sha256": "edd3ee10cf9b1ae19275a5f285cfc1d36148ddf8ac82a4bdb1137ba755eaaaa5",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

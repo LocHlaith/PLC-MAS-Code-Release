@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\nVERSION : 0.1\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    PreviousFlow : LREAL;\n    HasPrevious : BOOL;\nEND_VAR\nVAR_TEMP\n    IntervalVolume : LREAL;\n    CandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n\nIF #Reset THEN\n    #Volume := 0.0;\n    #PreviousFlow := 0.0;\n    #HasPrevious := FALSE;\nELSIF NOT #Enable THEN\n    #PreviousFlow := 0.0;\n    #HasPrevious := FALSE;\nELSIF (#Flow < 0.0) OR (#Flow > 1000.0) THEN\n    #PreviousFlow := 0.0;\n    #HasPrevious := FALSE;\n    #Error := TRUE;\nELSE\n    IF #HasPrevious THEN\n        #IntervalVolume := (#PreviousFlow + #Flow) * 0.005;\n        #CandidateVolume := #Volume + #IntervalVolume;\n\n        IF #CandidateVolume > 1.0E9 THEN\n            #PreviousFlow := 0.0;\n            #HasPrevious := FALSE;\n            #Error := TRUE;\n        ELSE\n            #Volume := #CandidateVolume;\n            #PreviousFlow := #Flow;\n        END_IF;\n    ELSE\n        #PreviousFlow := #Flow;\n        #HasPrevious := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the fixed 10 ms invocation interval (0.01 s) for trapezoidal integration. Reset has highest priority. Disabled acquisition, rejected samples, and rejected overflowing intervals clear integration continuity while preserving the accumulated volume. No unsupported features are used."
+}

@@ -1,0 +1,113 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION INT_TO_USINT : USINT
+VAR_INPUT in : INT; END_VAR
+BEGIN
+//#BUILTIN
+END_FUNCTION
+FUNCTION_BLOCK "FB_LP_006"
+VAR_INPUT
+    Sample : BOOL;
+    Value : BOOL;
+    Reset : BOOL;
+    fv_calculated : BOOL;
+END_VAR
+VAR_OUTPUT
+    Median : BOOL;
+    Count : USINT;
+END_VAR
+VAR
+    SamplePrev : BOOL;
+    Window : ARRAY[0..4] OF BOOL;
+    WindowCount : INT;
+END_VAR
+VAR_TEMP
+    Rise : BOOL;
+    Sorted : ARRAY[0..4] OF BOOL;
+    Tmp : BOOL;
+    Swapped : BOOL;
+    i : INT;
+    j : INT;
+END_VAR
+BEGIN
+#Rise := #Sample AND NOT #SamplePrev;
+#SamplePrev := #Sample;
+IF #Reset THEN
+    #WindowCount := 0;
+    #Count := 0;
+    #Median := FALSE;
+    #Window[0] := FALSE;
+    #Window[1] := FALSE;
+    #Window[2] := FALSE;
+    #Window[3] := FALSE;
+    #Window[4] := FALSE;
+ELSIF #Rise THEN
+    IF #WindowCount < 5 THEN
+        IF #WindowCount=0 THEN #Window[0] := #Value; END_IF;
+IF #WindowCount=1 THEN #Window[1] := #Value; END_IF;
+IF #WindowCount=2 THEN #Window[2] := #Value; END_IF;
+IF #WindowCount=3 THEN #Window[3] := #Value; END_IF;
+IF #WindowCount=4 THEN #Window[4] := #Value; END_IF;
+        #WindowCount := #WindowCount + 1;
+    ELSE
+        #Window[0] := #Window[1];
+        #Window[1] := #Window[2];
+        #Window[2] := #Window[3];
+        #Window[3] := #Window[4];
+        #Window[4] := #Value;
+    END_IF;
+
+    #Median := #fv_calculated;
+    #Count := INT_TO_USINT(#WindowCount);
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Sample : BOOL;
+    Reset : BOOL;
+    Value : BOOL;
+    previousSample : BOOL;
+    oldMedian : BOOL;
+    calculated : BOOL;
+    n : INT;
+    w0 : BOOL; w1 : BOOL; w2 : BOOL; w3 : BOOL; w4 : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_LP_006";
+END_VAR
+VAR_TEMP
+    accepted : BOOL;
+    expectedN : INT;
+    expectedMedian : BOOL;
+    e0 : BOOL; e1 : BOOL; e2 : BOOL; e3 : BOOL; e4 : BOOL;
+END_VAR
+BEGIN
+#subject.SamplePrev := #previousSample;
+#subject.WindowCount := #n; #subject.Count := INT_TO_USINT(#n); #subject.Median := #oldMedian;
+#subject.Window[0] := #w0; #subject.Window[1] := #w1; #subject.Window[2] := #w2; #subject.Window[3] := #w3; #subject.Window[4] := #w4;
+#subject.Sample := #Sample; #subject.Reset := #Reset; #subject.Value := #Value; #subject.fv_calculated := #calculated;
+#accepted := #Sample AND NOT #previousSample;
+#expectedN := #n; #expectedMedian := #oldMedian;
+#e0:=#w0; #e1:=#w1; #e2:=#w2; #e3:=#w3; #e4:=#w4;
+IF #Reset THEN
+    #expectedN:=0; #expectedMedian:=FALSE;
+    #e0:=FALSE; #e1:=FALSE; #e2:=FALSE; #e3:=FALSE; #e4:=FALSE;
+ELSIF #accepted THEN
+    #expectedMedian:=#calculated;
+    CASE #n OF
+    0: #expectedN:=1; #e0:=#Value;
+    1: #expectedN:=2; #e1:=#Value;
+    2: #expectedN:=3; #e2:=#Value;
+    3: #expectedN:=4; #e3:=#Value;
+    4: #expectedN:=5; #e4:=#Value;
+    5: #e0:=#w1; #e1:=#w2; #e2:=#w3; #e3:=#w4; #e4:=#Value;
+    END_CASE;
+END_IF;
+#subject();
+#fv_ok := (#n<0 OR #n>5) OR (#subject.SamplePrev=#Sample AND #subject.WindowCount=#expectedN
+    AND #subject.Count=INT_TO_USINT(#expectedN) AND #subject.Median=#expectedMedian
+    AND #subject.Window[0]=#e0 AND #subject.Window[1]=#e1 AND #subject.Window[2]=#e2 AND #subject.Window[3]=#e3 AND #subject.Window[4]=#e4);
+END_FUNCTION_BLOCK

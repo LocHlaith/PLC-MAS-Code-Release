@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 440.391,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 13144,
+          "cached_input_tokens": 8960,
+          "output_tokens": 5999
+        },
+        "process": {
+          "elapsed_seconds": 156.969
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "f32cf4dcdd98acbb80c70663a3c0f2dea7673fa312a0ce0388716e3465054ed6"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "f32cf4dcdd98acbb80c70663a3c0f2dea7673fa312a0ce0388716e3465054ed6",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.605
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 14281,
+          "cached_input_tokens": 8960,
+          "output_tokens": 3422
+        },
+        "process": {
+          "elapsed_seconds": 93.094
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "61da138ba351b8411164b764cdc2027d18dd6b655ea8a5cd46b9d3e981971c3c"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "61da138ba351b8411164b764cdc2027d18dd6b655ea8a5cd46b9d3e981971c3c",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 19.253
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 13901,
+          "cached_input_tokens": 8960,
+          "output_tokens": 2966
+        },
+        "process": {
+          "elapsed_seconds": 82.141
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "869e4d21b3e730f76053d1812bd97dd91c38855f7f8d9b3c8a77a8d548ddb25e"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "869e4d21b3e730f76053d1812bd97dd91c38855f7f8d9b3c8a77a8d548ddb25e",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.829
+      }
+    }
+  ]
+}

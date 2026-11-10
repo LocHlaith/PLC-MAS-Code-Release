@@ -1,0 +1,27 @@
+FUNCTION_BLOCK "FB_PC_001"
+VERSION : 0.1
+VAR_INPUT
+    ContactOK : ARRAY[1..3] OF BOOL;
+    Request : BOOL;
+END_VAR
+VAR_OUTPUT
+    ActiveStop : ARRAY[1..3] OF BOOL;
+    Permit : BOOL;
+    RunCommand : BOOL;
+    FirstOpen : USINT;
+END_VAR
+BEGIN
+#ActiveStop[1] := NOT #ContactOK[1];
+#ActiveStop[2] := NOT #ContactOK[2];
+#ActiveStop[3] := NOT #ContactOK[3];
+#FirstOpen := 0;
+IF NOT #ContactOK[1] THEN
+    #FirstOpen := 1;
+ELSIF NOT #ContactOK[2] THEN
+    #FirstOpen := 2;
+ELSIF NOT #ContactOK[3] THEN
+    #FirstOpen := 3;
+END_IF;
+#Permit := #ContactOK[1] AND #ContactOK[2] AND #ContactOK[3];
+#RunCommand := #Request AND #Permit;
+END_FUNCTION_BLOCK

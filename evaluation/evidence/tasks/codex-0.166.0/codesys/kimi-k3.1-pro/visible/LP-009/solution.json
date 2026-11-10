@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    PreviousFlow : LREAL;\n    HasPrevious : BOOL;\n    CandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := 0.0;\n    Error := FALSE;\n    PreviousFlow := 0.0;\n    HasPrevious := FALSE;\n    CandidateVolume := 0.0;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    PreviousFlow := 0.0;\n    HasPrevious := FALSE;\nELSIF (Flow < 0.0) OR (Flow > 1000.0) THEN\n    Error := TRUE;\n    PreviousFlow := 0.0;\n    HasPrevious := FALSE;\nELSIF NOT HasPrevious THEN\n    Error := FALSE;\n    PreviousFlow := Flow;\n    HasPrevious := TRUE;\nELSE\n    CandidateVolume := Volume + 0.005 * (PreviousFlow + Flow);\n    IF CandidateVolume > 1.0E9 THEN\n        Error := TRUE;\n        PreviousFlow := 0.0;\n        HasPrevious := FALSE;\n    ELSE\n        Volume := CandidateVolume;\n        Error := FALSE;\n        PreviousFlow := Flow;\n        HasPrevious := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the specified fixed 10 ms cycle, giving a trapezoidal integration factor of 0.005 seconds. No known CODESYS V3.5 platform incompatibilities."
+}

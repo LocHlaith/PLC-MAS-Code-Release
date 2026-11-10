@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "notes": "Manual mode resets the automatic sequence and completion indication. Simultaneous manual direction requests stop the motor. Processing buttons are evaluated as active levels while waiting at their stations.",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Production_Line_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    Step : USINT := 0;\nEND_VAR",
+      "implementation": "MotorForward := FALSE;\nMotorReverse := FALSE;\nCompletionLight := FALSE;\n\nIF NOT Mode THEN\n    Step := 0;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\nELSE\n    CASE Step OF\n        0: (* Wait for processing completion at A. *)\n            IF SensorA AND ButtonA THEN\n                Step := 1;\n            END_IF;\n\n        1: (* Transport from A to B. *)\n            IF SensorB THEN\n                Step := 2;\n            END_IF;\n\n        2: (* Stopped at B; wait for processing completion. *)\n            IF SensorB AND ButtonB THEN\n                Step := 3;\n            END_IF;\n\n        3: (* Transport from B to C. *)\n            IF SensorC THEN\n                Step := 4;\n            END_IF;\n\n        4: (* Stopped at C; wait for processing completion. *)\n            IF NOT SensorC THEN\n                Step := 0;\n            ELSIF ButtonC THEN\n                Step := 5;\n            END_IF;\n\n        5: (* Keep the completion indication until removal. *)\n            IF NOT SensorC THEN\n                Step := 0;\n            END_IF;\n\n        ELSE\n            Step := 0;\n    END_CASE;\n\n    (* Destination sensors stop transport on the current call. *)\n    MotorForward := ((Step = 1) AND NOT SensorB)\n                 OR ((Step = 3) AND NOT SensorC);\n    CompletionLight := (Step = 5) AND SensorC;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

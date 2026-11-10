@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\nVAR_INPUT\n  InputValue : LREAL;\n  X : ARRAY[0..4] OF LREAL;\n  Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n  Value : LREAL;\n  Clamped : BOOL;\n  Error : BOOL;\nEND_VAR\nVAR_TEMP\n  i : INT;\nEND_VAR",
+      "implementation": "IF X[1] - X[0] < 0.001 OR X[2] - X[1] < 0.001 OR X[3] - X[2] < 0.001 OR X[4] - X[3] < 0.001 THEN\n  Error := TRUE;\n  Value := 0.0;\n  Clamped := FALSE;\n  RETURN;\nEND_IF;\n\nError := FALSE;\nClamped := FALSE;\n\nIF InputValue < X[0] THEN\n  Value := Y[0];\n  Clamped := TRUE;\n  RETURN;\nEND_IF;\n\nIF InputValue > X[4] THEN\n  Value := Y[4];\n  Clamped := TRUE;\n  RETURN;\nEND_IF;\n\n#i := 0;\nWHILE NOT (InputValue <= X[#i + 1]) DO\n  #i := #i + 1;\nEND_WHILE;\n\nValue := Y[#i] + (Y[#i + 1] - Y[#i]) * (InputValue - X[#i]) / (X[#i + 1] - X[#i]);"
+    }
+  ],
+  "duts": [],
+  "notes": "Pure SCL function block with no library dependencies and no persistent state. Table validation rejects any adjacent abscissa gap below 0.001, which also covers non-increasing sequences. For a valid table, out-of-range readings clamp to the nearest endpoint with Clamped set; in-range readings use piecewise linear interpolation, including exact calibration points. No CODESYS/OSCAT/LGF facilities are used."
+}

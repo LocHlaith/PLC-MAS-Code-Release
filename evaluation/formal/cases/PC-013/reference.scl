@@ -1,0 +1,72 @@
+FUNCTION_BLOCK "FB_PC_013"
+VERSION : '1.0'
+VAR_INPUT
+    Request : ARRAY[1..4] OF BOOL;
+    Release : BOOL;
+    Enable : BOOL;
+    Reset : BOOL;
+END_VAR
+
+VAR_OUTPUT
+    Owner : USINT;
+    Grant : ARRAY[1..4] OF BOOL;
+END_VAR
+
+VAR
+    LastOwner : USINT := 4;
+    PrevRelease : BOOL := FALSE;
+    InitDone : BOOL := FALSE;
+END_VAR
+
+VAR_TEMP
+    ReleaseRise : BOOL;
+    OldOwner : USINT;
+    OldLastOwner : USINT;
+    i : USINT;
+    Found : BOOL;
+END_VAR
+BEGIN
+IF NOT #InitDone THEN #InitDone := TRUE; #Owner := 0; #LastOwner := 4; END_IF;
+#ReleaseRise := #Release AND NOT #PrevRelease;
+#PrevRelease := #Release;
+#OldOwner := #Owner;
+IF #Reset THEN #Owner := 0; #LastOwner := 4;
+ELSIF NOT #Enable THEN IF #OldOwner > 0 THEN #LastOwner := #OldOwner; END_IF; #Owner := 0;
+ELSIF #OldOwner > 0 THEN
+#LastOwner := #OldOwner;
+IF #ReleaseRise OR NOT ((#OldOwner = 1 AND #Request[1]) OR (#OldOwner = 2 AND #Request[2]) OR (#OldOwner = 3 AND #Request[3]) OR (#OldOwner = 4 AND #Request[4])) THEN #Owner := 0; END_IF;
+ELSE
+#Owner := 0;
+CASE #LastOwner OF
+1:
+IF #Request[2] THEN #Owner := 2;
+ELSIF #Request[3] THEN #Owner := 3;
+ELSIF #Request[4] THEN #Owner := 4;
+ELSIF #Request[1] THEN #Owner := 1;
+END_IF;
+2:
+IF #Request[3] THEN #Owner := 3;
+ELSIF #Request[4] THEN #Owner := 4;
+ELSIF #Request[1] THEN #Owner := 1;
+ELSIF #Request[2] THEN #Owner := 2;
+END_IF;
+3:
+IF #Request[4] THEN #Owner := 4;
+ELSIF #Request[1] THEN #Owner := 1;
+ELSIF #Request[2] THEN #Owner := 2;
+ELSIF #Request[3] THEN #Owner := 3;
+END_IF;
+4:
+IF #Request[1] THEN #Owner := 1;
+ELSIF #Request[2] THEN #Owner := 2;
+ELSIF #Request[3] THEN #Owner := 3;
+ELSIF #Request[4] THEN #Owner := 4;
+END_IF;
+END_CASE;
+IF #Owner > 0 THEN #LastOwner := #Owner; END_IF;
+END_IF;
+#Grant[1] := #Owner = 1;
+#Grant[2] := #Owner = 2;
+#Grant[3] := #Owner = 3;
+#Grant[4] := #Owner = 4;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    localThousands : UINT;\n    localHundreds : UINT;\n    localTens : UINT;\n    localUnits : UINT;\nEND_VAR",
+      "implementation": "localThousands := WORD_TO_UINT(SHR(Packed, 12));\nlocalHundreds := WORD_TO_UINT(SHR(Packed, 8) AND WORD#16#000F);\nlocalTens := WORD_TO_UINT(SHR(Packed, 4) AND WORD#16#000F);\nlocalUnits := WORD_TO_UINT(Packed AND WORD#16#000F);\n\nError := (localThousands > UINT#9) OR (localHundreds > UINT#9)\n    OR (localTens > UINT#9) OR (localUnits > UINT#9);\n\nIF Error THEN\n    BatchNumber := UINT#0;\nELSE\n    BatchNumber := (localThousands * UINT#1000) + (localHundreds * UINT#100)\n        + (localTens * UINT#10) + localUnits;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

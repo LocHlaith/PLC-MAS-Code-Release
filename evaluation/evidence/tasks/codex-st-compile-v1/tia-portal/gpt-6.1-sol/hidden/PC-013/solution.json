@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    lastOwner : INT := 0;\n    previousRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    releaseEdge : BOOL;\n    rotationOffset : INT;\n    candidateStation : INT;\n    stationIndex : INT;\nEND_VAR",
+      "implementation": "#releaseEdge := #Release AND NOT #previousRelease;\n#previousRelease := #Release;\n\nIF #Reset THEN\n    #Owner := USINT#0;\n    #lastOwner := 0;\nELSIF NOT #Enable THEN\n    #Owner := USINT#0;\nELSIF #Owner <> USINT#0 THEN\n    // Withdrawal ends this invocation unallocated.\n    IF NOT #Request[USINT_TO_INT(#Owner)] OR #releaseEdge THEN\n        #Owner := USINT#0;\n    END_IF;\nELSE\n    // Allocation occurs only if already unallocated at invocation entry.\n    FOR #rotationOffset := 1 TO 4 DO\n        #candidateStation := #lastOwner + #rotationOffset;\n        IF #candidateStation > 4 THEN\n            #candidateStation := #candidateStation - 4;\n        END_IF;\n\n        IF #Request[#candidateStation] THEN\n            #Owner := INT_TO_USINT(#candidateStation);\n            #lastOwner := #candidateStation;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR #stationIndex := 1 TO 4 DO\n    #Grant[#stationIndex] := (#Owner = INT_TO_USINT(#stationIndex));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

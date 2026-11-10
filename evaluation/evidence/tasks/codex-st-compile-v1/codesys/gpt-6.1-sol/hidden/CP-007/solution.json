@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_multi_pump_switching_control_system",
+  "notes": "The entry-point name is derived from the task title. The block starts disabled. Start latches operation, and stop clears the latch and takes precedence when both inputs are TRUE. While enabled, the block uses the current mode and pump data each scan. Equal priorities favor the lower pump index.",
+  "pous": [
+    {
+      "name": "FB_multi_pump_switching_control_system",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_multi_pump_switching_control_system\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localRunEnabled : BOOL := FALSE;\n    localPumpIndex : DINT;\n    localCompareIndex : DINT;\n    localPumpPriority : INT;\n    localRank : INT;\nEND_VAR",
+      "implementation": "IF stop THEN\n    localRunEnabled := FALSE;\nELSIF start THEN\n    localRunEnabled := TRUE;\nEND_IF;\n\nFOR localPumpIndex := 1 TO 5 DO\n    IF NOT localRunEnabled THEN\n        pumpGroup[localPumpIndex].RunComd := FALSE;\n    ELSIF mode THEN\n        localPumpPriority := pumpGroup[localPumpIndex].priority;\n        localRank := 1;\n\n        FOR localCompareIndex := 1 TO 5 DO\n            IF (pumpGroup[localCompareIndex].priority > localPumpPriority) OR\n               ((pumpGroup[localCompareIndex].priority = localPumpPriority) AND\n                (localCompareIndex < localPumpIndex)) THEN\n                localRank := localRank + 1;\n            END_IF;\n        END_FOR;\n\n        pumpGroup[localPumpIndex].RunComd := localRank <= 3;\n    ELSE\n        pumpGroup[localPumpIndex].RunComd := pumpGroup[localPumpIndex].selection;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Values : Array[0..15] of Int;\n      Count : USInt;\n   END_VAR\n   VAR_OUTPUT\n      Bins : Array[0..3] of USInt;\n      Outside : USInt;\n      Error : Bool;\n   END_VAR\n   VAR_TEMP\n      Index : Int;\n      Measurement : Int;\n   END_VAR",
+      "implementation": "#Bins[0] := 0;\n#Bins[1] := 0;\n#Bins[2] := 0;\n#Bins[3] := 0;\n#Outside := 0;\n#Error := #Count > 16;\n\nIF NOT #Error THEN\n   IF #Count > 0 THEN\n      FOR #Index := 0 TO USINT_TO_INT(#Count) - 1 DO\n         #Measurement := #Values[#Index];\n         IF (#Measurement < 0) OR (#Measurement > 40) THEN\n            #Outside := #Outside + 1;\n         ELSIF #Measurement < 10 THEN\n            #Bins[0] := #Bins[0] + 1;\n         ELSIF #Measurement < 20 THEN\n            #Bins[1] := #Bins[1] + 1;\n         ELSIF #Measurement < 30 THEN\n            #Bins[2] := #Bins[2] + 1;\n         ELSE\n            #Bins[3] := #Bins[3] + 1;\n         END_IF;\n      END_FOR;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The source dialect follows the supplied Siemens TIA Portal V21 SCL target because clarification of the original CODESYS V3 wording was unavailable. The public interface and behavior are preserved. Outputs are freshly recomputed on every invocation; invalid Count values above 16 clear all counts without reading Values."
+}

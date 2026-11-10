@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Request : ARRAY[1..4] OF BOOL;\n      Release : BOOL;\n      Enable : BOOL;\n      Reset : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      Owner : USINT;\n      Grant : ARRAY[1..4] OF BOOL;\n   END_VAR\n   VAR\n      LastOwner : USINT := 4;\n      ReleasePrevious : BOOL;\n   END_VAR\n   VAR_TEMP\n      ReleaseRising : BOOL;\n      Index : INT;\n      Offset : INT;\n      Candidate : INT;\n      Found : BOOL;\n   END_VAR",
+      "implementation": "#ReleaseRising := #Release AND NOT #ReleasePrevious;\n#ReleasePrevious := #Release;\n\nIF #Reset THEN\n   #Owner := 0;\n   #LastOwner := 4;\nELSIF NOT #Enable THEN\n   IF #Owner > 0 THEN\n      #LastOwner := #Owner;\n   END_IF;\n   #Owner := 0;\nELSIF #Owner > 0 THEN\n   #LastOwner := #Owner;\n   IF (NOT #Request[USINT_TO_INT(#Owner)]) OR #ReleaseRising THEN\n      #Owner := 0;\n   END_IF;\nELSE\n   #Found := FALSE;\n   #Candidate := USINT_TO_INT(#LastOwner);\n   FOR #Offset := 1 TO 4 DO\n      #Candidate := #Candidate + 1;\n      IF #Candidate > 4 THEN\n         #Candidate := 1;\n      END_IF;\n      IF (NOT #Found) AND #Request[#Candidate] THEN\n         #Owner := INT_TO_USINT(#Candidate);\n         #LastOwner := #Owner;\n         #Found := TRUE;\n      END_IF;\n   END_FOR;\nEND_IF;\n\nFOR #Index := 1 TO 4 DO\n   #Grant[#Index] := (#Owner = INT_TO_USINT(#Index));\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "Internal LastOwner starts at 4, making station 1 first after startup or Reset. Release edge history updates on every invocation, including Reset and disabled scans. Owner release produces an unallocated scan before another allocation. No unsupported features are used."
+}

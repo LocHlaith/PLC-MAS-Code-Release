@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    preHeaterOutput : BOOL;\n    preOverheatProtection : BOOL;\n    onScans : DINT;\n    coolingScans : DINT;\nEND_VAR\nVAR_TEMP\n    trip : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n#trip := NOT #preOverheatProtection AND #preHeaterOutput AND (#onScans >= 500);\n#OverheatProtection := #trip OR (#preOverheatProtection AND (#coolingScans < 300));\n\nIF #preOverheatProtection AND (#coolingScans < 300) THEN\n    #coolingScans := #coolingScans + 1;\nELSIF #trip THEN\n    #coolingScans := 1;\nELSE\n    #coolingScans := 0;\nEND_IF;\n\nIF #OverheatProtection OR (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0) THEN\n    #HeaterOutput := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #HeaterOutput := TRUE;\nELSIF #TemperatureSensorInput > #SetTemperature THEN\n    #HeaterOutput := FALSE;\nELSE\n    #HeaterOutput := #preHeaterOutput;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;\n\nIF #HeaterOutput AND #preHeaterOutput THEN\n    #onScans := #onScans + 1;\nELSIF #HeaterOutput THEN\n    #onScans := 1;\nELSE\n    #onScans := 0;\nEND_IF;\n\n#preHeaterOutput := #HeaterOutput;\n#preOverheatProtection := #OverheatProtection;"
+    }
+  ],
+  "duts": [],
+  "notes": "No DUTs are required. The 5s and 3s delays are implemented as 500 and 300 consecutive 10ms scans per the synthetic scan convention. At equal measured and set temperature the heater holds its previous state. Sensor fault is strictly below 0.0 or above 100.0. The trip scan is counted as the first cooling scan, so protection lifts after 300 off-scans."
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02"
+  ],
+  "harness_sha256": "35b877b31c57b0cf9aad696fc366f36d334d042435ecb5a2f25b044106ee723a",
+  "reviewed_source_sha256": "211d600999d94f192d053a0f782281239a5a60e9150eb4972325a98b0aedc1a1",
+  "evaluation_prompt_sha256": "9afc7f4025394dd28f12b6af8fb944f4a3e26cc3555905c93f6dfd26a4d7f091",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; only Boolean assignments.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "153bcff2286a2a051d7e1657aab57d366bd27fecb7b127c4c1c1e97f39965c0a"
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\nVERSION : '1.0'\nVAR_INPUT\n    Button : Bool;\n    Available : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Requested : Bool;\nEND_VAR\nVAR\n    prevButton : Bool;\nEND_VAR",
+      "implementation": "IF #Reset OR NOT #Available THEN\n    #Requested := FALSE;\nELSIF #Button AND NOT #prevButton THEN\n    #Requested := NOT #Requested;\nEND_IF;\n#prevButton := #Button;"
+    }
+  ],
+  "duts": [],
+  "notes": "Pure SCL function block with no CODESYS/OSCAT/LGF dependencies. Cancellation (Reset or loss of availability) is evaluated before the Button rising edge, so a press made while maintenance is unavailable is discarded and cannot restore a request in the same call. Per the invocation environment, a fresh instance has no retained history, so an already-TRUE Button on the first call is treated as a FALSE-to-TRUE rising edge. Edge history is updated every call, including cancellation calls, so holding the button across a cancellation does not produce a later edge. Requested is a retained FB output and holds its value across idle calls."
+}

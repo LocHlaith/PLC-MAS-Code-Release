@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Reset takes priority for the entire call. The call that withdraws ownership supplies the unallocated scan. Release history is sampled on every call, including while idle, disabled or reset.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localLastGranted : USINT := USINT#0;\n    localPreviousRelease : BOOL := FALSE;\n    localReleaseEdge : BOOL;\n    localStationIndex : INT;\n    localSearchStep : INT;\nEND_VAR",
+      "implementation": "localReleaseEdge := Release AND NOT localPreviousRelease;\nlocalPreviousRelease := Release;\n\nIF Reset THEN\n    Owner := USINT#0;\n    localLastGranted := USINT#0;\nELSIF NOT Enable THEN\n    Owner := USINT#0;\nELSIF Owner <> USINT#0 THEN\n    IF (Owner >= USINT#1) AND (Owner <= USINT#4) THEN\n        localStationIndex := USINT_TO_INT(Owner);\n        IF (NOT Request[localStationIndex]) OR localReleaseEdge THEN\n            Owner := USINT#0;\n        END_IF;\n    ELSE\n        Owner := USINT#0;\n    END_IF;\nELSE\n    localStationIndex := USINT_TO_INT(localLastGranted);\n    FOR localSearchStep := 1 TO 4 DO\n        localStationIndex := localStationIndex + 1;\n        IF localStationIndex > 4 THEN\n            localStationIndex := 1;\n        END_IF;\n        IF Request[localStationIndex] THEN\n            Owner := INT_TO_USINT(localStationIndex);\n            localLastGranted := Owner;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR localStationIndex := 1 TO 4 DO\n    Grant[localStationIndex] := (Owner = INT_TO_USINT(localStationIndex));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,97 @@
+FUNCTION_BLOCK "FB_PC_007"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    Store : Bool;
+    Retrieve : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+    Occupied : Array[1..9] of Bool;
+    Count : USInt;
+    Free : USInt := 9;
+    SelectedSlot : USInt;
+    Status : Word;
+END_VAR
+VAR
+    prevStore : Bool;
+    prevRetrieve : Bool;
+END_VAR
+VAR_TEMP
+    s : Bool;
+    r : Bool;
+    full : Bool;
+    empty : Bool;
+    idx : Int;
+    cnt : Int;
+END_VAR
+BEGIN
+#SelectedSlot := 0; #Status := 0;
+#s := #Store AND NOT #prevStore;
+#r := #Retrieve AND NOT #prevRetrieve;
+IF #Reset THEN
+    #Occupied[1] := FALSE;
+    #Occupied[2] := FALSE;
+    #Occupied[3] := FALSE;
+    #Occupied[4] := FALSE;
+    #Occupied[5] := FALSE;
+    #Occupied[6] := FALSE;
+    #Occupied[7] := FALSE;
+    #Occupied[8] := FALSE;
+    #Occupied[9] := FALSE;
+ELSIF #s AND #r THEN
+    #Status := WORD#16#8003;
+ELSIF #s THEN
+    IF NOT #Occupied[9] THEN
+        #Occupied[9] := TRUE; #SelectedSlot := 9;
+    ELSIF NOT #Occupied[8] THEN
+        #Occupied[8] := TRUE; #SelectedSlot := 8;
+    ELSIF NOT #Occupied[7] THEN
+        #Occupied[7] := TRUE; #SelectedSlot := 7;
+    ELSIF NOT #Occupied[6] THEN
+        #Occupied[6] := TRUE; #SelectedSlot := 6;
+    ELSIF NOT #Occupied[5] THEN
+        #Occupied[5] := TRUE; #SelectedSlot := 5;
+    ELSIF NOT #Occupied[4] THEN
+        #Occupied[4] := TRUE; #SelectedSlot := 4;
+    ELSIF NOT #Occupied[3] THEN
+        #Occupied[3] := TRUE; #SelectedSlot := 3;
+    ELSIF NOT #Occupied[2] THEN
+        #Occupied[2] := TRUE; #SelectedSlot := 2;
+    ELSIF NOT #Occupied[1] THEN
+        #Occupied[1] := TRUE; #SelectedSlot := 1;
+    ELSE #Status := WORD#16#8001; END_IF;
+ELSIF #r THEN
+    IF #Occupied[1] THEN
+        #Occupied[1] := FALSE; #SelectedSlot := 1;
+    ELSIF #Occupied[2] THEN
+        #Occupied[2] := FALSE; #SelectedSlot := 2;
+    ELSIF #Occupied[3] THEN
+        #Occupied[3] := FALSE; #SelectedSlot := 3;
+    ELSIF #Occupied[4] THEN
+        #Occupied[4] := FALSE; #SelectedSlot := 4;
+    ELSIF #Occupied[5] THEN
+        #Occupied[5] := FALSE; #SelectedSlot := 5;
+    ELSIF #Occupied[6] THEN
+        #Occupied[6] := FALSE; #SelectedSlot := 6;
+    ELSIF #Occupied[7] THEN
+        #Occupied[7] := FALSE; #SelectedSlot := 7;
+    ELSIF #Occupied[8] THEN
+        #Occupied[8] := FALSE; #SelectedSlot := 8;
+    ELSIF #Occupied[9] THEN
+        #Occupied[9] := FALSE; #SelectedSlot := 9;
+    ELSE #Status := WORD#16#8002; END_IF;
+END_IF;
+#Count := 0;
+IF #Occupied[1] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[2] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[3] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[4] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[5] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[6] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[7] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[8] THEN #Count := #Count + 1; END_IF;
+IF #Occupied[9] THEN #Count := #Count + 1; END_IF;
+#Free := 9 - #Count;
+#prevStore := #Store; #prevRetrieve := #Retrieve;
+END_FUNCTION_BLOCK

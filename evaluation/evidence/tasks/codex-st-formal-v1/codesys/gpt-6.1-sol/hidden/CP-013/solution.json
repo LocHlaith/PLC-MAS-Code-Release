@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "No task ID was supplied, so the entry-point name derives from the task title. Each eligible call credits 10 ms, enabling the fan on the 3000th consecutive eligible call. The first invocation performs normal calculation.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Office_HVAC_Multi_mode_Energy_Saving_Control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    localSampledOccupancy : BOOL;\n    localSampledEnergySaving : BOOL;\n    localSampledMode : INT;\n    localQualifiedSamples : INT := 0;\n    localAdjustment : INT := 0;\nEND_VAR",
+      "implementation": "localSampledOccupancy := OCCUPANCY_DETECTED;\nlocalSampledEnergySaving := ENERGY_SAVING_MODE;\nlocalSampledMode := HVAC_MODE_SELECTOR;\n\nIF localSampledOccupancy AND (localSampledMode <> 3) THEN\n    IF localQualifiedSamples < 3000 THEN\n        localQualifiedSamples := localQualifiedSamples + 1;\n    END_IF;\n    SUPPLY_FAN_RUN := (localQualifiedSamples >= 3000);\nELSE\n    localQualifiedSamples := 0;\n    SUPPLY_FAN_RUN := FALSE;\nEND_IF;\n\nlocalAdjustment := 0;\nIF localSampledMode = 3 THEN\n    localAdjustment := 4;\nELSIF NOT localSampledOccupancy THEN\n    CASE localSampledMode OF\n        0:\n            IF localSampledEnergySaving THEN\n                localAdjustment := 3;\n            ELSE\n                localAdjustment := 2;\n            END_IF;\n        1:\n            localAdjustment := 1;\n        2:\n            localAdjustment := 4;\n    END_CASE;\nEND_IF;\n\nIF localAdjustment > 4 THEN\n    localAdjustment := 4;\nELSIF localAdjustment < -4 THEN\n    localAdjustment := -4;\nEND_IF;\nTEMP_SETPOINT_ADJUST := localAdjustment;"
+    }
+  ],
+  "duts": []
+}

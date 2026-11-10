@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Reset takes precedence over a simultaneous rising edge. Edge detection tracks Sample on every invocation, including while Reset is asserted.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    localPreviousSample : BOOL;\n    localHistory : ARRAY[1..5] OF LREAL;\n    localSorted : ARRAY[1..5] OF LREAL;\n    localActiveCount : DINT;\n    localIndex : DINT;\n    localCompareIndex : DINT;\n    localMiddleIndex : DINT;\n    localSwap : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Count := USINT#0;\n    Median := LREAL#0.0;\nELSIF Sample AND NOT localPreviousSample THEN\n    IF Count < USINT#5 THEN\n        Count := Count + USINT#1;\n    ELSE\n        FOR localIndex := 1 TO 4 DO\n            localHistory[localIndex] := localHistory[localIndex + 1];\n        END_FOR;\n    END_IF;\n\n    localActiveCount := USINT_TO_DINT(Count);\n    localHistory[localActiveCount] := Value;\n\n    (* Sort a copy so the oldest active sample stays at index 1 in the history. *)\n    FOR localIndex := 1 TO localActiveCount DO\n        localSorted[localIndex] := localHistory[localIndex];\n    END_FOR;\n\n    FOR localIndex := 1 TO localActiveCount - 1 DO\n        FOR localCompareIndex := localIndex + 1 TO localActiveCount DO\n            IF localSorted[localCompareIndex] < localSorted[localIndex] THEN\n                localSwap := localSorted[localIndex];\n                localSorted[localIndex] := localSorted[localCompareIndex];\n                localSorted[localCompareIndex] := localSwap;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    localMiddleIndex := localActiveCount / DINT#2;\n    IF (localActiveCount MOD DINT#2) = DINT#0 THEN\n        Median := (localSorted[localMiddleIndex] + localSorted[localMiddleIndex + 1]) / LREAL#2.0;\n    ELSE\n        Median := localSorted[localMiddleIndex + 1];\n    END_IF;\nEND_IF;\n\nlocalPreviousSample := Sample;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,62 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 346.25,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 11903,
+          "cached_input_tokens": 0,
+          "output_tokens": 2660
+        },
+        "process": {
+          "elapsed_seconds": 90.375
+        },
+        "reused_from": false,
+        "status": "artifact_error"
+      },
+      "compile": {}
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 12040,
+          "cached_input_tokens": 0,
+          "output_tokens": 3211
+        },
+        "process": {
+          "elapsed_seconds": 106.656
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "1b2a8db6171e94da3df101a7541880a334ce4b6c831ad14d58a8c3dbae5c27ba"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "1b2a8db6171e94da3df101a7541880a334ce4b6c831ad14d58a8c3dbae5c27ba",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 18.236
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 12630,
+          "cached_input_tokens": 0,
+          "output_tokens": 3610
+        },
+        "process": {
+          "elapsed_seconds": 113.047
+        },
+        "reused_from": false,
+        "status": "artifact_error"
+      },
+      "compile": {}
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Advance : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Pattern : USInt;\nEND_VAR\nVAR\n    PatternIndex : USInt;\n    LastAdvance : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #PatternIndex := USINT#0;\nELSIF (#Advance AND NOT #LastAdvance) THEN\n    IF (#PatternIndex >= USINT#4) THEN\n        #PatternIndex := USINT#0;\n    ELSE\n        #PatternIndex := #PatternIndex + USINT#1;\n    END_IF;\nEND_IF;\n\n#LastAdvance := #Advance;\n\n#Pattern := #PatternIndex;\n\n#Green := (#PatternIndex = USINT#1) OR (#PatternIndex = USINT#4);\n#Red := (#PatternIndex = USINT#2) OR (#PatternIndex = USINT#4);\n#Yellow := (#PatternIndex = USINT#3) OR (#PatternIndex = USINT#4);"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is implemented as a level input: while Reset is TRUE the display is forced to the off pattern (Pattern=0 and all lamps FALSE), and a coincident rising Advance edge is consumed and does not advance the pattern. Advance uses a FALSE-to-TRUE edge with retained history initialized FALSE, so the first call with Advance=TRUE is treated as a press. Pattern is retained as USINT in 0..4 and the lamp outputs are recomputed from it on every call. No OSCAT/LGF/system functions, hardware addresses, or external files are used."
+}

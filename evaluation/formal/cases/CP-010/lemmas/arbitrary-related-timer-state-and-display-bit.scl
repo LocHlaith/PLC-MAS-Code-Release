@@ -1,0 +1,121 @@
+FUNCTION_BLOCK "FB_Temperature_Logic_Control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    belowZero : BOOL;
+    aboveHundred : BOOL;
+    belowSet : BOOL;
+    aboveSet : BOOL;
+
+    TemperatureSensorInput : BOOL;
+    SetTemperature : BOOL;
+END_VAR
+VAR_OUTPUT
+    CurrentTemperature : BOOL;
+    SetTempDisplay : BOOL;
+    HeaterStatus : BOOL;
+    OverheatProtection : BOOL;
+    HeaterOutput : BOOL;
+END_VAR
+VAR
+    q0 : BOOL;
+    prevHeaterOutput : BOOL;
+    r0 : INT;
+    c0 : INT;
+END_VAR
+VAR_TEMP
+    trip : BOOL;
+END_VAR
+BEGIN
+// Pass-through displays
+#CurrentTemperature := #TemperatureSensorInput;
+#SetTempDisplay := #SetTemperature;
+
+// Overheating trip decision (uses state from the previous scan)
+#trip := (NOT #q0) AND #prevHeaterOutput AND (#r0 >= 500);
+#OverheatProtection := #trip OR (#q0 AND (#c0 < 300));
+
+// Cooling-off scan counter
+IF #q0 AND (#c0 < 300) THEN
+    #c0 := #c0 + 1;
+ELSIF #trip THEN
+    #c0 := 1;
+ELSE
+    #c0 := 0;
+END_IF;
+
+// Heater demand with fault and protection interlocks
+IF #OverheatProtection OR (#belowZero) OR (#aboveHundred) THEN
+    #HeaterOutput := FALSE;
+ELSIF #belowSet THEN
+    #HeaterOutput := TRUE;
+ELSIF #aboveSet THEN
+    #HeaterOutput := FALSE;
+ELSE
+    #HeaterOutput := #prevHeaterOutput;
+END_IF;
+
+// Continuous-on scan counter
+IF #HeaterOutput AND #prevHeaterOutput THEN
+    #r0 := #r0 + 1;
+ELSIF #HeaterOutput THEN
+    #r0 := 1;
+ELSE
+    #r0 := 0;
+END_IF;
+
+// Save protection and heater history for the next scan
+#q0 := #OverheatProtection;
+#prevHeaterOutput := #HeaterOutput;
+
+// Heater status display
+#HeaterStatus := #HeaterOutput;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    priorQ : BOOL; priorOn : BOOL; priorR : INT; priorC : INT;
+    belowZero : BOOL; aboveHundred : BOOL; belowSet : BOOL; aboveSet : BOOL;
+    sensorBit : BOOL; setBit : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_Temperature_Logic_Control";
+END_VAR
+VAR_TEMP
+    related : BOOL; trip : BOOL; protection : BOOL; heater : BOOL;
+    nextR : INT; nextC : INT;
+END_VAR
+BEGIN
+#related := (#priorQ AND NOT #priorOn AND #priorR = 0 AND #priorC >= 1 AND #priorC <= 300) OR
+    (NOT #priorQ AND #priorC = 0 AND ((#priorOn AND #priorR >= 1 AND #priorR <= 500) OR (NOT #priorOn AND #priorR = 0)));
+#fv_ok := TRUE;
+IF #related THEN
+    #subject.q0 := #priorQ; #subject.prevHeaterOutput := #priorOn;
+    #subject.r0 := #priorR; #subject.c0 := #priorC;
+    #trip := NOT #priorQ AND #priorOn AND #priorR >= 500;
+    #protection := #trip OR (#priorQ AND #priorC < 300);
+    #nextC := 0;
+    IF #priorQ AND #priorC < 300 THEN #nextC := #priorC + 1;
+    ELSIF #trip THEN #nextC := 1; END_IF;
+    #heater := NOT #protection AND NOT #belowZero AND NOT #aboveHundred AND
+        (#belowSet OR (NOT #belowSet AND NOT #aboveSet AND #priorOn));
+    #nextR := 0;
+    IF #heater THEN
+        IF #priorOn THEN #nextR := #priorR + 1; ELSE #nextR := 1; END_IF;
+    END_IF;
+    #subject.belowZero := #belowZero;
+    #subject.aboveHundred := #aboveHundred;
+    #subject.belowSet := #belowSet;
+    #subject.aboveSet := #aboveSet;
+    #subject.TemperatureSensorInput := #sensorBit; #subject.SetTemperature := #setBit;
+    #subject();
+    #fv_ok := #subject.OverheatProtection = #protection AND #subject.HeaterOutput = #heater AND #subject.HeaterStatus = #heater AND
+        #subject.CurrentTemperature = #sensorBit AND #subject.SetTempDisplay = #setBit AND
+        #subject.q0 = #protection AND #subject.prevHeaterOutput = #heater AND #subject.r0 = #nextR AND #subject.c0 = #nextC;
+    #fv_ok := #fv_ok AND ((#subject.q0 AND NOT #subject.prevHeaterOutput AND #subject.r0 = 0 AND #subject.c0 >= 1 AND #subject.c0 <= 300) OR
+        (NOT #subject.q0 AND #subject.c0 = 0 AND ((#subject.prevHeaterOutput AND #subject.r0 >= 1 AND #subject.r0 <= 500) OR (NOT #subject.prevHeaterOutput AND #subject.r0 = 0))));
+END_IF;
+END_FUNCTION_BLOCK

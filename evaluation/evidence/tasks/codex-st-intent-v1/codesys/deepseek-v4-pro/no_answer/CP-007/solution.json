@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_MultiPumpControl",
+  "pous": [
+    {
+      "name": "FB_MultiPumpControl",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_MultiPumpControl\nVAR_INPUT\n\tmode : BOOL;\n\tstart : BOOL;\n\tstop : BOOL;\nEND_VAR\nVAR_IN_OUT\n\tpumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n\tlocalRunning : BOOL := FALSE;\n\tlocalIndex : INT;\n\tlocalInner : INT;\n\tlocalHigherCount : INT;\nEND_VAR",
+      "implementation": "IF stop THEN\n\tlocalRunning := FALSE;\nELSIF start THEN\n\tlocalRunning := TRUE;\nEND_IF\n\nFOR localIndex := 1 TO 5 BY 1 DO\n\tIF localRunning THEN\n\t\tIF NOT mode THEN\n\t\t\tpumpGroup[localIndex].RunComd := pumpGroup[localIndex].selection;\n\t\tELSE\n\t\t\tlocalHigherCount := 0;\n\t\t\tFOR localInner := 1 TO 5 BY 1 DO\n\t\t\t\tIF (pumpGroup[localInner].priority > pumpGroup[localIndex].priority) OR ((pumpGroup[localInner].priority = pumpGroup[localIndex].priority) AND (localInner < localIndex)) THEN\n\t\t\t\t\tlocalHigherCount := localHigherCount + 1;\n\t\t\t\tEND_IF\n\t\t\tEND_FOR\n\t\t\tpumpGroup[localIndex].RunComd := (localHigherCount < 3);\n\t\tEND_IF\n\tELSE\n\t\tpumpGroup[localIndex].RunComd := FALSE;\n\tEND_IF\nEND_FOR"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n\tpriority : INT;\n\tselection : BOOL;\n\tRunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "No platform incompatibilities. Equal priority ties resolve deterministically to the lower pump index."
+}

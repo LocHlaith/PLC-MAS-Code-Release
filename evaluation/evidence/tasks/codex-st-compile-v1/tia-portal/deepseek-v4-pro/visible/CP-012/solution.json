@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Slab_Thickness_Alarm_And_Fault_History",
+  "notes": "Implements a slab-thickness alarm with a 500 ms minimum hold, rising-edge fault counting with a newest-first five-entry history shift, and LTIME normal-cutting runtime accumulation saturated at LTIME_MAX. Static FB state stores the previous fault value and hold timer. No external libraries or DUTs are required. The history is exposed as the caller-observed output array and cannot be written by callers.",
+  "pous": [
+    {
+      "name": "FB_Slab_Thickness_Alarm_And_Fault_History",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Slab_Thickness_Alarm_And_Fault_History\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL;\n    Slab_Fault_Counter : UINT;\n    Slab_Runtime_Accumulator : LTIME;\n    Slab_Fault_History : ARRAY[0..4] OF DINT;\nEND_VAR\nVAR\n    f_curr : BOOL;\n    f_prev : BOOL;\n    hold_active : BOOL;\n    hold_age : TIME;\nEND_VAR",
+      "implementation": "f_curr := #THICKNESS_SIGNAL_VALID AND #THICKNESS_FAULT;\n\nIF NOT #THICKNESS_SIGNAL_VALID THEN\n    #THICKNESS_ALARM := FALSE;\n    hold_active := FALSE;\n    hold_age := T#0MS;\nELSE\n    IF f_curr AND NOT f_prev THEN\n        hold_age := T#0MS;\n    ELSE\n        hold_age := hold_age + #CycleTime;\n        IF hold_age > T#500MS THEN\n            hold_age := T#500MS;\n        END_IF;\n    END_IF;\n\n    hold_active := f_curr OR (hold_active AND (hold_age < T#500MS));\n    #THICKNESS_ALARM := hold_active;\nEND_IF;\n\nIF f_curr AND NOT f_prev THEN\n    IF #Slab_Fault_Counter < UINT#65535 THEN\n        #Slab_Fault_Counter := #Slab_Fault_Counter + UINT#1;\n    END_IF;\n\n    #Slab_Fault_History[4] := #Slab_Fault_History[3];\n    #Slab_Fault_History[3] := #Slab_Fault_History[2];\n    #Slab_Fault_History[2] := #Slab_Fault_History[1];\n    #Slab_Fault_History[1] := #Slab_Fault_History[0];\n    #Slab_Fault_History[0] := #FaultTimestamp;\nEND_IF;\n\nIF #CUTTING_RUN AND #THICKNESS_SIGNAL_VALID AND NOT #THICKNESS_FAULT THEN\n    IF #Slab_Runtime_Accumulator <= LT#106751D23H47M16S854MS775US807NS - TIME_TO_LTIME(#CycleTime) THEN\n        #Slab_Runtime_Accumulator := #Slab_Runtime_Accumulator + TIME_TO_LTIME(#CycleTime);\n    ELSE\n        #Slab_Runtime_Accumulator := LT#106751D23H47M16S854MS775US807NS;\n    END_IF;\nEND_IF;\n\nf_prev := f_curr;"
+    }
+  ],
+  "duts": []
+}

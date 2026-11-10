@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "max",
+  "authentication": "chatgpt",
+  "provider_config": "baselines/codex/config.chatgpt.toml",
+  "codex_home": "C:/PLC-MAS-Auth/codex",
+  "results_directory": "evaluation/results/codex-st-formal-v1/gpt-6.1-sol/reasoning-max/formal-specification-hidden/clarification-answered",
+  "collections": [
+    "course_public",
+    "library_primitives",
+    "process_control"
+  ],
+  "repetitions": 1,
+  "max_repairs": 2,
+  "generation_timeout_seconds": 900,
+  "compiler_timeout_seconds": 180,
+  "codesys_executable": "C:/Program Files/CODESYS 3.5.22.40/CODESYS/Common/CODESYS.exe",
+  "codesys_profile": "CODESYS V3.5 SP22 Patch 4",
+  "codesys_template": "evaluation/templates/codesys-default/template.project",
+  "codex_executable": "C:/PLC-MAS-Tools/codex.exe",
+  "test_policy": "codesys_simulation_post_run",
+  "source_tag": "rust-v0.166.0",
+  "codex_version": "codex-cli 0.166.0",
+  "source_revision": "6ff1e1ca3b30fc8b914720681fcf5fe62e95f856",
+  "platform_context": "evaluation/codesys/platform.md",
+  "agent": "codex-st-formal-v1",
+  "planning_mode": "evidence",
+  "capability_policy": "stop_known",
+  "formal_specification_visible": false,
+  "clarification_policy": "answered"
+}

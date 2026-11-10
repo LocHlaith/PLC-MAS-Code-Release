@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "Entry name derived from the task title because no task ID was supplied. Each qualifying invocation contributes 10 ms, so invocation 500 enables the blower. Per clarification Q2, the counter saturates at 65535, replacing the plan's provisional wrap behavior.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_aeration_blower_delayed_start\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    qualificationTicks : DINT := DINT#0;\n    previousRun : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    qualificationActive : BOOL;\nEND_VAR\n",
+      "implementation": "#qualificationActive := #DO_LOW AND #AERATION_E_STOP_NC;\n\nIF NOT #qualificationActive THEN\n    #qualificationTicks := DINT#0;\n    #BLOWER_RUN := FALSE;\nELSE\n    IF #qualificationTicks < DINT#500 THEN\n        #qualificationTicks := #qualificationTicks + DINT#1;\n    END_IF;\n    #BLOWER_RUN := #qualificationTicks >= DINT#500;\nEND_IF;\n\nIF #BLOWER_RUN AND NOT #previousRun THEN\n    IF #AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\n\n#previousRun := #BLOWER_RUN;\n"
+    }
+  ],
+  "duts": []
+}

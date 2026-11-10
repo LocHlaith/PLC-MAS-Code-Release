@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "Entry name is derived from the task title. Assumptions: each qualifying call contributes 10 ms, including the first, so starting occurs on qualifying call 500. The UINT cycle count wraps from 65535 to zero.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_aeration_blower_delayed_start\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    qualificationTicks : DINT := DINT#0;\n    previousBlowerRun : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    sampledDemand : BOOL;\n    sampledStopPermissive : BOOL;\n    nextBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "#sampledDemand := #DO_LOW;\n#sampledStopPermissive := #AERATION_E_STOP_NC;\n\nIF (NOT #sampledDemand) OR (NOT #sampledStopPermissive) THEN\n    #qualificationTicks := DINT#0;\n    #nextBlowerRun := FALSE;\nELSE\n    IF #qualificationTicks < DINT#500 THEN\n        #qualificationTicks := #qualificationTicks + DINT#1;\n    END_IF;\n    #nextBlowerRun := (#qualificationTicks >= DINT#500);\nEND_IF;\n\nIF #nextBlowerRun AND (NOT #previousBlowerRun) THEN\n    IF #AERATION_BLOWER_CYCLE_COUNT = UINT#65535 THEN\n        #AERATION_BLOWER_CYCLE_COUNT := UINT#0;\n    ELSE\n        #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\n\n#BLOWER_RUN := #nextBlowerRun;\n#previousBlowerRun := #nextBlowerRun;"
+    }
+  ],
+  "duts": []
+}

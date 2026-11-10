@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "Stateless parsing on every invocation. Each segment accepts 1\u20133 ASCII digits, including decimal leading zeros. No unsupported features. Compilation and behavioral tests were not run.",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing_with_Format_and_Range_Checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    ipText : STRING[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR_TEMP\n    textLength : INT;\n    position : INT;\n    character : CHAR;\n    digitsInSegment : INT;\n    completedSegments : INT;\n    segmentValue : INT;\n    packedValue : UDINT;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(IN := #ipText);\n\nIF (#textLength < 7) OR (#textLength > 15) THEN\n    RETURN;\nEND_IF;\n\n#digitsInSegment := 0;\n#completedSegments := 0;\n#segmentValue := 0;\n#packedValue := UDINT#0;\n\nFOR #position := 1 TO #textLength DO\n    #character := #ipText[#position];\n\n    IF (#character >= CHAR#'0') AND (#character <= CHAR#'9') THEN\n        #digitsInSegment := #digitsInSegment + 1;\n        IF #digitsInSegment > 3 THEN\n            RETURN;\n        END_IF;\n\n        #segmentValue := (#segmentValue * 10) + (CHAR_TO_INT(#character) - 48);\n        IF #segmentValue > 255 THEN\n            RETURN;\n        END_IF;\n\n    ELSIF #character = CHAR#'.' THEN\n        IF (#digitsInSegment = 0) OR (#completedSegments >= 3) THEN\n            RETURN;\n        END_IF;\n\n        #packedValue := (#packedValue * UDINT#256) + INT_TO_UDINT(#segmentValue);\n        #completedSegments := #completedSegments + 1;\n        #segmentValue := 0;\n        #digitsInSegment := 0;\n\n    ELSE\n        RETURN;\n    END_IF;\nEND_FOR;\n\nIF (#completedSegments = 3) AND (#digitsInSegment > 0) THEN\n    #ipValue := (#packedValue * UDINT#256) + INT_TO_UDINT(#segmentValue);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

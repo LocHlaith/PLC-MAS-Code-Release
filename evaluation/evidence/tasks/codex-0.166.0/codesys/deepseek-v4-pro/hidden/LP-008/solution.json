@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_008\nVAR_INPUT\n\tData : ARRAY[0..31] OF BYTE;\n\tLength : USINT;\nEND_VAR\nVAR_OUTPUT\n\tChecksum : WORD;\n\tError : BOOL;\nEND_VAR\nVAR\n\ti : INT;\n\tj : INT;\n\tcrc : WORD;\nEND_VAR",
+      "implementation": "IF Length > 32 THEN\n\tError := TRUE;\n\tChecksum := 0;\nELSE\n\tError := FALSE;\n\tcrc := 16#FFFF;\n\tFOR i := 0 TO USINT_TO_INT(Length) - 1 DO\n\t\tcrc := crc XOR SHL(BYTE_TO_WORD(Data[i]), 8);\n\t\tFOR j := 0 TO 7 DO\n\t\t\tIF (crc AND 16#8000) <> 0 THEN\n\t\t\t\tcrc := SHL(crc, 1) XOR 16#1021;\n\t\t\tELSE\n\t\t\t\tcrc := SHL(crc, 1);\n\t\t\tEND_IF;\n\t\tEND_FOR;\n\tEND_FOR;\n\tChecksum := crc;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements CRC-16/CCITT-FALSE (polynomial 16#1021, initial register 16#FFFF, MSB first, no reflection, no final XOR). An empty prefix (Length = 0) yields 16#FFFF, and Length > 32 sets Error and returns Checksum = 0. Only Standard-library built-ins are used (SHL, BYTE_TO_WORD, USINT_TO_INT); no known CODESYS V3.5 platform incompatibilities."
+}

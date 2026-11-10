@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_JamPump",
+  "pous": [
+    {
+      "name": "FB_JamPump",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_JamPump\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    VISCOSITY_OK : Bool;\n    PASTE_E_STOP_NC : Bool;\n    DebounceTime : Time;\n    CycleTime : Time;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : Bool;\n    PUMP_MAINT_DUE : Bool;\n    PUMP_RUNTIME_ACC : LTime;\nEND_VAR\nVAR\n    visValid : Bool := FALSE;\n    visTimer : Time := T#0MS;\n    rtAcc : LTime := LT#0S;\nEND_VAR\nVAR_TEMP\n    nsInc : LInt;\nEND_VAR",
+      "implementation": "IF NOT VISCOSITY_OK THEN\n    visValid := FALSE;\n    visTimer := T#0MS;\nELSIF NOT PASTE_E_STOP_NC THEN\n    IF NOT visValid THEN\n        visTimer := T#0MS;\n    END_IF;\nELSIF NOT visValid THEN\n    IF DebounceTime - visTimer >= CycleTime THEN\n        visTimer := visTimer + CycleTime;\n    ELSE\n        visTimer := DebounceTime;\n    END_IF;\n    visValid := visTimer >= DebounceTime;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND visValid;\n\nIF VFD_RUN THEN\n    nsInc := DINT_TO_LINT(TIME_TO_DINT(CycleTime)) * LINT#1000000;\n    rtAcc := rtAcc + LINT_TO_LTIME(nsInc);\nEND_IF;\n\nIF rtAcc >= LT#500H THEN\n    PUMP_MAINT_DUE := TRUE;\nELSE\n    PUMP_MAINT_DUE := FALSE;\nEND_IF;\n\nPUMP_RUNTIME_ACC := rtAcc;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. No DUTs are required; the interface uses elementary types only. Viscosity debounce accumulates CycleTime while VISCOSITY_OK is continuously TRUE; an emergency stop clears an incomplete debounce but leaves an already-valid viscosity condition intact. PUMP_MAINT_DUE is a non-latching comparison at 500 h and does not gate VFD_RUN. Runtime is accumulated in LTIME via TIME_TO_DINT/DINT_TO_LINT/LINT_TO_LTIME. Not compiled by this agent."
+}

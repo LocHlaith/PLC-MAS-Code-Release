@@ -1,0 +1,373 @@
+{
+  "task_id": "CP-004",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "af435b9d1818583b1fb735102367d1336817d3b5b9abdbc021a8d798b0dc572f",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 7
+    }
+  ],
+  "assertions": 80,
+  "passed_assertions": 49,
+  "failed_assertions": [
+    {
+      "expected": "LTIME#10ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T01",
+      "expression": "subject1.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#10ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T01",
+      "expression": "subject1.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T02",
+      "expression": "subject2.VFD_RUN"
+    },
+    {
+      "expected": "LTIME#499h",
+      "actual": "'LTIME#20d18h'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 499,
+      "case_id": "T03",
+      "expression": "subject3.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 500,
+      "case_id": "T03",
+      "expression": "subject3.PUMP_MAINT_DUE"
+    },
+    {
+      "expected": "LTIME#500h",
+      "actual": "'LTIME#20d19h'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 500,
+      "case_id": "T03",
+      "expression": "subject3.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#1ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 30,
+      "case_id": "T04",
+      "expression": "subject4.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#1ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 31,
+      "case_id": "T04",
+      "expression": "subject4.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 60,
+      "case_id": "T04",
+      "expression": "subject4.VFD_RUN"
+    },
+    {
+      "expected": "LTIME#2ms",
+      "actual": "'LTIME#29ms'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 61,
+      "case_id": "T04",
+      "expression": "subject4.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#7ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T05",
+      "expression": "subject5.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#7ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T05",
+      "expression": "subject5.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 10,
+      "case_id": "T05",
+      "expression": "subject5.VFD_RUN"
+    },
+    {
+      "expected": "LTIME#14ms",
+      "actual": "'LTIME#28ms'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 11,
+      "case_id": "T05",
+      "expression": "subject5.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#10ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T06",
+      "expression": "subject6.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#10ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T06",
+      "expression": "subject6.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T06",
+      "expression": "subject6.VFD_RUN"
+    },
+    {
+      "expected": "LTIME#15ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T07",
+      "expression": "subject7.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#15ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T07",
+      "expression": "subject7.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T07",
+      "expression": "subject7.VFD_RUN"
+    },
+    {
+      "expected": "LTIME#30ms",
+      "actual": "'LTIME#15ms'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T07",
+      "expression": "subject7.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#29ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T08",
+      "expression": "subject8.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#29ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T08",
+      "expression": "subject8.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T08",
+      "expression": "subject8.VFD_RUN"
+    },
+    {
+      "expected": "LTIME#58ms",
+      "actual": "'LTIME#29ms'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T08",
+      "expression": "subject8.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#30ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#30ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T09",
+      "expression": "subject9.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#60ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T09",
+      "expression": "subject9.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#31ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T10",
+      "expression": "subject10.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#31ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T10",
+      "expression": "subject10.PUMP_RUNTIME_ACC"
+    },
+    {
+      "expected": "LTIME#62ms",
+      "actual": "'LTIME#0ns'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "subject10.PUMP_RUNTIME_ACC"
+    }
+  ]
+}

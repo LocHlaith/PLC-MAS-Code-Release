@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "notes": "TemperatureSensorInput represents the scaled analog sample. Equal temperatures preserve the heater state. Synthetic 10 ms timing starts at zero on each output transition: protection trips strictly after 5 s, at 5.01 s, and clears after 3 s.",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeaterRunElapsed : TIME := T#0ms;\n    ProtectionWaitElapsed : TIME := T#0ms;\nEND_VAR\nVAR_TEMP\n    SensorFault : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n#SensorFault := (#TemperatureSensorInput < REAL#0.0) OR (#TemperatureSensorInput > REAL#100.0);\n\n// Advance a protection interval that began on an earlier call.\nIF #OverheatProtection THEN\n    #ProtectionWaitElapsed := #ProtectionWaitElapsed + T#10ms;\n    IF #ProtectionWaitElapsed >= T#3s THEN\n        #OverheatProtection := FALSE;\n        #ProtectionWaitElapsed := T#0ms;\n    END_IF;\nEND_IF;\n\n// The previous heater output was applied throughout the elapsed interval.\nIF #HeaterOutput THEN\n    #HeaterRunElapsed := #HeaterRunElapsed + T#10ms;\n    IF #HeaterRunElapsed > T#5s THEN\n        #OverheatProtection := TRUE;\n        #ProtectionWaitElapsed := T#0ms;\n    END_IF;\nELSE\n    #HeaterRunElapsed := T#0ms;\nEND_IF;\n\nIF #SensorFault OR #OverheatProtection THEN\n    #HeaterOutput := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #HeaterOutput := TRUE;\nELSIF #TemperatureSensorInput > #SetTemperature THEN\n    #HeaterOutput := FALSE;\nEND_IF;\n\nIF NOT #HeaterOutput THEN\n    #HeaterRunElapsed := T#0ms;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

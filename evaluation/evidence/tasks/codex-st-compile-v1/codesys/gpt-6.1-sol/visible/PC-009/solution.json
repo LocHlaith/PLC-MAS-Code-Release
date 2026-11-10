@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := USINT#0;\nEND_VAR\nVAR\n    localPreviousAcknowledge : BOOL := FALSE;\n    localLowLevelSamples : UINT := UINT#0;\n    localRefillTicks : UINT := UINT#0;\nEND_VAR",
+      "implementation": "IF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := USINT#1;\n    localLowLevelSamples := UINT#0;\n    localRefillTicks := UINT#0;\nELSIF Alarm THEN\n    Valve := FALSE;\n    localLowLevelSamples := UINT#0;\n    localRefillTicks := UINT#0;\n    IF Acknowledge AND NOT localPreviousAcknowledge AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := USINT#0;\n    END_IF;\nELSIF NOT LowLevel THEN\n    Valve := FALSE;\n    localLowLevelSamples := UINT#0;\n    localRefillTicks := UINT#0;\nELSIF NOT Valve THEN\n    localLowLevelSamples := localLowLevelSamples + UINT#1;\n    Valve := (localLowLevelSamples = UINT#20);\n    localRefillTicks := UINT#0;\nELSE\n    (* Count elapsed ticks starting on the scan after the valve opens. *)\n    localRefillTicks := localRefillTicks + UINT#1;\n    IF localRefillTicks >= UINT#3000 THEN\n        Valve := FALSE;\n        Alarm := TRUE;\n        Cause := USINT#2;\n    END_IF;\nEND_IF;\n\n(* Track the button on every scan, including while a leak blocks clearance. *)\nlocalPreviousAcknowledge := Acknowledge;"
+    }
+  ],
+  "duts": []
+}

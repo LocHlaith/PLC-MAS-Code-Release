@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4_Parsing_with_Format_and_Range_Checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localLen : INT;\n    localIndex : INT;\n    localDigit : INT;\n    localSeg : DINT;\n    localSegCount : INT;\n    localInSegment : BOOL;\n    localValid : BOOL;\n    localByte : BYTE;\n    localSegs : ARRAY[0..3] OF UDINT;\nEND_VAR",
+      "implementation": "localLen := Standard.LEN(ipText);\nlocalValid := TRUE;\nlocalSegCount := 0;\nlocalSeg := 0;\nlocalInSegment := FALSE;\n\nIF localLen > 0 THEN\n    FOR localIndex := 0 TO localLen - 1 DO\n        localByte := ipText[localIndex];\n        IF localByte = BYTE#46 THEN\n            IF NOT localInSegment THEN\n                localValid := FALSE;\n            END_IF;\n            IF localSeg > DINT#255 THEN\n                localValid := FALSE;\n            END_IF;\n            IF localSegCount < 4 THEN\n                localSegs[localSegCount] := DINT_TO_UDINT(localSeg);\n            ELSE\n                localValid := FALSE;\n            END_IF;\n            localSegCount := localSegCount + 1;\n            localSeg := 0;\n            localInSegment := FALSE;\n        ELSIF (localByte >= BYTE#48) AND (localByte <= BYTE#57) THEN\n            localInSegment := TRUE;\n            localDigit := BYTE_TO_INT(localByte) - 48;\n            IF localSeg <= DINT#255 THEN\n                localSeg := (localSeg * DINT#10) + INT_TO_DINT(localDigit);\n            END_IF;\n        ELSE\n            localValid := FALSE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF NOT localInSegment THEN\n    localValid := FALSE;\nEND_IF;\nIF localSeg > DINT#255 THEN\n    localValid := FALSE;\nEND_IF;\nIF localSegCount < 4 THEN\n    localSegs[localSegCount] := DINT_TO_UDINT(localSeg);\n    localSegCount := localSegCount + 1;\nELSE\n    localValid := FALSE;\nEND_IF;\n\nIF localSegCount <> 4 THEN\n    localValid := FALSE;\nEND_IF;\n\nIF localValid THEN\n    ipValue := SHL(localSegs[0], 24) OR SHL(localSegs[1], 16) OR SHL(localSegs[2], 8) OR localSegs[3];\nELSE\n    ipValue := 0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was specified, so the POU is named FB_IPv4_Parsing_with_Format_and_Range_Checks from the task title. Leading-zero segments such as '01.02.03.04' are accepted as in-range decimal segments. No platform incompatibilities identified."
+}

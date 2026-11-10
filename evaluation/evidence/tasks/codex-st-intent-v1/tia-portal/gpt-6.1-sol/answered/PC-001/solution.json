@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "notes": "Uses the selected TIA Portal V21 SCL target in place of the original CODESYS V3 target. All outputs are recomputed from one input snapshot per 10 ms invocation. No libraries or system functions are required.",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    ContactOK : ARRAY[1..3] OF BOOL;\n    Request : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : ARRAY[1..3] OF BOOL;\n    Permit : BOOL;\n    RunCommand : BOOL;\n    FirstOpen : USINT;\nEND_VAR\nVAR_TEMP\n    contactSnapshot : ARRAY[1..3] OF BOOL;\n    requestSnapshot : BOOL;\nEND_VAR",
+      "implementation": "#contactSnapshot[1] := #ContactOK[1];\n#contactSnapshot[2] := #ContactOK[2];\n#contactSnapshot[3] := #ContactOK[3];\n#requestSnapshot := #Request;\n\n#ActiveStop[1] := NOT #contactSnapshot[1];\n#ActiveStop[2] := NOT #contactSnapshot[2];\n#ActiveStop[3] := NOT #contactSnapshot[3];\n\n#Permit := #contactSnapshot[1] AND #contactSnapshot[2] AND #contactSnapshot[3];\n#RunCommand := #Permit AND #requestSnapshot;\n\nIF NOT #contactSnapshot[1] THEN\n    #FirstOpen := USINT#1;\nELSIF NOT #contactSnapshot[2] THEN\n    #FirstOpen := USINT#2;\nELSIF NOT #contactSnapshot[3] THEN\n    #FirstOpen := USINT#3;\nELSE\n    #FirstOpen := USINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

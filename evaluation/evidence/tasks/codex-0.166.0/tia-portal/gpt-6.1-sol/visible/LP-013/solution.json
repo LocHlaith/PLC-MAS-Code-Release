@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    ActiveCount : INT;\n    i : INT;\n    Sample : INT;\nEND_VAR",
+      "implementation": "#ActiveCount := USINT_TO_INT(#Count);\n#Error := #ActiveCount > 16;\n\n#Bins[0] := USINT#0;\n#Bins[1] := USINT#0;\n#Bins[2] := USINT#0;\n#Bins[3] := USINT#0;\n#Outside := USINT#0;\n\nIF (NOT #Error) AND (#ActiveCount > 0) THEN\n    FOR #i := 0 TO (#ActiveCount - 1) DO\n        #Sample := #Values[#i];\n        IF (#Sample < 0) OR (#Sample > 40) THEN\n            #Outside := #Outside + USINT#1;\n        ELSIF #Sample < 10 THEN\n            #Bins[0] := #Bins[0] + USINT#1;\n        ELSIF #Sample < 20 THEN\n            #Bins[1] := #Bins[1] + USINT#1;\n        ELSIF #Sample < 30 THEN\n            #Bins[2] := #Bins[2] + USINT#1;\n        ELSE\n            #Bins[3] := #Bins[3] + USINT#1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

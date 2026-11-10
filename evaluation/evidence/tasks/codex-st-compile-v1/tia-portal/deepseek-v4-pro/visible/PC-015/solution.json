@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_015",
+  "pous": [
+    {
+      "name": "FB_PC_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Activate : BOOL;\n    Deactivate : BOOL;\n    ActiveFeedback : BOOL;\n    Healthy : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Command : BOOL;\n    State : USINT;\n    Fault : BOOL;\nEND_VAR\nVAR\n    tickCount : INT;\n    prevActivate : BOOL;\n    prevDeactivate : BOOL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #State := 0;\n    #tickCount := 0;\nELSIF (#Deactivate AND NOT #prevDeactivate) AND (#State = 0 OR #State = 1 OR #State = 2) THEN\n    #State := 3;\n    #tickCount := 0;\nELSIF #State = 0 THEN\n    IF #Activate AND NOT #prevActivate THEN\n        IF #Healthy AND NOT #ActiveFeedback THEN\n            #State := 1;\n            #tickCount := 0;\n        ELSE\n            #State := 4;\n        END_IF;\n    ELSE\n        #State := 0;\n    END_IF;\nELSIF #State = 1 THEN\n    IF NOT #Healthy THEN\n        #State := 4;\n    ELSIF #ActiveFeedback THEN\n        #State := 2;\n    ELSE\n        #tickCount := #tickCount + 1;\n        IF #tickCount >= 100 THEN\n            #State := 4;\n        ELSE\n            #State := 1;\n        END_IF;\n    END_IF;\nELSIF #State = 2 THEN\n    IF #Healthy AND #ActiveFeedback THEN\n        #State := 2;\n    ELSE\n        #State := 4;\n    END_IF;\nELSIF #State = 3 THEN\n    IF NOT #ActiveFeedback THEN\n        #State := 0;\n    ELSE\n        #tickCount := #tickCount + 1;\n        IF #tickCount >= 100 THEN\n            #State := 4;\n        ELSE\n            #State := 3;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#prevActivate := #Activate;\n#prevDeactivate := #Deactivate;\n\n#Command := (#State = 1) OR (#State = 2);\n#Fault := (#State = 4);"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. The block uses persistent FB static variables for the rising-edge history and the 10 ms tick counter; one second is exactly 100 calls. Reset has highest priority, deactivation is next, and State=4 latches with Command off and Fault on until Reset."
+}

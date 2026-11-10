@@ -1,0 +1,21 @@
+{
+  "task_id": "CP-006",
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-006/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "888662bb3ad5b20e85d38e192719c1f331e7324a285ff5c424515f4b54747f6d",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect."
+  ],
+  "reference_sha256": "d6d37176006dc8298477add3feeae549b56e24a2cc0013bd626c5d9ab1400749",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

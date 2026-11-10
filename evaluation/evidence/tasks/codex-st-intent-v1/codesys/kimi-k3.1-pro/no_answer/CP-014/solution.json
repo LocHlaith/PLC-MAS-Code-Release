@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localPosition : INT;\n    localLength : INT;\n    localSegmentIndex : INT;\n    localSegmentValue : UDINT;\n    localDigit : UDINT;\n    localAddress : UDINT;\n    localHasDigit : BOOL;\n    localValid : BOOL;\n    localCharacter : STRING(1);\n    localCode : BYTE;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalLength := Standard.LEN(ipText);\nlocalPosition := 1;\nlocalSegmentIndex := 1;\nlocalSegmentValue := UDINT#0;\nlocalDigit := UDINT#0;\nlocalAddress := UDINT#0;\nlocalHasDigit := FALSE;\nlocalValid := TRUE;\nlocalCharacter := '';\nlocalCode := BYTE#0;\n\nIF localLength = 0 THEN\n    localValid := FALSE;\nEND_IF;\n\nFOR localPosition := 1 TO localLength DO\n    localCharacter := Standard.MID(ipText, 1, localPosition);\n    localCode := localCharacter[0];\n\n    IF localCode = BYTE#46 THEN\n        IF (NOT localHasDigit) OR (localSegmentIndex >= 4) THEN\n            localValid := FALSE;\n        ELSE\n            localAddress := localAddress * UDINT#256 + localSegmentValue;\n            localSegmentIndex := localSegmentIndex + 1;\n            localSegmentValue := UDINT#0;\n            localHasDigit := FALSE;\n        END_IF;\n    ELSIF (localCode >= BYTE#48) AND (localCode <= BYTE#57) THEN\n        localHasDigit := TRUE;\n        IF localValid THEN\n            localDigit := BYTE_TO_UDINT(localCode) - UDINT#48;\n            IF (localSegmentValue > UDINT#25) OR ((localSegmentValue = UDINT#25) AND (localDigit > UDINT#5)) THEN\n                localValid := FALSE;\n            ELSE\n                localSegmentValue := localSegmentValue * UDINT#10 + localDigit;\n            END_IF;\n        END_IF;\n    ELSE\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF localValid AND localHasDigit AND (localSegmentIndex = 4) THEN\n    localAddress := localAddress * UDINT#256 + localSegmentValue;\n    ipValue := localAddress;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Parsing is completed synchronously on every invocation with no retained parse history. ASCII digits and leading zeros are accepted; segment overflow is rejected before accumulation. No known platform incompatibilities."
+}

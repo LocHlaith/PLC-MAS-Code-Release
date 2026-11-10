@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Temperature : LREAL;\n      OnLimit : LREAL;\n      OffLimit : LREAL;\n      Reset : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      Demand : BOOL;\n      Error : BOOL;\n   END_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\n\nIF #Error OR #Reset THEN\n   #Demand := FALSE;\nELSIF #Temperature > #OnLimit THEN\n   #Demand := TRUE;\nELSIF #Temperature < #OffLimit THEN\n   #Demand := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in Siemens TIA Portal V21 SCL for the configured S7-1500 target, as directed by the invocation environment rather than the original CODESYS V3 wording. Demand is retained in the FB instance between calls and begins FALSE for a fresh instance. Invalid limits and Reset clear Demand; Error is recomputed every invocation. Strict threshold comparisons preserve Demand at equality and within the hysteresis band. No external libraries, system functions, timers, or helper objects are required."
+}

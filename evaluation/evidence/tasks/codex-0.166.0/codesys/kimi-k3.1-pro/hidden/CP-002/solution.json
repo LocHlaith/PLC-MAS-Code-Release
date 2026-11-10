@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Dual_Word_Edge_Detection\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD;\n    bitMask : DWORD;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "hasChanged := value <> previousValue;\n\nrisingBits := value AND (NOT previousValue);\nfallingBits := (NOT value) AND previousValue;\n\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\n\nnoOfRisingBits := USINT#0;\nnoOfFallingBits := USINT#0;\nbitMask := DWORD#1;\n\nFOR bitIndex := 0 TO 31 DO\n    IF (risingBits AND bitMask) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + USINT#1;\n    END_IF;\n\n    IF (fallingBits AND bitMask) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + USINT#1;\n    END_IF;\n\n    bitMask := SHL(bitMask, 1);\nEND_FOR;\n\npreviousValue := value;"
+    }
+  ],
+  "duts": [],
+  "notes": "The retained previous value starts at zero, so bits set on the first invocation are reported as rising edges. Edge outputs and counts are recalculated on every invocation. No platform incompatibilities identified."
+}

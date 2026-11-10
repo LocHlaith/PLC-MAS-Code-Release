@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\nVERSION : 1.0\n   VAR_INPUT\n      Actual : DWORD;\n      Expected : DWORD;\n      Mask : DWORD;\n   END_VAR\n\n   VAR_OUTPUT\n      Match : Bool;\n      MismatchCount : USInt;\n   END_VAR\n\n   VAR_TEMP\n      Difference : DWORD;\n      Index : Int;\n   END_VAR",
+      "implementation": "#Difference := (#Actual XOR #Expected) AND #Mask;\n#MismatchCount := USINT#0;\n\nFOR #Index := 0 TO 31 DO\n   IF (#Difference AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n      #MismatchCount := #MismatchCount + USINT#1;\n   END_IF;\n   #Difference := SHR(IN := #Difference, N := 1);\nEND_FOR;\n\n#Match := (#MismatchCount = USINT#0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless 32-bit masked comparison using a fixed shift loop. No external libraries, system blocks, hardware access, or additional public interface parameters are used."
+}

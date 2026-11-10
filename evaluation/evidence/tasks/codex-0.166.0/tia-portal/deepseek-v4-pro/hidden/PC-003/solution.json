@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "notes": "Implements the five-pattern service stacklight on a rising-edge Advance press: off, green, red, yellow, all three, then back to off. Reset takes priority and returns the display to all lamps off with Pattern 0. State persists in FB VARs; no external libraries, system functions, or hardware access are used.",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Advance : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Pattern : USInt;\nEND_VAR\nVAR\n    lastAdvance : Bool;\n    patternState : USInt;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #patternState := 0;\nELSIF #Advance AND NOT #lastAdvance THEN\n    IF #patternState >= 4 THEN\n        #patternState := 0;\n    ELSE\n        #patternState := #patternState + 1;\n    END_IF;\nEND_IF;\n\n#lastAdvance := #Advance;\n\n#Green := FALSE;\n#Red := FALSE;\n#Yellow := FALSE;\n\nIF #patternState = 1 THEN\n    #Green := TRUE;\nELSIF #patternState = 2 THEN\n    #Red := TRUE;\nELSIF #patternState = 3 THEN\n    #Yellow := TRUE;\nELSIF #patternState = 4 THEN\n    #Green := TRUE;\n    #Red := TRUE;\n    #Yellow := TRUE;\nEND_IF;\n\n#Pattern := #patternState;"
+    }
+  ],
+  "duts": []
+}

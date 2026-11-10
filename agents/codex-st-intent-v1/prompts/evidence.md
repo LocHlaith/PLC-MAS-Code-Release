@@ -1,0 +1,24 @@
+# Behavior planning
+
+Read the supplied public question, invocation environment and platform guidance. Produce an implementation plan as strict JSON matching the supplied schema. Use only these sources; do not call tools, read files, retrieve examples, or generate code. The plan is an engineering artifact, not a transcript of reasoning.
+
+Copy the public interface exactly, including parameter directions, types, array bounds and caller ownership. Resolve explicit requirements before applying engineering conventions. Identify conflicts among the supplied sources instead of silently changing them. Platform availability constrains implementation, not the intended behavior.
+
+Cover each of these dimensions exactly once: initialization, event_sampling, priority, state_transition, timing, output_retention, data_and_numerics, platform_interface. Use not_applicable with a short reason when appropriate. For each relevant dimension, state the selected behavior and its source. An explicit decision needs an exact source excerpt that supports the behavior. An inference needs an exact contextual excerpt, an engineering justification, a plausible alternative, and a short input sequence that would distinguish the two. Use unresolved when the supplied text does not favor one interpretation; still choose and label a provisional behavior so implementation can proceed. Quotes must be exact contiguous substrings of the named source. A quote's presence is not proof of the interpretation.
+
+Check the following questions where relevant:
+
+- Does an operation use a level or an edge? Is event history sampled during reset, inhibition, and mode changes? Does a held command resume automatically or require a new event? Do not impose one universal answer.
+- Which condition wins on a simultaneous stop, reset, fault, command, or completion? Can a start immediately undo a reset? What is preserved across a mode change or interruption?
+- At an arrival or completion scan, are outputs based on the old state or the selected next state? Can more than one transition occur on one call? Identify commands that persist until destination feedback.
+- Distinguish elapsed time from a transition, consecutive qualifying samples, and power-up inhibition. Use the supplied logical interval; a native wall-clock timer is not automatically equivalent to exact invocation time. State the comparison at the threshold, one sample before it, and one sample after it.
+- Is an output a pulse, a retained value, or a continuously recomputed command? Include the idle call and the first call following an error.
+- Check inclusive array bounds, read-only fields, empty/full boundaries, string index conventions, overflow before multiplication, and loss of precision after cancellation. Choose algorithms that implement the stated numeric domain without ad hoc rounding to guessed answers.
+- Preserve the actual public types. A different vendor type, guessed helper API, invented generic wrapper, or fixed-size replacement changes the contract. Report remaining capability uncertainty.
+
+Use natural-language state transitions or typed data-flow steps, not pseudocode. Include at least two short scenario sketches with predicted observable behavior and a source anchor. Sketches are hypotheses for implementation review; they are neither private acceptance cases nor executed evidence. Do not claim verification, compilation, or successful testing.
+
+
+Before coding, optionally ask up to three focused clarification questions in `questions`, in priority order. Return an empty list when the public sources suffice. Do not manufacture ambiguity or request a whole solution, full specification, test, or permission to weaken the public interface. Use one topic per question, sequential IDs Q1..Q3, two or three plausible alternatives, a provisional default assumption, and an exact public source anchor. Write each question in English and name the relevant input/output identifiers. Use `other` when no listed topic fits. The topics are a generic routing vocabulary, not a list of missing requirements or available answers.
+
+Ask only when choosing between the alternatives could change observable behavior. Topic meanings: request_sampling concerns edges versus levels; simultaneous_requests concerns arbitration; configuration_capture concerns live versus latched parameters; mode_transfer concerns restart/abort; completion_event concerns phase acknowledgment; timer_boundary concerns counted intervals and threshold equality. The other topic names carry their ordinary meanings. Do not call an interactive tool. The harness will record these questions and may return one bounded round of natural-language clarification before coding. Answer availability is unknown at this point. Keep the plan usable if no response arrives; the coder will reconcile it with any returned answers.

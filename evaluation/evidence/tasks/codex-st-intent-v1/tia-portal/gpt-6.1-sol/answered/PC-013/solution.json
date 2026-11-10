@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Uses TIA SCL per the configured platform. Release history is sampled on every invocation, including reset, disabled and unallocated calls. The withdrawal invocation supplies the required unallocated scan; allocation may resume on the next 10 ms invocation.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    rotationCursor : INT := INT#0;\n    previousRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    releaseRising : BOOL;\n    stationIndex : INT;\n    searchCount : INT;\nEND_VAR",
+      "implementation": "#releaseRising := #Release AND NOT #previousRelease;\n#previousRelease := #Release;\n\nIF #Reset THEN\n    #Owner := USINT#0;\n    #rotationCursor := INT#0;\nELSIF NOT #Enable THEN\n    #Owner := USINT#0;\nELSIF #Owner <> USINT#0 THEN\n    #stationIndex := USINT_TO_INT(#Owner);\n    IF NOT #Request[#stationIndex] OR #releaseRising THEN\n        #Owner := USINT#0;\n    END_IF;\nELSE\n    #stationIndex := #rotationCursor;\n    FOR #searchCount := INT#1 TO INT#4 DO\n        #stationIndex := #stationIndex + INT#1;\n        IF #stationIndex > INT#4 THEN\n            #stationIndex := INT#1;\n        END_IF;\n        IF #Request[#stationIndex] THEN\n            #Owner := INT_TO_USINT(#stationIndex);\n            #rotationCursor := #stationIndex;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR #stationIndex := INT#1 TO INT#4 DO\n    #Grant[#stationIndex] := (#Owner = INT_TO_USINT(#stationIndex));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

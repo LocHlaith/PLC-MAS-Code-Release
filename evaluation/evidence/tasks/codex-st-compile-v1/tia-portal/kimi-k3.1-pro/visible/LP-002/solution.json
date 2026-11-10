@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\nVERSION : 1.0\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    decodedWord : WORD;\n    previousBit : BOOL;\n    currentBit : BOOL;\n    bitIndex : INT;\n    widthInt : INT;\nEND_VAR\n",
+      "implementation": "IF (#Width < USINT#1) OR (#Width > USINT#16) THEN\n    #Position := UINT#0;\n    #Error := TRUE;\nELSE\n    #Error := FALSE;\n    #decodedWord := WORD#0;\n    #previousBit := FALSE;\n    #widthInt := USINT_TO_INT(#Width);\n\n    FOR #bitIndex := 15 TO 0 BY -1 DO\n        #currentBit := (SHR(IN := #Gray, N := #bitIndex) AND WORD#16#0001) <> WORD#0;\n\n        IF #bitIndex >= #widthInt THEN\n            IF #currentBit THEN\n                #Error := TRUE;\n            END_IF;\n        ELSE\n            #previousBit := #previousBit XOR #currentBit;\n            IF #previousBit THEN\n                #decodedWord := #decodedWord OR SHL(IN := WORD#16#0001, N := #bitIndex);\n            END_IF;\n        END_IF;\n    END_FOR;\n\n    IF #Error THEN\n        #Position := UINT#0;\n    ELSE\n        #Position := WORD_TO_UINT(#decodedWord);\n    END_IF;\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "The block is stateless, uses no external libraries, validates the selected width and all unused bits, and performs reflected Gray-to-binary conversion from the active most-significant bit downward."
+}

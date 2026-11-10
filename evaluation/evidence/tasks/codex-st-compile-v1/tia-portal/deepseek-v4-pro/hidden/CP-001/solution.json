@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "notes": "No unsupported features. Rising-edge detection on the bottle sensor and confirmation buttons drives a five-stage state machine; outputs are latched per stage and reset in idle.",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_automated_filling_line_control\"\nVERSION : 0.1\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    state : INT;\n    lastBottle : BOOL;\n    lastCleaning : BOOL;\n    lastFilling : BOOL;\n    lastCapping : BOOL;\n    lastPacking : BOOL;\n    lastFinished : BOOL;\nEND_VAR\nVAR_TEMP\n    bottleEdge : BOOL;\n    cleaningEdge : BOOL;\n    fillingEdge : BOOL;\n    cappingEdge : BOOL;\n    packingEdge : BOOL;\n    finishedEdge : BOOL;\nEND_VAR",
+      "implementation": "#bottleEdge := #bottleSensor AND NOT #lastBottle;\n#cleaningEdge := #cleaningConfirmButton AND NOT #lastCleaning;\n#fillingEdge := #fillingConfirmButton AND NOT #lastFilling;\n#cappingEdge := #cappingConfirmButton AND NOT #lastCapping;\n#packingEdge := #packingConfirmButton AND NOT #lastPacking;\n#finishedEdge := #finishedButton AND NOT #lastFinished;\n\n#lastBottle := #bottleSensor;\n#lastCleaning := #cleaningConfirmButton;\n#lastFilling := #fillingConfirmButton;\n#lastCapping := #cappingConfirmButton;\n#lastPacking := #packingConfirmButton;\n#lastFinished := #finishedButton;\n\nCASE #state OF\n  0:\n    IF #bottleEdge THEN\n      #state := 1;\n    END_IF;\n  1:\n    IF #cleaningEdge THEN\n      #state := 2;\n    END_IF;\n  2:\n    IF #fillingEdge THEN\n      #state := 3;\n    END_IF;\n  3:\n    IF #cappingEdge THEN\n      #state := 4;\n    END_IF;\n  4:\n    IF #packingEdge THEN\n      #state := 5;\n    END_IF;\n  5:\n    IF #finishedEdge THEN\n      #state := 0;\n    END_IF;\nEND_CASE;\n\n#Pump_Motor := FALSE;\n#Filling_Valve := FALSE;\n#Capping_Machine := FALSE;\n#Packing_Machine := FALSE;\n#Completion_Light := FALSE;\n\nIF #state = 1 THEN\n  #Pump_Motor := TRUE;\nEND_IF;\nIF #state = 2 THEN\n  #Filling_Valve := TRUE;\nEND_IF;\nIF #state = 3 THEN\n  #Capping_Machine := TRUE;\nEND_IF;\nIF #state = 4 THEN\n  #Packing_Machine := TRUE;\nEND_IF;\nIF #state = 5 THEN\n  #Completion_Light := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "e7b5554fe8f4813aa0583148fed3e760569a1057c106cad3ca4076c5d391d636",
+  "evaluation_prompt_sha256": "31c6ebd37ad3187ec150737f1a59aeb44a78b70cf97ac52c080319369a71fa79",
+  "proof_sha256": "456f4ff59702ce56bd91d25321852d37c9b6dbc4acd23c47ea06bb7d2dd77c30",
+  "lemmas": [
+    {
+      "file": "control-and-temperature-bit.scl",
+      "sha256": "1f12c6cbb3b33d4bb4ad45a8d9bed5acba324797261c3d998bf04a268ddf65ef",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free source and exact control/bit projection; all numeric operations on accepted weights fit REAL."
+}

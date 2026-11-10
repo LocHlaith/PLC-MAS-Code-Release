@@ -1,0 +1,98 @@
+{
+  "source": "C:\\Program Files\\CODESYS 3.5.22.40\\CODESYS\\Templates\\Standard.project", 
+  "source_settings": {
+    "declarations": [
+      {
+        "declaration": "PROGRAM PLC_PRG\nVAR\nEND_VAR\n", 
+        "name": "PLC_PRG"
+      }
+    ], 
+    "libraries": [
+      {
+        "qualified_only": false, 
+        "resolved": "Standard, 3.5.22.0 (System)", 
+        "namespace": "Standard", 
+        "reference": "Standard, * (System)"
+      }, 
+      {
+        "qualified_only": false, 
+        "namespace": "IoStandard", 
+        "resolution_error": "Object reference not set to an instance of an object.", 
+        "reference": "IoStandard, 3.1.3.1 (System)"
+      }
+    ], 
+    "tasks": [
+      {
+        "interval": "t#50ms", 
+        "name": "MainTask"
+      }
+    ]
+  }, 
+  "template_sha256": "096c1502efdda7cbe2884847943ba1d682bdc23255b4211fad7a60ce67d69844", 
+  "simulation": true, 
+  "messages": [
+    {
+      "severity": "Text", 
+      "text": "------ Build started: Application: PLCWinNT.Sim.PLCWinNT.Application -------"
+    }, 
+    {
+      "severity": "Text", 
+      "text": "Typify code..."
+    }, 
+    {
+      "severity": "Text", 
+      "text": "Compile complete -- 0 errors, 0 warnings"
+    }, 
+    {
+      "severity": "Text", 
+      "text": "Additional code checks ..."
+    }, 
+    {
+      "severity": "Text", 
+      "text": "Additional code checks complete -- 0 errors"
+    }
+  ], 
+  "tasks": [
+    {
+      "interval": "t#50ms", 
+      "name": "MainTask"
+    }
+  ], 
+  "device": "DeviceID(type=4097, Id='0000 000a', Version='3.5.22.40')", 
+  "libraries": [
+    {
+      "qualified_only": false, 
+      "resolved": "Standard, 3.5.22.0 (System)", 
+      "namespace": "Standard", 
+      "reference": "Standard, * (System)"
+    }, 
+    {
+      "qualified_only": false, 
+      "namespace": "BPLog", 
+      "reference": "#BreakpointLogging"
+    }, 
+    {
+      "qualified_only": false, 
+      "namespace": "IoStandard", 
+      "reference": "#IoStandard"
+    }, 
+    {
+      "qualified_only": false, 
+      "namespace": "_3S_LICENSE", 
+      "reference": "#3SLicense"
+    }, 
+    {
+      "qualified_only": true, 
+      "namespace": "DED", 
+      "reference": "#CAA Device Diagnosis"
+    }
+  ], 
+  "declarations": [
+    {
+      "declaration": "PROGRAM PLC_PRG\nVAR\nEND_VAR\n", 
+      "name": "PLC_PRG"
+    }
+  ], 
+  "status": "pass", 
+  "source_sha256": "07c64de70724bc9d888eed1cf22d9e79d88cf64a8ae43361c4689385bafc003e"
+}

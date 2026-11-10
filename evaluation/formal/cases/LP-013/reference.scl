@@ -1,0 +1,45 @@
+FUNCTION_BLOCK "FB_LP_013"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '0.1'
+VAR_INPUT
+    Values : Array[0..15] of Int;
+    Count : USInt;
+END_VAR
+VAR_OUTPUT
+    Bins : Array[0..3] of USInt;
+    Outside : USInt;
+    Error : Bool;
+END_VAR
+VAR_TEMP
+    n : Int;
+    i : Int;
+END_VAR
+BEGIN
+#n := USINT_TO_INT(#Count);
+
+#Bins[0] := 0;
+#Bins[1] := 0;
+#Bins[2] := 0;
+#Bins[3] := 0;
+#Outside := 0;
+#Error := FALSE;
+
+IF #n > 16 THEN
+    #Error := TRUE;
+    RETURN;
+END_IF;
+
+FOR #i := 0 TO #n - 1 DO
+    IF #Values[#i] < 0 OR #Values[#i] > 40 THEN
+        #Outside := #Outside + 1;
+    ELSIF #Values[#i] < 10 THEN
+        #Bins[0] := #Bins[0] + 1;
+    ELSIF #Values[#i] < 20 THEN
+        #Bins[1] := #Bins[1] + 1;
+    ELSIF #Values[#i] < 30 THEN
+        #Bins[2] := #Bins[2] + 1;
+    ELSE
+        #Bins[3] := #Bins[3] + 1;
+    END_IF;
+END_FOR;
+END_FUNCTION_BLOCK

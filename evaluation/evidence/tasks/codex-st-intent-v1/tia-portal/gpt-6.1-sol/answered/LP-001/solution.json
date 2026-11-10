@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "Uses the requested TIA Portal V21 SCL format instead of the original CODESYS delivery format. Both outputs are recomputed on every 10 ms invocation. No external libraries or system functions are required.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    differenceBits : DWORD;\n    bitIndex : INT;\n    mismatchTotal : USINT;\nEND_VAR",
+      "implementation": "#differenceBits := (#Actual XOR #Expected) AND #Mask;\n#mismatchTotal := USINT#0;\n\nFOR #bitIndex := 0 TO 31 DO\n    IF (#differenceBits AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #mismatchTotal := #mismatchTotal + USINT#1;\n    END_IF;\n    #differenceBits := SHR(IN := #differenceBits, N := 1);\nEND_FOR;\n\n#MismatchCount := #mismatchTotal;\n#Match := (#mismatchTotal = USINT#0);"
+    }
+  ],
+  "duts": []
+}

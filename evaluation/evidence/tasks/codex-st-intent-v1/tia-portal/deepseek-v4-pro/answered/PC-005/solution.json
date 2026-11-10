@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    prevTick : BOOL;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    frameBase : INT;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #i := 1 TO 20 DO\n        #Data[#i] := FALSE;\n    END_FOR;\n    #Frames := 0;\n    #Finished := FALSE;\nELSE\n    IF #Tick AND NOT #prevTick THEN\n        IF #Frames < 4 THEN\n            #frameBase := USINT_TO_INT(#Frames) * 5;\n            #Data[#frameBase + 1] := #Signals[1];\n            #Data[#frameBase + 2] := #Signals[2];\n            #Data[#frameBase + 3] := #Signals[3];\n            #Data[#frameBase + 4] := #Signals[4];\n            #Data[#frameBase + 5] := #Signals[5];\n            #Frames := #Frames + 1;\n            IF #Frames = 4 THEN\n                #Finished := TRUE;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n#prevTick := #Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Targets the configured S7-1500 CPU 1511-1 PN V2.9 in TIA Portal V21 SCL; the original CODESYS function-block interface is preserved unchanged. Data[1..20] holds four five-channel frames contiguously in acquisition order, frame k at Data[5*(k-1)+1 .. 5*k]. Edge memory prevTick is kept in VAR and defaults to FALSE, so a fresh instance treats an initial TRUE Tick as a rising edge. Reset dominates a coincident edge: it clears Data, Frames and Finished without recording a frame. The 10 ms cadence only establishes the sampling rate; no timer or debounce behavior is required or implemented. USINT_TO_INT is used only for type-safe Data indexing. No external libraries, system functions or hardware resources are used."
+}

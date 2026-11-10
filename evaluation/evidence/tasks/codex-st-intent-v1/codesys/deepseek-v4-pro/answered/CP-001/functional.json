@@ -1,0 +1,193 @@
+{
+  "task_id": "CP-001",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "939ee31743cccda4d7088f11bb9e3ea5843e6c7e4c817f9b3ec0c47b4cf02c69",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 20
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 25
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 40
+    }
+  ],
+  "assertions": 300,
+  "passed_assertions": 287,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T01",
+      "expression": "subject1.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T02",
+      "expression": "subject2.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 7,
+      "case_id": "T03",
+      "expression": "subject3.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T04",
+      "expression": "subject4.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T06",
+      "expression": "subject6.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T07",
+      "expression": "subject7.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T08",
+      "expression": "subject8.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 13,
+      "case_id": "T09",
+      "expression": "subject9.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T10",
+      "expression": "subject10.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 15,
+      "case_id": "T10",
+      "expression": "subject10.Pump_Motor"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\"\nVERSION : 0.1\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ms;\nEND_VAR\nVAR\n    ViscosityValid : BOOL := FALSE;\n    DebounceElapsed : LTIME := LTIME#0ms;\nEND_VAR",
+      "implementation": "IF NOT #PASTE_E_STOP_NC THEN\n    #VFD_RUN := FALSE;\n    #ViscosityValid := FALSE;\n    #DebounceElapsed := LTIME#0ms;\nELSIF NOT #VISCOSITY_OK THEN\n    #VFD_RUN := FALSE;\n    #ViscosityValid := FALSE;\n    #DebounceElapsed := LTIME#0ms;\nELSE\n    IF NOT #ViscosityValid THEN\n        #DebounceElapsed := #DebounceElapsed + TIME_TO_LTIME(#CycleTime);\n        IF #DebounceElapsed >= TIME_TO_LTIME(#DebounceTime) THEN\n            #ViscosityValid := TRUE;\n        END_IF;\n    END_IF;\n    #VFD_RUN := #ViscosityValid;\nEND_IF;\n\nIF #VFD_RUN THEN\n    #PUMP_RUNTIME_ACC := #PUMP_RUNTIME_ACC + TIME_TO_LTIME(#CycleTime);\nEND_IF;\n\nIF #PUMP_RUNTIME_ACC >= LTIME#500h THEN\n    #PUMP_MAINT_DUE := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Clarification applied: runtime accounting uses the current invocation's selected VFD_RUN, including the start or debounce-completion call; a stop-transition call adds no CycleTime. An emergency stop clears both incomplete debounce timing and established viscosity validity, so a full new debounce is required after release. Runtime and maintenance-due state are retained through stops, and maintenance does not affect the permissive. DebounceTime and CycleTime are assumed positive as specified. Declaration initial values provide the required fresh-instance power-up state."
+}

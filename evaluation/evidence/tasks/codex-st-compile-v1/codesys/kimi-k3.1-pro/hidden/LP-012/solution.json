@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localLength : INT;\n    localPosition : INT;\n    localMagnitude : DINT;\n    localLimit : DINT;\n    localDigit : DINT;\n    localNegative : BOOL;\n    localInvalid : BOOL;\n    localByte : BYTE;\nEND_VAR",
+      "implementation": "Value := 0;\nError := FALSE;\nlocalLength := Standard.LEN(Text);\nlocalPosition := 0;\nlocalMagnitude := DINT#0;\nlocalLimit := DINT#32767;\nlocalDigit := DINT#0;\nlocalNegative := FALSE;\nlocalInvalid := FALSE;\n\nIF localLength = 0 THEN\n    localInvalid := TRUE;\nELSE\n    localByte := Text[0];\n    IF localByte = BYTE#45 THEN\n        localNegative := TRUE;\n        localPosition := 1;\n    ELSIF localByte = BYTE#43 THEN\n        localPosition := 1;\n    END_IF;\n\n    IF localPosition >= localLength THEN\n        localInvalid := TRUE;\n    END_IF;\nEND_IF;\n\nIF localNegative THEN\n    localLimit := DINT#32768;\nEND_IF;\n\nWHILE (localPosition < localLength) AND (NOT localInvalid) DO\n    localByte := Text[localPosition];\n    IF (localByte < BYTE#48) OR (localByte > BYTE#57) THEN\n        localInvalid := TRUE;\n    ELSE\n        localDigit := BYTE_TO_DINT(localByte) - DINT#48;\n        IF localMagnitude > ((localLimit - localDigit) / DINT#10) THEN\n            localInvalid := TRUE;\n        ELSE\n            localMagnitude := localMagnitude * DINT#10 + localDigit;\n            localPosition := localPosition + 1;\n        END_IF;\n    END_IF;\nEND_WHILE;\n\nIF localInvalid THEN\n    Value := 0;\n    Error := TRUE;\nELSE\n    IF localNegative THEN\n        Value := DINT_TO_INT(-localMagnitude);\n    ELSE\n        Value := DINT_TO_INT(localMagnitude);\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

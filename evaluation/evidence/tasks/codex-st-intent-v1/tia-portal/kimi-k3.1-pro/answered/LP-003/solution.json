@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "IF #Band < LREAL#0.0 THEN\n    #Correction := LREAL#0.0;\n    #Error := TRUE;\nELSE\n    #Error := FALSE;\n    IF #Command > #Band THEN\n        #Correction := #Command - #Band;\n    ELSIF #Command < -#Band THEN\n        #Correction := #Command + #Band;\n    ELSE\n        #Correction := LREAL#0.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the memoryless signed deadband transfer using the configured Siemens TIA Portal V21 SCL dialect rather than the original CODESYS source dialect. Negative Band values have priority, suppress Correction, and set Error. Both outputs are assigned on every invocation, with no retained state, hysteresis, timers, helpers, or external dependencies."
+}

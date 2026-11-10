@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Flexible_Processing_Control",
+  "notes": "Sequence and length are captured when production starts. Start and completion signals are level-sensitive.",
+  "pous": [
+    {
+      "name": "FB_Flexible_Processing_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Flexible_Processing_Control\nVAR_INPUT\n    processLength : USINT;\n    sensor1 : BOOL;\n    sensor2 : BOOL;\n    sensor3 : BOOL;\n    sensor4 : BOOL;\n    sensor5 : BOOL;\n    station1Start : BOOL;\n    station2Complete : BOOL;\n    station3Complete : BOOL;\n    station4Complete : BOOL;\n    processSequence : ARRAY[1..8] OF USINT;\nEND_VAR\nVAR_OUTPUT\n    conveyorLeft : BOOL;\n    conveyorRight : BOOL;\nEND_VAR\nVAR\n    state : USINT; (* 0: idle, 1: transport, 2: processing *)\n    activeSequence : ARRAY[1..8] OF USINT;\n    activeLength : USINT;\n    sequenceIndex : USINT;\n    currentStation : USINT;\n    targetStation : USINT;\n    copyIndex : INT;\n    targetSensor : BOOL;\n    processingComplete : BOOL;\nEND_VAR",
+      "implementation": "conveyorLeft := FALSE;\nconveyorRight := FALSE;\ntargetSensor := FALSE;\nprocessingComplete := FALSE;\n\nIF state = 0 THEN\n    IF sensor1 AND station1Start THEN\n        activeLength := processLength;\n        FOR copyIndex := 1 TO 8 DO\n            activeSequence[copyIndex] := processSequence[copyIndex];\n        END_FOR;\n        sequenceIndex := 1;\n        currentStation := 1;\n        targetStation := activeSequence[sequenceIndex];\n        state := 1;\n    END_IF;\nELSIF state = 2 THEN\n    CASE currentStation OF\n        2: processingComplete := station2Complete;\n        3: processingComplete := station3Complete;\n        4: processingComplete := station4Complete;\n    END_CASE;\n\n    IF processingComplete AND (sequenceIndex < activeLength) THEN\n        sequenceIndex := sequenceIndex + USINT#1;\n        targetStation := activeSequence[sequenceIndex];\n        state := 1;\n    END_IF;\nEND_IF;\n\n(* Evaluate a newly selected destination in the same call. *)\nIF state = 1 THEN\n    CASE targetStation OF\n        2: targetSensor := sensor2;\n        3: targetSensor := sensor3;\n        4: targetSensor := sensor4;\n        5: targetSensor := sensor5;\n    END_CASE;\n\n    (* Consecutive operations at the same station require no movement. *)\n    IF (targetStation = currentStation) OR targetSensor THEN\n        currentStation := targetStation;\n        IF targetStation = 5 THEN\n            state := 0;\n        ELSE\n            state := 2;\n        END_IF;\n    ELSIF targetStation > currentStation THEN\n        conveyorRight := TRUE;\n    ELSE\n        conveyorLeft := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    previousButton : BOOL := FALSE;\n    buttonSample : BOOL;\nEND_VAR",
+      "implementation": "buttonSample := Button;\n\nIF Reset OR NOT Available THEN\n    Requested := FALSE;\nELSIF buttonSample AND NOT previousButton THEN\n    Requested := NOT Requested;\nEND_IF;\n\npreviousButton := buttonSample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is assumed to dominate a simultaneous available Button rising edge because no clarification answer was available; Requested remains FALSE and the edge is consumed. Button history updates on every invocation, including Reset and unavailable calls, so a press made while unavailable cannot replay when availability returns. Requested and previousButton initialize to FALSE."
+}

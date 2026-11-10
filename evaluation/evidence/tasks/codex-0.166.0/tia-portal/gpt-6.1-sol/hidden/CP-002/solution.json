@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_dual_word_edge_detection",
+  "notes": "Input history starts at zero. Edge masks, flags and counts are refreshed on every 10 ms invocation.",
+  "pous": [
+    {
+      "name": "FB_dual_word_edge_detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_dual_word_edge_detection\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := DWORD#16#00000000;\nEND_VAR\nVAR_TEMP\n    currentValue : DWORD;\n    bitMask : DWORD;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#currentValue := #value;\n\n#hasChanged := #currentValue <> #previousValue;\n#risingBits := #currentValue AND (NOT #previousValue);\n#fallingBits := #previousValue AND (NOT #currentValue);\n#hasRisingEdges := #risingBits <> DWORD#16#00000000;\n#hasFallingEdges := #fallingBits <> DWORD#16#00000000;\n\n#noOfRisingBits := USINT#0;\n#noOfFallingBits := USINT#0;\n#bitMask := DWORD#16#00000001;\n\nFOR #bitIndex := 0 TO 31 DO\n    IF (#risingBits AND #bitMask) <> DWORD#16#00000000 THEN\n        #noOfRisingBits := #noOfRisingBits + USINT#1;\n    END_IF;\n    IF (#fallingBits AND #bitMask) <> DWORD#16#00000000 THEN\n        #noOfFallingBits := #noOfFallingBits + USINT#1;\n    END_IF;\n    #bitMask := SHL(IN := #bitMask, N := 1);\nEND_FOR;\n\n#previousValue := #currentValue;"
+    }
+  ],
+  "duts": []
+}

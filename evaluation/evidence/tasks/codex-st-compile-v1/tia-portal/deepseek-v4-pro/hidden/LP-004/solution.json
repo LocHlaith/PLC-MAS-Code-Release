@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\nVERSION : '1.0'\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    DemandLatch : BOOL;\nEND_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\nIF #Reset OR #Error THEN\n    #DemandLatch := FALSE;\nELSIF #Temperature > #OnLimit THEN\n    #DemandLatch := TRUE;\nELSIF #Temperature < #OffLimit THEN\n    #DemandLatch := FALSE;\nEND_IF;\n#Demand := #DemandLatch;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a TIA Portal V21 SCL function block for S7-1500. The latched demand state is held in a private VAR so it persists between the 10 ms calls; the Demand output follows that latch each invocation. Error is asserted whenever OnLimit <= OffLimit. No unsupported features."
+}

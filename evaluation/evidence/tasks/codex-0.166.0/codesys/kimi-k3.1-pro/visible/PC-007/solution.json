@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT := 9;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    PreviousStore : BOOL;\n    PreviousRetrieve : BOOL;\n    StoreRising : BOOL;\n    RetrieveRising : BOOL;\n    Index : INT;\nEND_VAR",
+      "implementation": "StoreRising := Store AND NOT PreviousStore;\nRetrieveRising := Retrieve AND NOT PreviousRetrieve;\nPreviousStore := Store;\nPreviousRetrieve := Retrieve;\n\nSelectedSlot := 0;\nStatus := 16#0000;\n\nIF Reset THEN\n    FOR Index := 1 TO 9 DO\n        Occupied[Index] := FALSE;\n    END_FOR;\nELSIF StoreRising AND RetrieveRising THEN\n    Status := 16#8003;\nELSIF StoreRising THEN\n    FOR Index := 1 TO 9 DO\n        IF NOT Occupied[Index] THEN\n            SelectedSlot := INT_TO_USINT(Index);\n        END_IF;\n    END_FOR;\n\n    IF SelectedSlot = 0 THEN\n        Status := 16#8001;\n    ELSE\n        Occupied[USINT_TO_INT(SelectedSlot)] := TRUE;\n    END_IF;\nELSIF RetrieveRising THEN\n    FOR Index := 1 TO 9 DO\n        IF (SelectedSlot = 0) AND Occupied[Index] THEN\n            SelectedSlot := INT_TO_USINT(Index);\n        END_IF;\n    END_FOR;\n\n    IF SelectedSlot = 0 THEN\n        Status := 16#8002;\n    ELSE\n        Occupied[USINT_TO_INT(SelectedSlot)] := FALSE;\n    END_IF;\nEND_IF;\n\nCount := 0;\nFOR Index := 1 TO 9 DO\n    IF Occupied[Index] THEN\n        Count := Count + 1;\n    END_IF;\nEND_FOR;\nFree := 9 - Count;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over store and retrieve requests. Edge history is updated on every invocation, including reset and rejected operations. The store scan uses an ascending CODESYS FOR loop and retains the highest free slot, avoiding unsupported DOWNTO syntax."
+}

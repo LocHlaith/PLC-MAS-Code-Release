@@ -1,0 +1,31 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    sample : INT;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+    Bins : ARRAY[0..3] OF USINT;
+    Outside : USINT;
+END_VAR
+BEGIN
+#Bins[0] := 0; #Bins[1] := 0; #Bins[2] := 0; #Bins[3] := 0; #Outside := 0;
+    IF #sample < 0 OR #sample > 40 THEN
+        #Outside := #Outside + 1;
+    ELSIF #sample < 10 THEN
+        #Bins[0] := #Bins[0] + 1;
+    ELSIF #sample < 20 THEN
+        #Bins[1] := #Bins[1] + 1;
+    ELSIF #sample < 30 THEN
+        #Bins[2] := #Bins[2] + 1;
+    ELSE
+        #Bins[3] := #Bins[3] + 1;
+    END_IF;
+#fv_ok := (#Bins[0] = 1) = (#sample >= 0 AND #sample < 10);
+#fv_ok := #fv_ok AND ((#Bins[1] = 1) = (#sample >= 10 AND #sample < 20));
+#fv_ok := #fv_ok AND ((#Bins[2] = 1) = (#sample >= 20 AND #sample < 30));
+#fv_ok := #fv_ok AND ((#Bins[3] = 1) = (#sample >= 30 AND #sample <= 40));
+#fv_ok := #fv_ok AND ((#Outside = 1) = (#sample < 0 OR #sample > 40));
+#fv_ok := #fv_ok AND #Bins[0]+#Bins[1]+#Bins[2]+#Bins[3]+#Outside = 1;
+END_FUNCTION_BLOCK

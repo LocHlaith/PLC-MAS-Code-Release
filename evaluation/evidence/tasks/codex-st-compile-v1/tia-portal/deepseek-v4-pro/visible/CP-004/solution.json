@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_JamPumpDebounce",
+  "pous": [
+    {
+      "name": "FB_JamPumpDebounce",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_JamPumpDebounce\"\nVERSION : '1.0'\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    debounceAcc : LTIME;\n    runtimeAcc : LTIME;\nEND_VAR\nVAR_TEMP\n    cycleAsLTime : LTIME;\n    debounceAsLTime : LTIME;\n    ltimeMax : LTIME;\nEND_VAR",
+      "implementation": "#cycleAsLTime := TIME_TO_LTIME(#CycleTime);\n#debounceAsLTime := TIME_TO_LTIME(#DebounceTime);\n#ltimeMax := LT#106751d_23h_47m_16s_854ms_775us_807ns;\n\nIF #VISCOSITY_OK AND #PASTE_E_STOP_NC THEN\n    IF #debounceAcc < #debounceAsLTime THEN\n        #debounceAcc := #debounceAcc + #cycleAsLTime;\n        IF #debounceAcc > #debounceAsLTime THEN\n            #debounceAcc := #debounceAsLTime;\n        END_IF;\n    END_IF;\nELSE\n    #debounceAcc := LT#0s;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #VISCOSITY_OK AND (#debounceAcc >= #debounceAsLTime);\n\nIF #VFD_RUN THEN\n    IF #runtimeAcc >= (#ltimeMax - #cycleAsLTime) THEN\n        #runtimeAcc := #ltimeMax;\n    ELSE\n        #runtimeAcc := #runtimeAcc + #cycleAsLTime;\n    END_IF;\nEND_IF;\n\n#PUMP_RUNTIME_ACC := #runtimeAcc;\n#PUMP_MAINT_DUE := #runtimeAcc >= LT#500h;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit entry-point name was provided, so the block is named FB_JamPumpDebounce. The debounce accumulator and runtime accumulator are persistent FB VARs initialized to zero on a fresh instance. Per-call conversions of TIME to LTIME use TIME_TO_LTIME. The emergency stop also clears the debounce accumulator, per the contract note that it clears b even after completion. Runtime accumulation saturates at the LTIME maximum (2^63-1 ns), and the maintenance indication is purely informational."
+}

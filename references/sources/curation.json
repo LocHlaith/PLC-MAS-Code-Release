@@ -1,0 +1,325 @@
+{
+  "retrieved_on": "2026-10-28",
+  "merged_records": {
+    "spec2control_preprint": "spec2control"
+  },
+  "overrides": {
+    "contract_net": {
+      "authors": [
+        "Smith, Reid G."
+      ],
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://www.eecs.ucf.edu/~lboloni/Teaching/EEL6788_2008/papers/The_Contract_Net_Protocol_Dec-1980.pdf",
+          "scope": "Search-indexed original first page and abstract; completes the author name missing from Crossref."
+        }
+      ]
+    },
+    "intelligent_agents": {
+      "reading_level": "abstract_screened"
+    },
+    "prosa": {
+      "reading_level": "indexed_summary",
+      "evidence": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S016636159800102X",
+          "scope": "Publisher-indexed abstract excerpt; direct page returned HTTP 403; full text not read."
+        }
+      ]
+    },
+    "adacor": {
+      "reading_level": "indexed_summary",
+      "evidence": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0166361505001077",
+          "scope": "Publisher-indexed abstract excerpt; direct page returned HTTP 403; full text not read."
+        }
+      ]
+    },
+    "manufacturing_review": {
+      "reading_level": "abstract_screened"
+    },
+    "k_st": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://smusg.elsevierpure.com/en/publications/k-st-a-formal-executable-semantics-of-the-structured-text-languag/",
+          "scope": "Author institution public abstract and bibliographic record."
+        }
+      ]
+    },
+    "plc_rag": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-05",
+      "evidence": [
+        {
+          "url": "https://llm4code.github.io/2024/assets/pdf/papers/39.pdf",
+          "scope": "Read sections 3 and 4 on 2026-11-05: function-block-sized chunks, interface retrieval, augmented prompts and IDE import. The OSCAT/OpenPLC implementation differs from the fixed CODESYS template. Citation uses the registered DOI."
+        }
+      ]
+    },
+    "autoplc": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-07",
+      "evidence": [
+        {
+          "url": "https://github.com/cangkui/AutoPLC/blob/main/README.md",
+          "scope": "Author repository README: datasets, CODESYS/SCL implementations, compiler services, and environment requirements; full code not reviewed."
+        },
+        {
+          "url": "https://arxiv.org/html/2412.02410v2",
+          "scope": "Read sections III and IV-C on 2026-11-05: API metadata, natural-language planning, retrieval, declaration-first repair, vendor compilation and iteration budget. These support a smaller compiler-context adaptation; the complete workflow was not reproduced."
+        },
+        {
+          "url": "https://arxiv.org/html/2412.02410v2",
+          "scope": "Read sections III-A/B on 2026-11-07: API/case metadata and natural-language state-machine planning versus sequential data-processing plans. The local planner does not retrieve solved cases."
+        }
+      ]
+    },
+    "spec2control": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2510.04519v1",
+          "scope": "Preprint abstract; citation uses the 2026 ICSE-SEIP publication record."
+        }
+      ]
+    },
+    "mpc_coder": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://www.mdpi.com/2073-8994/18/2/248",
+          "scope": "Publisher-indexed content and Crossref abstract; direct page returned HTTP 429."
+        }
+      ]
+    },
+    "prompt_plc": {
+      "reading_level": "indexed_summary",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1016/j.mlwa.2025.100804",
+          "scope": "Publisher-indexed abstract and publication information; full text not read."
+        }
+      ]
+    },
+    "nuxmv": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://link.springer.com/chapter/10.1007/978-3-319-08867-9_22",
+          "scope": "Publisher public abstract; verified chapter DOI ending in _22."
+        }
+      ]
+    },
+    "temporal_logic": {
+      "reading_level": "metadata_verified"
+    },
+    "bounded_checking": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://link.springer.com/chapter/10.1007/3-540-49059-0_14",
+          "scope": "Publisher public abstract."
+        }
+      ]
+    },
+    "cegar": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://link.springer.com/chapter/10.1007/10722167_15",
+          "scope": "Publisher public abstract."
+        }
+      ]
+    },
+    "user_friendly_plc": {
+      "reading_level": "abstract_screened"
+    },
+    "fret_plc": {
+      "reading_level": "sections_read",
+      "evidence": [
+        {
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-33170-1_21",
+          "scope": "Publisher public abstract; NASA author manuscript identified for further reading."
+        },
+        {
+          "url": "https://ntrs.nasa.gov/api/citations/20220019339/downloads/FINAL%20NFM23_NASA_FRET_PLCverif.pdf",
+          "scope": "Read sections 2 and 3 of the NASA author manuscript on 2026-11-07: structured requirements, glossary integration, requirement simulation and observation at PLC cycle boundaries. The local JSON plan is not a FRETish implementation."
+        }
+      ],
+      "accessed": "2026-11-07"
+    },
+    "plc_model_survey": {
+      "year": 2016,
+      "reading_level": "abstract_screened",
+      "version_note": "First published online on 2014-12-25; the volume 15(4) citation uses 2016.",
+      "evidence": [
+        {
+          "url": "https://link.springer.com/article/10.1007/s10270-014-0448-7",
+          "scope": "Publisher abstract, volume, issue, and page information."
+        }
+      ]
+    },
+    "agents4plc": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-10",
+      "version_note": "Citation uses the 2026 TSE publication. The arXiv v2 abstract and v1 method sections were consulted; author lists differ by version and remain in source metadata.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2410.14209v1#S3",
+          "scope": "Section III, reread on 2026-11-05: retrieval, planning, coding, debugging, validation and bounded iteration in arXiv v1. The local context adaptation does not reproduce its multi-agent architecture."
+        },
+        {
+          "url": "https://arxiv.org/html/2410.14209v1#S3",
+          "scope": "Read section III on 2026-11-07: structured planning, role handoff, compiler/debugger feedback and verifier-dependent iteration. The new design isolates the planner input from evaluator contracts when hidden."
+        },
+        {
+          "url": "https://arxiv.org/html/2410.14209v1#S3",
+          "scope": "Revisited section III on 2026-11-10 to distinguish interacting roles, tools, plans and feedback from local harness implementation details."
+        }
+      ]
+    },
+    "semaplc": {
+      "reading_level": "sections_read",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2608.18565v2#S4",
+          "scope": "Sections IV and V of v2; compared with v1 results, limitations, and appendix."
+        },
+        {
+          "url": "https://arxiv.org/html/2608.18565v2",
+          "scope": "Read sections III and IV-A/B/E on 2026-11-07: project grounding, independent evaluation, artifact-bound verdicts and invalidation after edits. The local design binds compiler evidence but does not claim semantic verification."
+        }
+      ],
+      "accessed": "2026-11-07"
+    },
+    "cyclebench": {
+      "reading_level": "sections_read",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2610.28675v1",
+          "scope": "Abstract, related work, data, per-scan evaluation, and CycleGen candidate selection."
+        },
+        {
+          "url": "https://arxiv.org/html/2610.28675v1",
+          "scope": "Read sections 3.5 and 4.1 on 2026-11-07: compilation/execution gap, candidate-blind model test generation, source anchors and shared misunderstanding. Source-anchor presence does not establish semantic entailment."
+        }
+      ],
+      "accessed": "2026-11-07"
+    },
+    "vendor_aware_plc": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-05",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2511.09122v2",
+          "scope": "Read sections II and III on 2026-11-05: metadata-filtered manuals and APIs, reserved-word constraints, declaration templates and bounded compiler repair. Mitsubishi-specific rules require fresh CODESYS qualification."
+        }
+      ]
+    },
+    "llm4plc": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-05",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2401.05443v1",
+          "scope": "Read sections 3.3 and 4 introduction on 2026-11-05: syntax/compiler feedback, iterative generation and the separate model-based verification step. Repair evidence does not establish initial compilation."
+        }
+      ]
+    },
+    "self_refine": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-05",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2303.17651v2",
+          "scope": "Read section 2 on 2026-11-05: separate generation, feedback and refinement prompts with iteration history and stopping criteria. Additional review calls were considered but omitted to retain the initial generation budget."
+        }
+      ]
+    },
+    "swe_rebench": {
+      "category": "CODE"
+    },
+    "plcverif_paper": {
+      "reading_level": "abstract_screened",
+      "evidence": [
+        {
+          "url": "https://api.datacite.org/dois/10.18429/JACoW-ICALEPCS2015-WEPGF092",
+          "scope": "Publisher-deposited metadata and abstract in DataCite; a Crossref 404 does not imply that this DOI is invalid."
+        }
+      ]
+    },
+    "clarifygpt": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-07",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2310.10996v1",
+          "scope": "Read abstract, approach overview and section 5.2 on 2026-11-07. The simulator conditions answers on ground-truth tests; the PLC design instead uses prewritten contract clauses and never tests or candidate traces as answer inputs. This entry describes the 2023 preprint, not an uninspected later journal version."
+        }
+      ]
+    },
+    "clarifycoder": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-07",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2504.16331v2",
+          "scope": "Read sections 2.2 and 5.4 on 2026-11-07: ambiguous/incomplete/inconsistent requirements and separate communication, good-question and post-clarification code metrics. No fine-tuning is performed in this project."
+        }
+      ]
+    },
+    "clarifycodebench": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-07",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2607.00711v2",
+          "scope": "Read sections 3.2, 3.3 and 3.4 on 2026-11-07: deletion-only ambiguity annotation, fixed question-answer pairs, bounded interaction and LLM matching. The PLC study retains original prompts and substitutes auditable topic-and-identifier routing; a route match is not a semantic-quality judgment. Normalize the capitalization of Dong from the author line in the inspected HTML; retain the retrieved landing metadata unchanged."
+        }
+      ],
+      "authors": [
+        "Fang, Zheng",
+        "Jin, Dongming",
+        "Dong, Yihong",
+        "Li, Yongmin",
+        "Zhang, Kechi",
+        "Jin, Zhi",
+        "Li, Ge"
+      ]
+    },
+    "better_figures": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-10",
+      "evidence": [
+        {
+          "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833",
+          "scope": "Read rules 2-7 on message, medium, captions, defaults, color and non-misleading graphics on 2026-11-10."
+        }
+      ]
+    },
+    "colour_misuse": {
+      "reading_level": "indexed_summary",
+      "accessed": "2026-11-10",
+      "evidence": [
+        {
+          "url": "https://www.nature.com/articles/s41467-020-19160-7",
+          "scope": "Publisher-indexed abstract consulted on 2026-11-10. Direct publisher HTML/PDF redirected to an inaccessible cookie endpoint; PMC and author-linked rdcu routes returned browser challenges. Full text was not read."
+        }
+      ],
+      "pages": "5444"
+    },
+    "humaneval": {
+      "reading_level": "sections_read",
+      "accessed": "2026-11-10",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2107.03374v2",
+          "scope": "Read arXiv v2 section 2.1 and Figure 3 on sampled programs and the pass@k estimator on 2026-11-10. Repairs with compiler feedback are a different local metric."
+        }
+      ]
+    }
+  }
+}

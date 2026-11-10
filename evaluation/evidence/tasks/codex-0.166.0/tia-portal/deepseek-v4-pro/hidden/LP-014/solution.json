@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\nVERSION : '0.1'\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    xi0 : LREAL;\n    xi1 : LREAL;\n    yi0 : LREAL;\n    yi1 : LREAL;\n    t : LREAL;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n#Clamped := FALSE;\n#Value := LREAL#0.0;\n\nFOR #i := 0 TO 3 DO\n    IF (#X[#i] <> #X[#i]) OR (#X[#i + 1] <> #X[#i + 1])\n       OR (#Y[#i] <> #Y[#i]) OR (#Y[#i + 1] <> #Y[#i + 1])\n       OR (ABS(#X[#i]) > LREAL#1000000.0) OR (ABS(#X[#i + 1]) > LREAL#1000000.0)\n       OR (ABS(#Y[#i]) > LREAL#1000000.0) OR (ABS(#Y[#i + 1]) > LREAL#1000000.0)\n       OR ((#X[#i + 1] - #X[#i]) < LREAL#0.001) THEN\n        #Error := TRUE;\n        EXIT;\n    END_IF;\nEND_FOR;\n\nIF #Error THEN\n    #Value := LREAL#0.0;\n    #Clamped := FALSE;\n    RETURN;\nEND_IF;\n\nIF #InputValue < #X[0] THEN\n    #Value := #Y[0];\n    #Clamped := TRUE;\nELSIF #InputValue > #X[4] THEN\n    #Value := #Y[4];\n    #Clamped := TRUE;\nELSE\n    FOR #i := 0 TO 3 DO\n        IF #InputValue <= #X[#i + 1] THEN\n            #xi0 := #X[#i];\n            #xi1 := #X[#i + 1];\n            #yi0 := #Y[#i];\n            #yi1 := #Y[#i + 1];\n            #t := (#InputValue - #xi0) / (#xi1 - #xi0);\n            #Value := #yi0 + #t * (#yi1 - #yi0);\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a single SCL function block with no DUTs or external libraries. Table validation checks finite coordinates, magnitude at most 1.0E6, and adjacent X spacing of at least 0.001. Invalid curves report Error=TRUE, Value=0, and Clamped=FALSE; out-of-range inputs clamp to the nearest endpoint with Clamped=TRUE. All helper variables use VAR_TEMP."
+}

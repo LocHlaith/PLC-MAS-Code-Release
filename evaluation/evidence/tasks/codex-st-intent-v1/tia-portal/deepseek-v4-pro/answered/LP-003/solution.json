@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL;\n    Error : BOOL;\nEND_VAR\n",
+      "implementation": "IF #Band < LREAL#0.0 THEN\n    #Error := TRUE;\n    #Correction := LREAL#0.0;\nELSE\n    #Error := FALSE;\n    IF #Command > #Band THEN\n        #Correction := #Command - #Band;\n    ELSIF #Command < -#Band THEN\n        #Correction := #Command + #Band;\n    ELSE\n        #Correction := LREAL#0.0;\n    END_IF;\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless signed deadband implemented as a TIA SCL FUNCTION_BLOCK. Command and Band are sampled as current inputs each 10 ms call and the outputs are recomputed with no retained state. A negative Band is checked first, setting Error and suppressing Correction. The band edge is inclusive, so |Command| <= Band yields Correction 0.0; beyond the positive edge Correction := Command - Band and beyond the negative edge Correction := Command + Band. No helper POUs, libraries, or unsupported features are required."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PLCverif Blind Verification"
+  short_description: "Verify PLC candidates without reference answers"
+  default_prompt: "Use $plcverif-blind-verify to verify the supplied candidate in this blind kit against its fixed task contract and return the proof package and native evidence."

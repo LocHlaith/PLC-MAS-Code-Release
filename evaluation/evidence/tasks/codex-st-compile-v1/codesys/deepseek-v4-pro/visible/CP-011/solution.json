@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Production_Line_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    localState : INT := 0;\n    localFirstScan : BOOL := TRUE;\n    localPrevMode : BOOL := FALSE;\n    localPrevButtonA : BOOL := FALSE;\n    localPrevButtonB : BOOL := FALSE;\n    localPrevButtonC : BOOL := FALSE;\n    localModeChanged : BOOL;\n    localRiseA : BOOL;\n    localRiseB : BOOL;\n    localRiseC : BOOL;\nEND_VAR",
+      "implementation": "localModeChanged := NOT localFirstScan AND (Mode <> localPrevMode);\n\nlocalRiseA := ButtonA AND NOT localPrevButtonA;\nlocalRiseB := ButtonB AND NOT localPrevButtonB;\nlocalRiseC := ButtonC AND NOT localPrevButtonC;\n\nIF localModeChanged THEN\n    localState := 0;\n    MotorForward := FALSE;\n    MotorReverse := FALSE;\n    CompletionLight := FALSE;\nELSIF Mode THEN\n    IF localState = 0 THEN\n        IF SensorA AND localRiseA THEN\n            localState := 1;\n        END_IF;\n    ELSIF localState = 1 THEN\n        IF SensorB THEN\n            localState := 2;\n        END_IF;\n    ELSIF localState = 2 THEN\n        IF localRiseB THEN\n            localState := 3;\n        END_IF;\n    ELSIF localState = 3 THEN\n        IF SensorC THEN\n            localState := 4;\n        END_IF;\n    ELSIF localState = 4 THEN\n        IF localRiseC THEN\n            localState := 5;\n        END_IF;\n    ELSIF localState = 5 THEN\n        IF NOT SensorC THEN\n            localState := 0;\n        END_IF;\n    ELSE\n        localState := 0;\n    END_IF;\n\n    MotorForward := (localState = 1) OR (localState = 3);\n    MotorReverse := FALSE;\n    CompletionLight := (localState = 5);\nELSE\n    localState := 0;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n    CompletionLight := FALSE;\nEND_IF;\n\nlocalFirstScan := FALSE;\nlocalPrevMode := Mode;\nlocalPrevButtonA := ButtonA;\nlocalPrevButtonB := ButtonB;\nlocalPrevButtonC := ButtonC;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

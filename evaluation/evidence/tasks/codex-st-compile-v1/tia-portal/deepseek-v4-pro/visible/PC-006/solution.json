@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Counters lOff and rOff track each contactor command's off-time in 10 ms ticks (10 ticks = 100 ms interlock). Counters saturate at 10 and reset to zero on the next call after the respective output was commanded on, matching the specification's observer recurrences. No external libraries or hardware access are required; all behavior is implemented with plain SCL.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\nVERSION : 0.1\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    prevRunLeft : BOOL := FALSE;\n    prevRunRight : BOOL := FALSE;\n    lOff : INT := 10;\n    rOff : INT := 10;\nEND_VAR",
+      "implementation": "IF #prevRunLeft THEN\n    #lOff := 0;\nELSIF #lOff < 10 THEN\n    #lOff := #lOff + 1;\nEND_IF;\n\nIF #prevRunRight THEN\n    #rOff := 0;\nELSIF #rOff < 10 THEN\n    #rOff := #rOff + 1;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\n#RunLeft := #Permit AND #Left AND (NOT #Right) AND (#rOff >= 10);\n#RunRight := #Permit AND #Right AND (NOT #Left) AND (#lOff >= 10);\n\n#prevRunLeft := #RunLeft;\n#prevRunRight := #RunRight;"
+    }
+  ],
+  "duts": []
+}

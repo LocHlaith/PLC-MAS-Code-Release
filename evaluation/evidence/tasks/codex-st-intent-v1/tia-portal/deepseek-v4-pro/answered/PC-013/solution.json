@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n  Request : Array[1..4] of Bool;\n  Release : Bool;\n  Enable : Bool;\n  Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n  Owner : USInt;\n  Grant : Array[1..4] of Bool;\nEND_VAR\nVAR\n  ownerState : Int := 0;\n  nextTry : Int := 1;\n  releasePrev : Bool := FALSE;\nEND_VAR\nVAR_TEMP\n  releaseRising : Bool;\n  withdrawnThisScan : Bool;\n  scanIndex : Int;\n  candidate : Int;\n  idx : Int;\nEND_VAR",
+      "implementation": "#releaseRising := #Release AND NOT #releasePrev;\n\nIF #Reset THEN\n  #ownerState := 0;\n  #nextTry := 1;\nELSE\n  #withdrawnThisScan := FALSE;\n\n  IF #ownerState <> 0 THEN\n    IF (NOT #Enable) OR (NOT #Request[#ownerState]) OR #releaseRising THEN\n      #ownerState := 0;\n      #withdrawnThisScan := TRUE;\n    END_IF;\n  END_IF;\n\n  IF (#ownerState = 0) AND #Enable AND (NOT #withdrawnThisScan) THEN\n    FOR #scanIndex := 0 TO 3 DO\n      #candidate := ((#nextTry - 1 + #scanIndex) MOD 4) + 1;\n      IF #Request[#candidate] THEN\n        #ownerState := #candidate;\n        #nextTry := (#candidate MOD 4) + 1;\n        EXIT;\n      END_IF;\n    END_FOR;\n  END_IF;\nEND_IF;\n\nFOR #idx := 1 TO 4 DO\n  #Grant[#idx] := (#ownerState = #idx);\nEND_FOR;\n\n#Owner := INT_TO_USINT(#ownerState);\n\n#releasePrev := #Release;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features are used. The block keeps a persistent rotation pointer initialized to station 1; withdrawing a grant on the current scan leaves that scan unallocated, and the next requesting station after the last owner is granted on the following scan."
+}

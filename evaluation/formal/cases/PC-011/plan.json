@@ -1,0 +1,25 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "reviewed_source_sha256": "23cb2c3925328491abb7e205ec6af3b8ed0bfa73298b438b5d71983011449f73",
+  "evaluation_prompt_sha256": "9d09c98a4a227eb607148c90c72d36b97889d2a70e1633c93e3de7113d9b1b10",
+  "proof_sha256": "9e63eaeee05e65b1b22e6b447bb0f0434c2ceb5a8f095a0acf939bf19ba00800",
+  "lemmas": [
+    {
+      "file": "arbitrary-related-pallet-state.scl",
+      "sha256": "90ecde1ab0e8b674c4ac1f8feb733f80e66682e88f51f2a7f1bb94c32fbdb985",
+      "timeout": 30,
+      "solver": "sat-induction",
+      "max_k": 180,
+      "sat_timeout_seconds": 90
+    }
+  ],
+  "termination_argument": "Exact finite-loop expansion, initialization and post-state induction; see pinned proof.md."
+}

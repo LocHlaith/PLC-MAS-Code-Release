@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    LowLevel : Bool;\n    Leak : Bool;\n    Acknowledge : Bool;\nEND_VAR\nVAR_OUTPUT\n    Valve : Bool;\n    Alarm : Bool;\n    Cause : USInt;\nEND_VAR\nVAR\n    primeCount : USInt;\n    openTicks : UDInt;\n    valveState : Bool;\n    alarmState : Bool;\n    causeState : USInt;\n    prevAcknowledge : Bool;\nEND_VAR\nVAR_TEMP\n    ackRising : Bool;\nEND_VAR",
+      "implementation": "#ackRising := #Acknowledge AND NOT #prevAcknowledge;\n\nIF #Leak THEN\n    #valveState := FALSE;\n    #alarmState := TRUE;\n    #causeState := 1;\n    #primeCount := 0;\n    #openTicks := 0;\nELSIF #alarmState THEN\n    #valveState := FALSE;\n    IF #ackRising AND NOT #LowLevel THEN\n        #alarmState := FALSE;\n        #causeState := 0;\n    END_IF;\n    #primeCount := 0;\n    #openTicks := 0;\nELSE\n    IF NOT #LowLevel THEN\n        #valveState := FALSE;\n        #primeCount := 0;\n        #openTicks := 0;\n    ELSIF NOT #valveState THEN\n        #primeCount := #primeCount + 1;\n        IF #primeCount >= 20 THEN\n            #valveState := TRUE;\n            #openTicks := 0;\n        ELSE\n            #valveState := FALSE;\n        END_IF;\n    ELSE\n        #openTicks := #openTicks + 1;\n        IF #openTicks >= 3000 THEN\n            #valveState := FALSE;\n            #alarmState := TRUE;\n            #causeState := 2;\n            #openTicks := 0;\n        ELSE\n            #valveState := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#Valve := #valveState;\n#Alarm := #alarmState;\n#Cause := #causeState;\n#prevAcknowledge := #Acknowledge;"
+    }
+  ],
+  "duts": [],
+  "notes": "Leak dominates all other processing on each 10 ms invocation, including a simultaneous Acknowledge rising edge. Acknowledge is edge-triggered with input history initially FALSE; clearing requires Leak FALSE and LowLevel FALSE. The prime counter uses the 20th consecutive LowLevel sample to open the valve, and the refill timeout closes the valve at the inclusive 3000th subsequent tick with Cause=2. Alarm and Cause are retained through internal static state until a valid acknowledgment edge. No unsupported platform features are used."
+}

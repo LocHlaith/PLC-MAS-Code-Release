@@ -1,0 +1,315 @@
+{
+  "task_id": "CP-010",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "cee32abdd006fceebee9cd739e59ad2ea5869284e4e9fdf6d48e5a2df65c194a",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 7
+    }
+  ],
+  "assertions": 71,
+  "passed_assertions": 53,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 501,
+      "expression": "#subject1.HeaterStatus",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0004",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[4]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[4]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 501,
+      "expression": "#subject1.HeaterOutput",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0005",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[5]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[5]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 501,
+      "expression": "#subject1.OverheatProtection",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0006",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[6]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[6]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 801,
+      "expression": "#subject1.HeaterStatus",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0010",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[10]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[10]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 801,
+      "expression": "#subject1.HeaterOutput",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0011",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[11]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[11]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 801,
+      "expression": "#subject1.OverheatProtection",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0012",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[12]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[12]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 2,
+      "expression": "#subject2.HeaterStatus",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0017",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[17]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[17]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 2,
+      "expression": "#subject2.HeaterOutput",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0018",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[18]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[18]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 501,
+      "expression": "#subject8.HeaterOutput",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0052",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[52]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[52]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 501,
+      "expression": "#subject8.OverheatProtection",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0053",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[53]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[53]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 801,
+      "expression": "#subject8.HeaterOutput",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0056",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[56]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[56]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 801,
+      "expression": "#subject8.OverheatProtection",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0057",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[57]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[57]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 501,
+      "expression": "#subject9.OverheatProtection",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0060",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[60]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[60]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 800,
+      "expression": "#subject9.HeaterOutput",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0061",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[61]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[61]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 800,
+      "expression": "#subject9.OverheatProtection",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0062",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[62]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[62]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 501,
+      "expression": "#subject10.OverheatProtection",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0067",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[67]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[67]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 800,
+      "expression": "#subject10.HeaterOutput",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0068",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[68]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[68]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 800,
+      "expression": "#subject10.OverheatProtection",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0069",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[69]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[69]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

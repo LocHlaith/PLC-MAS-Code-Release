@@ -1,0 +1,133 @@
+{
+  "task_id": "CP-011",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "4d9f41158aa837362832b4e7b88b888fbc86b5df7ec88b699b8a42167f25bf05",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 13
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 14
+    }
+  ],
+  "assertions": 91,
+  "passed_assertions": 86,
+  "failed_assertions": [
+    {
+      "case_id": "T03",
+      "tick": 2,
+      "expression": "#subject3.MotorReverse",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0020",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[20]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[20]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 12,
+      "expression": "#subject8.CompletionLight",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0061",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[61]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[61]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 12,
+      "expression": "#subject8.MotorReverse",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0063",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[63]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[63]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 12,
+      "expression": "#subject10.CompletionLight",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0086",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[86]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[86]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 16,
+      "expression": "#subject10.MotorForward",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0091",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[91]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[91]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

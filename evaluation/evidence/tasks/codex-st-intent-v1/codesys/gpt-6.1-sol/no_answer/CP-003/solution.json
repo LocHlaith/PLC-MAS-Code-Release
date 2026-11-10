@@ -1,0 +1,19 @@
+{
+  "entry_point": "FB_alarm_handling",
+  "notes": "The default entry point uses the task title as the task ID alarm-handling. The implementation assumes that both alarms are evaluated on a call reporting 16#8002 and that setting an alarm takes precedence when a negative window makes both its set and clear conditions true. Valid calls report error FALSE and status zero. Exact boundary comparisons rely on binary64 LREAL arithmetic in the simulator.",
+  "pous": [
+    {
+      "name": "FB_alarm_handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_alarm_handling\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL := FALSE;\n    loAlarm : BOOL := FALSE;\n    error : BOOL := FALSE;\n    status : WORD := WORD#0;\nEND_VAR\nVAR\n    localValue : LREAL;\n    localHigh : LREAL;\n    localLow : LREAL;\n    localWindow : LREAL;\nEND_VAR",
+      "implementation": "localValue := REAL_TO_LREAL(Value);\nlocalHigh := REAL_TO_LREAL(hiLevel);\nlocalLow := REAL_TO_LREAL(loLevel);\nlocalWindow := REAL_TO_LREAL(hystWindow);\n\nIF localLow >= localHigh THEN\n    error := TRUE;\n    status := WORD#16#8001;\n    RETURN;\nEND_IF;\n\nerror := NOT F_AlarmDifferenceExceeds(localHigh, localLow, localWindow);\nIF error THEN\n    status := WORD#16#8002;\nELSE\n    status := WORD#0;\nEND_IF;\n\nIF localValue > localHigh THEN\n    hiAlarm := TRUE;\nELSIF F_AlarmDifferenceExceeds(localHigh, localValue, localWindow) THEN\n    hiAlarm := FALSE;\nEND_IF;\n\nIF localValue < localLow THEN\n    loAlarm := TRUE;\nELSIF F_AlarmDifferenceExceeds(localValue, localLow, localWindow) THEN\n    loAlarm := FALSE;\nEND_IF;"
+    },
+    {
+      "name": "F_AlarmDifferenceExceeds",
+      "kind": "function",
+      "declaration": "FUNCTION F_AlarmDifferenceExceeds : BOOL\nVAR_INPUT\n    localUpper : LREAL;\n    localLower : LREAL;\n    localWindow : LREAL;\nEND_VAR\nVAR\n    localLoneMagnitude : LREAL;\n    localFirstMagnitude : LREAL;\n    localSecondMagnitude : LREAL;\n    localLargerMagnitude : LREAL;\n    localSmallerMagnitude : LREAL;\n    localRemainder : LREAL;\n    localPairIsPositive : BOOL;\nEND_VAR",
+      "implementation": "(* Compare localUpper - localLower > localWindow. Callers supply localUpper >= localLower. *)\nIF localWindow <= LREAL#0.0 THEN\n    F_AlarmDifferenceExceeds := (localWindow < LREAL#0.0) OR (localUpper > localLower);\n    RETURN;\nEND_IF;\n\n(* Group the three signed terms into one magnitude and a pair of the opposite sign. *)\nIF localLower >= LREAL#0.0 THEN\n    localLoneMagnitude := localUpper;\n    localFirstMagnitude := localLower;\n    localSecondMagnitude := localWindow;\n    localPairIsPositive := FALSE;\nELSIF localUpper <= LREAL#0.0 THEN\n    localLoneMagnitude := -localLower;\n    localFirstMagnitude := -localUpper;\n    localSecondMagnitude := localWindow;\n    localPairIsPositive := FALSE;\nELSE\n    localLoneMagnitude := localWindow;\n    localFirstMagnitude := localUpper;\n    localSecondMagnitude := -localLower;\n    localPairIsPositive := TRUE;\nEND_IF;\n\nlocalLargerMagnitude := MAX(localFirstMagnitude, localSecondMagnitude);\nlocalSmallerMagnitude := MIN(localFirstMagnitude, localSecondMagnitude);\n\nIF localLoneMagnitude < localLargerMagnitude THEN\n    F_AlarmDifferenceExceeds := localPairIsPositive;\nELSIF localLoneMagnitude > (LREAL#2.0 * localLargerMagnitude) THEN\n    F_AlarmDifferenceExceeds := NOT localPairIsPositive;\nELSE\n    (* Subtraction is exact when these magnitudes are within a factor of two. *)\n    localRemainder := localLoneMagnitude - localLargerMagnitude;\n    IF localPairIsPositive THEN\n        F_AlarmDifferenceExceeds := localSmallerMagnitude > localRemainder;\n    ELSE\n        F_AlarmDifferenceExceeds := localRemainder > localSmallerMagnitude;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

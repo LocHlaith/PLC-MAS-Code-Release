@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "notes": "No platform incompatibilities identified. Outputs are recomputed from scratch on every call so each 10 ms invocation summarizes only the active prefix of that batch. Count > 16 clears Bins and Outside and sets Error; otherwise Error is cleared.",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : INT;\n    localValue : INT;\n    localCount : INT;\nEND_VAR",
+      "implementation": "Bins[0] := 0;\nBins[1] := 0;\nBins[2] := 0;\nBins[3] := 0;\nOutside := 0;\n\nIF Count > 16 THEN\n    Error := TRUE;\nELSE\n    Error := FALSE;\n    localCount := USINT_TO_INT(Count);\n    FOR localIndex := 0 TO (localCount - 1) DO\n        localValue := Values[localIndex];\n        IF localValue < 0 OR localValue > 40 THEN\n            Outside := Outside + 1;\n        ELSIF localValue < 10 THEN\n            Bins[0] := Bins[0] + 1;\n        ELSIF localValue < 20 THEN\n            Bins[1] := Bins[1] + 1;\n        ELSIF localValue < 30 THEN\n            Bins[2] := Bins[2] + 1;\n        ELSE\n            Bins[3] := Bins[3] + 1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

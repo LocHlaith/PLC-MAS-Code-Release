@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Aeration_Blower_Delayed_Start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := 0;\nEND_VAR\nVAR\n    localStartTicks : UINT := 0;\n    localPreviousRun : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF localStartTicks < UINT#500 THEN\n        localStartTicks := localStartTicks + UINT#1;\n    END_IF;\n\n    IF localStartTicks >= UINT#500 THEN\n        BLOWER_RUN := TRUE;\n    ELSE\n        BLOWER_RUN := FALSE;\n    END_IF;\nELSE\n    BLOWER_RUN := FALSE;\n    localStartTicks := UINT#0;\nEND_IF;\n\nIF BLOWER_RUN AND NOT localPreviousRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\nlocalPreviousRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses 500 exact 10 ms invocation ticks for the 5-second delay. Explicit initial values provide power-up blower OFF and zero cycle count."
+}

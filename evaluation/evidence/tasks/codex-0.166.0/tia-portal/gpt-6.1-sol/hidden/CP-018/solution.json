@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Uses native S7-1500 VARIANT instructions without external libraries. MOVE_BLK_VARIANT indices are zero-based element offsets, independent of the buffer's declared lower bound.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    enqueue : BOOL;\n    dequeue : BOOL;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    elementCount : DINT := DINT#0;\n    status : WORD := W#16#0000;\nEND_VAR\nVAR_IN_OUT\n    item : VARIANT;\n    buffer : VARIANT;\nEND_VAR\nVAR\n    initialized : BOOL := FALSE;\n    previousEnqueue : BOOL := FALSE;\n    previousDequeue : BOOL := FALSE;\n    head : DINT := DINT#0;\n    tail : DINT := DINT#0;\n    capacity : DINT := DINT#0;\nEND_VAR\nVAR_TEMP\n    enqueueEdge : BOOL;\n    dequeueEdge : BOOL;\n    moveResult : INT;\nEND_VAR",
+      "implementation": "#enqueueEdge := #enqueue AND NOT #previousEnqueue;\n#dequeueEdge := #dequeue AND NOT #previousDequeue;\n#previousEnqueue := #enqueue;\n#previousDequeue := #dequeue;\n\n#status := W#16#0000;\n\nIF NOT #initialized THEN\n    #capacity := UDINT_TO_DINT(CountOfElements(#buffer));\n    #head := DINT#0;\n    #tail := DINT#0;\n    #elementCount := DINT#0;\n    #initialized := TRUE;\nEND_IF;\n\nIF #reset THEN\n    #head := DINT#0;\n    #tail := DINT#0;\n    #elementCount := DINT#0;\nELSIF #enqueueEdge THEN\n    IF #elementCount >= #capacity THEN\n        #status := W#16#8002;\n    ELSE\n        #moveResult := MOVE_BLK_VARIANT(\n            SRC := #item,\n            COUNT := UDINT#1,\n            SRC_INDEX := DINT#0,\n            DEST_INDEX := #tail,\n            DEST => #buffer);\n\n        IF #moveResult = INT#0 THEN\n            IF #tail = (#capacity - DINT#1) THEN\n                #tail := DINT#0;\n            ELSE\n                #tail := #tail + DINT#1;\n            END_IF;\n            #elementCount := #elementCount + DINT#1;\n        END_IF;\n    END_IF;\nELSIF #dequeueEdge THEN\n    IF #elementCount = DINT#0 THEN\n        #status := W#16#8001;\n    ELSE\n        #moveResult := MOVE_BLK_VARIANT(\n            SRC := #buffer,\n            COUNT := UDINT#1,\n            SRC_INDEX := #head,\n            DEST_INDEX := DINT#0,\n            DEST => #item);\n\n        IF #moveResult = INT#0 THEN\n            IF #head = (#capacity - DINT#1) THEN\n                #head := DINT#0;\n            ELSE\n                #head := #head + DINT#1;\n            END_IF;\n            #elementCount := #elementCount - DINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

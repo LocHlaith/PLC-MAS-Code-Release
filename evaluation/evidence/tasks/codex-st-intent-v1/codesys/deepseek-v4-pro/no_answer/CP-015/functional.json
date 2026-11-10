@@ -1,0 +1,103 @@
+{
+  "task_id": "CP-015",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "21718aecf63a2fc2b7a46c749e549ac1a009fc4bc3dc2192087647b800e2e78d",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 20
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 25
+    }
+  ],
+  "assertions": 250,
+  "passed_assertions": 246,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T01",
+      "expression": "subject1.valveARun"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T01",
+      "expression": "subject1.valveDRun"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T02",
+      "expression": "subject2.valveCRun"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T02",
+      "expression": "subject2.mixMotorRun"
+    }
+  ]
+}

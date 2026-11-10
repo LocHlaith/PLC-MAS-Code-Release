@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Each invocation represents one 10 ms scan. Release edge history is updated during every invocation, including reset and disabled scans. Revocation leaves an unallocated scan before another owner is selected.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    LastOwner : USINT := USINT#4;\n    PreviousRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ReleaseRising : BOOL;\n    SearchOffset : INT;\n    Candidate : INT;\n    Station : INT;\nEND_VAR",
+      "implementation": "#ReleaseRising := #Release AND NOT #PreviousRelease;\n#PreviousRelease := #Release;\n\nIF #Reset THEN\n    #Owner := USINT#0;\n    #LastOwner := USINT#4;\nELSIF NOT #Enable THEN\n    IF #Owner > USINT#0 THEN\n        #LastOwner := #Owner;\n    END_IF;\n    #Owner := USINT#0;\nELSIF #Owner > USINT#0 THEN\n    #LastOwner := #Owner;\n    IF NOT #Request[USINT_TO_INT(#Owner)] OR #ReleaseRising THEN\n        #Owner := USINT#0;\n    END_IF;\nELSE\n    #Candidate := USINT_TO_INT(#LastOwner);\n    FOR #SearchOffset := 1 TO 4 DO\n        #Candidate := #Candidate + 1;\n        IF #Candidate > 4 THEN\n            #Candidate := 1;\n        END_IF;\n        IF #Request[#Candidate] THEN\n            #Owner := INT_TO_USINT(#Candidate);\n            #LastOwner := #Owner;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR #Station := 1 TO 4 DO\n    #Grant[#Station] := (#Owner = INT_TO_USINT(#Station));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

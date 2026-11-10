@@ -1,0 +1,147 @@
+{
+  "task_id": "LP-010",
+  "collection": "library_primitives",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "f04c6c021e1f87609e91001e0920034f1607ae81bc852d7047ea79f342117797",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 12
+    }
+  ],
+  "assertions": 88,
+  "passed_assertions": 82,
+  "failed_assertions": [
+    {
+      "case_id": "T03",
+      "tick": 5,
+      "expression": "#subject3.Value",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0035",
+      "actual_type": "LREAL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[35]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[35]",
+      "executed": true,
+      "passed": false,
+      "actual": "99.0"
+    },
+    {
+      "case_id": "T03",
+      "tick": 6,
+      "expression": "#subject3.Value",
+      "expected": "10",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0036",
+      "actual_type": "LREAL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[36]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[36]",
+      "executed": true,
+      "passed": false,
+      "actual": "99.0"
+    },
+    {
+      "case_id": "T03",
+      "tick": 7,
+      "expression": "#subject3.Value",
+      "expected": "20",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0037",
+      "actual_type": "LREAL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[37]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[37]",
+      "executed": true,
+      "passed": false,
+      "actual": "99.0"
+    },
+    {
+      "case_id": "T09",
+      "tick": 4,
+      "expression": "#subject9.Value",
+      "expected": "5",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0074",
+      "actual_type": "LREAL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[74]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[74]",
+      "executed": true,
+      "passed": false,
+      "actual": "0.0899999999999999"
+    },
+    {
+      "case_id": "T09",
+      "tick": 4,
+      "expression": "#subject9.Done",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0075",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[75]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[75]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 4,
+      "expression": "#subject9.Busy",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0076",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[76]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[76]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    }
+  ]
+}

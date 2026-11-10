@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Aeration_Blower_Delayed_Start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    StartTimer : UINT;\n    PrevRun : BOOL;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF StartTimer < 500 THEN\n        StartTimer := StartTimer + 1;\n    END_IF;\nELSE\n    StartTimer := 0;\nEND_IF;\n\nBLOWER_RUN := StartTimer >= 500;\n\nIF BLOWER_RUN AND NOT PrevRun THEN\n    IF AERATION_BLOWER_CYCLE_COUNT < 65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\n    END_IF;\nEND_IF;\n\nPrevRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities found. The 5-second start delay is implemented as a scan counter (500 qualifying scans at the 10 ms period) capped at 500. The counter resets to zero whenever DO_LOW is FALSE or AERATION_E_STOP_NC is FALSE, so BLOWER_RUN drops immediately and a new demand must re-qualify for the full 5 seconds. AERATION_BLOWER_CYCLE_COUNT increments once per FALSE-to-TRUE transition of BLOWER_RUN and saturates at 65535."
+}

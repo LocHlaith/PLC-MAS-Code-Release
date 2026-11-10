@@ -1,0 +1,24 @@
+{
+  "task_id": "CP-008",
+  "entry_point": "FB_analog_batch_processing",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-008/attempt-01/tia/candidate.scl",
+  "original_source_sha256": "aad98c354f5e659e86ce5b1e13e269feda03a7e8e9bb4f8b802cca1fba5ba99c",
+  "reference": "reference.scl",
+  "specification_version": "2.0.1",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use widened weighted numerators to avoid intermediate REAL overflow and cancellation before final REAL conversion.",
+    "Use an exact TwoSum numerator expansion for final REAL overflow decisions, including values arbitrarily close to the overflow midpoint.",
+    "Preserve subnormal limit values through exact raw IEEE widening and construct the required signed infinity by its IEEE bits only after an exact overflow-midpoint decision."
+  ],
+  "reference_sha256": "811646c86d9f0900eb4e7925c5958e30e7c7c57e785bd97f8b5bcb0706037f88",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

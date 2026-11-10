@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    localPreviousTick : BOOL := FALSE;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    FOR localIndex := 1 TO 20 DO\n        Data[localIndex] := FALSE;\n    END_FOR;\n    Frames := USINT#0;\n    Finished := FALSE;\nELSIF Tick AND NOT localPreviousTick THEN\n    IF Frames < USINT#4 THEN\n        FOR localIndex := 1 TO 5 DO\n            Data[(USINT_TO_INT(Frames) * 5) + localIndex] := Signals[localIndex];\n        END_FOR;\n        Frames := Frames + USINT#1;\n        Finished := Frames = USINT#4;\n    END_IF;\nEND_IF;\n\nlocalPreviousTick := Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is assumed to have priority over a simultaneous Tick rising edge, so that snapshot is discarded. Tick edge history is updated on every invocation, including Reset calls; therefore, Tick must return FALSE before a subsequent rising edge can capture a frame. No platform incompatibilities are identified."
+}

@@ -1,0 +1,79 @@
+FUNCTION_BLOCK "FB_PC_010"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Demand : Bool;
+      Manual : Bool;
+      Permit : Bool;
+   END_VAR
+
+   VAR_OUTPUT 
+      Pump : Bool;
+      Starts : UInt;
+   END_VAR
+
+   VAR 
+      OnElapsed : UInt := 0;
+      OffElapsed : UInt := 100;
+   END_VAR
+
+   VAR_TEMP 
+      prePump : Bool;
+      preStarts : UInt;
+      request : Bool;
+      e0 : UInt;
+      e : UInt;
+   END_VAR
+BEGIN
+#prePump := #Pump;
+#preStarts := #Starts;
+#request := #Demand OR #Manual;
+
+IF #prePump THEN
+    #e0 := #OnElapsed;
+    IF #e0 < 200 THEN
+        #e := #e0 + 1;
+    ELSE
+        #e := 200;
+    END_IF;
+ELSE
+    #e0 := #OffElapsed;
+    IF #e0 < 100 THEN
+        #e := #e0 + 1;
+    ELSE
+        #e := 100;
+    END_IF;
+END_IF;
+
+#Pump := FALSE;
+IF NOT #Permit THEN
+    #Pump := FALSE;
+ELSIF #prePump THEN
+    #Pump := #request OR (#e < 200);
+ELSE
+    #Pump := #request AND (#e >= 100);
+END_IF;
+
+IF #Pump THEN
+    IF #prePump THEN
+        #OnElapsed := #e;
+    ELSE
+        #OnElapsed := 0;
+    END_IF;
+ELSE
+    IF #prePump THEN
+        #OffElapsed := 0;
+    ELSE
+        #OffElapsed := #e;
+    END_IF;
+END_IF;
+
+#Starts := #preStarts;
+IF #Pump AND NOT #prePump THEN
+    IF #preStarts < 65535 THEN
+        #Starts := #preStarts + 1;
+    ELSE
+        #Starts := 65535;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

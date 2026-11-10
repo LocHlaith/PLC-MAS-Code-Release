@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT := 9;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    PreviousStore : BOOL;\n    PreviousRetrieve : BOOL;\nEND_VAR\nVAR_TEMP\n    StoreRise : BOOL;\n    RetrieveRise : BOOL;\n    SlotIndex : INT;\n    TargetSlot : INT;\n    OccupiedTotal : INT;\nEND_VAR",
+      "implementation": "#StoreRise := #Store AND NOT #PreviousStore;\n#RetrieveRise := #Retrieve AND NOT #PreviousRetrieve;\n#PreviousStore := #Store;\n#PreviousRetrieve := #Retrieve;\n\n#SelectedSlot := USINT#0;\n#Status := WORD#16#0000;\n\nIF #Reset THEN\n    FOR #SlotIndex := 1 TO 9 DO\n        #Occupied[#SlotIndex] := FALSE;\n    END_FOR;\nELSIF #StoreRise AND #RetrieveRise THEN\n    #Status := WORD#16#8003;\nELSIF #StoreRise THEN\n    #TargetSlot := 0;\n    FOR #SlotIndex := 1 TO 9 DO\n        IF NOT #Occupied[#SlotIndex] THEN\n            #TargetSlot := #SlotIndex;\n        END_IF;\n    END_FOR;\n    IF #TargetSlot = 0 THEN\n        #Status := WORD#16#8001;\n    ELSE\n        #Occupied[#TargetSlot] := TRUE;\n        #SelectedSlot := INT_TO_USINT(#TargetSlot);\n    END_IF;\nELSIF #RetrieveRise THEN\n    #TargetSlot := 0;\n    FOR #SlotIndex := 9 TO 1 BY -1 DO\n        IF #Occupied[#SlotIndex] THEN\n            #TargetSlot := #SlotIndex;\n        END_IF;\n    END_FOR;\n    IF #TargetSlot = 0 THEN\n        #Status := WORD#16#8002;\n    ELSE\n        #Occupied[#TargetSlot] := FALSE;\n        #SelectedSlot := INT_TO_USINT(#TargetSlot);\n    END_IF;\nEND_IF;\n\n#OccupiedTotal := 0;\nFOR #SlotIndex := 1 TO 9 DO\n    IF #Occupied[#SlotIndex] THEN\n        #OccupiedTotal := #OccupiedTotal + 1;\n    END_IF;\nEND_FOR;\n#Count := INT_TO_USINT(#OccupiedTotal);\n#Free := INT_TO_USINT(9 - #OccupiedTotal);"
+    }
+  ],
+  "duts": [],
+  "notes": "Store and Retrieve use independent rising-edge histories updated on every invocation, including reset and rejected operations. Reset has priority, conflicts leave occupancy unchanged, stores select the highest-numbered free slot, and retrievals select the lowest-numbered occupied slot. Count and Free are recomputed from the resulting occupancy on every call."
+}

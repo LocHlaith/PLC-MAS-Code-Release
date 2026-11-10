@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_005\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL;\n    Maximum : LREAL;\n    Valid : BOOL;\nEND_VAR\nVAR\n    PreviousSample : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Minimum := 0.0;\n    Maximum := 0.0;\n    Valid := FALSE;\nELSE\n    IF Sample AND NOT PreviousSample THEN\n        IF Valid THEN\n            IF Value < Minimum THEN\n                Minimum := Value;\n            END_IF;\n            IF Value > Maximum THEN\n                Maximum := Value;\n            END_IF;\n        ELSE\n            Minimum := Value;\n            Maximum := Value;\n            Valid := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\nPreviousSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over sample acceptance. PreviousSample is synchronized on every call, including reset calls, so Sample held high through reset does not create a deferred measurement. Fresh-instance defaults provide FALSE Boolean state and zero numeric outputs. No platform incompatibilities are anticipated."
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "source-induction",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "harness_sha256": "aefde92327d8eb43e498a0581f0c7239ea981d3bf592e4cad79d376a83f6495c",
+  "reviewed_source_sha256": "d9c47e9d9934966bba2f9b744541d91a01348ece15404530be09035ca5dfc127",
+  "evaluation_prompt_sha256": "b51de00472cfb0ac6a970089f8955b4842b433c0b5347de5e80aba93cc4c6fab",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; counters remain in 0..10 and their temporary values fit the declared types.",
+  "observer_definitions": {
+    "P01": "Independent off-time counter recurrences initialized to ten ticks."
+  },
+  "missing_obligations": [],
+  "proof_sha256": "2f545c4a1ea588a2319e3324eb183e0dd80d8cf2c8a76e8ba019db155b9a45bb"
+}

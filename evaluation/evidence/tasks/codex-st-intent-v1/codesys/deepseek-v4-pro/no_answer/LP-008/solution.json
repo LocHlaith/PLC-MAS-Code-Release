@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_008\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR\n    localCrc : WORD;\n    localByte : WORD;\n    localIndex : INT;\n    localBit : INT;\n    localLen : INT;\nEND_VAR",
+      "implementation": "IF Length > 32 THEN\n    Error := TRUE;\n    Checksum := WORD#16#0000;\nELSE\n    Error := FALSE;\n    localCrc := WORD#16#FFFF;\n    localLen := USINT_TO_INT(Length);\n    IF localLen > 0 THEN\n        FOR localIndex := 0 TO localLen - 1 DO\n            localByte := BYTE_TO_WORD(Data[localIndex]);\n            localCrc := localCrc XOR SHL(localByte, 8);\n            FOR localBit := 0 TO 7 DO\n                IF (localCrc AND WORD#16#8000) <> WORD#16#0000 THEN\n                    localCrc := (SHL(localCrc, 1)) XOR WORD#16#1021;\n                ELSE\n                    localCrc := SHL(localCrc, 1);\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n    Checksum := localCrc;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless MSB-first CRC-16 per call: polynomial WORD#16#1021, initial register WORD#16#FFFF, no reflection and no final XOR. A valid empty prefix (Length = 0) returns WORD#16#FFFF with Error FALSE. Length > 32 returns Checksum WORD#16#0000 and Error TRUE without reading Data."
+}

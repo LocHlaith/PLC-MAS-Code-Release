@@ -1,0 +1,133 @@
+FUNCTION_BLOCK "FB_LP_007"
+VERSION : '1.0'
+VAR_INPUT
+    actualStep : BOOL;
+    sumBit : BOOL;
+    differenceBit : BOOL;
+    hundredBit : BOOL;
+    p0 : BOOL;
+    p1 : BOOL;
+    p2 : BOOL;
+    p3 : BOOL;
+    p4 : BOOL;
+    p5 : BOOL;
+    p6 : BOOL;
+    p7 : BOOL;
+    p8 : BOOL;
+    p9 : BOOL;
+    p10 : BOOL;
+    p11 : BOOL;
+
+    Target : BOOL;
+    UpPerSecond : BOOL;
+    DownPerSecond : BOOL;
+    Enable : BOOL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    OutputValue : BOOL;
+    Error : BOOL;
+END_VAR
+VAR_TEMP
+    targetClamped : BOOL;
+    rate : BOOL;
+    step : BOOL;
+    proposed : BOOL;
+    increasing : BOOL;
+END_VAR
+BEGIN
+#Error := NOT ((#p0) AND (#p1) AND (#p2) AND (#p3));
+IF #Reset THEN
+    #OutputValue := FALSE;
+ELSIF #Enable AND NOT #Error THEN
+    #targetClamped := #Target;
+    IF #p4 THEN #targetClamped := FALSE;
+    ELSIF #p5 THEN #targetClamped := #hundredBit; END_IF;
+    #increasing := #p6;
+    IF #increasing THEN #rate := #UpPerSecond; ELSE #rate := #DownPerSecond; END_IF;
+    // The contract limits maximum motion; holding at tiny rates is permitted.
+    #step := #actualStep;
+    IF #step THEN
+        IF #increasing THEN
+            #proposed := #sumBit;
+            IF #p8 THEN #proposed := #targetClamped; END_IF;
+            IF (#p9) THEN #OutputValue := #proposed; END_IF;
+        ELSE
+            #proposed := #differenceBit;
+            IF #p10 THEN #proposed := #targetClamped; END_IF;
+            IF (#p11) THEN #OutputValue := #proposed; END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Target : BOOL; Enable : BOOL; Reset : BOOL;
+    actualStep : BOOL;
+    sumBit : BOOL;
+    differenceBit : BOOL;
+    hundredBit : BOOL;
+    p0 : BOOL;
+    p1 : BOOL;
+    p2 : BOOL;
+    p3 : BOOL;
+    p4 : BOOL;
+    p5 : BOOL;
+    p6 : BOOL;
+    p7 : BOOL;
+    p8 : BOOL;
+    p9 : BOOL;
+    p10 : BOOL;
+    p11 : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_LP_007";
+    first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    expected : BOOL; error : BOOL; targetBit : BOOL; initialized : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR NOT #subject.OutputValue;
+#expected := #subject.OutputValue;
+#error := NOT ((#p0 AND #p1) AND (#p2 AND #p3));
+#targetBit := #Target;
+IF #p4 THEN #targetBit := FALSE;
+ELSIF #p5 THEN #targetBit := #hundredBit; END_IF;
+IF #Reset THEN #expected := FALSE;
+ELSIF #Enable AND NOT #error AND #actualStep THEN
+    IF #p6 THEN
+        IF #p9 THEN
+            IF #p8 THEN #expected := #targetBit; ELSE #expected := #sumBit; END_IF;
+        END_IF;
+    ELSE
+        IF #p11 THEN
+            IF #p10 THEN #expected := #targetBit; ELSE #expected := #differenceBit; END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+#subject.Target := #Target; #subject.Enable := #Enable; #subject.Reset := #Reset;
+#subject.actualStep := #actualStep;
+#subject.sumBit := #sumBit;
+#subject.differenceBit := #differenceBit;
+#subject.hundredBit := #hundredBit;
+#subject.p0 := #p0;
+#subject.p1 := #p1;
+#subject.p2 := #p2;
+#subject.p3 := #p3;
+#subject.p4 := #p4;
+#subject.p5 := #p5;
+#subject.p6 := #p6;
+#subject.p7 := #p7;
+#subject.p8 := #p8;
+#subject.p9 := #p9;
+#subject.p10 := #p10;
+#subject.p11 := #p11;
+#subject();
+#fv_ok := #initialized AND #subject.Error = #error AND #subject.OutputValue = #expected;
+#first := FALSE;
+END_FUNCTION_BLOCK

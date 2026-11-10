@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : 0.1\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    packedSample : WORD;\n    thousandsNibble : WORD;\n    hundredsNibble : WORD;\n    tensNibble : WORD;\n    unitsNibble : WORD;\nEND_VAR",
+      "implementation": "#packedSample := #Packed;\n#thousandsNibble := SHR(IN := #packedSample, N := 12) AND WORD#16#000F;\n#hundredsNibble := SHR(IN := #packedSample, N := 8) AND WORD#16#000F;\n#tensNibble := SHR(IN := #packedSample, N := 4) AND WORD#16#000F;\n#unitsNibble := #packedSample AND WORD#16#000F;\n\nIF (#thousandsNibble > WORD#16#0009)\n    OR (#hundredsNibble > WORD#16#0009)\n    OR (#tensNibble > WORD#16#0009)\n    OR (#unitsNibble > WORD#16#0009) THEN\n    #BatchNumber := UINT#0;\n    #Error := TRUE;\nELSE\n    #BatchNumber := WORD_TO_UINT(#thousandsNibble) * UINT#1000\n        + WORD_TO_UINT(#hundredsNibble) * UINT#100\n        + WORD_TO_UINT(#tensNibble) * UINT#10\n        + WORD_TO_UINT(#unitsNibble);\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as Siemens TIA Portal V21 SCL according to the invocation platform because no clarification was available for the CODESYS/Siemens dialect conflict. The function block samples Packed once per invocation, validates all four nibbles, and assigns both outputs on every call without timers, latched errors, retained decoding state, external libraries, or other dependencies. UINT arithmetic accommodates the maximum valid decoded value of 9999."
+}

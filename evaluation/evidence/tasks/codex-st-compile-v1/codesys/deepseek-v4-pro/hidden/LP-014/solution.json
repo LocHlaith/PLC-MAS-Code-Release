@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "localValid := TRUE;\n\nFOR localIndex := 0 TO 4 BY 1 DO\n    IF NOT ((X[localIndex] >= -1.0E6) AND (X[localIndex] <= 1.0E6)) THEN\n        localValid := FALSE;\n    END_IF;\n    IF NOT ((Y[localIndex] >= -1.0E6) AND (Y[localIndex] <= 1.0E6)) THEN\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR localIndex := 0 TO 3 BY 1 DO\n    IF (X[localIndex + 1] - X[localIndex]) < 0.001 THEN\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF NOT localValid THEN\n    Error := TRUE;\n    Value := 0.0;\n    Clamped := FALSE;\n    RETURN;\nEND_IF;\n\nError := FALSE;\n\nIF InputValue < X[0] THEN\n    Value := Y[0];\n    Clamped := TRUE;\nELSIF InputValue > X[4] THEN\n    Value := Y[4];\n    Clamped := TRUE;\nELSIF InputValue <= X[1] THEN\n    Value := Y[0] + (Y[1] - Y[0]) * (InputValue - X[0]) / (X[1] - X[0]);\n    Clamped := FALSE;\nELSIF InputValue <= X[2] THEN\n    Value := Y[1] + (Y[2] - Y[1]) * (InputValue - X[1]) / (X[2] - X[1]);\n    Clamped := FALSE;\nELSIF InputValue <= X[3] THEN\n    Value := Y[2] + (Y[3] - Y[2]) * (InputValue - X[2]) / (X[3] - X[2]);\n    Clamped := FALSE;\nELSE\n    Value := Y[3] + (Y[4] - Y[3]) * (InputValue - X[3]) / (X[4] - X[3]);\n    Clamped := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only the Standard library and IEC built-ins. Curve validity rejects non-finite or out-of-range coordinates and adjacent abscissa gaps below 0.001."
+}

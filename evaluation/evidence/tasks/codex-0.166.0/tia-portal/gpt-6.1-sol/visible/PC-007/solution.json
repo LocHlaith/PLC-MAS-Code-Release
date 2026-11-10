@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT := 0;\n    Free : USINT := 9;\n    SelectedSlot : USINT := 0;\n    Status : WORD := W#16#0000;\nEND_VAR\nVAR\n    PreviousStore : BOOL := FALSE;\n    PreviousRetrieve : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    StoreRise : BOOL;\n    RetrieveRise : BOOL;\n    SlotIndex : INT;\nEND_VAR",
+      "implementation": "#StoreRise := #Store AND NOT #PreviousStore;\n#RetrieveRise := #Retrieve AND NOT #PreviousRetrieve;\n#PreviousStore := #Store;\n#PreviousRetrieve := #Retrieve;\n\n#SelectedSlot := USINT#0;\n#Status := W#16#0000;\n\nIF #Reset THEN\n    FOR #SlotIndex := 1 TO 9 DO\n        #Occupied[#SlotIndex] := FALSE;\n    END_FOR;\nELSIF #StoreRise AND #RetrieveRise THEN\n    #Status := W#16#8003;\nELSIF #StoreRise THEN\n    #Status := W#16#8001;\n    FOR #SlotIndex := 9 TO 1 BY -1 DO\n        IF NOT #Occupied[#SlotIndex] THEN\n            #Occupied[#SlotIndex] := TRUE;\n            #SelectedSlot := INT_TO_USINT(#SlotIndex);\n            #Status := W#16#0000;\n            EXIT;\n        END_IF;\n    END_FOR;\nELSIF #RetrieveRise THEN\n    #Status := W#16#8002;\n    FOR #SlotIndex := 1 TO 9 DO\n        IF #Occupied[#SlotIndex] THEN\n            #Occupied[#SlotIndex] := FALSE;\n            #SelectedSlot := INT_TO_USINT(#SlotIndex);\n            #Status := W#16#0000;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\n#Count := USINT#0;\nFOR #SlotIndex := 1 TO 9 DO\n    IF #Occupied[#SlotIndex] THEN\n        #Count := #Count + USINT#1;\n    END_IF;\nEND_FOR;\n#Free := USINT#9 - #Count;"
+    }
+  ],
+  "duts": []
+}

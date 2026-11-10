@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Sample : Bool;\n      Value : LReal;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      Minimum : LReal;\n      Maximum : LReal;\n      Valid : Bool;\n   END_VAR\n   VAR\n      SamplePrevious : Bool;\n   END_VAR\n   VAR_TEMP\n      SampleRising : Bool;\n   END_VAR",
+      "implementation": "#SampleRising := #Sample AND NOT #SamplePrevious;\n#SamplePrevious := #Sample;\n\nIF #Reset THEN\n   #Minimum := LREAL#0.0;\n   #Maximum := LREAL#0.0;\n   #Valid := FALSE;\nELSIF #SampleRising THEN\n   IF #Valid THEN\n      IF #Value < #Minimum THEN\n         #Minimum := #Value;\n      END_IF;\n      IF #Value > #Maximum THEN\n         #Maximum := #Value;\n      END_IF;\n   ELSE\n      #Minimum := #Value;\n      #Maximum := #Value;\n      #Valid := TRUE;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over sample acceptance. Sample edge history is updated on every invocation, including during reset, so a Sample signal held high across reset does not create a deferred acceptance."
+}

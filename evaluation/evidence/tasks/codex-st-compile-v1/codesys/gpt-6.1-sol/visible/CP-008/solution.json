@@ -1,0 +1,22 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "notes": "The entry-point name derives from the supplied task title. Under E001, results near the REAL overflow boundary use the finite endpoint. Larger magnitudes use the corresponding signed IEEE 754 infinity.",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Analog_Batch_Processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR CONSTANT\n    localRealMax : LREAL := LREAL#3.4028234663852886E+38;\n    localFiniteCutoff : LREAL := LREAL#3.402825E+38;\nEND_VAR\nVAR\n    localAnalogLower : DINT;\n    localChannelLower : DINT;\n    localLastOffset : DINT;\n    localOffset : DINT;\n    localChannelIndex : DINT;\n    localMode : INT;\n    localRaw : LREAL;\n    localLowLimit : LREAL;\n    localHighLimit : LREAL;\n    localRawSpan : LREAL;\n    localUpperWeight : LREAL;\n    localScaledValue : LREAL;\n    localRealBits : U_AnalogRealBits;\nEND_VAR",
+      "implementation": "IF count <= DINT#0 THEN\n    RETURN;\nEND_IF;\n\nlocalAnalogLower := LOWER_BOUND(analogValues, 1);\nlocalChannelLower := LOWER_BOUND(channels, 1);\nlocalLastOffset := count - DINT#1;\n\nIF (DINT_TO_LINT(localAnalogLower) + DINT_TO_LINT(localLastOffset) > DINT_TO_LINT(UPPER_BOUND(analogValues, 1)))\n    OR (DINT_TO_LINT(localChannelLower) + DINT_TO_LINT(localLastOffset) > DINT_TO_LINT(UPPER_BOUND(channels, 1))) THEN\n    RETURN;\nEND_IF;\n\nFOR localOffset := DINT#0 TO localLastOffset DO\n    localChannelIndex := localChannelLower + localOffset;\n    IF NOT channels[localChannelIndex].enable THEN\n        CONTINUE;\n    END_IF;\n\n    localMode := channels[localChannelIndex].measuringMode;\n    IF (localMode < INT#0) OR (localMode > INT#2) THEN\n        channels[localChannelIndex].retVal := WORD#16#8001;\n        CONTINUE;\n    END_IF;\n\n    localLowLimit := REAL_TO_LREAL(channels[localChannelIndex].loLIM);\n    localHighLimit := REAL_TO_LREAL(channels[localChannelIndex].hiLIM);\n    IF localHighLimit <= localLowLimit THEN\n        channels[localChannelIndex].retVal := WORD#16#8002;\n        CONTINUE;\n    END_IF;\n\n    localRaw := INT_TO_LREAL(analogValues[localAnalogLower + localOffset]);\n    CASE localMode OF\n        0:\n            IF channels[localChannelIndex].bipolar THEN\n                localRawSpan := LREAL#55296.0;\n                localUpperWeight := localRaw + LREAL#27648.0;\n            ELSE\n                localRawSpan := LREAL#27648.0;\n                localUpperWeight := localRaw;\n            END_IF;\n            (* Weight both limits by integers before dividing to retain precision near cancellation. *)\n            localScaledValue := ((localRawSpan - localUpperWeight) * localLowLimit\n                + localUpperWeight * localHighLimit) / localRawSpan;\n        1:\n            localScaledValue := localRaw / LREAL#10.0;\n        2:\n            localScaledValue := localRaw / LREAL#100.0;\n    END_CASE;\n\n    (* The cutoff is above the binary32 overflow midpoint and within E001 tolerance of the finite endpoint. *)\n    IF ABS(localScaledValue) > localFiniteCutoff THEN\n        IF localScaledValue < LREAL#0.0 THEN\n            localRealBits.bitPattern := DWORD#16#FF800000;\n        ELSE\n            localRealBits.bitPattern := DWORD#16#7F800000;\n        END_IF;\n        channels[localChannelIndex].outputValue := localRealBits.realValue;\n    ELSE\n        channels[localChannelIndex].outputValue := LREAL_TO_REAL(LIMIT(-localRealMax, localScaledValue, localRealMax));\n    END_IF;\n    channels[localChannelIndex].retVal := WORD#16#0000;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    },
+    {
+      "name": "U_AnalogRealBits",
+      "declaration": "TYPE U_AnalogRealBits :\nUNION\n    bitPattern : DWORD;\n    realValue : REAL;\nEND_UNION\nEND_TYPE"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localPreviousFlow : LREAL;\n    localContinuity : BOOL;\n    localCandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := 0.0;\n    Error := FALSE;\n    localPreviousFlow := 0.0;\n    localContinuity := FALSE;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    localPreviousFlow := 0.0;\n    localContinuity := FALSE;\nELSIF (Flow < 0.0) OR (Flow > 1000.0) THEN\n    Error := TRUE;\n    localPreviousFlow := 0.0;\n    localContinuity := FALSE;\nELSE\n    IF localContinuity THEN\n        localCandidateVolume := Volume + ((localPreviousFlow + Flow) / 2.0) * 0.01;\n        IF localCandidateVolume > 1.0E9 THEN\n            Error := TRUE;\n            localPreviousFlow := 0.0;\n            localContinuity := FALSE;\n        ELSE\n            Volume := localCandidateVolume;\n            Error := FALSE;\n            localPreviousFlow := Flow;\n            localContinuity := TRUE;\n        END_IF;\n    ELSE\n        Error := FALSE;\n        localPreviousFlow := Flow;\n        localContinuity := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as level-sensitive and dominant: while TRUE, it clears Volume, Error, and integration history and suppresses Enable/Flow processing, including when Enable=FALSE. This assumption remains because the reset-priority clarification was unavailable. A fresh instance uses zero/FALSE initialization, and the first valid enabled sample after initialization or a continuity break establishes a baseline without adding volume. No platform incompatibilities identified."
+}

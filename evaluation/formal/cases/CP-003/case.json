@@ -1,0 +1,23 @@
+{
+  "task_id": "CP-003",
+  "entry_point": "FB_Alarm_Handling",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-003/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "d7bbf0ffae79f61a00062e46832fed92a5b0c4a609c2fa071a31c1c94adc90d9",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use an error-free widened sum for strict mathematical hysteresis thresholds.",
+    "Decode every finite REAL encoding exactly into normal LREAL before strict alarm comparisons; negate widened operands before the error-free TwoSum comparison."
+  ],
+  "reference_sha256": "d734831c2659e1fcbbfca0bf80a980da5eaec4ef5476b847006b75f60202cc13",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

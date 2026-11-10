@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    localPreviousRunLeft : BOOL;\n    localPreviousRunRight : BOOL;\n    localLeftReleaseTicks : INT;\n    localRightReleaseTicks : INT;\nEND_VAR",
+      "implementation": "Conflict := Left AND Right;\n\nlocalPreviousRunLeft := RunLeft;\nlocalPreviousRunRight := RunRight;\n\nIF NOT localPreviousRunLeft THEN\n    IF localLeftReleaseTicks > 0 THEN\n        localLeftReleaseTicks := localLeftReleaseTicks - 1;\n    END_IF;\nEND_IF;\n\nIF NOT localPreviousRunRight THEN\n    IF localRightReleaseTicks > 0 THEN\n        localRightReleaseTicks := localRightReleaseTicks - 1;\n    END_IF;\nEND_IF;\n\nRunLeft := FALSE;\nRunRight := FALSE;\n\nIF Permit AND NOT Conflict THEN\n    IF Left AND NOT Right THEN\n        IF NOT localPreviousRunRight THEN\n            IF localRightReleaseTicks = 0 THEN\n                RunLeft := TRUE;\n            END_IF;\n        END_IF;\n    ELSIF Right AND NOT Left THEN\n        IF NOT localPreviousRunLeft THEN\n            IF localLeftReleaseTicks = 0 THEN\n                RunRight := TRUE;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF localPreviousRunLeft AND NOT RunLeft THEN\n    localLeftReleaseTicks := 10;\nEND_IF;\n\nIF localPreviousRunRight AND NOT RunRight THEN\n    localRightReleaseTicks := 10;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks. An ON-to-OFF transition loads ten remaining release intervals and represents elapsed time zero; each subsequent OFF invocation decrements the counter before arbitration, allowing the opposite direction at 100 ms. Release timing continues during permission loss and conflicts. Conflict is a live indication of simultaneous requests, independent of Permit. Fresh zero-initialized state permits an immediate sole request. CODESYS default initialization is relied upon; explicit initialization is not required."
+}

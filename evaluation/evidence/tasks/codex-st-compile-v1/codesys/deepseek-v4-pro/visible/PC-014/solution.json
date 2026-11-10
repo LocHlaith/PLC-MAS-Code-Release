@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Implements the 10 ms scan contract with a DINT phase counter and a valid-history flag; phase restarts on Reset, invalid-to-valid transition, or a relevant Automatic/ModeCode change while manual. Uses only IEC 61131-3 Standard constructs; no platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localAutomaticPrev : BOOL;\n    localModeCodePrev : USINT;\n    localValidPrev : BOOL;\n    localPhase : DINT;\n    localPeriod : DINT;\n    localValid : BOOL;\n    localRelevantChange : BOOL;\nEND_VAR",
+      "implementation": "localValid := NOT Reset AND (Automatic OR (ModeCode <= 3));\nlocalRelevantChange := (Automatic <> localAutomaticPrev) OR ((ModeCode <> localModeCodePrev) AND NOT Automatic);\n\nIF Automatic THEN\n    localPeriod := 300;\nELSIF ModeCode = 1 THEN\n    localPeriod := 200;\nELSIF ModeCode = 2 THEN\n    localPeriod := 100;\nELSIF ModeCode = 3 THEN\n    localPeriod := 100;\nELSE\n    localPeriod := 1;\nEND_IF;\n\nIF NOT localValid THEN\n    localPhase := 0;\nELSIF NOT localValidPrev THEN\n    localPhase := 0;\nELSIF localRelevantChange THEN\n    localPhase := 0;\nELSE\n    localPhase := (localPhase + 1) MOD localPeriod;\nEND_IF;\n\nGreen := FALSE;\nRed := FALSE;\nYellow := FALSE;\nError := FALSE;\n\nIF NOT Reset THEN\n    IF Automatic THEN\n        IF localPhase < 100 THEN\n            Green := TRUE;\n        ELSIF localPhase < 200 THEN\n            Red := TRUE;\n        ELSE\n            Yellow := TRUE;\n        END_IF;\n    ELSIF ModeCode <= 3 THEN\n        CASE ModeCode OF\n            0:\n                Green := FALSE;\n                Red := FALSE;\n                Yellow := FALSE;\n            1:\n                Green := TRUE;\n                IF localPhase >= 100 THEN\n                    Red := TRUE;\n                END_IF;\n            2:\n                Red := TRUE;\n                IF localPhase >= 50 THEN\n                    Yellow := TRUE;\n                END_IF;\n            3:\n                Yellow := TRUE;\n                IF localPhase >= 50 THEN\n                    Green := TRUE;\n                END_IF;\n        END_CASE;\n    ELSE\n        Error := TRUE;\n    END_IF;\nEND_IF;\n\nlocalAutomaticPrev := Automatic;\nlocalModeCodePrev := ModeCode;\nlocalValidPrev := localValid;"
+    }
+  ],
+  "duts": []
+}

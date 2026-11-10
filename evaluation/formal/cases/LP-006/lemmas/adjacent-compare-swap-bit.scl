@@ -1,0 +1,26 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    leftBit : BOOL;
+    rightBit : BOOL;
+    greater : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+    Sorted : ARRAY[0..1] OF BOOL;
+    Tmp : BOOL;
+    Swapped : BOOL;
+END_VAR
+BEGIN
+#Sorted[0]:=#leftBit; #Sorted[1]:=#rightBit; #Swapped:=FALSE;
+IF #greater THEN
+    #Tmp := #Sorted[0];
+    #Sorted[0] := #Sorted[1];
+    #Sorted[1] := #Tmp;
+    #Swapped := TRUE;
+END_IF;
+#fv_ok := (#Swapped=#greater) AND
+    (#Sorted[0] = ((#greater AND #rightBit) OR (NOT #greater AND #leftBit))) AND
+    (#Sorted[1] = ((#greater AND #leftBit) OR (NOT #greater AND #rightBit)));
+END_FUNCTION_BLOCK

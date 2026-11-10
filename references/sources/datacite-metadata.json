@@ -1,0 +1,24 @@
+[
+  {
+    "id": "plcverif_paper",
+    "title": "PLCverif: A Tool to Verify PLC Programs Based on Model Checking Techniques",
+    "authors": [
+      "Darvas, Dániel",
+      "Blanco Vinuela, Enrique",
+      "Fernández Adiego, Borja"
+    ],
+    "year": 2015,
+    "doi": "10.18429/JACoW-ICALEPCS2015-WEPGF092",
+    "url": "https://doi.org/10.18429/JACoW-ICALEPCS2015-WEPGF092",
+    "type": "proceedings-article",
+    "venue": "Proceedings of ICALEPCS2015",
+    "pages": "WEPGF092",
+    "publisher": "JACoW, Geneva, Switzerland",
+    "category": "FORMAL",
+    "retrieved_date": "2026-10-28",
+    "metadata_url": "https://api.datacite.org/dois/10.18429/JACoW-ICALEPCS2015-WEPGF092",
+    "metadata_sha256": "6c3913aaf46aa1f9099888c7eb8e1c591225e9aa5d84111afb9c48644e88d3a6",
+    "abstract_available": true,
+    "abstract_sha256": "cec4fb3b6d98cf3793519e3b0c3dff7304ae912fe9d3023d6ae52a02be685f81"
+  }
+]

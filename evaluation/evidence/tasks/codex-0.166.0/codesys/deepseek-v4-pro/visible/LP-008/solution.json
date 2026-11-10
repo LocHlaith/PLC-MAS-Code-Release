@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_008\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR\n    crc : WORD;\n    i : INT;\n    j : INT;\n    n : INT;\nEND_VAR",
+      "implementation": "IF Length > 32 THEN\n    Error := TRUE;\n    Checksum := 0;\nELSE\n    Error := FALSE;\n    crc := 16#FFFF;\n    n := USINT_TO_INT(Length);\n    FOR i := 0 TO n - 1 DO\n        crc := crc XOR SHL(BYTE_TO_WORD(Data[i]), 8);\n        FOR j := 0 TO 7 DO\n            IF (crc AND 16#8000) <> 0 THEN\n                crc := SHL(crc, 1) XOR 16#1021;\n            ELSE\n                crc := SHL(crc, 1);\n            END_IF;\n        END_FOR;\n    END_FOR;\n    Checksum := crc;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "CRC-16/CCITT-FALSE computed statelessly from current inputs on every call. Uses only IEC 61131-3 built-ins (SHL, BYTE_TO_WORD, USINT_TO_INT) available in the CODESYS V3.5 standard library; no platform-specific functions or external libraries required."
+}

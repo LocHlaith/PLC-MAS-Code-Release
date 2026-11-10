@@ -1,0 +1,83 @@
+{
+  "task_id": "CP-016",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "353fbdd08bbb40ae401ecb431bdd167fe8902b7690c824c02207e42145bfec2b",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 10
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 22
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 34
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 18
+    }
+  ],
+  "assertions": 146,
+  "passed_assertions": 144,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T02",
+      "expression": "subject2.conveyorRight"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T02",
+      "expression": "subject2.conveyorRight"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AlarmHandling",
+  "notes": "Implemented the hysteresis alarm function block per the specification. Public interface names, directions, and types are preserved; alarm states are held in FB static variables. No unsupported features.",
+  "pous": [
+    {
+      "name": "FB_AlarmHandling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_AlarmHandling\"\nVERSION : '1.0'\nVAR_INPUT\n    Value : Real;\n    hiLevel : Real;\n    loLevel : Real;\n    hystWindow : Real;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : Bool;\n    loAlarm : Bool;\n    error : Bool;\n    status : Word;\nEND_VAR\nVAR\n    hiAlarmState : Bool;\n    loAlarmState : Bool;\nEND_VAR",
+      "implementation": "#error := FALSE;\n#status := W#16#0000;\n\nIF #loLevel >= #hiLevel THEN\n    #error := TRUE;\n    #status := W#16#8001;\n    RETURN;\nEND_IF;\n\nIF #hystWindow >= (#hiLevel - #loLevel) THEN\n    #error := TRUE;\n    #status := W#16#8002;\n    RETURN;\nEND_IF;\n\nIF #Value > #hiLevel THEN\n    #hiAlarmState := TRUE;\nELSIF #Value < (#hiLevel - #hystWindow) THEN\n    #hiAlarmState := FALSE;\nEND_IF;\n\nIF #Value < #loLevel THEN\n    #loAlarmState := TRUE;\nELSIF #Value > (#loLevel + #hystWindow) THEN\n    #loAlarmState := FALSE;\nEND_IF;\n\n#hiAlarm := #hiAlarmState;\n#loAlarm := #loAlarmState;"
+    }
+  ],
+  "duts": []
+}

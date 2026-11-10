@@ -1,0 +1,1414 @@
+[
+  {
+    "id": "openai_context",
+    "title": "Iterating Development Workflows with Codex",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": 2026,
+    "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "context",
+      "local-management"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Recommends separating durable project knowledge from session records and linking traceable evidence.",
+    "relevance": "Use versioned documents for the literature index and important judgments.",
+    "limitation": "Workflow guidance; this repository layout is a project choice."
+  },
+  {
+    "id": "openai_docs_mcp",
+    "title": "Docs MCP",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/learn/docs-mcp",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "MCP",
+      "official-documentation",
+      "local-management"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/learn/docs-mcp",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Provides read-only search and page retrieval for OpenAI documentation through MCP.",
+    "relevance": "Check official sources when API or tool interfaces change.",
+    "limitation": "Not a general paper library or persistent local literature store."
+  },
+  {
+    "id": "openai_file_search",
+    "title": "File search",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "RAG",
+      "official-documentation",
+      "file-search"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Hosted retrieval supports semantic and keyword search over uploaded files and file citations.",
+    "relevance": "Future retrieval can map authorized materials to stable reference IDs.",
+    "limitation": "Requires uploads and service dependencies; this local library does not depend on it."
+  },
+  {
+    "id": "openai_retrieval",
+    "title": "Retrieval",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/retrieval",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "RAG",
+      "official-documentation",
+      "metadata"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/retrieval",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Describes vector stores, semantic search, file-attribute filtering, and chunking.",
+    "relevance": "Add filterable topic, version, and reading-status metadata.",
+    "limitation": "A vector index is a retrieval layer, not a replacement for bibliography and provenance."
+  },
+  {
+    "id": "openai_sdk",
+    "title": "Agents SDK",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/agents/sdk",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Agent",
+      "MAS",
+      "official-documentation"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/agents/sdk",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "An entry point for building, running, and orchestrating agents in code.",
+    "relevance": "Compare SDK responsibilities with those of a small custom loop.",
+    "limitation": "Interfaces change by version; no SDK was installed for this literature collection."
+  },
+  {
+    "id": "openai_structured",
+    "title": "Structured model outputs",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "structured-output",
+      "official-documentation"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Describes constraining model output using JSON Schema.",
+    "relevance": "Define stable contracts for plans, diagnostics, and verification outcomes.",
+    "limitation": "Structural validity does not establish truthful values or correct ST behavior."
+  },
+  {
+    "id": "anthropic_agents",
+    "title": "Building effective agents",
+    "authors": [
+      "Anthropic"
+    ],
+    "corporate_author": true,
+    "year": 2024,
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "Agent",
+      "Harness",
+      "engineering-practice"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Distinguishes predefined workflows from agents that dynamically choose their paths.",
+    "relevance": "Clarify workflow and tool interfaces before evaluating extra roles.",
+    "limitation": "Engineering guidance rather than a PLC-specific controlled experiment."
+  },
+  {
+    "id": "anthropic_harness",
+    "title": "Effective harnesses for long-running agents",
+    "authors": [
+      "Anthropic"
+    ],
+    "corporate_author": true,
+    "year": 2025,
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "Harness",
+      "context",
+      "persistence"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Discusses environment setup, incremental work, and handoff artifacts across context windows.",
+    "relevance": "Preserve facts and progress in inspectable persistent files.",
+    "limitation": "Long-task experience does not replace testing a particular runtime."
+  },
+  {
+    "id": "zotero_collections",
+    "title": "Collections and Tags",
+    "authors": [
+      "Zotero"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.zotero.org/support/collections_and_tags",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "local-management",
+      "Zotero",
+      "classification"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.zotero.org/support/collections_and_tags",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Organizes topics through collections and cross-cutting attributes through tags.",
+    "relevance": "Keep one record per work while assigning multiple topics.",
+    "limitation": "Collection and tag portability differs across export formats."
+  },
+  {
+    "id": "zotero_export",
+    "title": "How do I export my Zotero library?",
+    "authors": [
+      "Zotero"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.zotero.org/support/kb/exporting",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "local-management",
+      "Zotero",
+      "export"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.zotero.org/support/kb/exporting",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Explains item, collection, and library exports and their distinction from full backups.",
+    "relevance": "Exchange references between a manager and repository bibliography.",
+    "limitation": "Reimporting may change item relationships; back up the original library separately."
+  },
+  {
+    "id": "bbt_keys",
+    "title": "Citation Keys",
+    "authors": [
+      "Better BibTeX"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://retorque.re/zotero-better-bibtex/citing/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "local-management",
+      "BibTeX",
+      "citations"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://retorque.re/zotero-better-bibtex/citing/",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Supports configurable and pinned citation keys.",
+    "relevance": "Pin existing keys after import to prevent citation drift.",
+    "limitation": "Key conventions are project choices; a generated key is not the sole identity."
+  },
+  {
+    "id": "bbt_auto",
+    "title": "Automatic export",
+    "authors": [
+      "Better BibTeX"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://retorque.re/zotero-better-bibtex/exporting/auto/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "local-management",
+      "BibTeX",
+      "export"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://retorque.re/zotero-better-bibtex/exporting/auto/",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Uses Keep updated to maintain automatic exports of selected collections.",
+    "relevance": "If using Zotero, export to a separate file for review.",
+    "limitation": "Do not let this generator and Better BibTeX overwrite the same target."
+  },
+  {
+    "id": "iec61131_2025",
+    "title": "IEC 61131-3:2025 — Programmable controllers — Part 3: Programming languages",
+    "authors": [
+      "International Electrotechnical Commission"
+    ],
+    "corporate_author": true,
+    "year": 2025,
+    "url": "https://webstore.iec.ch/en/publication/68533",
+    "kind": "standard",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "PLC",
+      "standard",
+      "IEC61131"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "public_description",
+    "evidence": [
+      {
+        "url": "https://webstore.iec.ch/en/publication/68533",
+        "scope": "Public product description only; standard full text not read."
+      }
+    ],
+    "summary": "The official product page describes the fourth edition's language scope and major revisions.",
+    "relevance": "Specify the edition and separately check actual vendor support.",
+    "limitation": "Only the public description was read; the paid standard text was not acquired or read."
+  },
+  {
+    "id": "iec61131_2013",
+    "title": "IEC 61131-3:2013 — Programmable controllers — Part 3: Programming languages",
+    "authors": [
+      "International Electrotechnical Commission"
+    ],
+    "corporate_author": true,
+    "year": 2013,
+    "url": "https://webstore.iec.ch/en/publication/4552",
+    "kind": "standard",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "PLC",
+      "standard",
+      "IEC61131"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "public_description",
+    "evidence": [
+      {
+        "url": "https://webstore.iec.ch/en/publication/4552",
+        "scope": "Public product description only; standard full text not read."
+      }
+    ],
+    "summary": "The official page describes the third edition and records that it has been revised.",
+    "relevance": "Interpret the historical edition cited by existing papers and tools.",
+    "limitation": "A historical reference, not a substitute for the current standard text."
+  },
+  {
+    "id": "codesys_st",
+    "title": "Programming in Structured Text (ST)",
+    "authors": [
+      "CODESYS"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_programming_in_st.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "PLC",
+      "CODESYS",
+      "ST"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_programming_in_st.html",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      },
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_st_instruction_for.html",
+        "scope": "Read on 2026-11-05: FOR syntax, signed BY increments and terminating-step range."
+      },
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_operator_div.html",
+        "scope": "Read on 2026-11-05: the ST spelling of division is /. The Test Manager expression language is a separate context."
+      },
+      {
+        "url": "https://content.helpme-codesys.com/en/libs/Standard/3.5.18.0/String-Functions/MID.html",
+        "scope": "Read on 2026-11-05: MID argument order and return type; the installed Standard 3.5.22.0 was separately qualified."
+      },
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_array.html",
+        "scope": "Read on 2026-11-05: fixed bounds, VAR_IN_OUT arrays of variable length and bound operators."
+      }
+    ],
+    "summary": "Describes the ST editor and declaration/implementation sections.",
+    "relevance": "Keep code fragments consistent with actual POU structure.",
+    "limitation": "The introductory page does not cover every construct or vendor extension."
+  },
+  {
+    "id": "codesys_scripting",
+    "title": "Scripting in CODESYS",
+    "authors": [
+      "CODESYS"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://content.helpme-codesys.com/en/CODESYS%20Scripting/_script_scripting_with_codesys.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "PLC",
+      "CODESYS",
+      "compilation"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Scripting/_script_scripting_with_codesys.html",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Introduces IDE automation through the IronPython ScriptEngine.",
+    "relevance": "An official entry point for future compilation automation.",
+    "limitation": "Requires appropriate installation, components, and versions; ordinary CPython is not ScriptEngine."
+  },
+  {
+    "id": "codesys_tasks",
+    "title": "Task Configuration",
+    "authors": [
+      "CODESYS"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_f_task_configuration.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "PLC",
+      "CODESYS",
+      "scan-cycle"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_f_task_configuration.html",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Describes task types, call ordering, and cycle configuration.",
+    "relevance": "Ground scan-cycle tests and POU invocation assumptions in platform documentation.",
+    "limitation": "Behavior also depends on the target device and concrete task settings."
+  },
+  {
+    "id": "plcverif_docs",
+    "title": "PLCverif User Documentation",
+    "authors": [
+      "CERN / PLCverif"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://plcverif-oss.gitlab.io/plcverif-docs/userdocs/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P0",
+    "tags": [
+      "PLC",
+      "formal-methods",
+      "tools"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://plcverif-oss.gitlab.io/plcverif-docs/userdocs/",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      },
+      {
+        "url": "https://plcverif-oss.gitlab.io/plcverif-docs/userdocs/QuickStart.html",
+        "scope": "Read sources, verification-case configuration and execution sections on 2026-11-10; separate supported SCL/STL input from the local CODESYS source-correspondence obligation."
+      }
+    ],
+    "summary": "Documents translation of PLC programs and properties for external model checkers.",
+    "relevance": "Check frontend, specification, and backend support boundaries.",
+    "limitation": "Extensibility does not mean every ST construct is currently supported."
+  },
+  {
+    "id": "rusty",
+    "title": "RuSTy — Structured Text compiler",
+    "authors": [
+      "PLC-lang Project"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://github.com/PLC-lang/rusty/blob/master/README.md",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "PLC",
+      "compiler",
+      "open-source"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://github.com/PLC-lang/rusty/blob/master/README.md",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "The project README describes an ST compiler built with Rust and LLVM.",
+    "relevance": "An entry point for open compiler infrastructure used in research.",
+    "limitation": "Its compilation results do not replace CODESYS results; reproduction needs a pinned commit."
+  },
+  {
+    "id": "beremiz",
+    "title": "Overview: IDE and runtime(s)",
+    "authors": [
+      "Beremiz"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://beremiz.readthedocs.io/en/latest/overview.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "PLC",
+      "MatIEC",
+      "open-source"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://beremiz.readthedocs.io/en/latest/overview.html",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Describes PLCopen XML, the MatIEC-to-C toolchain, and runtimes.",
+    "relevance": "Locate language translation within an open PLC toolchain.",
+    "limitation": "Toolchain and target-runtime differences can affect time and data-type semantics."
+  },
+  {
+    "id": "langgraph_persistence",
+    "title": "Persistence",
+    "authors": [
+      "LangChain"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "persistence",
+      "framework"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Distinguishes thread checkpoints from long-term stores across threads.",
+    "relevance": "Separate session state from durable project knowledge.",
+    "limitation": "In-memory examples do not provide storage across process restarts."
+  },
+  {
+    "id": "mcp_spec",
+    "title": "Model Context Protocol Specification (2025-11-25)",
+    "authors": [
+      "Model Context Protocol"
+    ],
+    "corporate_author": true,
+    "year": 2025,
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "MCP",
+      "tool-protocol"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+        "scope": "Official documentation page or maintainer README consulted during this collection."
+      }
+    ],
+    "summary": "Specifies interfaces between model applications, external tools, and data.",
+    "relevance": "Standardize tool descriptions and call boundaries.",
+    "limitation": "Protocol consistency does not establish tool semantics, permission correctness, or truthful results."
+  },
+  {
+    "id": "openai_prompt_engineering",
+    "title": "Prompt engineering",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "writing",
+      "prompting",
+      "context"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+        "scope": "Message roles; Markdown/XML boundaries; instructions, examples and context; prompt evaluation."
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+        "scope": "Revisited explicit instructions, examples, and relevant context on 2026-11-10 for writing and figure-generation prompts."
+      }
+    ],
+    "summary": "Explains how explicit instructions and examples guide model outputs.",
+    "relevance": "Supply concrete editing criteria and check revisions against evidence.",
+    "limitation": "Guidance is model-dependent and does not establish the accuracy of a generated claim."
+  },
+  {
+    "id": "openai_prompting",
+    "title": "Prompting",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://learn.chatgpt.com/docs/prompting",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "writing",
+      "prompting"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://learn.chatgpt.com/docs/prompting",
+        "scope": "Prompting overview; audience and intended output; useful context; refinement with follow-up messages."
+      }
+    ],
+    "summary": "Describes prompts in terms of goals, context, outputs and relevant boundaries.",
+    "relevance": "Keep editing prompts short and specific to the document and reader.",
+    "limitation": "The project writing rules are local editorial choices."
+  },
+  {
+    "id": "openai_code_review",
+    "title": "Code review",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://learn.chatgpt.com/docs/code-review?surface=app",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "workflow",
+      "review",
+      "git"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://learn.chatgpt.com/docs/code-review?surface=app",
+        "scope": "Local review scopes; staged and unstaged changes; checking findings against the diff and tests."
+      }
+    ],
+    "summary": "Describes local and pull-request review workflows and revision-aware findings.",
+    "relevance": "Inspect the actual diff and verification evidence before committing.",
+    "limitation": "An automated finding needs contextual review; it is not independent test execution."
+  },
+  {
+    "id": "openai_worktrees",
+    "title": "Worktrees",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://learn.chatgpt.com/docs/environments/git-worktrees",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "workflow",
+      "git",
+      "worktree"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://learn.chatgpt.com/docs/environments/git-worktrees",
+        "scope": "Worktree definition; reasons for isolation; separate checkouts with shared Git history."
+      }
+    ],
+    "summary": "Explains how worktrees isolate concurrent work in a Git repository.",
+    "relevance": "Use isolated checkouts when independent changes would interfere.",
+    "limitation": "Worktree isolation alone does not coordinate shared services or experimental resources."
+  },
+  {
+    "id": "google_headings",
+    "title": "Headings and titles",
+    "authors": [
+      "Google"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.google.com/style/headings",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "writing",
+      "headings"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.google.com/style/headings",
+        "scope": "Heading text; task and concept headings; sentence case; logical heading hierarchy."
+      }
+    ],
+    "summary": "Provides guidance for descriptive titles and navigable section structure.",
+    "relevance": "Use specific headings and an outline that follows the technical argument.",
+    "limitation": "Technical-document conventions need adaptation to the report template."
+  },
+  {
+    "id": "google_tone",
+    "title": "Voice and tone",
+    "authors": [
+      "Google"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.google.com/style/tone",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "writing",
+      "prose"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.google.com/style/tone",
+        "scope": "Direct language, reader needs, and restraint with jargon and stock phrasing."
+      }
+    ],
+    "summary": "Recommends readable, respectful technical prose.",
+    "relevance": "Replace vague framing with concrete subjects, actions and evidence.",
+    "limitation": "The source addresses developer documentation; academic register depends on the audience."
+  },
+  {
+    "id": "mit_paper_planning",
+    "title": "Journal or Conference Paper: Planning Your Paper",
+    "authors": [
+      "MIT EECS Communication Lab"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://mitcommlab.mit.edu/eecs/commkit/journal-or-conference-paper/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "writing",
+      "academic-writing",
+      "outline"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://mitcommlab.mit.edu/eecs/commkit/journal-or-conference-paper/",
+        "scope": "Audience, purpose, claims, evidence and outlining guidance."
+      }
+    ],
+    "summary": "Organizes paper planning around the reader and the evidence for the main claims.",
+    "relevance": "Draft the argument before polishing headings and paragraphs.",
+    "limitation": "The proposed planning exercises are options rather than a required repository structure."
+  },
+  {
+    "id": "mit_results",
+    "title": "Paper: Results",
+    "authors": [
+      "MIT EECS Communication Lab"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "writing",
+      "academic-writing",
+      "evaluation"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/",
+        "scope": "Criteria for success; experimental and systems results; figures, findings and interpretation."
+      }
+    ],
+    "summary": "Explains how to present findings in a coherent sequence supported by figures and tables.",
+    "relevance": "Separate observed PLC evaluation results from interpretations and proposed explanations.",
+    "limitation": "Publication conventions vary across fields; metric definitions remain project-specific."
+  },
+  {
+    "id": "git_commit_guidelines",
+    "title": "Pro Git: Contributing to a Project",
+    "authors": [
+      "Git project"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "workflow",
+      "git",
+      "commit-message"
+    ],
+    "accessed": "2026-10-28",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project",
+        "scope": "Commit Guidelines: coherent changesets, whitespace checks, imperative subjects, motivation and message bodies."
+      }
+    ],
+    "summary": "Describes reviewable commits and informative commit messages.",
+    "relevance": "Record the purpose and observed validation of each coherent change.",
+    "limitation": "Suggested message lengths are conventions, not Git parser requirements."
+  },
+  {
+    "id": "openai_codex_cli",
+    "title": "Command line options - Codex CLI",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://learn.chatgpt.com/docs/cli/reference",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "Codex",
+      "structured-output"
+    ],
+    "accessed": "2026-11-05",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://learn.chatgpt.com/docs/cli/reference",
+        "scope": "Official CLI reference consulted on 2026-11-05 for non-interactive JSON events, schema and last-message output. Existing invocations and pinned local source remain the version-specific implementation."
+      }
+    ],
+    "summary": "Documents non-interactive execution, JSON event output and final-response schema flags.",
+    "relevance": "Retain machine-readable evidence while adding PLC context around the pinned CLI.",
+    "limitation": "Live documentation can differ from Codex 0.166.0; the experiment pins executable and source hashes."
+  },
+  {
+    "id": "openai_noninteractive",
+    "title": "Non-interactive mode",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": 2026,
+    "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "structured-output"
+    ],
+    "accessed": "2026-11-07",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+        "scope": "Selected documentation sections read on 2026-11-07 for behavior-planning and platform-compatibility design."
+      }
+    ],
+    "summary": "Describes ephemeral codex exec invocations, event streams and structured output.",
+    "relevance": "Use separate bounded invocations with saved role inputs.",
+    "limitation": "Current documentation is not evidence that every option exists in the pinned CLI; inspect local source."
+  },
+  {
+    "id": "openai_repair_loops",
+    "title": "Build iterative repair loops with Codex",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": 2026,
+    "url": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "Harness",
+      "repair"
+    ],
+    "accessed": "2026-11-07",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+        "scope": "Selected documentation sections read on 2026-11-07 for behavior-planning and platform-compatibility design."
+      }
+    ],
+    "summary": "Separates review, repair and validation into structured artifacts.",
+    "relevance": "Keep model-authored plans separate from externally established outcomes.",
+    "limitation": "A notebook workflow example does not validate PLC semantics."
+  },
+  {
+    "id": "codesys_any",
+    "title": "Data Type: ANY, ANY_<type>",
+    "authors": [
+      "CODESYS"
+    ],
+    "corporate_author": true,
+    "year": 2026,
+    "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_any.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "PLC",
+      "vendor-dialects",
+      "generic-types"
+    ],
+    "accessed": "2026-11-07",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_any.html",
+        "scope": "Selected documentation sections read on 2026-11-07 for behavior-planning and platform-compatibility design."
+      }
+    ],
+    "summary": "Documents generic input types and their internal type, pointer and size representation.",
+    "relevance": "Assess whether a proposed generic interface actually matches the requested parameter semantics.",
+    "limitation": "Documentation does not provide the required Siemens VARIANT ABI for the installed template."
+  },
+  {
+    "id": "codesys_arrays",
+    "title": "Data Type: ARRAY OF",
+    "authors": [
+      "CODESYS"
+    ],
+    "corporate_author": true,
+    "year": 2026,
+    "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_array.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "PLC",
+      "arrays",
+      "vendor-dialects"
+    ],
+    "accessed": "2026-11-07",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_array.html",
+        "scope": "Selected documentation sections read on 2026-11-07 for behavior-planning and platform-compatibility design."
+      }
+    ],
+    "summary": "Documents fixed and variable-length arrays, bounds and VAR_IN_OUT declarations.",
+    "relevance": "Distinguish supported typed open arrays from an unspecified generic mutable interface.",
+    "limitation": "Installed compiler and exact element types still require qualification."
+  },
+  {
+    "id": "openai_evaluation_practices",
+    "title": "Evaluation best practices",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "evaluation",
+      "official-documentation",
+      "reporting"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "scope": "Read the eval definitions, tips, anti-patterns, and design-process sections on 2026-11-10."
+      }
+    ],
+    "summary": "Recommends task-specific evaluation objectives, retained logs, explicit metrics, and checks of workflow changes.",
+    "relevance": "Ground editing and plotting instructions in measurable acceptance criteria.",
+    "limitation": "Operational evaluation guidance, not an academic style guide or justification for a statistical test."
+  },
+  {
+    "id": "openai_trace_grading",
+    "title": "Trace grading",
+    "authors": [
+      "OpenAI"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://developers.openai.com/api/docs/guides/trace-grading",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "traces",
+      "evaluation",
+      "official-documentation"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/trace-grading",
+        "scope": "Read the trace definition and workflow sections on 2026-11-10."
+      }
+    ],
+    "summary": "Describes scoring recorded agent workflow traces to locate failures and compare behavior.",
+    "relevance": "Distinguish process evidence from final artifact outcomes.",
+    "limitation": "Recorded traces do not reveal all internal reasoning or prove source-code correctness."
+  },
+  {
+    "id": "nist_experimental_design",
+    "title": "Choosing an experimental design",
+    "authors": [
+      "NIST/SEMATECH"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3.htm",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "experimental-design",
+      "terminology",
+      "statistics"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3.htm",
+        "scope": "Read section 5.3 and linked sections 5.3.2 and 5.3.3.3 on 2026-11-10."
+      },
+      {
+        "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri32.htm",
+        "scope": "Variable selection and levels."
+      },
+      {
+        "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri333.htm",
+        "scope": "Full factorial design definition."
+      }
+    ],
+    "summary": "Organizes experimental design around objectives, variables and levels, factorial structure, blocking, and confounding.",
+    "relevance": "Use precise names for factors, configurations, paired comparisons, and incomplete crossings.",
+    "limitation": "The project task collections and software conditions are not automatically randomized experiments."
+  },
+  {
+    "id": "ncats_experimental_arm",
+    "title": "Experimental arm",
+    "authors": [
+      "National Center for Advancing Translational Sciences"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://registries.ncats.nih.gov/glossary/experimental-arm/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "terminology",
+      "experimental-design"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://registries.ncats.nih.gov/glossary/experimental-arm/",
+        "scope": "Read the short glossary entry and its stated source on 2026-11-10."
+      }
+    ],
+    "summary": "Defines an experimental arm as a participant group receiving an intervention in a clinical trial.",
+    "relevance": "Establish that arm is a real domain term while preferring condition in PLC software comparisons.",
+    "limitation": "Terminology evidence only; no clinical-study design is transferred to the PLC experiment."
+  },
+  {
+    "id": "okabe_ito_cud",
+    "title": "Color Universal Design (CUD): How to make figures and presentations that are friendly to Colorblind people",
+    "authors": [
+      "Okabe, Masataka",
+      "Ito, Kei"
+    ],
+    "corporate_author": false,
+    "year": 2008,
+    "url": "https://jfly.uni-koeln.de/color/",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "reporting",
+      "visualization"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://jfly.uni-koeln.de/color/",
+        "scope": "Read drawing, redundant-coding, color-selection and palette sections; original 2002 page revised in 2008. Consulted 2026-11-10."
+      }
+    ],
+    "summary": "Explains accessible categorical color choices and redundant labels, shapes, lines, and patterns.",
+    "relevance": "Use a stable harness palette with distinctions preserved without color.",
+    "limitation": "Palette membership does not replace final-size color-vision and grayscale inspection."
+  },
+  {
+    "id": "nature_artwork",
+    "title": "Guide to preparing final artwork",
+    "authors": [
+      "Nature Research"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "reporting",
+      "visualization"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf",
+        "scope": "Read the two-page guide, particularly text, color and vector-output requirements, on 2026-11-10."
+      }
+    ],
+    "summary": "Specifies consistent sans-serif figure text and editable vector output for line art and schematics.",
+    "relevance": "Retain source drawings and inspect typography at final display size.",
+    "limitation": "House sizes, type sizes and color modes are publication-specific, not universal standards."
+  },
+  {
+    "id": "matplotlib_layout",
+    "title": "Constrained layout guide",
+    "authors": [
+      "Matplotlib developers"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://matplotlib.org/stable/users/explain/axes/constrainedlayout_guide.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "reporting",
+      "visualization"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://matplotlib.org/stable/users/explain/axes/constrainedlayout_guide.html",
+        "scope": "Read introduction, activation, and shared-layout guidance on 2026-11-10; live documentation version 3.11.2."
+      }
+    ],
+    "summary": "Documents layout of axes, legends and colorbars with alignment of spines in shared rows and columns.",
+    "relevance": "Use a shared layout grid and reserve space for legends and colorbars.",
+    "limitation": "Automatic layout still requires rendered inspection; tight_layout disables constrained layout."
+  },
+  {
+    "id": "matplotlib_colormaps",
+    "title": "Choosing Colormaps in Matplotlib",
+    "authors": [
+      "Matplotlib developers"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://matplotlib.org/stable/users/explain/colors/colormaps.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "reporting",
+      "visualization"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://matplotlib.org/stable/users/explain/colors/colormaps.html",
+        "scope": "Read overview, classes and perceptual-lightness discussion on 2026-11-10; live documentation version 3.11.2."
+      }
+    ],
+    "summary": "Explains sequential, diverging and qualitative maps and the role of perceptual lightness.",
+    "relevance": "Keep quantitative rates ordered and categorical methods distinct.",
+    "limitation": "The selected project palette and grayscale rate map are local conventions."
+  },
+  {
+    "id": "nist_proportion_intervals",
+    "title": "Confidence intervals for proportions",
+    "authors": [
+      "NIST/SEMATECH"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "statistics",
+      "confidence-intervals"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+        "scope": "Read section 7.2.4.1 on 2026-11-10."
+      }
+    ],
+    "summary": "Describes Wilson confidence intervals for a binomial proportion.",
+    "relevance": "Identify the assumptions of any interval around a task-success proportion.",
+    "limitation": "Individual-proportion intervals do not estimate a paired difference or remove task dependence."
+  },
+  {
+    "id": "scipy_bootstrap",
+    "title": "scipy.stats.bootstrap",
+    "authors": [
+      "SciPy developers"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "statistics",
+      "bootstrap",
+      "paired-comparison"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+        "scope": "Read paired, method, rng, and degenerate-data sections on 2026-11-10; live documentation version 1.18.0."
+      }
+    ],
+    "summary": "Documents paired index resampling, interval methods, random generators, and degenerate bootstrap distributions.",
+    "relevance": "Preserve task pairing and record resampling choices when an exploratory interval is justified.",
+    "limitation": "An API cannot establish exchangeability, the correct sampling unit, or generalization to an unobserved task population."
+  },
+  {
+    "id": "statsmodels_mcnemar",
+    "title": "statsmodels.stats.contingency_tables.mcnemar",
+    "authors": [
+      "statsmodels developers"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "statistics",
+      "paired-comparison"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+        "scope": "Read exact mode, statistic and p-value definitions on 2026-11-10; live documentation version 0.15.0."
+      }
+    ],
+    "summary": "Documents McNemar testing of paired binary outcomes using an exact binomial calculation or a chi-square approximation.",
+    "relevance": "Use discordant task pairs rather than treating cases as independent observations.",
+    "limitation": "Use requires a defensible independence model across pairs; it does not prove equivalence when pairs agree."
+  },
+  {
+    "id": "statsmodels_multipletests",
+    "title": "statsmodels.stats.multitest.multipletests",
+    "authors": [
+      "statsmodels developers"
+    ],
+    "corporate_author": true,
+    "year": null,
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html",
+    "kind": "documentation",
+    "category": "DOCS",
+    "priority": "P1",
+    "tags": [
+      "statistics",
+      "multiple-comparisons"
+    ],
+    "accessed": "2026-11-10",
+    "reading_level": "documentation_read",
+    "evidence": [
+      {
+        "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html",
+        "scope": "Read method options, including holm, on 2026-11-10; live documentation version 0.15.0."
+      }
+    ],
+    "summary": "Documents multiple-testing adjustments, including the Holm step-down Bonferroni procedure.",
+    "relevance": "Record the comparison family and show adjusted values with effect sizes if inferential testing is justified.",
+    "limitation": "Multiplicity adjustment does not correct confounding, selection bias, or pseudoreplication."
+  }
+]

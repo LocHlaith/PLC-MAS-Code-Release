@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    localHistory : ARRAY[1..5] OF LREAL;\n    localSorted : ARRAY[1..5] OF LREAL;\n    localLastSample : BOOL;\n    localI : USINT;\n    localJ : USINT;\n    localMid : USINT;\n    localTemp : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Count := USINT#0;\n    Median := 0.0;\n    FOR localI := USINT#1 TO USINT#5 DO\n        localHistory[localI] := 0.0;\n        localSorted[localI] := 0.0;\n    END_FOR;\nELSE\n    IF Sample AND NOT localLastSample THEN\n        IF Count < USINT#5 THEN\n            Count := Count + USINT#1;\n            localHistory[Count] := Value;\n        ELSE\n            FOR localI := USINT#1 TO USINT#4 DO\n                localHistory[localI] := localHistory[localI + USINT#1];\n            END_FOR;\n            localHistory[USINT#5] := Value;\n        END_IF;\n    END_IF;\n\n    FOR localI := USINT#1 TO USINT#5 DO\n        localSorted[localI] := localHistory[localI];\n    END_FOR;\n\n    IF Count > USINT#1 THEN\n        FOR localI := USINT#1 TO Count - USINT#1 DO\n            FOR localJ := localI + USINT#1 TO Count DO\n                IF localSorted[localJ] < localSorted[localI] THEN\n                    localTemp := localSorted[localI];\n                    localSorted[localI] := localSorted[localJ];\n                    localSorted[localJ] := localTemp;\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    IF Count = USINT#0 THEN\n        Median := 0.0;\n    ELSE\n        localMid := Count / USINT#2;\n        IF (Count MOD USINT#2) = USINT#1 THEN\n            Median := localSorted[localMid + USINT#1];\n        ELSE\n            Median := (localSorted[localMid] + localSorted[localMid + USINT#1]) / 2.0;\n        END_IF;\n    END_IF;\nEND_IF;\n\nlocalLastSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

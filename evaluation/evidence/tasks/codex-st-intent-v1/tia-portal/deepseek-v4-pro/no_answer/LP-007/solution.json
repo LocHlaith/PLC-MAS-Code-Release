@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n  Target : LREAL;\n  UpPerSecond : LREAL;\n  DownPerSecond : LREAL;\n  Enable : BOOL;\n  Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n  OutputValue : LREAL;\n  Error : BOOL;\nEND_VAR\nVAR_TEMP\n  tmpTarget : LREAL;\n  tmpUpStep : LREAL;\n  tmpDownStep : LREAL;\n  tmpRemaining : LREAL;\nEND_VAR",
+      "implementation": "#Error := NOT ((#UpPerSecond > 0.0) AND (#UpPerSecond <= 10000.0)) OR NOT ((#DownPerSecond > 0.0) AND (#DownPerSecond <= 10000.0));\nIF #Reset THEN\n  #OutputValue := 0.0;\nELSE\n  IF #Enable AND NOT #Error THEN\n    #tmpTarget := #Target;\n    IF #tmpTarget < 0.0 THEN\n      #tmpTarget := 0.0;\n    END_IF;\n    IF #tmpTarget > 100.0 THEN\n      #tmpTarget := 100.0;\n    END_IF;\n    #tmpUpStep := #UpPerSecond * 0.01;\n    #tmpDownStep := #DownPerSecond * 0.01;\n    IF #OutputValue < #tmpTarget THEN\n      #tmpRemaining := #tmpTarget - #OutputValue;\n      IF #tmpRemaining <= #tmpUpStep THEN\n        #OutputValue := #tmpTarget;\n      ELSE\n        #OutputValue := #OutputValue + #tmpUpStep;\n      END_IF;\n    ELSIF #OutputValue > #tmpTarget THEN\n      #tmpRemaining := #OutputValue - #tmpTarget;\n      IF #tmpRemaining <= #tmpDownStep THEN\n        #OutputValue := #tmpTarget;\n      ELSE\n        #OutputValue := #OutputValue - #tmpDownStep;\n      END_IF;\n    END_IF;\n  END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "OutputValue is the persistent VAR_OUTPUT of the FB instance; a fresh instance starts at 0.0 and Error at FALSE. Error is computed as a level report on every call, independently of Reset and Enable. Reset takes precedence over freeze and ramping, so a held Reset keeps the output at 0.0. Each 10 ms call advances the ramp by rate x 0.01 s, with the requested Target clamped to 0..100 and exact landing on the target when the remaining distance is within one step. No external libraries or platform functions are required."
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "reviewed_source_sha256": "8436fc40bd7ec6faa05879fed0de6cdc83183077b929a2ded965dc32c8b6dbdf",
+  "evaluation_prompt_sha256": "d13dde8ac7b5dca1d970ac6dcde94aa2db7c1c5e63a1adbe39e617da647c9c35",
+  "proof_sha256": "a4954c204c33e56530111890431f14cd89e8d5086c4cdb099653f7f1880ab18c",
+  "lemmas": [
+    {
+      "file": "arbitrary-history-and-median-bit.scl",
+      "sha256": "4fda8fc0f6e7f2a44c17e60909ec042f89673448a5adaafae007c2f6653a5d7e",
+      "timeout": 30
+    },
+    {
+      "file": "adjacent-compare-swap-bit.scl",
+      "sha256": "3134aad4dd0c4434233bc1bac3902ee09f191ef878043139228737b264b43a74",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Chronological prefix and bounded copy loops; strict adjacent swaps decrease inversion count at most10, so at most11 passes; all indices/types safe."
+}

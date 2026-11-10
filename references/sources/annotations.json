@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "llm4plc",
+    "priority": "P0",
+    "summary": "Combines user guidance with compiler and SMV feedback in an iterative PLC generation process.",
+    "relevance": "Study how compiler diagnostics enter the generation loop and distinguish design verification from code verification.",
+    "limitation": "Verification of a specification or design is not automatically an end-to-end proof of arbitrary generated ST.",
+    "tags": [
+      "PLC",
+      "compiler-feedback",
+      "formal-methods"
+    ]
+  },
+  {
+    "id": "agents4plc",
+    "priority": "P0",
+    "summary": "Organizes retrieval, planning, coding, debugging, and verification into a PLC multi-agent loop.",
+    "relevance": "The most direct comparison for role boundaries and verification interfaces in a PLC MAS.",
+    "limitation": "Benchmark specifications still need review; preprint and journal versions count as one work.",
+    "tags": [
+      "PLC",
+      "MAS",
+      "verification"
+    ]
+  },
+  {
+    "id": "chatgpt_plc",
+    "priority": "P1",
+    "summary": "Explores ChatGPT support for PLC and DCS logic generation using representative prompts.",
+    "relevance": "Provides early task categories and examples of ST generation.",
+    "limitation": "Exploratory examples and older models do not establish reliability on current platforms.",
+    "tags": [
+      "PLC",
+      "prompting",
+      "task-taxonomy"
+    ]
+  },
+  {
+    "id": "pid_to_st",
+    "priority": "P2",
+    "summary": "Explores extracting information from piping and instrumentation diagrams to generate ST.",
+    "relevance": "Provides a problem definition for future use of process diagrams.",
+    "limitation": "Recognition errors propagate into code, and the case coverage is limited.",
+    "tags": [
+      "PLC",
+      "multimodal",
+      "P&ID"
+    ]
+  },
+  {
+    "id": "st_online_feedback",
+    "priority": "P1",
+    "summary": "Uses compiler feedback and LLM judging in online preference learning for ST generation.",
+    "relevance": "Distinguish training-time optimization from inference-time repair.",
+    "limitation": "Requires training data and compute; LLM semantic scores cannot replace execution checks.",
+    "tags": [
+      "PLC",
+      "training",
+      "feedback"
+    ]
+  },
+  {
+    "id": "graphic_plc",
+    "priority": "P2",
+    "summary": "Explores generating graphical PLC languages such as SFC and LD through ASCII representations.",
+    "relevance": "Shows how representation changes the challenges of PLC generation.",
+    "limitation": "Results for graphical encodings do not directly measure ST compilation ability.",
+    "tags": [
+      "PLC",
+      "SFC",
+      "LD"
+    ]
+  },
+  {
+    "id": "ld_to_sfc",
+    "priority": "P2",
+    "summary": "Builds paired LD/SFC data and studies language-model program conversion.",
+    "relevance": "Useful for cross-representation datasets and transformation tasks.",
+    "limitation": "Conversion accuracy is different from implementing natural-language requirements.",
+    "tags": [
+      "PLC",
+      "translation",
+      "datasets"
+    ]
+  },
+  {
+    "id": "vendor_aware_plc",
+    "priority": "P0",
+    "summary": "Uses targeted retrieval, context, and compilation checks for data-scarce vendor dialects.",
+    "relevance": "Prioritize target library interfaces, existing projects, and vendor manuals.",
+    "limitation": "Vendor libraries and local-model conditions limit transfer across platforms.",
+    "tags": [
+      "PLC",
+      "RAG",
+      "vendor-dialects"
+    ]
+  },
+  {
+    "id": "semaplc",
+    "priority": "P0",
+    "summary": "Uses project context and checks tied to the current artifact to decide whether work is complete.",
+    "relevance": "Study check invalidation, bounded repair, and separation from independent evaluation.",
+    "limitation": "Its verified-pass metric uses a property-ratio threshold; it does not mean every property holds.",
+    "tags": [
+      "PLC",
+      "Harness",
+      "termination"
+    ]
+  },
+  {
+    "id": "plcworld",
+    "priority": "P0",
+    "summary": "Combines ST execution, plant simulation, and sensor feedback for closed-loop evaluation.",
+    "relevance": "Distinguish task completion from safety violations and inspect environmental effects.",
+    "limitation": "Simulated plant models and scenarios do not establish safety on physical equipment.",
+    "tags": [
+      "PLC",
+      "simulation",
+      "closed-loop-evaluation"
+    ]
+  },
+  {
+    "id": "cyclebench",
+    "priority": "P0",
+    "summary": "Compares candidate and reference outputs on every scan and studies behavior missed by sparse sampling.",
+    "relevance": "Inspect reset behavior, edges, timers, and output-update ordering.",
+    "limitation": "Depends on reference programs and scenarios; self-generated tests are selection signals.",
+    "tags": [
+      "PLC",
+      "scan-cycle",
+      "testing"
+    ]
+  },
+  {
+    "id": "plant_aware",
+    "priority": "P1",
+    "summary": "Adds plant context, explanations, debugging, and graded tool capabilities to a PLC assistant.",
+    "relevance": "Study how project knowledge supports continuing engineering interactions.",
+    "limitation": "Recent work; deployment interaction and automatic programming performance need separate evaluation.",
+    "tags": [
+      "PLC",
+      "project-context",
+      "tools"
+    ]
+  },
+  {
+    "id": "react",
+    "priority": "P0",
+    "summary": "Interleaves reasoning and environmental actions so tool observations inform later decisions.",
+    "relevance": "Defines a minimal observation-action-result loop.",
+    "limitation": "Benefits on general interaction tasks do not guarantee ST correctness.",
+    "tags": [
+      "Agent",
+      "tool-use",
+      "feedback"
+    ]
+  },
+  {
+    "id": "toolformer",
+    "priority": "P1",
+    "summary": "Trains a model through self-supervision to select and call external APIs.",
+    "relevance": "Explains the division between model knowledge and tool capabilities.",
+    "limitation": "The training method is not equivalent to configuring tools for an existing model.",
+    "tags": [
+      "Agent",
+      "tool-use",
+      "training"
+    ]
+  },
+  {
+    "id": "reflexion",
+    "priority": "P0",
+    "summary": "Turns task feedback into textual reflections stored in episodic memory for later attempts.",
+    "relevance": "Retain reusable failure explanations and repair experience.",
+    "limitation": "Reflections may be wrong or overfit; retain original diagnostics and recheck repairs.",
+    "tags": [
+      "Agent",
+      "memory",
+      "repair"
+    ]
+  },
+  {
+    "id": "self_refine",
+    "priority": "P0",
+    "summary": "Uses the same model to generate feedback and iteratively revise an initial answer.",
+    "relevance": "A simple reference for iterative self-review.",
+    "limitation": "Generation and self-evaluation can share errors; self-review is not an independent oracle.",
+    "tags": [
+      "Agent",
+      "self-repair",
+      "self-evaluation"
+    ]
+  },
+  {
+    "id": "tree_of_thoughts",
+    "priority": "P1",
+    "summary": "Searches, evaluates, and backtracks over intermediate reasoning states.",
+    "relevance": "Distinguish candidate-plan search from a single reasoning path.",
+    "limitation": "Search adds cost, and an inaccurate evaluator can favor incorrect paths.",
+    "tags": [
+      "Agent",
+      "planning",
+      "search"
+    ]
+  },
+  {
+    "id": "cot",
+    "priority": "P1",
+    "summary": "Uses intermediate reasoning examples to improve multistep task performance.",
+    "relevance": "Motivates decomposing requirements into reviewable steps, states, and constraints.",
+    "limitation": "Plausible explanations do not prove code correctness; model conditions have changed.",
+    "tags": [
+      "Agent",
+      "prompting",
+      "reasoning"
+    ]
+  },
+  {
+    "id": "self_consistency",
+    "priority": "P1",
+    "summary": "Samples multiple reasoning paths and selects answers by consistency.",
+    "relevance": "A conceptual reference for candidate selection and repeated runs.",
+    "limitation": "A majority may share an error; program selection needs execution evidence.",
+    "tags": [
+      "Agent",
+      "sampling",
+      "voting"
+    ]
+  },
+  {
+    "id": "least_to_most",
+    "priority": "P1",
+    "summary": "Decomposes a problem and uses solved subproblems to address harder parts.",
+    "relevance": "Provides a reference for modularizing complex control requirements.",
+    "limitation": "Decomposition can lose interface constraints and temporal coupling.",
+    "tags": [
+      "Agent",
+      "planning",
+      "decomposition"
+    ]
+  },
+  {
+    "id": "plan_solve",
+    "priority": "P1",
+    "summary": "Generates a plan before stepwise solving to reduce omissions and calculation errors.",
+    "relevance": "Compare planning before generation with direct generation.",
+    "limitation": "Original tasks emphasize reasoning; benefits for PLCs require separate evidence.",
+    "tags": [
+      "Agent",
+      "planning",
+      "prompting"
+    ]
+  },
+  {
+    "id": "agent_survey",
+    "priority": "P1",
+    "summary": "Surveys the history, architectures, and applications of LLM-based agents.",
+    "relevance": "Establishes terminology and an index of research branches.",
+    "limitation": "Use the survey to locate original studies rather than as their replacement.",
+    "tags": [
+      "Agent",
+      "survey"
+    ]
+  },
+  {
+    "id": "llm_agent_survey",
+    "priority": "P1",
+    "summary": "Provides a unified view of the construction, applications, and evaluation of autonomous LLM agents.",
+    "relevance": "Organizes literature on planning, memory, action, and feedback.",
+    "limitation": "A taxonomy does not establish which architecture is best for PLC tasks.",
+    "tags": [
+      "Agent",
+      "survey",
+      "architecture"
+    ]
+  },
+  {
+    "id": "llmcompiler",
+    "priority": "P1",
+    "summary": "Organizes parallelizable function calls using planning, dispatch, and execution components.",
+    "relevance": "Identify independent tool operations and actual data dependencies.",
+    "limitation": "Shared project mutations and compiler side effects cannot be parallelized indiscriminately.",
+    "tags": [
+      "Agent",
+      "tool-use",
+      "scheduling"
+    ]
+  },
+  {
+    "id": "lats",
+    "priority": "P1",
+    "summary": "Combines tree search, environmental feedback, and reflection for agent decisions.",
+    "relevance": "Study backtracking after failures and searching alternative plans.",
+    "limitation": "Extensive search may exceed a short experiment's time and call budgets.",
+    "tags": [
+      "Agent",
+      "search",
+      "feedback"
+    ]
+  },
+  {
+    "id": "voyager",
+    "priority": "P2",
+    "summary": "Accumulates executable skills in Minecraft and improves programs with environmental feedback.",
+    "relevance": "Suggests retrieval and reuse of previously checked code fragments.",
+    "limitation": "Game skills are not validated PLC control templates.",
+    "tags": [
+      "Agent",
+      "skills",
+      "memory"
+    ]
+  },
+  {
+    "id": "generative_agents",
+    "priority": "P2",
+    "summary": "Uses memory, reflection, and planning to support continuing behavior in simulated characters.",
+    "relevance": "Explains memory selection and summarization mechanisms.",
+    "limitation": "Behavioral believability is a different criterion from program correctness.",
+    "tags": [
+      "Agent",
+      "memory",
+      "simulation"
+    ]
+  },
+  {
+    "id": "memgpt",
+    "priority": "P1",
+    "summary": "Uses hierarchical memory and explicit transfers to manage information beyond the context window.",
+    "relevance": "Supports a small persistent index with on-demand source loading.",
+    "limitation": "Memory management has costs, and persistence does not guarantee accurate recall.",
+    "tags": [
+      "Agent",
+      "context",
+      "memory"
+    ]
+  },
+  {
+    "id": "autogen",
+    "priority": "P0",
+    "summary": "Uses configurable multi-agent conversations to combine models, tools, and human participation.",
+    "relevance": "Study message protocols, role boundaries, and termination control.",
+    "limitation": "Paper-era interfaces may differ from current software; dependencies need version pins.",
+    "tags": [
+      "MAS",
+      "framework",
+      "communication"
+    ]
+  },
+  {
+    "id": "metagpt",
+    "priority": "P0",
+    "summary": "Organizes collaborative software development through roles and standard operating procedures.",
+    "relevance": "Pass requirements, designs, code, and verification artifacts explicitly.",
+    "limitation": "More roles and a larger workflow do not inherently improve correctness.",
+    "tags": [
+      "MAS",
+      "software-engineering",
+      "workflow"
+    ]
+  },
+  {
+    "id": "chatdev",
+    "priority": "P1",
+    "summary": "Connects design, coding, and testing roles through structured conversation chains.",
+    "relevance": "Compare conversational collaboration with deterministic pipelines.",
+    "limitation": "Conversation overhead and propagated errors need measurement.",
+    "tags": [
+      "MAS",
+      "software-engineering",
+      "communication"
+    ]
+  },
+  {
+    "id": "camel",
+    "priority": "P1",
+    "summary": "Uses role-playing prompts to encourage agent cooperation and task completion.",
+    "relevance": "Study how role definitions affect communication and responsibility.",
+    "limitation": "Role-playing does not guarantee tool execution or safety properties.",
+    "tags": [
+      "MAS",
+      "roles",
+      "communication"
+    ]
+  },
+  {
+    "id": "debate",
+    "priority": "P1",
+    "summary": "Lets multiple model instances propose, debate, and revise answers.",
+    "relevance": "A reference for independent review and candidate disagreement.",
+    "limitation": "Consensus can suppress a correct minority; objective checks remain necessary.",
+    "tags": [
+      "MAS",
+      "debate",
+      "review"
+    ]
+  },
+  {
+    "id": "more_agents",
+    "priority": "P2",
+    "summary": "Studies performance changes from adding sampled agents and aggregating votes.",
+    "relevance": "A comparison for agent-count scaling and simple ensembles.",
+    "limitation": "Effects depend on task difficulty; the result does not justify unlimited agents.",
+    "tags": [
+      "MAS",
+      "voting",
+      "cost"
+    ]
+  },
+  {
+    "id": "agentscope",
+    "priority": "P1",
+    "summary": "Builds a multi-agent platform around messaging, fault tolerance, and distributed execution.",
+    "relevance": "Study structured messages and error-recovery boundaries.",
+    "limitation": "Distinguish required mechanisms from additional framework integration costs.",
+    "tags": [
+      "MAS",
+      "framework",
+      "fault-tolerance"
+    ]
+  },
+  {
+    "id": "agentverse",
+    "priority": "P1",
+    "summary": "Studies collaborative agent groups with adjustable membership and their behavior.",
+    "relevance": "Provides examples of dynamic roles and group interaction.",
+    "limitation": "Observed group behavior does not imply deterministic control correctness.",
+    "tags": [
+      "MAS",
+      "collaboration",
+      "roles"
+    ]
+  },
+  {
+    "id": "aflow",
+    "priority": "P1",
+    "summary": "Treats optimization of code-represented workflows as a search problem using execution feedback.",
+    "relevance": "Compare candidate workflows with repeatable evaluation criteria.",
+    "limitation": "Automated search can overfit validation data and increase experimental cost.",
+    "tags": [
+      "MAS",
+      "workflow-search",
+      "optimization"
+    ]
+  },
+  {
+    "id": "adas",
+    "priority": "P2",
+    "summary": "Uses a meta-agent to explore agent designs in code space.",
+    "relevance": "Introduces automated design of agent systems.",
+    "limitation": "Generated designs still require independent evaluation and budget limits.",
+    "tags": [
+      "MAS",
+      "automated-design",
+      "search"
+    ]
+  },
+  {
+    "id": "mas_failures",
+    "priority": "P0",
+    "summary": "Builds a failure taxonomy from annotated multi-agent traces, including design, coordination, and verification failures.",
+    "relevance": "Label unclear responsibilities, loops, and premature termination.",
+    "limitation": "Failure distributions depend on original tasks and frameworks; PLC-specific extensions are needed.",
+    "tags": [
+      "MAS",
+      "failure-analysis",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "mas_survey",
+    "priority": "P1",
+    "summary": "Surveys domains, roles, communication, and capability mechanisms in LLM multi-agent systems.",
+    "relevance": "A map for collaboration structures and communication strategies.",
+    "limitation": "Coverage changes over time; this is not a current framework ranking.",
+    "tags": [
+      "MAS",
+      "survey"
+    ]
+  },
+  {
+    "id": "magis",
+    "priority": "P1",
+    "summary": "Assigns management, repository maintenance, development, and quality roles to GitHub issues.",
+    "relevance": "Study localization, modification, and review within shared project context.",
+    "limitation": "Repository patching has different inputs and outputs from requirement-to-ST generation.",
+    "tags": [
+      "MAS",
+      "code-repair",
+      "repository"
+    ]
+  },
+  {
+    "id": "swe_agent",
+    "priority": "P0",
+    "summary": "Studies how agent-computer interfaces affect software task completion.",
+    "relevance": "Make tool observations concise, localized, and actionable.",
+    "limitation": "SWE-bench results are not directly comparable to PLC compilation rates.",
+    "tags": [
+      "Harness",
+      "tool-interface",
+      "software-engineering"
+    ]
+  },
+  {
+    "id": "openhands",
+    "priority": "P1",
+    "summary": "Provides a platform for executable code, terminal interaction, browsing, and agent cooperation.",
+    "relevance": "Study isolated execution and common evaluation interfaces.",
+    "limitation": "A full platform has integration costs and still needs adaptation to vendor IDEs.",
+    "tags": [
+      "Harness",
+      "sandbox",
+      "framework"
+    ]
+  },
+  {
+    "id": "swe_search",
+    "priority": "P1",
+    "summary": "Extends software agents with tree search, value estimation, and iterative feedback.",
+    "relevance": "Analyze the benefit and compute cost of additional candidate attempts.",
+    "limitation": "Relative gains depend on the benchmark, model, and search budget.",
+    "tags": [
+      "Harness",
+      "search",
+      "repair"
+    ]
+  },
+  {
+    "id": "harness_anatomy",
+    "priority": "P1",
+    "summary": "Analyzes coding-agent source implementations to characterize runtime subsystems.",
+    "relevance": "Build terminology for tools, context, control loops, and extension mechanisms.",
+    "limitation": "Recent preprint; sampled implementations and versions bound its conclusions.",
+    "tags": [
+      "Harness",
+      "architecture",
+      "survey"
+    ]
+  },
+  {
+    "id": "harness_effects",
+    "priority": "P0",
+    "summary": "Studies joint effects of models, tasks, and harness components on software-agent performance.",
+    "relevance": "Motivates fixed-model comparisons and component ablations.",
+    "limitation": "Observations on general software tasks are not expected PLC gains.",
+    "tags": [
+      "Harness",
+      "ablation",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "code_harness",
+    "priority": "P1",
+    "summary": "Discusses code as agent infrastructure through interfaces, mechanisms, and multi-agent coordination.",
+    "relevance": "Use inspectable artifacts for shared state and execution constraints.",
+    "limitation": "The proposed organizing perspective needs concrete implementations and empirical support.",
+    "tags": [
+      "Harness",
+      "shared-artifacts",
+      "MAS"
+    ]
+  },
+  {
+    "id": "longharness",
+    "priority": "P1",
+    "summary": "Links retrieved evidence to evolving conclusions to manage state in long-document tasks.",
+    "relevance": "Record sources, claims, and unresolved questions in literature notes.",
+    "limitation": "Long-corpus reasoning results do not directly transfer to programming.",
+    "tags": [
+      "Harness",
+      "evidence-management",
+      "long-context"
+    ]
+  },
+  {
+    "id": "harness_tests",
+    "priority": "P1",
+    "summary": "Studies testing gaps in real agent runtimes and proposes contract-aware testing.",
+    "relevance": "Separate generated-program failures from harness defects.",
+    "limitation": "Recent preprint; reproduction and adaptation of its tests remain future work.",
+    "tags": [
+      "Harness",
+      "testing",
+      "reliability"
+    ]
+  },
+  {
+    "id": "humaneval",
+    "priority": "P0",
+    "summary": "Introduces code models and HumanEval, an execution-based function-generation benchmark.",
+    "relevance": "Understand functional correctness and pass@k.",
+    "limitation": "Python function tests do not cover PLC scans, time, or device state.",
+    "tags": [
+      "code-evaluation",
+      "pass@k",
+      "execution"
+    ]
+  },
+  {
+    "id": "mbpp",
+    "priority": "P1",
+    "summary": "Studies language-model program synthesis with a dataset of basic Python problems.",
+    "relevance": "A reference for pairing natural language, reference code, and tests.",
+    "limitation": "Basic programming tasks do not represent industrial control complexity.",
+    "tags": [
+      "code-generation",
+      "benchmark",
+      "datasets"
+    ]
+  },
+  {
+    "id": "alphacode",
+    "priority": "P2",
+    "summary": "Combines large-scale sampling with behavioral filtering for competition programming.",
+    "relevance": "Study interaction between candidate diversity and execution-based selection.",
+    "limitation": "Inference scale and task type differ from a lightweight PLC system.",
+    "tags": [
+      "code-generation",
+      "sampling",
+      "selection"
+    ]
+  },
+  {
+    "id": "code_rl",
+    "priority": "P2",
+    "summary": "Combines a code model, correctness critic, and test feedback during training.",
+    "relevance": "Distinguish learning from feedback and runtime repair from feedback.",
+    "limitation": "Training is costly, and predicted correctness still needs actual tests.",
+    "tags": [
+      "code-generation",
+      "training",
+      "feedback"
+    ]
+  },
+  {
+    "id": "codet",
+    "priority": "P0",
+    "summary": "Generates tests and selects candidate programs using execution agreement.",
+    "relevance": "A reference for joint test/candidate selection with a separate final evaluation.",
+    "limitation": "Generated tests may share a candidate's misunderstanding.",
+    "tags": [
+      "code-generation",
+      "test-generation",
+      "selection"
+    ]
+  },
+  {
+    "id": "self_debug",
+    "priority": "P0",
+    "summary": "Uses explanations and execution feedback to guide models in repairing their own code.",
+    "relevance": "Compare compiler-diagnostic repair with behavior-counterexample repair.",
+    "limitation": "Without objective feedback, debugging may reinforce the original error.",
+    "tags": [
+      "code-repair",
+      "feedback",
+      "execution"
+    ]
+  },
+  {
+    "id": "evalplus",
+    "priority": "P0",
+    "summary": "Expands benchmark test suites to expose errors missed by original tests.",
+    "relevance": "Study boundary inputs, exceptional cases, and test adequacy.",
+    "limitation": "Expanded tests still check finitely many cases.",
+    "tags": [
+      "code-evaluation",
+      "test-coverage",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "swe_bench",
+    "priority": "P1",
+    "summary": "Evaluates software modifications using real GitHub issues and repository tests.",
+    "relevance": "A reference for reproducible environments, patches, and recorded test outcomes.",
+    "limitation": "Repairing an existing repository differs from generating a new PLC program.",
+    "tags": [
+      "code-evaluation",
+      "repository",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "livecodebench",
+    "priority": "P1",
+    "summary": "Continuously collects new problems to support evaluation with reduced contamination.",
+    "relevance": "Track source dates and possible model exposure.",
+    "limitation": "Publication dates reduce contamination risk but do not prove its absence.",
+    "tags": [
+      "code-evaluation",
+      "data-contamination",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "bigcodebench",
+    "priority": "P1",
+    "summary": "Evaluates code generation with complex instructions and diverse function calls.",
+    "relevance": "Study API use and complex requirement following beyond short algorithms.",
+    "limitation": "General library calls differ from vendor function-block semantics.",
+    "tags": [
+      "code-evaluation",
+      "tool-libraries",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "agentbench",
+    "priority": "P1",
+    "summary": "Evaluates LLM reasoning and decisions across interactive environments.",
+    "relevance": "Record intermediate failures, long tasks, and tool interactions.",
+    "limitation": "Aggregate scores across environments cannot replace PLC-specific criteria.",
+    "tags": [
+      "Agent",
+      "evaluation",
+      "interaction"
+    ]
+  },
+  {
+    "id": "tau_bench",
+    "priority": "P1",
+    "summary": "Evaluates tool/user interaction and domain policies, emphasizing consistency across repeated runs.",
+    "relevance": "Distinguish one successful run from repeatable reliability.",
+    "limitation": "pass^k differs from pass@k, which measures at least one success among samples.",
+    "tags": [
+      "Agent",
+      "reliability",
+      "repeated-runs"
+    ]
+  },
+  {
+    "id": "agentless",
+    "priority": "P0",
+    "summary": "Uses a simple localization, repair, and patch-validation workflow to challenge complex agent solutions.",
+    "relevance": "Retain a simple pipeline as a comparison for a MAS.",
+    "limitation": "Findings concern particular software-repair benchmarks, not every agent application.",
+    "tags": [
+      "Harness",
+      "simple-baseline",
+      "code-repair"
+    ]
+  },
+  {
+    "id": "intercode",
+    "priority": "P1",
+    "summary": "Includes execution feedback in interactive code-generation environments.",
+    "relevance": "Standardize compiler and execution results as reusable observations.",
+    "limitation": "Existing language environments need adaptation for ST and scan semantics.",
+    "tags": [
+      "code-generation",
+      "interaction",
+      "execution"
+    ]
+  },
+  {
+    "id": "rag",
+    "priority": "P0",
+    "summary": "Combines parametric models with retrieved external memory for knowledge-intensive tasks.",
+    "relevance": "Add traceable library and domain knowledge beyond model parameters.",
+    "limitation": "Incorrect or inapplicable retrieved material can harm generation.",
+    "tags": [
+      "RAG",
+      "retrieval",
+      "knowledge-base"
+    ]
+  },
+  {
+    "id": "dpr",
+    "priority": "P1",
+    "summary": "Learns dense passage representations using dual encoders.",
+    "relevance": "Explains semantic retrieval in comparison with keyword matching.",
+    "limitation": "Question-answer retrieval distributions differ from ST identifiers and API signatures.",
+    "tags": [
+      "RAG",
+      "retrieval"
+    ]
+  },
+  {
+    "id": "self_rag",
+    "priority": "P1",
+    "summary": "Trains models to retrieve when needed and reflect on sources and generated output.",
+    "relevance": "Study retrieval triggers and evidence support.",
+    "limitation": "Requires specific training; prompting alone does not implement the paper's method.",
+    "tags": [
+      "RAG",
+      "on-demand-retrieval",
+      "training"
+    ]
+  },
+  {
+    "id": "rag_survey",
+    "priority": "P1",
+    "summary": "Surveys retrieval, generation, augmentation, and evaluation in RAG.",
+    "relevance": "Organizes chunking, recall, ranking, and citation design.",
+    "limitation": "A survey is not a performance guarantee for a particular vector database.",
+    "tags": [
+      "RAG",
+      "survey"
+    ]
+  },
+  {
+    "id": "lost_middle",
+    "priority": "P0",
+    "summary": "Finds that relevant information position can affect long-context task performance.",
+    "relevance": "Retrieve a small relevant subset before loading original evidence.",
+    "limitation": "The evaluated models and tasks are limited; positional effects are not universal laws.",
+    "tags": [
+      "RAG",
+      "context",
+      "long-context"
+    ]
+  },
+  {
+    "id": "repo_coder",
+    "priority": "P1",
+    "summary": "Iterates retrieval and generation using code distributed across a repository.",
+    "relevance": "Reuse existing declarations and function-block signatures.",
+    "limitation": "Code completion differs from modeling control requirements.",
+    "tags": [
+      "RAG",
+      "repository",
+      "code-generation"
+    ]
+  },
+  {
+    "id": "repoformer",
+    "priority": "P1",
+    "summary": "Learns selective retrieval to reduce unhelpful context and retrieval costs.",
+    "relevance": "Study when vendor documentation is needed and when current context suffices.",
+    "limitation": "The strategy depends on training and specific code-completion settings.",
+    "tags": [
+      "RAG",
+      "selective-retrieval",
+      "cost"
+    ]
+  },
+  {
+    "id": "swe_rebench",
+    "priority": "P1",
+    "summary": "Automatically collects evolving software tasks for training and less contaminated evaluation.",
+    "relevance": "Retain issue provenance, dates, and data-split rationale.",
+    "limitation": "Automatic filtering still needs quality review; this pipeline was not run here.",
+    "tags": [
+      "code-evaluation",
+      "data-contamination",
+      "datasets"
+    ]
+  },
+  {
+    "id": "intelligent_agents",
+    "priority": "P1",
+    "summary": "Discusses intelligent agents through theory, architectures, and languages.",
+    "relevance": "Provides foundations for the agent concept predating LLMs.",
+    "limitation": "Traditional autonomy assumptions do not establish language-model reliability.",
+    "tags": [
+      "Agent",
+      "foundations",
+      "architecture"
+    ]
+  },
+  {
+    "id": "contract_net",
+    "priority": "P2",
+    "summary": "Allocates distributed problem-solving tasks through announcements, bids, and negotiation.",
+    "relevance": "A foundation for task-allocation protocols and coordination costs.",
+    "limitation": "Only bibliographic information and the original abstract were checked; the protocol was not reproduced.",
+    "tags": [
+      "MAS",
+      "foundations",
+      "task-allocation"
+    ]
+  },
+  {
+    "id": "prosa",
+    "priority": "P2",
+    "summary": "Organizes manufacturing control using product, resource, and order holons.",
+    "relevance": "Distinguish manufacturing-operation MAS from programming-assistance MAS.",
+    "limitation": "A production-control architecture is not directly a code-generation workflow.",
+    "tags": [
+      "MAS",
+      "manufacturing",
+      "architecture"
+    ]
+  },
+  {
+    "id": "adacor",
+    "priority": "P2",
+    "summary": "Proposes holonic control that adapts to disturbances in flexible manufacturing.",
+    "relevance": "Study the relation between centralized coordination and distributed autonomy.",
+    "limitation": "Factory coordination and LLM coding cooperation are different problems.",
+    "tags": [
+      "MAS",
+      "manufacturing",
+      "adaptation"
+    ]
+  },
+  {
+    "id": "manufacturing_review",
+    "priority": "P1",
+    "summary": "Reviews manufacturing agent applications and assesses strengths and weaknesses with industrial experts.",
+    "relevance": "Provides industrial deployment concerns and evaluation dimensions.",
+    "limitation": "Not specifically about LLMs or automatic ST generation.",
+    "tags": [
+      "MAS",
+      "manufacturing",
+      "survey"
+    ]
+  },
+  {
+    "id": "k_st",
+    "priority": "P0",
+    "summary": "Develops executable formal semantics for ST and uses them to investigate implementation differences.",
+    "relevance": "Compiler, scan, and data-type semantics belong to the trusted foundation.",
+    "limitation": "Supported ST constructs and runtime assumptions need alignment with CODESYS.",
+    "tags": [
+      "PLC",
+      "ST-semantics",
+      "formal-methods"
+    ]
+  },
+  {
+    "id": "plc_rag",
+    "priority": "P0",
+    "summary": "Uses retrieval augmentation to generate control code with proprietary function-block libraries.",
+    "relevance": "Reuse checked function blocks and retain their interface provenance.",
+    "limitation": "Library applicability and vendor versions affect generation.",
+    "tags": [
+      "PLC",
+      "RAG",
+      "function-blocks"
+    ]
+  },
+  {
+    "id": "autoplc",
+    "priority": "P0",
+    "summary": "Combines vendor API and case libraries, natural-language planning, API selection and native compiler repair.",
+    "relevance": "Adapt platform-specific context and declaration-first review while preserving the initial generation budget.",
+    "limitation": "Published results combine retrieval, planning and repair; they do not isolate the effect of this project's context guide.",
+    "tags": [
+      "PLC",
+      "vendor-dialects",
+      "compiler-feedback"
+    ]
+  },
+  {
+    "id": "spec2control",
+    "priority": "P0",
+    "summary": "Generates graphical control logic from control narratives and evaluates industrial plant scenarios.",
+    "relevance": "A reference for engineering context and requirement organization.",
+    "limitation": "Its FBD workflow differs from ST; reported labor savings cannot be transferred directly.",
+    "tags": [
+      "PLC",
+      "requirements",
+      "industrial-context"
+    ]
+  },
+  {
+    "id": "mpc_coder",
+    "priority": "P1",
+    "summary": "Combines structured knowledge graphs and vector retrieval with agents for generation, verification, and repair.",
+    "relevance": "Compare hard parameter constraints with implementation examples.",
+    "limitation": "Reported metrics depend on its task set and were not reproduced here.",
+    "tags": [
+      "PLC",
+      "MAS",
+      "RAG"
+    ]
+  },
+  {
+    "id": "prompt_plc",
+    "priority": "P1",
+    "summary": "Compares prompting approaches for industrial PLC code using automated, model, and human assessment.",
+    "relevance": "A reference for controlled prompting conditions and multidimensional evaluation.",
+    "limitation": "Text similarity and LLM scores cannot replace execution on the target platform.",
+    "tags": [
+      "PLC",
+      "prompting",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "nuxmv",
+    "priority": "P0",
+    "summary": "Provides symbolic model checking for finite- and infinite-state synchronous transition systems.",
+    "relevance": "Understand verification backends and their result types.",
+    "limitation": "Translation from ST into a transition system needs its own semantic justification.",
+    "tags": [
+      "formal-methods",
+      "model-checking",
+      "tools"
+    ]
+  },
+  {
+    "id": "temporal_logic",
+    "priority": "P1",
+    "summary": "A foundational reference for temporal-logic program specifications.",
+    "relevance": "An entry point for properties over state sequences, persistence, and eventuality.",
+    "limitation": "Metadata only was verified; detailed formal definitions need further reading.",
+    "tags": [
+      "formal-methods",
+      "LTL",
+      "foundations"
+    ]
+  },
+  {
+    "id": "bounded_checking",
+    "priority": "P1",
+    "summary": "Reduces bounded temporal model checking to satisfiability problems.",
+    "relevance": "Understand bounded counterexample search and its limits.",
+    "limitation": "No counterexample within one bound is not an unbounded correctness proof.",
+    "tags": [
+      "formal-methods",
+      "BMC",
+      "counterexamples"
+    ]
+  },
+  {
+    "id": "cegar",
+    "priority": "P1",
+    "summary": "Uses counterexamples to refine an abstraction when it is too coarse.",
+    "relevance": "Distinguish real program defects from spurious abstract counterexamples.",
+    "limitation": "Abstraction refinement is not synonymous with an LLM code-repair loop.",
+    "tags": [
+      "formal-methods",
+      "CEGAR",
+      "counterexamples"
+    ]
+  },
+  {
+    "id": "user_friendly_plc",
+    "priority": "P1",
+    "summary": "Mines temporal properties and data invariants from PLC behavior to reduce specification effort.",
+    "relevance": "A reference for machine-suggested properties followed by human review.",
+    "limitation": "Properties mined from existing behavior may omit required but absent behavior.",
+    "tags": [
+      "PLC",
+      "specification-mining",
+      "formal-methods"
+    ]
+  },
+  {
+    "id": "fret_plc",
+    "priority": "P0",
+    "summary": "Connects the structured natural-language requirement tool FRET with PLCverif.",
+    "relevance": "Study traceability from requirements to temporal specifications and program checks.",
+    "limitation": "Correct formal translation does not make initial requirements complete or unambiguous.",
+    "tags": [
+      "PLC",
+      "requirements",
+      "formal-methods"
+    ]
+  },
+  {
+    "id": "plc_model_survey",
+    "priority": "P1",
+    "summary": "Surveys PLC verification by checking tools and program-to-model transformations.",
+    "relevance": "Clarify state, time, data types, and translation assumptions before choosing tools.",
+    "limitation": "An older survey cannot replace checking current tool support.",
+    "tags": [
+      "PLC",
+      "model-checking",
+      "survey"
+    ]
+  },
+  {
+    "id": "plcverif_paper",
+    "priority": "P0",
+    "summary": "Introduces PLCverif, which hides model-construction, specification, and reduction complexity.",
+    "relevance": "Connect PLC source code, formal properties, and model-checking results.",
+    "limitation": "Cite historical tool claims separately from current release capabilities.",
+    "tags": [
+      "PLC",
+      "model-checking",
+      "tools"
+    ]
+  },
+  {
+    "id": "clarifygpt",
+    "priority": "P0",
+    "summary": "Detects behavioral ambiguity and asks focused questions before regenerating code.",
+    "relevance": "Motivates an explicit question and answer transport for PLC intent planning.",
+    "limitation": "The read arXiv v1 simulator uses ground-truth tests; that oracle is not adopted here.",
+    "tags": [
+      "clarification",
+      "code-generation",
+      "user-simulation"
+    ]
+  },
+  {
+    "id": "clarifycoder",
+    "priority": "P1",
+    "summary": "Studies instruction tuning for clarification seeking while retaining code-generation ability.",
+    "relevance": "Distinguish question frequency, question usefulness and correctness after clarification.",
+    "limitation": "Fine-tuned Python-task models and automatic question judgments do not establish PLC behavior.",
+    "tags": [
+      "clarification",
+      "evaluation",
+      "instruction-tuning"
+    ]
+  },
+  {
+    "id": "clarifycodebench",
+    "priority": "P0",
+    "summary": "Pairs annotated ambiguity points with fixed answers and a bounded interactive evaluation loop.",
+    "relevance": "Supports frozen answer clauses and separate measurement of question selection and answer use.",
+    "limitation": "Preprint; deletion-induced contest ambiguities and an LLM matcher differ from native PLC requirements and deterministic routing.",
+    "tags": [
+      "clarification",
+      "benchmark",
+      "user-simulation"
+    ]
+  },
+  {
+    "id": "better_figures",
+    "priority": "P1",
+    "summary": "Gives practical rules for scientific figures centered on message, medium, captions and truthful visual encodings.",
+    "relevance": "Inform the figure style and per-panel scientific questions.",
+    "limitation": "The specific palette, geometry and plot catalog are project choices.",
+    "tags": [
+      "scientific-figures",
+      "visualization",
+      "reporting"
+    ]
+  },
+  {
+    "id": "colour_misuse",
+    "priority": "P1",
+    "summary": "Explains how uneven gradients and inaccessible colors can distort science communication.",
+    "relevance": "Motivate accessible ordered color encodings alongside opened primary documentation.",
+    "limitation": "Reading is limited to the indexed abstract and bibliographic metadata; detailed implementation rules use Okabe-Ito and Matplotlib documentation.",
+    "tags": [
+      "scientific-figures",
+      "visualization",
+      "reporting"
+    ]
+  }
+]

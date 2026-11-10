@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n\tStore : BOOL;\n\tRetrieve : BOOL;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tOccupied : ARRAY[1..9] OF BOOL;\n\tCount : USINT;\n\tFree : USINT;\n\tSelectedSlot : USINT;\n\tStatus : WORD;\nEND_VAR\nVAR\n\tocc : ARRAY[1..9] OF BOOL;\n\tprevStore : BOOL;\n\tprevRetrieve : BOOL;\n\tstoreR : BOOL;\n\tretrieveR : BOOL;\n\ti : INT;\nEND_VAR",
+      "implementation": "storeR := Store AND NOT prevStore;\nretrieveR := Retrieve AND NOT prevRetrieve;\n\nSelectedSlot := USINT#0;\nStatus := WORD#16#0000;\n\nIF Reset THEN\n\tFOR i := 1 TO 9 DO\n\t\tocc[i] := FALSE;\n\tEND_FOR\nELSIF storeR AND retrieveR THEN\n\tStatus := WORD#16#8003;\nELSIF storeR THEN\n\tFOR i := 9 TO 1 BY -1 DO\n\t\tIF NOT occ[i] THEN\n\t\t\tSelectedSlot := INT_TO_USINT(i);\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_FOR\n\tIF SelectedSlot = USINT#0 THEN\n\t\tStatus := WORD#16#8001;\n\tELSE\n\t\tocc[SelectedSlot] := TRUE;\n\tEND_IF\nELSIF retrieveR THEN\n\tFOR i := 1 TO 9 DO\n\t\tIF occ[i] THEN\n\t\t\tSelectedSlot := INT_TO_USINT(i);\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_FOR\n\tIF SelectedSlot = USINT#0 THEN\n\t\tStatus := WORD#16#8002;\n\tELSE\n\t\tocc[SelectedSlot] := FALSE;\n\tEND_IF\nEND_IF\n\nFOR i := 1 TO 9 DO\n\tOccupied[i] := occ[i];\nEND_FOR\n\nCount := USINT#0;\nFOR i := 1 TO 9 DO\n\tIF occ[i] THEN\n\t\tCount := Count + USINT#1;\n\tEND_IF\nEND_FOR\nFree := USINT#9 - Count;\n\nprevStore := Store;\nprevRetrieve := Retrieve;"
+    }
+  ],
+  "duts": [],
+  "notes": "Corrected missing semicolons after assignment statements in the IF/ELSIF branches. No platform incompatibilities; uses only base IEC/CODESYS constructs from the Standard library."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n\tLeft : BOOL;\n\tRight : BOOL;\n\tPermit : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tRunLeft : BOOL;\n\tRunRight : BOOL;\n\tConflict : BOOL;\nEND_VAR\nVAR\n\toffLeft : INT := 10;\n\toffRight : INT := 10;\nEND_VAR",
+      "implementation": "(* Update off-time counters from the previous contactor commands *)\nIF RunLeft THEN\n\toffLeft := 0;\nELSE\n\toffLeft := offLeft + 1;\n\tIF offLeft > 10 THEN\n\t\toffLeft := 10;\n\tEND_IF;\nEND_IF;\n\nIF RunRight THEN\n\toffRight := 0;\nELSE\n\toffRight := offRight + 1;\n\tIF offRight > 10 THEN\n\t\toffRight := 10;\n\tEND_IF;\nEND_IF;\n\n(* Both jog buttons requested *)\nConflict := Left AND Right;\n\n(* Break-before-make commands *)\nRunLeft := Permit AND Left AND NOT Right AND (offRight >= 10);\nRunRight := Permit AND Right AND NOT Left AND (offLeft >= 10);"
+    }
+  ],
+  "duts": [],
+  "notes": "Renamed internal counter r to offRight because R is a reserved IEC 61131-3 keyword (keywords are case-insensitive) and cannot be used as an identifier; l was renamed to offLeft for clarity. Counters track contactor off-time in 10 ms ticks and are initialized to 10 so the drive is ready on the first call. They are updated from the previous contactor commands before the command rule, so the release interval keeps elapsing while Permit is absent. No platform incompatibilities."
+}

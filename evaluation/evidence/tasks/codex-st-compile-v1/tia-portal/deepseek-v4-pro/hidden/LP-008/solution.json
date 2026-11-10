@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : 0.1\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    j : INT;\n    lengthInt : INT;\n    tempWord : WORD;\n    crc : WORD;\nEND_VAR",
+      "implementation": "#lengthInt := USINT_TO_INT(#Length);\nIF #lengthInt > 32 THEN\n    #Error := TRUE;\n    #Checksum := 16#0000;\nELSE\n    #Error := FALSE;\n    #crc := 16#FFFF;\n    FOR #i := 0 TO #lengthInt - 1 DO\n        #tempWord := SHL(IN := BYTE_TO_WORD(#Data[#i]), N := 8);\n        #crc := #crc XOR #tempWord;\n        FOR #j := 0 TO 7 DO\n            IF (#crc AND 16#8000) = 16#0000 THEN\n                #crc := SHL(IN := #crc, N := 1);\n            ELSE\n                #crc := (SHL(IN := #crc, N := 1)) XOR 16#1021;\n            END_IF;\n        END_FOR;\n    END_FOR;\n    #Checksum := #crc;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Implements CRC-16 with polynomial 16#1021, initial register 16#FFFF, no reflection and no final XOR (CRC-16/XMODEM, CCITT-FALSE), processing each byte most significant bit first."
+}

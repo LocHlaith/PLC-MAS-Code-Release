@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_multi_pump_switching_control_system",
+  "notes": "The entry point is derived from the task title. Q1 confirms rising-edge start and dominant level-sensitive stop. Q3 confirms live reevaluation and lower-index priority tie breaking. With Q2 unanswered, the implementation carries the run enable across mode changes and applies the destination mode on the same call. A disabled call clears all five RunComd fields, including on the first idle call.",
+  "pous": [
+    {
+      "name": "FB_multi_pump_switching_control_system",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_multi_pump_switching_control_system\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localRunEnabled : BOOL := FALSE;\n    localPreviousStart : BOOL := FALSE;\n    localModeSample : BOOL;\n    localStartSample : BOOL;\n    localStopSample : BOOL;\n    localStartEdge : BOOL;\n    localTarget : ARRAY[1..5] OF BOOL;\n    localPriorities : ARRAY[1..5] OF INT;\n    localIndex : DINT;\n    localPick : DINT;\n    localBestIndex : DINT;\nEND_VAR",
+      "implementation": "localModeSample := mode;\nlocalStartSample := start;\nlocalStopSample := stop;\nlocalStartEdge := localStartSample AND NOT localPreviousStart;\nlocalPreviousStart := localStartSample;\n\nIF localStopSample THEN\n    localRunEnabled := FALSE;\nELSIF localStartEdge THEN\n    localRunEnabled := TRUE;\nEND_IF;\n\nFOR localIndex := 1 TO 5 DO\n    localTarget[localIndex] := FALSE;\nEND_FOR;\n\nIF localRunEnabled THEN\n    IF localModeSample THEN\n        FOR localIndex := 1 TO 5 DO\n            localPriorities[localIndex] := pumpGroup[localIndex].priority;\n        END_FOR;\n\n        FOR localPick := 1 TO 3 DO\n            localBestIndex := 0;\n            FOR localIndex := 1 TO 5 DO\n                IF NOT localTarget[localIndex] THEN\n                    IF localBestIndex = 0 THEN\n                        localBestIndex := localIndex;\n                    ELSIF localPriorities[localIndex] > localPriorities[localBestIndex] THEN\n                        localBestIndex := localIndex;\n                    END_IF;\n                END_IF;\n            END_FOR;\n            IF localBestIndex <> 0 THEN\n                localTarget[localBestIndex] := TRUE;\n            END_IF;\n        END_FOR;\n    ELSE\n        FOR localIndex := 1 TO 5 DO\n            localTarget[localIndex] := pumpGroup[localIndex].selection;\n        END_FOR;\n    END_IF;\nEND_IF;\n\nFOR localIndex := 1 TO 5 DO\n    pumpGroup[localIndex].RunComd := localTarget[localIndex];\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

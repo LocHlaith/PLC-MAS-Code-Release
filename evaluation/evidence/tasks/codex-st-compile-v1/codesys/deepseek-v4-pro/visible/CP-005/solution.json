@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_weld_gap_alarm_and_startup_inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    age : TIME;\n    debounce : TIME;\nEND_VAR",
+      "implementation": "Weld_Soft_Start_Active := age < T#5S;\n\nIF age < T#5S THEN\n    age := age + T#10MS;\n    IF age > T#5S THEN\n        age := T#5S;\n    END_IF\nEND_IF\n\nIF (Weld_Soft_Start_Active OR (NOT Weld_E_Stop_NC) OR (NOT Gap_Exceeded)) THEN\n    debounce := T#0S;\nELSE\n    debounce := debounce + T#10MS;\n    IF debounce > DebounceTime THEN\n        debounce := DebounceTime;\n    END_IF\nEND_IF\n\nOperator_Alert := (NOT Weld_Soft_Start_Active) AND Weld_E_Stop_NC AND Gap_Exceeded AND (debounce >= DebounceTime);"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

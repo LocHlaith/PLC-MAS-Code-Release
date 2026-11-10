@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_temperature_logic_control",
+  "pous": [
+    {
+      "name": "FB_temperature_logic_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_temperature_logic_control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localPreHeater : BOOL := FALSE;\n    localPrevProtection : BOOL := FALSE;\n    localOnCount : DINT := 0;\n    localCoolCount : DINT := 0;\n    localTrip : BOOL := FALSE;\nEND_VAR",
+      "implementation": "localTrip := NOT localPrevProtection AND localPreHeater AND (localOnCount >= 500);\nOverheatProtection := localTrip OR (localPrevProtection AND (localCoolCount < 300));\n\nIF localTrip THEN\n    localCoolCount := 1;\nELSIF localPrevProtection AND (localCoolCount < 300) THEN\n    localCoolCount := localCoolCount + 1;\nELSE\n    localCoolCount := 0;\nEND_IF\n\nIF OverheatProtection THEN\n    HeaterOutput := FALSE;\nELSIF (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0) THEN\n    HeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    HeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    HeaterOutput := FALSE;\nELSE\n    HeaterOutput := localPreHeater;\nEND_IF\n\nIF HeaterOutput AND localPreHeater THEN\n    localOnCount := localOnCount + 1;\nELSIF HeaterOutput THEN\n    localOnCount := 1;\nELSE\n    localOnCount := 0;\nEND_IF\n\nCurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nHeaterStatus := HeaterOutput;\n\nlocalPreHeater := HeaterOutput;\nlocalPrevProtection := OverheatProtection;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. No task ID was supplied, so the default entry-point name FB_temperature_logic_control was used."
+}

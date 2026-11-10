@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    previousFlow : LREAL;\n    hasPrevious : BOOL;\n    localIncrement : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := 0.0;\n    Error := FALSE;\n    hasPrevious := FALSE;\n    previousFlow := 0.0;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    hasPrevious := FALSE;\n    previousFlow := 0.0;\nELSIF (Flow < 0.0) OR (Flow > 1000.0) THEN\n    Error := TRUE;\n    hasPrevious := FALSE;\n    previousFlow := 0.0;\nELSIF hasPrevious THEN\n    localIncrement := 0.005 * (previousFlow + Flow);\n    IF (Volume + localIncrement) > 1.0E9 THEN\n        Error := TRUE;\n        hasPrevious := FALSE;\n        previousFlow := 0.0;\n    ELSE\n        Volume := Volume + localIncrement;\n        Error := FALSE;\n        previousFlow := Flow;\n        hasPrevious := TRUE;\n    END_IF;\nELSE\n    Error := FALSE;\n    previousFlow := Flow;\n    hasPrevious := TRUE;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

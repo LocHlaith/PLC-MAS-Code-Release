@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localValid : BOOL;\n    localLimit : DWORD;\n    localGray : DWORD;\n    localValue : WORD;\n    localAccum : WORD;\nEND_VAR",
+      "implementation": "localValid := (Width >= USINT#1) AND (Width <= USINT#16);\n\nIF localValid THEN\n    localLimit := SHL(DWORD#1, USINT_TO_INT(Width));\n    localGray := WORD_TO_DWORD(Gray);\n    IF localGray >= localLimit THEN\n        localValid := FALSE;\n    END_IF\nEND_IF\n\nIF localValid THEN\n    Error := FALSE;\n    localValue := Gray;\n    localAccum := SHR(localValue, 1);\n    WHILE localAccum <> WORD#0 DO\n        localValue := localValue XOR localAccum;\n        localAccum := SHR(localAccum, 1);\n    END_WHILE\n    Position := WORD_TO_UINT(localValue);\nELSE\n    Error := TRUE;\n    Position := UINT#0;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

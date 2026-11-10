@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "notes": "Stateless decoding; Packed is sampled once per invocation. No external libraries are required.",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    Sample : WORD;\n    Units : UINT;\n    Tens : UINT;\n    Hundreds : UINT;\n    Thousands : UINT;\nEND_VAR",
+      "implementation": "#Sample := #Packed;\n#Units := WORD_TO_UINT(#Sample AND W#16#000F);\n#Tens := WORD_TO_UINT(SHR(IN := #Sample, N := 4) AND W#16#000F);\n#Hundreds := WORD_TO_UINT(SHR(IN := #Sample, N := 8) AND W#16#000F);\n#Thousands := WORD_TO_UINT(SHR(IN := #Sample, N := 12) AND W#16#000F);\n\n#Error := (#Units > UINT#9)\n    OR (#Tens > UINT#9)\n    OR (#Hundreds > UINT#9)\n    OR (#Thousands > UINT#9);\n\nIF #Error THEN\n    #BatchNumber := UINT#0;\nELSE\n    #BatchNumber := (#Thousands * UINT#1000)\n        + (#Hundreds * UINT#100)\n        + (#Tens * UINT#10)\n        + #Units;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

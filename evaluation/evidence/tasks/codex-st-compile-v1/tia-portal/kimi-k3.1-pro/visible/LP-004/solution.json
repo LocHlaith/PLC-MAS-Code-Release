@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    DemandState : BOOL;\nEND_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\n\nIF #Reset OR #Error THEN\n    #DemandState := FALSE;\nELSIF #Temperature > #OnLimit THEN\n    #DemandState := TRUE;\nELSIF #Temperature < #OffLimit THEN\n    #DemandState := FALSE;\nEND_IF;\n\n#Demand := #DemandState;"
+    }
+  ],
+  "duts": [],
+  "notes": "The non-retentive internal demand state initializes to FALSE and persists between invocations. Current limits are validated on every scan, with reset and invalid limits taking priority. No unsupported features are required."
+}

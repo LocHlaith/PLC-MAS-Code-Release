@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "notes": "Reset precedence over a coincident Tick rising edge is assumed (clarification Q1 had no answer): a Reset-asserted call clears the recording and does not capture, leaving Frames = 0 and Finished = FALSE. No platform limitations identified.",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    localFrameCount : USINT := 0;\n    localCellIndex : USINT;\n    localTickHistory : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localFrameCount := 0;\n    Finished := FALSE;\n    FOR localCellIndex := 1 TO 20 DO\n        Data[localCellIndex] := FALSE;\n    END_FOR\n    localTickHistory := Tick;\nELSE\n    IF (NOT localTickHistory) AND Tick THEN\n        IF localFrameCount < 4 THEN\n            localFrameCount := localFrameCount + 1;\n            FOR localCellIndex := 1 TO 5 DO\n                Data[((localFrameCount - 1) * 5) + localCellIndex] := Signals[localCellIndex];\n            END_FOR\n        END_IF\n    END_IF\n    localTickHistory := Tick;\nEND_IF\nFrames := localFrameCount;\nIF localFrameCount = 4 THEN\n    Finished := TRUE;\nEND_IF"
+    }
+  ],
+  "duts": []
+}

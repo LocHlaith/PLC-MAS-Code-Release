@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "notes": "CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF, MSB-first, no reflection, no final XOR). Length > 32 returns Checksum 0 with Error TRUE. Empty payload returns 0xFFFF with Error FALSE. Uses only S7-1500 SCL built-ins (BYTE_TO_WORD, USINT_TO_INT, SHL); no system functions or libraries.",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : '0.1'\nVAR_INPUT\n   Data : ARRAY[0..31] OF BYTE;\n   Length : USINT;\nEND_VAR\nVAR_OUTPUT\n   Checksum : WORD;\n   Error : BOOL;\nEND_VAR\nVAR_TEMP\n   idx : INT;\n   bit : INT;\nEND_VAR",
+      "implementation": "#Error := FALSE;\nIF #Length > 32 THEN\n    #Checksum := 16#0000;\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n#Checksum := 16#FFFF;\nFOR #idx := 0 TO USINT_TO_INT(#Length) - 1 DO\n    #Checksum := #Checksum XOR SHL(IN := BYTE_TO_WORD(#Data[#idx]), N := 8);\n    FOR #bit := 0 TO 7 DO\n        IF (#Checksum AND 16#8000) <> 16#0000 THEN\n            #Checksum := SHL(IN := #Checksum, N := 1) XOR 16#1021;\n        ELSE\n            #Checksum := SHL(IN := #Checksum, N := 1);\n        END_IF;\n    END_FOR;\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

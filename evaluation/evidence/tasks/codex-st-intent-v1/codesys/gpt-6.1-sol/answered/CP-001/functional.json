@@ -1,0 +1,83 @@
+{
+  "task_id": "CP-001",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "c8d7f8650f87d16f3ccb02dec1b6547408faed5cadf7700e6f09e123a7819970",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 20
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 40
+    }
+  ],
+  "assertions": 300,
+  "passed_assertions": 298,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 7,
+      "case_id": "T03",
+      "expression": "subject3.Pump_Motor"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 13,
+      "case_id": "T09",
+      "expression": "subject9.Pump_Motor"
+    }
+  ]
+}

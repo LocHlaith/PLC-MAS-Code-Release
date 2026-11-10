@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    Demand : LREAL := 0.0;\nEND_VAR",
+      "implementation": "#Error := (#UpPerSecond <= 0.0) OR (#UpPerSecond > 10000.0) OR (#DownPerSecond <= 0.0) OR (#DownPerSecond > 10000.0);\n\nIF #Reset THEN\n    #Demand := 0.0;\nELSIF #Enable AND NOT #Error THEN\n    IF #Demand < #Target THEN\n        #Demand := #Demand + (#UpPerSecond * 0.01);\n        IF #Demand > #Target THEN\n            #Demand := #Target;\n        END_IF;\n    ELSIF #Demand > #Target THEN\n        #Demand := #Demand - (#DownPerSecond * 0.01);\n        IF #Demand < #Target THEN\n            #Demand := #Target;\n        END_IF;\n    END_IF;\n\n    IF #Demand > 100.0 THEN\n        #Demand := 100.0;\n    ELSIF #Demand < 0.0 THEN\n        #Demand := 0.0;\n    END_IF;\nEND_IF;\n\n#OutputValue := #Demand;"
+    }
+  ],
+  "duts": [],
+  "notes": "10 ms per-call integration uses rate * 0.01. Error is asserted for any rate <= 0 or > 10000 percent per second; while Error is set the demand freezes. Reset clears the demand to zero regardless of Enable/Error. No unsupported features."
+}

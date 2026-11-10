@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "Entry-point name was not specified in the task, so the POU is named FB_aeration_blower_delayed_start using the default FB_<task-id> convention. The internal start timer is a UDINT tick counter advanced once per qualifying 10 ms call; 500 ticks equals the required 5 s. UDINT is used so the counter does not wrap during prolonged continuous demand. AERATION_BLOWER_CYCLE_COUNT wraps per IEC UINT arithmetic at 65535 since no overflow behavior was specified. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    startTicks : UDINT;\n    prevBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    startTicks := startTicks + 1;\n    IF startTicks >= 500 THEN\n        BLOWER_RUN := TRUE;\n    ELSE\n        BLOWER_RUN := FALSE;\n    END_IF;\nELSE\n    BLOWER_RUN := FALSE;\n    startTicks := 0;\nEND_IF;\n\nIF BLOWER_RUN AND NOT prevBlowerRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF;\n\nprevBlowerRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": []
+}

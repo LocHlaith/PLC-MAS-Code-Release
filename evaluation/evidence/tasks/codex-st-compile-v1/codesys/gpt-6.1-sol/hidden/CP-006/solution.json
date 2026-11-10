@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "The first qualifying call contributes 10 ms. The blower starts on the 500th consecutive call with both inputs TRUE. The UINT start count rolls over to zero on the next start after reaching 65535.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    localDelayTicks : UINT := UINT#0;\n    localRunReady : BOOL;\nEND_VAR\nVAR CONSTANT\n    localStartDelayTicks : UINT := UINT#500;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF localDelayTicks < localStartDelayTicks THEN\n        localDelayTicks := localDelayTicks + UINT#1;\n    END_IF;\nELSE\n    localDelayTicks := UINT#0;\nEND_IF;\n\nlocalRunReady := (localDelayTicks = localStartDelayTicks);\nIF localRunReady AND NOT BLOWER_RUN THEN\n    IF AERATION_BLOWER_CYCLE_COUNT = UINT#65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := UINT#0;\n    ELSE\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\nBLOWER_RUN := localRunReady;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    localStartTicks : UDINT;\n    localPrevBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    localStartTicks := localStartTicks + 1;\n    IF localStartTicks >= 500 THEN\n        BLOWER_RUN := TRUE;\n    ELSE\n        BLOWER_RUN := FALSE;\n    END_IF\nELSE\n    BLOWER_RUN := FALSE;\n    localStartTicks := 0;\nEND_IF\n\nIF BLOWER_RUN AND NOT localPrevBlowerRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF\n\nlocalPrevBlowerRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Entry-point name was not specified, so it was derived from the task title as FB_aeration_blower_delayed_start. Power-up initialization relies on fresh-instance defaults: BLOWER_RUN FALSE, AERATION_BLOWER_CYCLE_COUNT 0, localStartTicks 0, and localPrevBlowerRun FALSE. The 5-second delay is realized as 500 exact 10 ms ticks. Disable and timer reset take priority whenever either input is FALSE."
+}

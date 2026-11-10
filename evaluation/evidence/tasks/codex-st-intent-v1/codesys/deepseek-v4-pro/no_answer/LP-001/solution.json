@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    localDiff : DWORD;\n    localSelectedDiff : DWORD;\n    localBitIndex : INT;\n    localBitMask : DWORD;\n    localMismatchCount : USINT;\nEND_VAR",
+      "implementation": "localDiff := Actual XOR Expected;\nlocalSelectedDiff := localDiff AND Mask;\nlocalMismatchCount := 0;\nFOR localBitIndex := 0 TO 31 BY 1 DO\n    localBitMask := SHL(DWORD#16#1, localBitIndex);\n    IF (localSelectedDiff AND localBitMask) <> DWORD#0 THEN\n        localMismatchCount := localMismatchCount + 1;\n    END_IF\nEND_FOR\nMismatchCount := localMismatchCount;\nMatch := (localMismatchCount = 0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Repaired the SHL expression to CODESYS function-call syntax: SHL(DWORD#16#1, localBitIndex). The block remains a stateless, combinational masked comparator: MismatchCount is the popcount of (Actual XOR Expected) AND Mask across all 32 DWORD bits, and Match is TRUE exactly when that count is zero, including when Mask selects no bits. No project-defined DUTs or helper POUs are required."
+}

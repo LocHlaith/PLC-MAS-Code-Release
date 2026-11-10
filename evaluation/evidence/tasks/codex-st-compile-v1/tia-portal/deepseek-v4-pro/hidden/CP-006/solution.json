@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "Implements the required 5 s start delay as 500 consecutive qualifying 10 ms synthetic scan samples. No unsupported features.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_aeration_blower_delayed_start\"\nVERSION : 0.1\nVAR_INPUT\n    DO_LOW : Bool;\n    AERATION_E_STOP_NC : Bool;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : Bool;\n    AERATION_BLOWER_CYCLE_COUNT : UInt;\nEND_VAR\nVAR\n    TimingTicks : DInt;\n    PreviousBlowerRun : Bool;\nEND_VAR",
+      "implementation": "IF #DO_LOW AND #AERATION_E_STOP_NC THEN\n    IF #TimingTicks < 500 THEN\n        #TimingTicks := #TimingTicks + 1;\n    END_IF;\n    IF #TimingTicks >= 500 THEN\n        #BLOWER_RUN := TRUE;\n    END_IF;\nELSE\n    #BLOWER_RUN := FALSE;\n    #TimingTicks := 0;\nEND_IF;\nIF #BLOWER_RUN AND (#PreviousBlowerRun = FALSE) THEN\n    #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF;\n#PreviousBlowerRun := #BLOWER_RUN;"
+    }
+  ],
+  "duts": []
+}

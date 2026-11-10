@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "notes": "Assumes finite numeric inputs as specified. Outputs are recomputed on every 10 ms invocation; no timing state or external libraries are required.",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    PointIndex : INT;\n    TableValid : BOOL;\n    SegmentWidth : LREAL;\n    Fraction : LREAL;\nEND_VAR",
+      "implementation": "#Value := LREAL#0.0;\n#Clamped := FALSE;\n#TableValid := TRUE;\n\nFOR #PointIndex := 0 TO 4 DO\n    IF (#X[#PointIndex] < -LREAL#1000000.0)\n        OR (#X[#PointIndex] > LREAL#1000000.0)\n        OR (#Y[#PointIndex] < -LREAL#1000000.0)\n        OR (#Y[#PointIndex] > LREAL#1000000.0) THEN\n        #TableValid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR #PointIndex := 0 TO 3 DO\n    #SegmentWidth := #X[#PointIndex + 1] - #X[#PointIndex];\n    IF #SegmentWidth < LREAL#0.001 THEN\n        #TableValid := FALSE;\n    END_IF;\nEND_FOR;\n\n#Error := NOT #TableValid;\n\nIF #TableValid THEN\n    IF #InputValue < #X[0] THEN\n        #Value := #Y[0];\n        #Clamped := TRUE;\n    ELSIF #InputValue > #X[4] THEN\n        #Value := #Y[4];\n        #Clamped := TRUE;\n    ELSE\n        #Value := #Y[4];\n        FOR #PointIndex := 0 TO 3 DO\n            IF #InputValue = #X[#PointIndex] THEN\n                #Value := #Y[#PointIndex];\n                EXIT;\n            ELSIF #InputValue < #X[#PointIndex + 1] THEN\n                #SegmentWidth := #X[#PointIndex + 1] - #X[#PointIndex];\n                #Fraction := (#InputValue - #X[#PointIndex]) / #SegmentWidth;\n                #Value := #Y[#PointIndex]\n                    + #Fraction * (#Y[#PointIndex + 1] - #Y[#PointIndex]);\n                EXIT;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Flow : LREAL;\n      Enable : Bool;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      Volume : LREAL;\n      Error : Bool;\n   END_VAR\n   VAR\n      PreviousFlow : LREAL;\n      HistoryValid : Bool;\n   END_VAR\n   VAR_TEMP\n      IntervalVolume : LREAL;\n      CandidateVolume : LREAL;\n   END_VAR",
+      "implementation": "IF #Reset THEN\n   #Volume := 0.0;\n   #Error := FALSE;\n   #PreviousFlow := 0.0;\n   #HistoryValid := FALSE;\nELSIF NOT #Enable THEN\n   #Error := FALSE;\n   #PreviousFlow := 0.0;\n   #HistoryValid := FALSE;\nELSIF (#Flow < 0.0) OR (#Flow > 1000.0) THEN\n   #Error := TRUE;\n   #PreviousFlow := 0.0;\n   #HistoryValid := FALSE;\nELSIF NOT #HistoryValid THEN\n   #Error := FALSE;\n   #PreviousFlow := #Flow;\n   #HistoryValid := TRUE;\nELSE\n   #IntervalVolume := 0.005 * (#PreviousFlow + #Flow);\n   #CandidateVolume := #Volume + #IntervalVolume;\n   IF #CandidateVolume > 1.0E9 THEN\n      #Error := TRUE;\n      #PreviousFlow := 0.0;\n      #HistoryValid := FALSE;\n   ELSE\n      #Volume := #CandidateVolume;\n      #Error := FALSE;\n      #PreviousFlow := #Flow;\n      #HistoryValid := TRUE;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements 10 ms trapezoidal integration using a 0.005-second trapezoid coefficient. Reset has highest priority. Disabled, invalid-flow, and overflow scans preserve Volume and clear integration continuity. No unsupported features or external libraries are used."
+}

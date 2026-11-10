@@ -1,0 +1,70 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Store : Bool;
+    Retrieve : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+fv_p05 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_007";
+fv_first : BOOL := TRUE;
+fv_pre_Occupied : Array[1..9] of Bool;
+fv_history_Store : Bool := FALSE;
+fv_history_Retrieve : Bool := FALSE;
+fv_selected : USINT;
+fv_count : USINT;
+fv_slot_1 : BOOL;
+fv_slot_2 : BOOL;
+fv_slot_3 : BOOL;
+fv_slot_4 : BOOL;
+fv_slot_5 : BOOL;
+fv_slot_6 : BOOL;
+fv_slot_7 : BOOL;
+fv_slot_8 : BOOL;
+fv_slot_9 : BOOL;
+fv_status : WORD;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((((NOT #fv_candidate.Occupied[1])) AND ((NOT #fv_candidate.Occupied[2]) AND (NOT #fv_candidate.Occupied[3]))) AND (((NOT #fv_candidate.Occupied[4])) AND ((NOT #fv_candidate.Occupied[5]) AND (NOT #fv_candidate.Occupied[6])))) AND ((((NOT #fv_candidate.Occupied[7])) AND ((NOT #fv_candidate.Occupied[8]) AND (NOT #fv_candidate.Occupied[9]))) AND (((#fv_candidate.Count = 0) AND (#fv_candidate.Free = 9)) AND ((#fv_candidate.SelectedSlot = 0) AND (#fv_candidate.Status = WORD#0)))));
+#fv_pre_Occupied[1] := #fv_candidate.Occupied[1];
+#fv_pre_Occupied[2] := #fv_candidate.Occupied[2];
+#fv_pre_Occupied[3] := #fv_candidate.Occupied[3];
+#fv_pre_Occupied[4] := #fv_candidate.Occupied[4];
+#fv_pre_Occupied[5] := #fv_candidate.Occupied[5];
+#fv_pre_Occupied[6] := #fv_candidate.Occupied[6];
+#fv_pre_Occupied[7] := #fv_candidate.Occupied[7];
+#fv_pre_Occupied[8] := #fv_candidate.Occupied[8];
+#fv_pre_Occupied[9] := #fv_candidate.Occupied[9];
+#fv_slot_1 := #fv_pre_Occupied[1];
+#fv_slot_2 := #fv_pre_Occupied[2];
+#fv_slot_3 := #fv_pre_Occupied[3];
+#fv_slot_4 := #fv_pre_Occupied[4];
+#fv_slot_5 := #fv_pre_Occupied[5];
+#fv_slot_6 := #fv_pre_Occupied[6];
+#fv_slot_7 := #fv_pre_Occupied[7];
+#fv_slot_8 := #fv_pre_Occupied[8];
+#fv_slot_9 := #fv_pre_Occupied[9];
+#fv_selected := 0; #fv_status := WORD#0; IF #Reset THEN #fv_slot_1 := FALSE; #fv_slot_2 := FALSE; #fv_slot_3 := FALSE; #fv_slot_4 := FALSE; #fv_slot_5 := FALSE; #fv_slot_6 := FALSE; #fv_slot_7 := FALSE; #fv_slot_8 := FALSE; #fv_slot_9 := FALSE; ELSIF ((#Store) AND (NOT #fv_history_Store)) AND ((#Retrieve) AND (NOT #fv_history_Retrieve)) THEN #fv_status := WORD#16#8003; ELSIF (#Store) AND (NOT #fv_history_Store) THEN IF (((#fv_pre_Occupied[1]) AND (#fv_pre_Occupied[2])) AND ((#fv_pre_Occupied[3]) AND (#fv_pre_Occupied[4]))) AND (((#fv_pre_Occupied[5]) AND (#fv_pre_Occupied[6])) AND (((#fv_pre_Occupied[7])) AND ((#fv_pre_Occupied[8]) AND (#fv_pre_Occupied[9])))) THEN #fv_status := WORD#16#8001; ELSE IF NOT #fv_pre_Occupied[1] THEN #fv_selected := 1; END_IF; IF NOT #fv_pre_Occupied[2] THEN #fv_selected := 2; END_IF; IF NOT #fv_pre_Occupied[3] THEN #fv_selected := 3; END_IF; IF NOT #fv_pre_Occupied[4] THEN #fv_selected := 4; END_IF; IF NOT #fv_pre_Occupied[5] THEN #fv_selected := 5; END_IF; IF NOT #fv_pre_Occupied[6] THEN #fv_selected := 6; END_IF; IF NOT #fv_pre_Occupied[7] THEN #fv_selected := 7; END_IF; IF NOT #fv_pre_Occupied[8] THEN #fv_selected := 8; END_IF; IF NOT #fv_pre_Occupied[9] THEN #fv_selected := 9; END_IF; IF #fv_selected = 1 THEN #fv_slot_1 := TRUE; END_IF; IF #fv_selected = 2 THEN #fv_slot_2 := TRUE; END_IF; IF #fv_selected = 3 THEN #fv_slot_3 := TRUE; END_IF; IF #fv_selected = 4 THEN #fv_slot_4 := TRUE; END_IF; IF #fv_selected = 5 THEN #fv_slot_5 := TRUE; END_IF; IF #fv_selected = 6 THEN #fv_slot_6 := TRUE; END_IF; IF #fv_selected = 7 THEN #fv_slot_7 := TRUE; END_IF; IF #fv_selected = 8 THEN #fv_slot_8 := TRUE; END_IF; IF #fv_selected = 9 THEN #fv_slot_9 := TRUE; END_IF; END_IF; ELSIF (#Retrieve) AND (NOT #fv_history_Retrieve) THEN IF (((NOT #fv_pre_Occupied[1]) AND (NOT #fv_pre_Occupied[2])) AND ((NOT #fv_pre_Occupied[3]) AND (NOT #fv_pre_Occupied[4]))) AND (((NOT #fv_pre_Occupied[5]) AND (NOT #fv_pre_Occupied[6])) AND (((NOT #fv_pre_Occupied[7])) AND ((NOT #fv_pre_Occupied[8]) AND (NOT #fv_pre_Occupied[9])))) THEN #fv_status := WORD#16#8002; ELSE IF #fv_pre_Occupied[9] THEN #fv_selected := 9; END_IF; IF #fv_pre_Occupied[8] THEN #fv_selected := 8; END_IF; IF #fv_pre_Occupied[7] THEN #fv_selected := 7; END_IF; IF #fv_pre_Occupied[6] THEN #fv_selected := 6; END_IF; IF #fv_pre_Occupied[5] THEN #fv_selected := 5; END_IF; IF #fv_pre_Occupied[4] THEN #fv_selected := 4; END_IF; IF #fv_pre_Occupied[3] THEN #fv_selected := 3; END_IF; IF #fv_pre_Occupied[2] THEN #fv_selected := 2; END_IF; IF #fv_pre_Occupied[1] THEN #fv_selected := 1; END_IF; IF #fv_selected = 1 THEN #fv_slot_1 := FALSE; END_IF; IF #fv_selected = 2 THEN #fv_slot_2 := FALSE; END_IF; IF #fv_selected = 3 THEN #fv_slot_3 := FALSE; END_IF; IF #fv_selected = 4 THEN #fv_slot_4 := FALSE; END_IF; IF #fv_selected = 5 THEN #fv_slot_5 := FALSE; END_IF; IF #fv_selected = 6 THEN #fv_slot_6 := FALSE; END_IF; IF #fv_selected = 7 THEN #fv_slot_7 := FALSE; END_IF; IF #fv_selected = 8 THEN #fv_slot_8 := FALSE; END_IF; IF #fv_selected = 9 THEN #fv_slot_9 := FALSE; END_IF; END_IF; END_IF;
+#fv_count := 0; IF #fv_slot_1 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_2 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_3 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_4 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_5 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_6 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_7 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_8 THEN #fv_count := #fv_count + 1; END_IF; IF #fv_slot_9 THEN #fv_count := #fv_count + 1; END_IF;
+#fv_candidate.Store := #Store;
+#fv_candidate.Retrieve := #Retrieve;
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := (NOT (#Reset)) OR ((((#fv_candidate.Occupied[1] = #fv_slot_1) AND (#fv_candidate.Occupied[2] = #fv_slot_2)) AND (((#fv_candidate.Occupied[3] = #fv_slot_3)) AND ((#fv_candidate.Occupied[4] = #fv_slot_4) AND (#fv_candidate.Occupied[5] = #fv_slot_5)))) AND ((((#fv_candidate.Occupied[6] = #fv_slot_6)) AND ((#fv_candidate.Occupied[7] = #fv_slot_7) AND (#fv_candidate.Occupied[8] = #fv_slot_8))) AND (((#fv_candidate.Occupied[9] = #fv_slot_9)) AND ((#fv_candidate.SelectedSlot = #fv_selected) AND (#fv_candidate.Status = #fv_status)))));
+#fv_p02 := (NOT ((NOT #Reset) AND (((#Store) AND (NOT #fv_history_Store)) AND ((#Retrieve) AND (NOT #fv_history_Retrieve))))) OR ((((#fv_candidate.Occupied[1] = #fv_slot_1) AND (#fv_candidate.Occupied[2] = #fv_slot_2)) AND (((#fv_candidate.Occupied[3] = #fv_slot_3)) AND ((#fv_candidate.Occupied[4] = #fv_slot_4) AND (#fv_candidate.Occupied[5] = #fv_slot_5)))) AND ((((#fv_candidate.Occupied[6] = #fv_slot_6)) AND ((#fv_candidate.Occupied[7] = #fv_slot_7) AND (#fv_candidate.Occupied[8] = #fv_slot_8))) AND (((#fv_candidate.Occupied[9] = #fv_slot_9)) AND ((#fv_candidate.SelectedSlot = #fv_selected) AND (#fv_candidate.Status = #fv_status)))));
+#fv_p03 := (NOT ((NOT #Reset) AND (((#Store) AND (NOT #fv_history_Store)) AND (NOT ((#Retrieve) AND (NOT #fv_history_Retrieve)))))) OR ((((#fv_candidate.Occupied[1] = #fv_slot_1) AND (#fv_candidate.Occupied[2] = #fv_slot_2)) AND (((#fv_candidate.Occupied[3] = #fv_slot_3)) AND ((#fv_candidate.Occupied[4] = #fv_slot_4) AND (#fv_candidate.Occupied[5] = #fv_slot_5)))) AND ((((#fv_candidate.Occupied[6] = #fv_slot_6)) AND ((#fv_candidate.Occupied[7] = #fv_slot_7) AND (#fv_candidate.Occupied[8] = #fv_slot_8))) AND (((#fv_candidate.Occupied[9] = #fv_slot_9)) AND ((#fv_candidate.SelectedSlot = #fv_selected) AND (#fv_candidate.Status = #fv_status)))));
+#fv_p04 := (NOT ((NOT #Reset) AND (((#Retrieve) AND (NOT #fv_history_Retrieve)) AND (NOT ((#Store) AND (NOT #fv_history_Store)))))) OR ((((#fv_candidate.Occupied[1] = #fv_slot_1) AND (#fv_candidate.Occupied[2] = #fv_slot_2)) AND (((#fv_candidate.Occupied[3] = #fv_slot_3)) AND ((#fv_candidate.Occupied[4] = #fv_slot_4) AND (#fv_candidate.Occupied[5] = #fv_slot_5)))) AND ((((#fv_candidate.Occupied[6] = #fv_slot_6)) AND ((#fv_candidate.Occupied[7] = #fv_slot_7) AND (#fv_candidate.Occupied[8] = #fv_slot_8))) AND (((#fv_candidate.Occupied[9] = #fv_slot_9)) AND ((#fv_candidate.SelectedSlot = #fv_selected) AND (#fv_candidate.Status = #fv_status)))));
+#fv_p05 := (((NOT (((NOT #Reset)) AND ((NOT ((#Store) AND (NOT #fv_history_Store))) AND (NOT ((#Retrieve) AND (NOT #fv_history_Retrieve)))))) OR ((((#fv_candidate.Occupied[1] = #fv_slot_1) AND (#fv_candidate.Occupied[2] = #fv_slot_2)) AND (((#fv_candidate.Occupied[3] = #fv_slot_3)) AND ((#fv_candidate.Occupied[4] = #fv_slot_4) AND (#fv_candidate.Occupied[5] = #fv_slot_5)))) AND ((((#fv_candidate.Occupied[6] = #fv_slot_6)) AND ((#fv_candidate.Occupied[7] = #fv_slot_7) AND (#fv_candidate.Occupied[8] = #fv_slot_8))) AND (((#fv_candidate.Occupied[9] = #fv_slot_9)) AND ((#fv_candidate.SelectedSlot = #fv_selected) AND (#fv_candidate.Status = #fv_status))))))) AND ((#fv_candidate.Count = #fv_count) AND (#fv_candidate.Free = 9 - #fv_count));
+#fv_ok := (((#fv_p00)) AND ((#fv_p01) AND (#fv_p02))) AND (((#fv_p03)) AND ((#fv_p04) AND (#fv_p05)));
+#fv_history_Store := #Store;
+#fv_history_Retrieve := #Retrieve;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

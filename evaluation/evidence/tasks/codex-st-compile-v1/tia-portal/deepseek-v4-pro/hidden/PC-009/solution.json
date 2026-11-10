@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "Timing follows the synthetic 10 ms scan contract: 20 consecutive low-level samples qualify refill, and the 30 s refill timeout is counted as 3000 ticks starting at zero on the valve-opening transition. No DUTs or external libraries are required.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\nVERSION : 0.1\nVAR_INPUT\n    LowLevel : Bool;\n    Leak : Bool;\n    Acknowledge : Bool;\nEND_VAR\nVAR_OUTPUT\n    Valve : Bool;\n    Alarm : Bool;\n    Cause : USInt;\nEND_VAR\nVAR\n    lowCount : Int;\n    fillTicks : Int;\n    ackPrev : Bool;\nEND_VAR\nVAR_TEMP\n    ackRise : Bool;\nEND_VAR",
+      "implementation": "#ackRise := (#Acknowledge) AND (NOT #ackPrev);\n#ackPrev := #Acknowledge;\n\nIF #Leak THEN\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := 1;\n    #lowCount := 0;\n    #fillTicks := 0;\nELSIF #Alarm THEN\n    #Valve := FALSE;\n    #lowCount := 0;\n    #fillTicks := 0;\n    IF (#ackRise) AND (NOT #LowLevel) THEN\n        #Alarm := FALSE;\n        #Cause := 0;\n    END_IF;\nELSIF NOT #LowLevel THEN\n    #Valve := FALSE;\n    #lowCount := 0;\n    #fillTicks := 0;\nELSIF #Valve THEN\n    #fillTicks := #fillTicks + 10;\n    IF #fillTicks >= 30000 THEN\n        #Valve := FALSE;\n        #Alarm := TRUE;\n        #Cause := 2;\n        #lowCount := 0;\n        #fillTicks := 0;\n    END_IF;\nELSE\n    #lowCount := #lowCount + 1;\n    IF #lowCount >= 20 THEN\n        #Valve := TRUE;\n        #fillTicks := 0;\n    ELSE\n        #Valve := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

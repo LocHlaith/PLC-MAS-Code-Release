@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Recipe_Management_System",
+  "pous": [
+    {
+      "name": "FB_Recipe_Management_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Recipe_Management_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      addRecipe : Bool;\n      deleteRecipe : Bool;\n      modifyRecipe : Bool;\n      queryRecipe : Bool;\n      recipeIn : \"ST_Recipe\";\n   END_VAR\n   VAR_OUTPUT\n      recipeAdded : Bool;\n      recipeDeleted : Bool;\n      recipeModified : Bool;\n      recipeQueryResult : \"ST_Recipe\";\n      error : Bool;\n      status : Word;\n   END_VAR\n   VAR_IN_OUT\n      recipe : Array[1..10] of \"ST_Recipe\";\n   END_VAR\n   VAR\n      previousAddRecipe : Bool := FALSE;\n      previousDeleteRecipe : Bool := FALSE;\n      previousModifyRecipe : Bool := FALSE;\n      previousQueryRecipe : Bool := FALSE;\n   END_VAR\n   VAR_TEMP\n      addRising : Bool;\n      deleteRising : Bool;\n      modifyRising : Bool;\n      queryRising : Bool;\n      operation : Int;\n      matchIndex : Int;\n      emptyIndex : Int;\n      index : Int;\n   END_VAR",
+      "implementation": "#addRising := #addRecipe AND NOT #previousAddRecipe;\n#deleteRising := #deleteRecipe AND NOT #previousDeleteRecipe;\n#modifyRising := #modifyRecipe AND NOT #previousModifyRecipe;\n#queryRising := #queryRecipe AND NOT #previousQueryRecipe;\n\n#previousAddRecipe := #addRecipe;\n#previousDeleteRecipe := #deleteRecipe;\n#previousModifyRecipe := #modifyRecipe;\n#previousQueryRecipe := #queryRecipe;\n\n#recipeAdded := FALSE;\n#recipeDeleted := FALSE;\n#recipeModified := FALSE;\n#status := WORD#16#0000;\n\n#operation := 0;\nIF #queryRising THEN\n   #operation := 1;\nELSIF #addRising THEN\n   #operation := 2;\nELSIF #deleteRising THEN\n   #operation := 3;\nELSIF #modifyRising THEN\n   #operation := 4;\nEND_IF;\n\n#matchIndex := 0;\n#emptyIndex := 0;\nFOR #index := 1 TO 10 DO\n   IF (#matchIndex = 0) AND (#recipeIn.recipeID <> 0) AND (#recipe[#index].recipeID = #recipeIn.recipeID) THEN\n      #matchIndex := #index;\n   END_IF;\n   IF (#emptyIndex = 0) AND (#recipe[#index].recipeID = 0) THEN\n      #emptyIndex := #index;\n   END_IF;\nEND_FOR;\n\nCASE #operation OF\n   1:\n      IF #matchIndex > 0 THEN\n         #recipeQueryResult := #recipe[#matchIndex];\n      ELSE\n         #status := WORD#16#8001;\n      END_IF;\n   2:\n      IF (#recipeIn.recipeID = 0) OR (#matchIndex > 0) THEN\n         #status := WORD#16#8002;\n      ELSIF #emptyIndex = 0 THEN\n         #status := WORD#16#8003;\n      ELSE\n         #recipe[#emptyIndex] := #recipeIn;\n         #recipeAdded := TRUE;\n      END_IF;\n   3:\n      IF #matchIndex = 0 THEN\n         #status := WORD#16#8004;\n      ELSE\n         #recipe[#matchIndex].recipeID := 0;\n         #recipeDeleted := TRUE;\n      END_IF;\n   4:\n      IF #matchIndex = 0 THEN\n         #status := WORD#16#8005;\n      ELSE\n         #recipe[#matchIndex] := #recipeIn;\n         #recipeModified := TRUE;\n      END_IF;\nELSE\n   ;\nEND_CASE;\n\n#error := #status <> WORD#16#0000;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE \"ST_Recipe\"\nVERSION : 0.1\n   STRUCT\n      recipeID : Int;\n      ingredientType : Int;\n      ingredientRatio : Real;\n      productionTemperature : Real;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Uses rising-edge request detection with query, add, delete, modify priority. All request histories update every invocation. No external libraries or unsupported features are required."
+}

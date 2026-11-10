@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool;\n    RunRight : Bool;\n    Conflict : Bool;\nEND_VAR\nVAR\n    initialized : Bool;\n    leftCmd : Bool;\n    rightCmd : Bool;\n    leftOffTicks : Int;\n    rightOffTicks : Int;\nEND_VAR",
+      "implementation": "IF NOT #initialized THEN\n  #leftOffTicks := 10;\n  #rightOffTicks := 10;\n  #initialized := TRUE;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\nIF NOT #Permit OR (#Left AND #Right) THEN\n  #leftCmd := FALSE;\n  #rightCmd := FALSE;\nELSIF #Left THEN\n  #leftCmd := #rightOffTicks >= 10;\n  #rightCmd := FALSE;\nELSIF #Right THEN\n  #leftCmd := FALSE;\n  #rightCmd := #leftOffTicks >= 10;\nELSE\n  #leftCmd := FALSE;\n  #rightCmd := FALSE;\nEND_IF;\n\nIF #leftCmd THEN\n  #leftOffTicks := 0;\nELSIF #leftOffTicks < 10 THEN\n  #leftOffTicks := #leftOffTicks + 1;\nEND_IF;\n\nIF #rightCmd THEN\n  #rightOffTicks := 0;\nELSIF #rightOffTicks < 10 THEN\n  #rightOffTicks := #rightOffTicks + 1;\nEND_IF;\n\n#RunLeft := #leftCmd;\n#RunRight := #rightCmd;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. The 100 ms contactor release interval is counted as ten consecutive 10 ms invocation samples, and both directions are initialized as already released so either direction is ready on the first call."
+}

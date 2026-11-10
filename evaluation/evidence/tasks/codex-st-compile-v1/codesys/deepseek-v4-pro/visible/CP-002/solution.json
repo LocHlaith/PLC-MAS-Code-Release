@@ -1,0 +1,19 @@
+{
+  "entry_point": "FB_dual_word_edge_detection",
+  "notes": "No explicit entry-point name was specified in the interface, so the fallback name FB_dual_word_edge_detection was derived from the task title 'Dual-Word Edge Detection'. A helper function PopCountDword counts the set bits of a DWORD. The previous input word is held in plain VAR storage, so a fresh instance starts with prevValue = 0, matching the 'previous input word starts at zero' convention. All output edges and flags are computed from the previous sample before prevValue is updated.",
+  "pous": [
+    {
+      "name": "FB_dual_word_edge_detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_dual_word_edge_detection\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    prevValue : DWORD;\nEND_VAR",
+      "implementation": "risingBits := value AND NOT prevValue;\nfallingBits := prevValue AND NOT value;\nhasChanged := value <> prevValue;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\nnoOfRisingBits := PopCountDword(risingBits);\nnoOfFallingBits := PopCountDword(fallingBits);\nprevValue := value;"
+    },
+    {
+      "name": "PopCountDword",
+      "kind": "function",
+      "declaration": "FUNCTION PopCountDword : USINT\nVAR_INPUT\n    dw : DWORD;\nEND_VAR\nVAR\n    localIndex : INT;\n    localCount : USINT;\nEND_VAR",
+      "implementation": "localCount := 0;\nFOR localIndex := 0 TO 31 DO\n    IF (dw AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        localCount := localCount + USINT#1;\n    END_IF;\nEND_FOR;\nPopCountDword := localCount;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool;\n    RunRight : Bool;\n    Conflict : Bool;\nEND_VAR\nVAR\n    OffLeftMs : DInt := 100;\n    OffRightMs : DInt := 100;\nEND_VAR",
+      "implementation": "#RunLeft := FALSE;\n#RunRight := FALSE;\n#Conflict := #Left AND #Right;\n\nIF NOT #Conflict AND #Permit THEN\n    IF #Left AND (#OffRightMs >= 100) THEN\n        #RunLeft := TRUE;\n    ELSIF #Right AND (#OffLeftMs >= 100) THEN\n        #RunRight := TRUE;\n    END_IF;\nEND_IF;\n\nIF #RunLeft THEN\n    #OffLeftMs := 0;\nELSE\n    #OffLeftMs := #OffLeftMs + 10;\nEND_IF;\n\nIF #RunRight THEN\n    #OffRightMs := 0;\nELSE\n    #OffRightMs := #OffRightMs + 10;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a TIA Portal SCL function block without external libraries. The 100 ms contactor release interval is tracked as consecutive 10 ms off-time in persistent DInt variables, initialized to 100 ms so a fresh instance is ready for either direction. Conflict is set whenever both jog buttons are requested and is not latched."
+}

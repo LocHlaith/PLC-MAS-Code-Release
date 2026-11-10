@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Bytes : ARRAY[0..3] OF BYTE;\n      LittleEndian : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      Value : DWORD;\n   END_VAR\n   VAR_TEMP\n      assembledValue : DWORD;\n   END_VAR",
+      "implementation": "#assembledValue := DWORD#16#00000000;\nIF #LittleEndian THEN\n   #assembledValue := BYTE_TO_DWORD(#Bytes[0])\n      OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 8)\n      OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 16)\n      OR SHL(IN := BYTE_TO_DWORD(#Bytes[3]), N := 24);\nELSE\n   #assembledValue := SHL(IN := BYTE_TO_DWORD(#Bytes[0]), N := 24)\n      OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 16)\n      OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 8)\n      OR BYTE_TO_DWORD(#Bytes[3]);\nEND_IF;\n#Value := #assembledValue;"
+    }
+  ],
+  "duts": [],
+  "notes": "Recomputes the complete DWORD on every invocation using the current byte-order input. Each byte is widened before shifting, and the caller-owned array is not modified. No persistent state, timers, helper blocks, or external libraries are required."
+}

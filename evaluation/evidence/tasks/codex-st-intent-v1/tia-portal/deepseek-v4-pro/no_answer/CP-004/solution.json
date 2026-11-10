@@ -1,0 +1,13 @@
+{
+  "entry_point": "JamPumpDebounce",
+  "pous": [
+    {
+      "name": "JamPumpDebounce",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"JamPumpDebounce\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    VISCOSITY_OK : Bool;\n    PASTE_E_STOP_NC : Bool;\n    DebounceTime : Time;\n    CycleTime : Time;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : Bool;\n    PUMP_MAINT_DUE : Bool;\n    PUMP_RUNTIME_ACC : LTime;\nEND_VAR\nVAR\n    DebounceAccum : Time := T#0MS;\n    PriorEStop : Bool := FALSE;\n    PriorRun : Bool := FALSE;\n    RunAccum : LTime := LTIME#0S;\n    MaintLatch : Bool := FALSE;\nEND_VAR\nVAR_TEMP\n    ViscosityValid : Bool;\n    CycleNs : LInt;\nEND_VAR",
+      "implementation": "IF NOT #VISCOSITY_OK THEN\n    #DebounceAccum := T#0MS;\n    #ViscosityValid := FALSE;\nELSE\n    IF #DebounceAccum < #DebounceTime THEN\n        #DebounceAccum := #DebounceAccum + #CycleTime;\n        IF #DebounceAccum > #DebounceTime THEN\n            #DebounceAccum := #DebounceTime;\n        END_IF;\n    END_IF;\n    #ViscosityValid := #DebounceAccum >= #DebounceTime;\nEND_IF;\n\nIF #PriorEStop AND NOT #PASTE_E_STOP_NC THEN\n    IF #DebounceAccum < #DebounceTime THEN\n        #DebounceAccum := T#0MS;\n        #ViscosityValid := FALSE;\n    END_IF;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #ViscosityValid;\n\nIF #VFD_RUN AND #PriorRun THEN\n    #CycleNs := DINT_TO_LINT(TIME_TO_DINT(#CycleTime)) * LINT#1000000;\n    #RunAccum := #RunAccum + LINT_TO_LTIME(#CycleNs);\nEND_IF;\n\nIF #RunAccum >= LTIME#500H THEN\n    #MaintLatch := TRUE;\nEND_IF;\n\n#PUMP_MAINT_DUE := #MaintLatch;\n#PUMP_RUNTIME_ACC := #RunAccum;\n\n#PriorEStop := #PASTE_E_STOP_NC;\n#PriorRun := #VFD_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Clarification Q1 was returned unavailable, so the emergency-stop clear of incomplete debounce timing is implemented as a one-shot on the TRUE-to-FALSE edge of PASTE_E_STOP_NC: a completed viscosity condition survives the stop and the debounce keeps tracking VISCOSITY_OK while the stop is held. Enabled runtime is widened from TIME to LTIME through TIME_TO_DINT, DINT_TO_LINT and LINT_TO_LTIME using 1,000,000 ns per ms; PUMP_MAINT_DUE latches at LTIME#500H."
+}

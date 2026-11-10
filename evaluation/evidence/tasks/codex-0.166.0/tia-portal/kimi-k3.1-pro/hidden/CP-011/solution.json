@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Production_Line_Control\"\nVERSION : 0.1\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    AutoState : USINT;\nEND_VAR",
+      "implementation": "IF NOT #SensorC THEN\n    #CompletionLight := FALSE;\nEND_IF;\n\n#MotorForward := FALSE;\n#MotorReverse := FALSE;\n\nIF NOT #Mode THEN\n    #AutoState := 0;\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\nELSE\n    CASE #AutoState OF\n        0:\n            IF #SensorA AND #ButtonA THEN\n                #AutoState := 1;\n                #MotorForward := TRUE;\n            END_IF;\n        1:\n            #MotorForward := TRUE;\n            IF #SensorB THEN\n                #MotorForward := FALSE;\n                #AutoState := 2;\n            END_IF;\n        2:\n            IF #SensorB AND #ButtonB THEN\n                #AutoState := 3;\n                #MotorForward := TRUE;\n            END_IF;\n        3:\n            #MotorForward := TRUE;\n            IF #SensorC THEN\n                #MotorForward := FALSE;\n                #AutoState := 4;\n            END_IF;\n        4:\n            IF NOT #SensorC THEN\n                #AutoState := 0;\n            ELSIF #ButtonC THEN\n                #CompletionLight := TRUE;\n            END_IF;\n    ELSE\n        #AutoState := 0;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Automatic operation uses persistent states for waiting at A, moving to B, waiting at B, moving to C, and waiting at C. Buttons are level-sensitive and motor commands remain latched through the automatic state. Manual mode resets the automatic sequence; simultaneous forward and reverse commands suppress both outputs. CompletionLight remains set until SensorC becomes FALSE. No unsupported features are used."
+}

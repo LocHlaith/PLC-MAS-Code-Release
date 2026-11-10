@@ -1,0 +1,45 @@
+{
+  "formula": "task_pass ~ C(setting) + C(model) + C(platform) + C(collection) + C(difficulty)",
+  "n": 1800,
+  "clusters": 50,
+  "converged": true,
+  "design_rank": 13,
+  "working_correlation": "independence",
+  "covariance": "task-clustered robust sandwich; independence working correlation does not assert independent task records",
+  "interpretation": "exploratory adjusted association; not causal; source families can remain dependent",
+  "interval": "95% asymptotic robust Wald; five setting coefficients are descriptive simultaneous-model outputs",
+  "setting_map": {
+    "S0": {
+      "harness": "codex-0.166.0",
+      "information": "hidden"
+    },
+    "S1": {
+      "harness": "codex-0.166.0",
+      "information": "visible"
+    },
+    "S2": {
+      "harness": "codex-st-compile-v1",
+      "information": "hidden"
+    },
+    "S3": {
+      "harness": "codex-st-compile-v1",
+      "information": "visible"
+    },
+    "S4": {
+      "harness": "codex-st-intent-v1",
+      "information": "no_answer"
+    },
+    "S5": {
+      "harness": "codex-st-intent-v1",
+      "information": "answered"
+    }
+  },
+  "resource_ratio": "collection-stratified paired bootstrap of median log ratio, exponentiated; 10,000 replicates",
+  "tests": "two-sided paired label-swap; exact <=16 nonzero pairs, otherwise 19,999 draws with plus-one correction; Holm over six contrasts within endpoint",
+  "seed": 20271110,
+  "python_statsmodels": "0.14.6",
+  "sources": {
+    "results.json": "98b6f69c88025b3641f9fd21a92193fcaeca4743901cd05e4ffbd72e9c3d7f45",
+    "resource_tasks.csv": "02f525ed623a6dac9d0b4258ff8266d19073cd71516245eea54219cd2c5449f9"
+  }
+}

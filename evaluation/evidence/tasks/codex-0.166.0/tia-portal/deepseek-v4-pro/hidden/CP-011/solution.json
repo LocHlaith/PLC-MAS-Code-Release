@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Production_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Mode : Bool;\n    ForwardButton : Bool;\n    ReverseButton : Bool;\n    SensorA : Bool;\n    SensorB : Bool;\n    SensorC : Bool;\n    ButtonA : Bool;\n    ButtonB : Bool;\n    ButtonC : Bool;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : Bool;\n    MotorReverse : Bool;\n    CompletionLight : Bool;\nEND_VAR\nVAR\n    Step : Int := 0;\n    ButtonA_Old : Bool := FALSE;\n    ButtonB_Old : Bool := FALSE;\n    ButtonC_Old : Bool := FALSE;\nEND_VAR",
+      "implementation": "IF #Mode THEN\n    #MotorForward := FALSE;\n    #MotorReverse := FALSE;\n    #CompletionLight := FALSE;\n    CASE #Step OF\n        0:\n            IF #SensorA AND #ButtonA AND NOT #ButtonA_Old THEN\n                #Step := 1;\n                #MotorForward := TRUE;\n            END_IF;\n        1:\n            #MotorForward := TRUE;\n            IF #SensorB THEN\n                #Step := 2;\n                #MotorForward := FALSE;\n            END_IF;\n        2:\n            IF #SensorB AND #ButtonB AND NOT #ButtonB_Old THEN\n                #Step := 3;\n                #MotorForward := TRUE;\n            END_IF;\n        3:\n            #MotorForward := TRUE;\n            IF #SensorC THEN\n                #Step := 4;\n                #MotorForward := FALSE;\n            END_IF;\n        4:\n            IF #SensorC AND #ButtonC AND NOT #ButtonC_Old THEN\n                #Step := 5;\n                #CompletionLight := TRUE;\n            END_IF;\n        5:\n            #CompletionLight := #SensorC;\n            IF NOT #SensorC THEN\n                #CompletionLight := FALSE;\n                #Step := 0;\n            END_IF;\n        ELSE\n            #Step := 0;\n    END_CASE;\nELSE\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\n    #CompletionLight := FALSE;\nEND_IF;\n#ButtonA_Old := #ButtonA;\n#ButtonB_Old := #ButtonB;\n#ButtonC_Old := #ButtonC;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit entry name or task ID was supplied, so the function block is named from the task title. ButtonA, ButtonB, and ButtonC are treated as rising-edge triggers gated by their station sensor; manual forward and reverse are mutually exclusive. No custom DUTs are required. Siemens S7-1500 SCL syntax is used with VAR for persistent state and edge history."
+}

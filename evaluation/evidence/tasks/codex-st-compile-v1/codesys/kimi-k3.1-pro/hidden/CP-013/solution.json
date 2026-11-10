@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_office_hvac_multi_mode_energy_saving_control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    localDelayTicks : DINT := 0;\nEND_VAR",
+      "implementation": "IF OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3) THEN\n    IF localDelayTicks < 3000 THEN\n        localDelayTicks := localDelayTicks + 1;\n    END_IF;\n    SUPPLY_FAN_RUN := localDelayTicks >= 3000;\nELSE\n    localDelayTicks := 0;\n    SUPPLY_FAN_RUN := FALSE;\nEND_IF;\n\nCASE HVAC_MODE_SELECTOR OF\n    0:\n        IF OCCUPANCY_DETECTED THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSIF ENERGY_SAVING_MODE THEN\n            TEMP_SETPOINT_ADJUST := 3;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 2;\n        END_IF;\n    1:\n        IF OCCUPANCY_DETECTED THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF OCCUPANCY_DETECTED THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    3:\n        TEMP_SETPOINT_ADJUST := 4;\nELSE\n    TEMP_SETPOINT_ADJUST := 0;\nEND_CASE;\n\nIF TEMP_SETPOINT_ADJUST > 4 THEN\n    TEMP_SETPOINT_ADJUST := 4;\nELSIF TEMP_SETPOINT_ADJUST < -4 THEN\n    TEMP_SETPOINT_ADJUST := -4;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The 30-second start delay uses 3000 consecutive qualifying 10 ms invocations. The counter saturates after expiration and resets immediately when occupancy is lost or Night mode is selected. Outputs have explicit power-up initial values. No platform incompatibilities identified."
+}

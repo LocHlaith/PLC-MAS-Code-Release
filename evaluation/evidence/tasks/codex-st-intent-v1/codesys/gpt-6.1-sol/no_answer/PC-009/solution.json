@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "A LowLevel FALSE sample at the 30.00-second deadline completes the refill. A raw Acknowledge rising edge can clear an existing fault on the first call with both Leak and LowLevel FALSE.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := USINT#0;\nEND_VAR\nVAR CONSTANT\n    localReady : USINT := USINT#0;\n    localFilling : USINT := USINT#1;\n    localLeakFault : USINT := USINT#2;\n    localTimeoutFault : USINT := USINT#3;\n    localRequiredSamples : UINT := UINT#20;\n    localTimeoutTicks : UINT := UINT#3000;\nEND_VAR\nVAR\n    localPhase : USINT := localReady;\n    localLowLevelSamples : UINT := UINT#0;\n    localFillTicks : UINT := UINT#0;\n    localPreviousAcknowledge : BOOL := FALSE;\n    localLowLevelSample : BOOL;\n    localAcknowledgeSample : BOOL;\n    localAcknowledgeEdge : BOOL;\nEND_VAR",
+      "implementation": "localLowLevelSample := LowLevel;\nlocalAcknowledgeSample := Acknowledge;\n(* Save raw button history even when fault clearance is inhibited. *)\nlocalAcknowledgeEdge := localAcknowledgeSample AND (NOT localPreviousAcknowledge);\nlocalPreviousAcknowledge := localAcknowledgeSample;\n\nIF Leak THEN\n    localPhase := localLeakFault;\nELSIF (localPhase = localLeakFault) OR (localPhase = localTimeoutFault) THEN\n    IF localAcknowledgeEdge AND (NOT localLowLevelSample) THEN\n        localPhase := localReady;\n    END_IF;\nELSIF NOT localLowLevelSample THEN\n    localPhase := localReady;\nELSIF localPhase = localReady THEN\n    localLowLevelSamples := localLowLevelSamples + UINT#1;\n    IF localLowLevelSamples >= localRequiredSamples THEN\n        localPhase := localFilling;\n    END_IF;\nELSIF localPhase = localFilling THEN\n    (* Only calls after the opening transition advance elapsed time. *)\n    localFillTicks := localFillTicks + UINT#1;\n    IF localFillTicks >= localTimeoutTicks THEN\n        localPhase := localTimeoutFault;\n    END_IF;\nEND_IF;\n\nIF (localPhase <> localReady) OR (NOT localLowLevelSample) THEN\n    localLowLevelSamples := UINT#0;\nEND_IF;\nIF localPhase <> localFilling THEN\n    localFillTicks := UINT#0;\nEND_IF;\n\nValve := (localPhase = localFilling);\nIF localPhase = localLeakFault THEN\n    Cause := USINT#1;\nELSIF localPhase = localTimeoutFault THEN\n    Cause := USINT#2;\nELSE\n    Cause := USINT#0;\nEND_IF;\nAlarm := (Cause <> USINT#0);"
+    }
+  ],
+  "duts": []
+}

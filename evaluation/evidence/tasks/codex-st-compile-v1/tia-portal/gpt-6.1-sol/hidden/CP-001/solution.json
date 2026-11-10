@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "notes": "The sequence advances at most one stage per 10 ms invocation. Confirmation inputs are evaluated as BOOL levels in their corresponding stages.",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Filling_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    sequenceStep : INT := 0;\nEND_VAR",
+      "implementation": "CASE #sequenceStep OF\n    0:\n        IF #bottleSensor THEN\n            #sequenceStep := 1;\n        END_IF;\n    1:\n        IF #cleaningConfirmButton THEN\n            #sequenceStep := 2;\n        END_IF;\n    2:\n        IF #fillingConfirmButton THEN\n            #sequenceStep := 3;\n        END_IF;\n    3:\n        IF #cappingConfirmButton THEN\n            #sequenceStep := 4;\n        END_IF;\n    4:\n        IF #packingConfirmButton THEN\n            #sequenceStep := 5;\n        END_IF;\n    5:\n        IF #finishedButton THEN\n            #sequenceStep := 0;\n        END_IF;\n    ELSE\n        #sequenceStep := 0;\nEND_CASE;\n\n#Pump_Motor := (#sequenceStep = 1);\n#Filling_Valve := (#sequenceStep = 2);\n#Capping_Machine := (#sequenceStep = 3);\n#Packing_Machine := (#sequenceStep = 4);\n#Completion_Light := (#sequenceStep = 5);"
+    }
+  ],
+  "duts": []
+}

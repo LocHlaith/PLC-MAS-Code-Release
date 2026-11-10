@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_012\nVAR_INPUT\n    Enqueue : BOOL;\n    Dispatch : BOOL;\n    JobId : UINT;\n    Priority : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Count : USINT;\n    DispatchedId : UINT;\n    Status : WORD;\nEND_VAR\nVAR\n    JobIds : ARRAY[1..4] OF UINT;\n    Priorities : ARRAY[1..4] OF USINT;\n    PreviousEnqueue : BOOL;\n    PreviousDispatch : BOOL;\n    EnqueueRequest : BOOL;\n    DispatchRequest : BOOL;\n    Duplicate : BOOL;\n    Index : INT;\n    BestIndex : INT;\nEND_VAR",
+      "implementation": "DispatchedId := 0;\nStatus := 0;\n\nEnqueueRequest := Enqueue AND NOT PreviousEnqueue;\nDispatchRequest := Dispatch AND NOT PreviousDispatch;\nPreviousEnqueue := Enqueue;\nPreviousDispatch := Dispatch;\n\nIF Reset THEN\n    Count := 0;\n    FOR Index := 1 TO 4 DO\n        JobIds[Index] := 0;\n        Priorities[Index] := 0;\n    END_FOR;\nELSIF EnqueueRequest AND DispatchRequest THEN\n    Status := 16#8003;\nELSIF EnqueueRequest THEN\n    Duplicate := FALSE;\n    FOR Index := 1 TO 4 DO\n        IF (Index <= USINT_TO_INT(Count)) AND (JobIds[Index] = JobId) THEN\n            Duplicate := TRUE;\n        END_IF;\n    END_FOR;\n\n    IF (JobId = 0) OR Duplicate THEN\n        Status := 16#8004;\n    ELSIF Count >= 4 THEN\n        Status := 16#8001;\n    ELSE\n        Count := Count + 1;\n        JobIds[USINT_TO_INT(Count)] := JobId;\n        Priorities[USINT_TO_INT(Count)] := Priority;\n    END_IF;\nELSIF DispatchRequest THEN\n    IF Count = 0 THEN\n        Status := 16#8002;\n    ELSE\n        BestIndex := 1;\n        FOR Index := 2 TO 4 DO\n            IF (Index <= USINT_TO_INT(Count)) AND\n               (Priorities[Index] < Priorities[BestIndex]) THEN\n                BestIndex := Index;\n            END_IF;\n        END_FOR;\n\n        DispatchedId := JobIds[BestIndex];\n        FOR Index := BestIndex TO 3 DO\n            JobIds[Index] := JobIds[Index + 1];\n            Priorities[Index] := Priorities[Index + 1];\n        END_FOR;\n\n        JobIds[USINT_TO_INT(Count)] := 0;\n        Priorities[USINT_TO_INT(Count)] := 0;\n        Count := Count - 1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No known platform incompatibilities. Uses only standard Structured Text constructs and instance-local storage; no external libraries are required."
+}

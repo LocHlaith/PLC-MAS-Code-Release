@@ -1,0 +1,65 @@
+FUNCTION "FV_Order64" : INT
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    left : LREAL;
+    right : LREAL;
+    negateRight : BOOL;
+END_VAR
+VAR_TEMP
+    a : LREAL;
+    aw AT a : LWORD;
+    b : LREAL;
+    bw AT b : LWORD;
+    am : LWORD;
+    bm : LWORD;
+    an : BOOL;
+    bn : BOOL;
+END_VAR
+BEGIN
+// Compare finite IEEE encodings without floating-point comparisons.
+#a := #left; #b := #right;
+IF #negateRight THEN #bw := #bw XOR LWORD#16#8000000000000000; END_IF;
+#am := #aw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#bm := #bw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#an := (#aw AND LWORD#16#8000000000000000) <> LWORD#0;
+#bn := (#bw AND LWORD#16#8000000000000000) <> LWORD#0;
+IF (#am = LWORD#0 AND #bm = LWORD#0) OR (#aw = #bw) THEN
+    #FV_Order64 := 0;
+ELSIF #an <> #bn THEN
+    IF #an THEN #FV_Order64 := -1; ELSE #FV_Order64 := 1; END_IF;
+ELSIF (#an AND (#am > #bm)) OR (NOT #an AND (#am < #bm)) THEN
+    #FV_Order64 := -1;
+ELSE
+    #FV_Order64 := 1;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_LP_004"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    Temperature : LREAL;
+    OnLimit : LREAL;
+    OffLimit : LREAL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    Demand : BOOL;
+    Error : BOOL;
+END_VAR
+BEGIN
+#Error := ("FV_Order64"(left := #OnLimit, right := #OffLimit, negateRight := FALSE) <= 0);
+
+IF #Reset OR #Error THEN
+    #Demand := FALSE;
+ELSE
+    IF "FV_Order64"(left := #Temperature, right := #OnLimit, negateRight := FALSE) > 0 THEN
+        #Demand := TRUE;
+    ELSE
+        IF "FV_Order64"(left := #Temperature, right := #OffLimit, negateRight := FALSE) < 0 THEN
+            #Demand := FALSE;
+        END_IF;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

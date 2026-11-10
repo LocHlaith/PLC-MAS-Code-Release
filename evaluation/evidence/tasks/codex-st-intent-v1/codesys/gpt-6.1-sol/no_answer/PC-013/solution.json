@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Reset takes priority over allocation. Release history is updated on every call, and a rising edge applies only to the owner present at call entry when allocation is enabled and Reset is FALSE. The call that clears Owner supplies the unallocated scan.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localLastGranted : USINT := USINT#0;\n    localPreviousRelease : BOOL := FALSE;\n    localReleaseEdge : BOOL;\n    localCandidate : INT;\n    localAttempt : INT;\n    localStation : INT;\nEND_VAR",
+      "implementation": "localReleaseEdge := Release AND NOT localPreviousRelease;\nlocalPreviousRelease := Release;\n\nIF Reset THEN\n    Owner := USINT#0;\n    localLastGranted := USINT#0;\nELSIF NOT Enable THEN\n    Owner := USINT#0;\nELSIF (Owner >= USINT#1) AND (Owner <= USINT#4) THEN\n    IF localReleaseEdge OR NOT Request[USINT_TO_INT(Owner)] THEN\n        Owner := USINT#0;\n    END_IF;\nELSE\n    Owner := USINT#0;\n    localCandidate := USINT_TO_INT(localLastGranted);\n    FOR localAttempt := INT#1 TO INT#4 DO\n        localCandidate := localCandidate + INT#1;\n        IF localCandidate > INT#4 THEN\n            localCandidate := INT#1;\n        END_IF;\n\n        IF Request[localCandidate] THEN\n            Owner := INT_TO_USINT(localCandidate);\n            localLastGranted := Owner;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR localStation := INT#1 TO INT#4 DO\n    Grant[localStation] := (Owner = INT_TO_USINT(localStation));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

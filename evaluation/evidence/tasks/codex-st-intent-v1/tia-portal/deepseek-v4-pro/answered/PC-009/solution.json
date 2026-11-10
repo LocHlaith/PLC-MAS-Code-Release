@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\nVERSION : 0.1\nVAR_INPUT\n    LowLevel : Bool;\n    Leak : Bool;\n    Acknowledge : Bool;\nEND_VAR\nVAR_OUTPUT\n    Valve : Bool;\n    Alarm : Bool;\n    Cause : USInt;\nEND_VAR\nVAR\n    primeCount : USInt;\n    openTicks : UDInt;\n    latchedFault : Bool;\n    latchedCause : USInt;\n    prevAcknowledge : Bool;\nEND_VAR\nVAR_TEMP\n    ackRising : Bool;\nEND_VAR",
+      "implementation": "#ackRising := #Acknowledge AND NOT #prevAcknowledge;\n\nIF #Leak THEN\n    #latchedFault := TRUE;\n    #latchedCause := USINT#1;\n    #primeCount := USINT#0;\n    #openTicks := UDINT#0;\n    #Valve := FALSE;\nELSIF #latchedFault THEN\n    #Valve := FALSE;\n    IF #ackRising AND NOT #LowLevel THEN\n        #latchedFault := FALSE;\n        #latchedCause := USINT#0;\n    END_IF;\n    #primeCount := USINT#0;\n    #openTicks := UDINT#0;\nELSE\n    IF NOT #LowLevel THEN\n        #Valve := FALSE;\n        #primeCount := USINT#0;\n        #openTicks := UDINT#0;\n    ELSIF NOT #Valve THEN\n        #primeCount := #primeCount + USINT#1;\n        IF #primeCount >= USINT#20 THEN\n            #Valve := TRUE;\n            #openTicks := UDINT#0;\n        END_IF;\n    ELSE\n        #openTicks := #openTicks + UDINT#1;\n        IF #openTicks >= UDINT#3000 THEN\n            #latchedFault := TRUE;\n            #latchedCause := USINT#2;\n            #Valve := FALSE;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#Alarm := #latchedFault;\n#Cause := #latchedCause;\n#prevAcknowledge := #Acknowledge;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a single self-contained S7-1500 SCL function block in TIA external-source form. Internal unsigned counters (USInt prime count, UDInt open-tick count) preserve the 20-sample prime qualification and the inclusive 3000-tick refill timeout semantics under the 10 ms invocation contract. Leak is evaluated first so it dominates acknowledgment and refill-timeout processing. Acknowledge is sampled as a rising edge and clears a latched fault only when Leak is FALSE and LowLevel is FALSE. No external libraries, system functions, hardware addresses, or additional public parameters are used."
+}

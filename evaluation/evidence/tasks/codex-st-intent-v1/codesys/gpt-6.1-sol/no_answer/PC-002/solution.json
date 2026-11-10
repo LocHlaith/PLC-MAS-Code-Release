@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "Reset is treated as a level-sensitive clear and takes priority over a simultaneous Button rise. Button history advances during Reset, so a press made during Reset remains discarded if Button is held when Reset is released.",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousButton : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    localButtonSample : BOOL;\n    localAvailableSample : BOOL;\n    localResetSample : BOOL;\nEND_VAR",
+      "implementation": "localButtonSample := Button;\nlocalAvailableSample := Available;\nlocalResetSample := Reset;\n\nIF localResetSample OR (NOT localAvailableSample) THEN\n    Requested := FALSE;\nELSIF localButtonSample AND (NOT localPreviousButton) THEN\n    Requested := NOT Requested;\nEND_IF;\n\nlocalPreviousButton := localButtonSample;"
+    }
+  ],
+  "duts": []
+}

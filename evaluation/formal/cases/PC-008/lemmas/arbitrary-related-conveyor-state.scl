@@ -1,0 +1,194 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION_BLOCK "FB_PC_008"
+VERSION : 0.1
+VAR_INPUT
+    Start : Bool;
+    PartPresent : Bool;
+    Destination : USInt;
+    AtStation : Array[1..3] of Bool;
+    Unloaded : Array[1..3] of Bool;
+    Permit : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+    Conveyor : Bool;
+    Unload : Array[1..3] of Bool;
+    Delivered : Array[1..3] of UInt;
+    State : USInt;
+    Fault : Bool;
+END_VAR
+VAR
+    d : USInt;
+    t : UInt;
+    u : UInt;
+    StartPrev : Bool;
+END_VAR
+VAR_TEMP
+    q0 : USInt;
+    d0 : USInt;
+    StartRise : Bool;
+    i : Int;
+END_VAR
+BEGIN
+#q0 := #State;
+#d0 := #d;
+#StartRise := #Start AND NOT #StartPrev;
+
+IF #Reset THEN
+    #State := 0;
+    #Fault := FALSE;
+    #Conveyor := FALSE;
+    #d := 0;
+    #t := 0;
+    #u := 0;
+        #Unload[1] := FALSE;
+        #Delivered[1] := 0;
+        #Unload[2] := FALSE;
+        #Delivered[2] := 0;
+        #Unload[3] := FALSE;
+        #Delivered[3] := 0;
+
+ELSIF NOT #Permit THEN
+    #State := 3;
+    #Fault := TRUE;
+    #Conveyor := FALSE;
+        #Unload[1] := FALSE;
+        #Unload[2] := FALSE;
+        #Unload[3] := FALSE;
+
+ELSE
+    IF #q0 = 0 THEN
+        IF #StartRise THEN
+            IF #PartPresent AND (#Destination >= 1) AND (#Destination <= 3) THEN
+                #State := 1;
+                #d := #Destination;
+                #t := 0;
+                #u := 0;
+            ELSE
+                #State := 3;
+            END_IF;
+        ELSE
+            #State := 0;
+        END_IF;
+    ELSIF #q0 = 1 THEN
+        IF ((#d0=1 AND #AtStation[1]) OR (#d0=2 AND #AtStation[2]) OR (#d0=3 AND #AtStation[3])) THEN
+            #State := 2;
+            #u := 0;
+        ELSE
+            #t := #t + 1;
+            IF #t >= 500 THEN
+                #State := 3;
+            ELSE
+                #State := 1;
+            END_IF;
+        END_IF;
+    ELSIF #q0 = 2 THEN
+        IF ((#d0=1 AND #Unloaded[1]) OR (#d0=2 AND #Unloaded[2]) OR (#d0=3 AND #Unloaded[3])) THEN
+            #State := 0;
+            IF #d0=1 AND #Delivered[1] < 65535 THEN #Delivered[1] := #Delivered[1] + 1; END_IF;
+            IF #d0=2 AND #Delivered[2] < 65535 THEN #Delivered[2] := #Delivered[2] + 1; END_IF;
+            IF #d0=3 AND #Delivered[3] < 65535 THEN #Delivered[3] := #Delivered[3] + 1; END_IF;
+
+        ELSE
+            #u := #u + 1;
+            IF #u >= 200 THEN
+                #State := 3;
+            ELSE
+                #State := 2;
+            END_IF;
+        END_IF;
+    ELSE
+        #State := 3;
+    END_IF;
+
+    #Fault := (#State = 3);
+    #Conveyor := (#State = 1);
+    #Unload[1] := (#State = 2) AND (#d = 1);
+    #Unload[2] := (#State = 2) AND (#d = 2);
+    #Unload[3] := (#State = 2) AND (#d = 3);
+END_IF;
+
+#StartPrev := #Start;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Start : BOOL;
+    PartPresent : BOOL;
+    Destination : USINT;
+    a1 : BOOL; a2 : BOOL; a3 : BOOL;
+    z1 : BOOL; z2 : BOOL; z3 : BOOL;
+    Permit : BOOL;
+    Reset : BOOL;
+    q : USINT;
+    latched : USINT;
+    travel : UINT;
+    unloadTicks : UINT;
+    previousStart : BOOL;
+    c1 : UINT; c2 : UINT; c3 : UINT;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_PC_008";
+END_VAR
+VAR_TEMP
+    admissible : BOOL;
+    arrival : BOOL;
+    completion : BOOL;
+    expectedQ : USINT;
+    expectedD : USINT;
+    expectedT : UINT;
+    expectedU : UINT;
+    ec1 : UINT; ec2 : UINT; ec3 : UINT;
+END_VAR
+BEGIN
+#admissible := #q<=3 AND #latched<=3 AND #travel<=500 AND #unloadTicks<=200
+    AND (#q<>1 OR (#latched>=1 AND #travel<500))
+    AND (#q<>2 OR (#latched>=1 AND #unloadTicks<200));
+#subject.State := #q; #subject.d := #latched; #subject.t := #travel; #subject.u := #unloadTicks;
+#subject.StartPrev := #previousStart;
+#subject.Delivered[1] := #c1; #subject.Delivered[2] := #c2; #subject.Delivered[3] := #c3;
+#subject.Start := #Start; #subject.PartPresent := #PartPresent; #subject.Destination := #Destination;
+#subject.AtStation[1] := #a1; #subject.AtStation[2] := #a2; #subject.AtStation[3] := #a3;
+#subject.Unloaded[1] := #z1; #subject.Unloaded[2] := #z2; #subject.Unloaded[3] := #z3;
+#subject.Permit := #Permit; #subject.Reset := #Reset;
+#arrival := (#latched=1 AND #a1) OR (#latched=2 AND #a2) OR (#latched=3 AND #a3);
+#completion := (#latched=1 AND #z1) OR (#latched=2 AND #z2) OR (#latched=3 AND #z3);
+#expectedQ := #q; #expectedD := #latched; #expectedT := #travel; #expectedU := #unloadTicks;
+#ec1 := #c1; #ec2 := #c2; #ec3 := #c3;
+IF #Reset THEN
+    #expectedQ:=0; #expectedD:=0; #expectedT:=0; #expectedU:=0;
+    #ec1:=0; #ec2:=0; #ec3:=0;
+ELSIF NOT #Permit THEN
+    #expectedQ:=3;
+ELSE
+    CASE #q OF
+    0: IF #Start AND NOT #previousStart THEN
+           IF #PartPresent AND #Destination>=1 AND #Destination<=3 THEN
+               #expectedQ:=1; #expectedD:=#Destination; #expectedT:=0; #expectedU:=0;
+           ELSE #expectedQ:=3; END_IF;
+       END_IF;
+    1: IF #arrival THEN #expectedQ:=2; #expectedU:=0;
+       ELSE #expectedT:=#travel+1; IF #travel>=499 THEN #expectedQ:=3; END_IF; END_IF;
+    2: IF #completion THEN
+           #expectedQ:=0;
+           IF #latched=1 AND #c1<65535 THEN #ec1:=#c1+1; END_IF;
+           IF #latched=2 AND #c2<65535 THEN #ec2:=#c2+1; END_IF;
+           IF #latched=3 AND #c3<65535 THEN #ec3:=#c3+1; END_IF;
+       ELSE #expectedU:=#unloadTicks+1; IF #unloadTicks>=199 THEN #expectedQ:=3; END_IF; END_IF;
+    3: #expectedQ:=3;
+    END_CASE;
+END_IF;
+#subject();
+#fv_ok := NOT #admissible OR (#subject.State=#expectedQ AND #subject.d=#expectedD AND #subject.t=#expectedT AND #subject.u=#expectedU
+    AND #subject.StartPrev=#Start AND #subject.Delivered[1]=#ec1 AND #subject.Delivered[2]=#ec2 AND #subject.Delivered[3]=#ec3
+    AND #subject.Fault=(#expectedQ=3) AND #subject.Conveyor=(#expectedQ=1)
+    AND #subject.Unload[1]=(#expectedQ=2 AND #expectedD=1)
+    AND #subject.Unload[2]=(#expectedQ=2 AND #expectedD=2)
+    AND #subject.Unload[3]=(#expectedQ=2 AND #expectedD=3)
+    AND #subject.State<=3 AND #subject.d<=3 AND #subject.t<=500 AND #subject.u<=200
+    AND (#subject.State<>1 OR (#subject.d>=1 AND #subject.t<500))
+    AND (#subject.State<>2 OR (#subject.d>=1 AND #subject.u<200)));
+END_FUNCTION_BLOCK

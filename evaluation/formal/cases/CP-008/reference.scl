@@ -1,0 +1,141 @@
+FUNCTION "FV_Decode32" : LREAL
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    value : REAL;
+END_VAR
+VAR_TEMP
+    stored : REAL;
+    bits AT stored : DWORD;
+    exponent : INT;
+    power : INT;
+    significand : DINT;
+    factor : LREAL;
+END_VAR
+BEGIN
+// Decode all finite binary32 values using only normal binary64 arithmetic.
+#stored := #value;
+#exponent := DWORD_TO_INT(SHR(IN := (#bits AND DWORD#16#7F800000), N := 23));
+#significand := DWORD_TO_DINT(#bits AND DWORD#16#007FFFFF);
+IF #exponent = 0 THEN
+    #power := -149;
+ELSE
+    #significand := #significand + DINT#8388608;
+    #power := #exponent - 150;
+END_IF;
+#factor := LREAL#1.0;
+WHILE #power < 0 DO
+    #factor := #factor * LREAL#0.5;
+    #power := #power + 1;
+END_WHILE;
+WHILE #power > 0 DO
+    #factor := #factor * LREAL#2.0;
+    #power := #power - 1;
+END_WHILE;
+#FV_Decode32 := DINT_TO_LREAL(#significand) * #factor;
+IF (#bits AND DWORD#16#80000000) <> DWORD#0 THEN
+    #FV_Decode32 := -#FV_Decode32;
+END_IF;
+END_FUNCTION
+
+FUNCTION "FV_AnalogScale" : REAL
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    lo : REAL;
+    hi : REAL;
+    raw : INT;
+    bipolar : BOOL;
+END_VAR
+VAR_TEMP
+    r : LREAL;
+    denominator : LREAL;
+    a : LREAL;
+    b : LREAL;
+    numerator : LREAL;
+    z : LREAL;
+    residual : LREAL;
+    overflowCut : LREAL;
+    infinity : REAL;
+    infinityBits AT infinity : DWORD;
+END_VAR
+BEGIN
+#r := INT_TO_LREAL(#raw);
+#denominator := LREAL#27648.0;
+#a := "FV_Decode32"(value := #lo) * (LREAL#27648.0 - #r);
+IF #bipolar THEN
+    #denominator := LREAL#55296.0;
+    #b := "FV_Decode32"(value := #hi) * (LREAL#27648.0 + #r);
+ELSE
+    #b := "FV_Decode32"(value := #hi) * #r;
+END_IF;
+// Products are exact: REAL has 24 significant bits, coefficients at most 16.
+#numerator := #a + #b;
+#z := #numerator - #a;
+#residual := (#a - (#numerator - #z)) + (#b - #z);
+// The binary32 round-to-nearest overflow midpoint is 2^128 - 2^103.
+// Its product by either denominator is exactly representable in binary64.
+#overflowCut := LREAL#3.4028235677973366E38 * #denominator;
+IF (#numerator > #overflowCut) OR ((#numerator = #overflowCut) AND (#residual >= LREAL#0.0)) THEN
+    #infinityBits := DWORD#16#7F800000;
+    #FV_AnalogScale := #infinity;
+ELSIF (#numerator < -#overflowCut) OR ((#numerator = -#overflowCut) AND (#residual <= LREAL#0.0)) THEN
+    #infinityBits := DWORD#16#FF800000;
+    #FV_AnalogScale := #infinity;
+ELSE
+    // Clamping avoids double rounding into infinity just below the midpoint.
+    #FV_AnalogScale := LREAL_TO_REAL(LIMIT(MN := LREAL#-3.4028234663852886E38, IN := #numerator / #denominator, MX := LREAL#3.4028234663852886E38));
+END_IF;
+END_FUNCTION
+
+TYPE "ST_AnalogChannel"
+VERSION : '1.0'
+STRUCT
+    enable : Bool;
+    hiLIM : Real;
+    loLIM : Real;
+    bipolar : Bool;
+    measuringMode : Int;
+    retVal : Word;
+    outputValue : Real;
+END_STRUCT
+END_TYPE
+
+FUNCTION_BLOCK "FB_analog_batch_processing" { S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    count : DInt;
+END_VAR
+VAR_IN_OUT
+    analogValues : Array[*] of Int;
+    channels : Array[*] of "ST_AnalogChannel";
+END_VAR
+VAR_TEMP
+    idx : DInt;
+    chIdx : DInt;
+    rawIdx : DInt;
+    rawValue : LReal;
+END_VAR
+BEGIN
+FOR #idx := 0 TO #count - 1 DO
+    #chIdx := LOWER_BOUND(ARR := #channels, DIM := 1) + #idx;
+    #rawIdx := LOWER_BOUND(ARR := #analogValues, DIM := 1) + #idx;
+    IF #channels[#chIdx].enable THEN
+        IF (#channels[#chIdx].measuringMode <> 0) AND (#channels[#chIdx].measuringMode <> 1) AND (#channels[#chIdx].measuringMode <> 2) THEN
+            #channels[#chIdx].retVal := W#16#8001;
+        ELSIF "FV_Decode32"(value := #channels[#chIdx].hiLIM) <= "FV_Decode32"(value := #channels[#chIdx].loLIM) THEN
+            #channels[#chIdx].retVal := W#16#8002;
+        ELSE
+            #rawValue := INT_TO_LREAL(#analogValues[#rawIdx]);
+            IF #channels[#chIdx].measuringMode = 0 THEN
+                #channels[#chIdx].outputValue := "FV_AnalogScale"(lo := #channels[#chIdx].loLIM, hi := #channels[#chIdx].hiLIM, raw := #analogValues[#rawIdx], bipolar := #channels[#chIdx].bipolar);
+            ELSIF #channels[#chIdx].measuringMode = 1 THEN
+                #channels[#chIdx].outputValue := LREAL_TO_REAL(#rawValue / LREAL#10.0);
+            ELSE
+                #channels[#chIdx].outputValue := LREAL_TO_REAL(#rawValue / LREAL#100.0);
+            END_IF;
+            #channels[#chIdx].retVal := W#16#0;
+        END_IF;
+    END_IF;
+END_FOR;
+END_FUNCTION_BLOCK

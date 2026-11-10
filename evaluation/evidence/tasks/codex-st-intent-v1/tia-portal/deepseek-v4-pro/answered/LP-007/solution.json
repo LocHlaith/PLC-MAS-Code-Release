@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\nVERSION : 0.1\n\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\n\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\n\nVAR\n    currentValue : LREAL;\nEND_VAR\n\nVAR_TEMP\n    clampedTarget : LREAL;\n    upStep : LREAL;\n    downStep : LREAL;\n    upInvalid : BOOL;\n    downInvalid : BOOL;\nEND_VAR",
+      "implementation": "#upInvalid := (#UpPerSecond <= 0.0) OR (#UpPerSecond > 10000.0);\n#downInvalid := (#DownPerSecond <= 0.0) OR (#DownPerSecond > 10000.0);\n#Error := #upInvalid OR #downInvalid;\n\nIF #Reset THEN\n    #currentValue := 0.0;\nELSE\n    IF (#Enable = TRUE) AND (#Error = FALSE) THEN\n        #upStep := #UpPerSecond * 0.01;\n        #downStep := #DownPerSecond * 0.01;\n\n        IF #Target < 0.0 THEN\n            #clampedTarget := 0.0;\n        ELSIF #Target > 100.0 THEN\n            #clampedTarget := 100.0;\n        ELSE\n            #clampedTarget := #Target;\n        END_IF;\n\n        IF #currentValue < #clampedTarget THEN\n            IF (#clampedTarget - #currentValue) <= #upStep THEN\n                #currentValue := #clampedTarget;\n            ELSE\n                #currentValue := #currentValue + #upStep;\n            END_IF;\n        ELSIF #currentValue > #clampedTarget THEN\n            IF (#currentValue - #clampedTarget) <= #downStep THEN\n                #currentValue := #clampedTarget;\n            ELSE\n                #currentValue := #currentValue - #downStep;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#OutputValue := #currentValue;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as a level input and takes precedence over freeze/ramping; Error is recomputed every call from both rate inputs, independently of Reset and Enable. The per-call ramp step is rate * 0.01 s computed in LREAL. The retained ramp value is held in the persistent VAR currentValue (fresh instance begins at 0.0) and copied to OutputValue each call, which also removes the uninitialized-output warnings. LREAL constants are written as plain decimal literals rather than L#-prefixed literals."
+}

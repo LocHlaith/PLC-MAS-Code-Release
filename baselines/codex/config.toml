@@ -1,0 +1,33 @@
+model = "deepseek-v4-pro"
+model_provider = "deepseek"
+model_reasoning_effort = "high"
+model_reasoning_summary = "none"
+model_context_window = 1048576
+model_auto_compact_token_limit = 900000
+web_search = "disabled"
+approval_policy = "never"
+sandbox_mode = "read-only"
+project_doc_max_bytes = 0
+
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com"
+env_key = "DEEPSEEK_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+request_max_retries = 2
+stream_max_retries = 2
+stream_idle_timeout_ms = 180000
+
+[features]
+multi_agent = false
+plugins = false
+recommended_plugins = false
+
+[windows]
+sandbox = "unelevated"
+
+[shell_environment_policy]
+inherit = "core"
+exclude = ["DEEPSEEK_API_KEY"]

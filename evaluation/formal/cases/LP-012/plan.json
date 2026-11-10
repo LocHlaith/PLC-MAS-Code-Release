@@ -1,0 +1,19 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02"
+  ],
+  "reviewed_source_sha256": "11e4a0ce3fd911b0bd9bb63a8a2d3aee3434d410017dce1b8d2699a09efd34df",
+  "evaluation_prompt_sha256": "39172dbb2bea838bf93b9eb64cf593de9f9c55c6071f56264b985a6c3716f5e9",
+  "proof_sha256": "ff2174083dd909db2a2e5d85ab71e9ed9c87b616b566321246d6e9d6b6df65bc",
+  "lemmas": [
+    {
+      "file": "ascii-digit-and-sign.scl",
+      "sha256": "bdf4644ec5133548992d791534f2a5254f02d60e20990091fdcf33d2f80de665",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "At most 16 loop iterations; signed decimal prefix induction proves all DINT/INT operations safe."
+}

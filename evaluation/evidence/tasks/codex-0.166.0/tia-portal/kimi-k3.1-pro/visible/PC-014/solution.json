@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\nVERSION : 0.1\n   VAR_INPUT\n      Automatic : BOOL;\n      ModeCode : USINT;\n      Reset : BOOL;\n   END_VAR\n\n   VAR_OUTPUT\n      Green : BOOL;\n      Red : BOOL;\n      Yellow : BOOL;\n      Error : BOOL;\n   END_VAR\n\n   VAR\n      Phase : UINT;\n      ValidHistory : BOOL;\n      PreviousAutomatic : BOOL;\n      PreviousModeCode : USINT;\n   END_VAR\n\n   VAR_TEMP\n      RelevantChange : BOOL;\n      Period : UINT;\n   END_VAR",
+      "implementation": "#RelevantChange := (#Automatic <> #PreviousAutomatic) OR ((NOT #Automatic) AND (#ModeCode <> #PreviousModeCode));\n\nIF #Reset THEN\n   #Green := FALSE;\n   #Red := FALSE;\n   #Yellow := FALSE;\n   #Error := FALSE;\n   #ValidHistory := FALSE;\n   #Phase := 0;\nELSIF (NOT #Automatic) AND (#ModeCode > 3) THEN\n   #Green := FALSE;\n   #Red := FALSE;\n   #Yellow := FALSE;\n   #Error := TRUE;\n   #ValidHistory := FALSE;\n   #Phase := 0;\nELSE\n   #Error := FALSE;\n\n   IF #Automatic THEN\n      #Period := 300;\n   ELSIF #ModeCode = 1 THEN\n      #Period := 200;\n   ELSIF (#ModeCode = 2) OR (#ModeCode = 3) THEN\n      #Period := 100;\n   ELSE\n      #Period := 1;\n   END_IF;\n\n   IF (NOT #ValidHistory) OR #RelevantChange THEN\n      #Phase := 0;\n   ELSIF #Phase + 1 >= #Period THEN\n      #Phase := 0;\n   ELSE\n      #Phase := #Phase + 1;\n   END_IF;\n   #ValidHistory := TRUE;\n\n   IF #Automatic THEN\n      #Green := #Phase < 100;\n      #Red := (#Phase >= 100) AND (#Phase < 200);\n      #Yellow := #Phase >= 200;\n   ELSE\n      CASE #ModeCode OF\n         0:\n            #Green := FALSE;\n            #Red := FALSE;\n            #Yellow := FALSE;\n         1:\n            #Green := TRUE;\n            #Red := #Phase >= 100;\n            #Yellow := FALSE;\n         2:\n            #Green := FALSE;\n            #Red := TRUE;\n            #Yellow := #Phase >= 50;\n         3:\n            #Green := #Phase >= 50;\n            #Red := FALSE;\n            #Yellow := TRUE;\n      END_CASE;\n   END_IF;\nEND_IF;\n\n#PreviousAutomatic := #Automatic;\n#PreviousModeCode := #ModeCode;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the shared 10 ms invocation period: automatic phases are 100 scans per lamp, manual code 1 uses 100 dark and 100 lit scans, and manual codes 2 and 3 use 50 dark and 50 lit scans. Input history is updated on every invocation, including reset and invalid-code scans."
+}

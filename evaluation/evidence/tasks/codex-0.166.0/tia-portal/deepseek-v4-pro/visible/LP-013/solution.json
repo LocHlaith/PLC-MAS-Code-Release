@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\nVERSION : 0.1\nVAR_INPUT\n  Values : ARRAY[0..15] OF INT;\n  Count : USINT;\nEND_VAR\nVAR_OUTPUT\n  Bins : ARRAY[0..3] OF USINT;\n  Outside : USINT;\n  Error : BOOL;\nEND_VAR\nVAR_TEMP\n  i : INT;\n  remaining : USINT;\n  v : INT;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n\nFOR #i := 0 TO 3 DO\n    #Bins[#i] := USINT#0;\nEND_FOR;\n\n#Outside := USINT#0;\n\nIF #Count > USINT#16 THEN\n    #Error := TRUE;\nELSE\n    #remaining := #Count;\n    FOR #i := 0 TO 15 DO\n        IF #remaining > USINT#0 THEN\n            #v := #Values[#i];\n            IF (#v < 0) OR (#v > 40) THEN\n                #Outside := #Outside + USINT#1;\n            ELSIF #v < 10 THEN\n                #Bins[0] := #Bins[0] + USINT#1;\n            ELSIF #v < 20 THEN\n                #Bins[1] := #Bins[1] + USINT#1;\n            ELSIF #v < 30 THEN\n                #Bins[2] := #Bins[2] + USINT#1;\n            ELSE\n                #Bins[3] := #Bins[3] + USINT#1;\n            END_IF;\n            #remaining := #remaining - USINT#1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the fresh 10 ms batch summary using standard TIA SCL only; no external libraries, system functions, hardware access, or retained history are used. An invalid Count above 16 sets Error and leaves all counts at zero; otherwise each active measurement is counted once, in order, into the four bins or Outside."
+}

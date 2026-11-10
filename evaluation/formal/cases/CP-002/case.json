@@ -1,0 +1,22 @@
+{
+  "task_id": "CP-002",
+  "entry_point": "FB_dual_word_edge_detection",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-002/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "995a5b1b7bfaa21ef964a9152f5f9e4d7aefd4bd243a53252a0c6d0d92a3650e",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect.",
+    "Count the fixed 32 bit positions explicitly, preserving the population-count invariant while removing overloaded shifts and runtime loop control."
+  ],
+  "reference_sha256": "c2c5868142986e4e1a7febe2be8aed28a6060e168e321f0b187d9f94f9348093",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

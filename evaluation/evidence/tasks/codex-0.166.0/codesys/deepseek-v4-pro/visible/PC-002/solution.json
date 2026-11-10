@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL;\nEND_VAR\nVAR\n    prevButton : BOOL;\n    prevRequested : BOOL;\nEND_VAR",
+      "implementation": "IF Reset OR NOT Available THEN\n    Requested := FALSE;\nELSE\n    Requested := prevRequested XOR (Button AND NOT prevButton);\nEND_IF;\n\nprevButton := Button;\nprevRequested := Requested;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only standard IEC 61131-3 Structured Text with BOOL logic (NOT/AND/XOR/OR), all supported by CODESYS V3.5. Internal variables prevButton and prevRequested hold the prior Button sample and prior output for edge detection and toggle state; both initialize to FALSE as required. No platform-specific constructs, external libraries, or hardware access are used."
+}

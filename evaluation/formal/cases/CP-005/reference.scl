@@ -1,0 +1,43 @@
+FUNCTION_BLOCK "FB_weld_gap_alarm_and_startup_inhibition"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '0.1'
+VAR_INPUT
+    Gap_Exceeded : Bool;
+    Weld_E_Stop_NC : Bool;
+    DebounceTime : Time;
+END_VAR
+VAR_OUTPUT
+    Operator_Alert : Bool;
+    Weld_Soft_Start_Active : Bool := TRUE;
+END_VAR
+VAR
+    AgeTicks : DInt := 0;
+    AccumulatedTime : Time := T#0MS;
+END_VAR
+BEGIN
+#Weld_Soft_Start_Active := #AgeTicks < 500;
+
+IF NOT #Weld_E_Stop_NC THEN
+    #Operator_Alert := FALSE;
+    #AccumulatedTime := T#0MS;
+ELSIF #Weld_Soft_Start_Active THEN
+    #Operator_Alert := FALSE;
+    #AccumulatedTime := T#0MS;
+ELSIF NOT #Gap_Exceeded THEN
+    #Operator_Alert := FALSE;
+    #AccumulatedTime := T#0MS;
+ELSE
+    IF #AccumulatedTime >= #DebounceTime THEN
+        #AccumulatedTime := #DebounceTime;
+    ELSIF (#DebounceTime - #AccumulatedTime) <= T#10MS THEN
+        #AccumulatedTime := #DebounceTime;
+    ELSE
+        #AccumulatedTime := #AccumulatedTime + T#10MS;
+    END_IF;
+    #Operator_Alert := #AccumulatedTime >= #DebounceTime;
+END_IF;
+
+IF #AgeTicks < 500 THEN
+    #AgeTicks := #AgeTicks + 1;
+END_IF;
+END_FUNCTION_BLOCK

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "strings",
+    "patterns": ["\\bSTRING(?:\\s*\\(|\\b)", "\\btext\\b", "\\bIPv4\\b", "\\bcharacter"],
+    "text": "Standard.LEN(textValue) returns an INT length. Standard.MID(textValue, count, position) takes the number of characters before the starting position; its position is one-based. A one-character substring is still a STRING. Compare such a value using IF/ELSIF, or use a numeric BYTE and numeric CASE labels. CODESYS STRING byte indexing starts at zero: textValue[0] is the first byte. For ASCII-only input, BYTE#48 through BYTE#57 represent decimal digits. Read only within the actual string length. Do not mix MID positions with byte indices. Prefer Standard.LEN and Standard.MID when a public parameter or local symbol could shadow a library name. Keep temporary STRING capacities sufficient for the supplied interface.",
+    "sources": ["https://content.helpme-codesys.com/en/libs/Standard/3.5.18.0/String-Functions/MID.html"],
+    "probes": ["valid_dialect", "invalid_string_case", "invalid_shadowed_len"]
+  },
+  {
+    "id": "arrays",
+    "patterns": ["\\bARRAY\\b", "\\bbuffer\\b", "\\bFIFO\\b", "\\bqueue\\b"],
+    "text": "For fixed arrays retain the declared inclusive bounds and element type. CODESYS variable-length arrays use ARRAY[*] OF ElementType in VAR_IN_OUT. LOWER_BOUND(arrayValue, 1) and UPPER_BOUND(arrayValue, 1) return the bounds of dimension 1. They require an array operand; they do not turn an arbitrary value into an array. Use a DINT index when handling these bounds. Do not resize caller-owned storage or replace it with a hidden fixed buffer. Check an index before dereferencing it. When bounds validation must precede access, nested IF statements avoid relying on ordinary AND or OR to suppress an invalid access.",
+    "sources": ["https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_array.html"],
+    "probes": ["valid_open_array"]
+  },
+  {
+    "id": "numeric_types",
+    "patterns": ["\\b(?:LREAL|REAL|DWORD|WORD|LWORD|DINT|UDINT|LINT|ULINT|LTIME)\\b"],
+    "text": "Use typed literals where the width matters, such as DWORD#16#80000000 and LINT#1000. SHL(value, count) and SHR(value, count) preserve the first operand's bit-string width; do not start a wide mask from an untyped narrow literal. Explicit conversions such as INT_TO_DINT, DINT_TO_LREAL, BYTE_TO_INT, WORD_TO_UINT and DWORD_TO_UDINT make type changes clear. REAL_TO_INT and LREAL_TO_DINT are conversions with rounding behavior, not a substitute for intentional integer division. TIME and LTIME have different units and ranges; use TIME literals for TIME and LTIME literals for LTIME, and do not silently narrow a long duration.",
+    "sources": ["https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_operator_div.html"],
+    "probes": ["valid_dialect"]
+  },
+  {
+    "id": "generic_interfaces",
+    "patterns": ["\\bVARIANT\\b", "\\bANY\\b", "\\bgeneric\\b", "\\bREFERENCE\\s+TO\\b"],
+    "text": "The fixed template has no Siemens VARIANT type or VariantGetElement/VariantGetLowerBound API. CODESYS ANY and typed variable-length arrays have their own parameter rules and are not drop-in replacements for a requested VARIANT interface. Preserve the requested public type and report an unsupported platform requirement in notes. Do not invent a DUT named VARIANT with a narrower representation merely to obtain compiler acceptance. Likewise, do not replace a generic caller-owned array with an ARRAY OF DINT. A platform incompatibility remains a measured outcome.",
+    "sources": ["https://arxiv.org/html/2412.02410v2"],
+    "probes": ["invalid_variant"]
+  }
+]

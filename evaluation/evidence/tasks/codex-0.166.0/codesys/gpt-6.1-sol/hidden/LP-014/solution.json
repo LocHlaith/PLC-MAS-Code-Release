@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    i : INT;\nEND_VAR",
+      "implementation": "Value := LREAL#0.0;\nClamped := FALSE;\nError := FALSE;\n\n(* Validate the entire table before using any endpoint or segment. *)\nFOR i := 0 TO 4 DO\n    IF (ABS(X[i]) > LREAL#1000000.0) OR\n       (ABS(Y[i]) > LREAL#1000000.0) THEN\n        Error := TRUE;\n    END_IF;\nEND_FOR;\n\nFOR i := 0 TO 3 DO\n    IF (X[i + 1] - X[i]) < LREAL#0.001 THEN\n        Error := TRUE;\n    END_IF;\nEND_FOR;\n\nIF NOT Error THEN\n    IF InputValue <= X[0] THEN\n        Value := Y[0];\n        Clamped := InputValue < X[0];\n    ELSIF InputValue >= X[4] THEN\n        Value := Y[4];\n        Clamped := InputValue > X[4];\n    ELSE\n        FOR i := 0 TO 3 DO\n            IF InputValue <= X[i + 1] THEN\n                IF InputValue = X[i + 1] THEN\n                    Value := Y[i + 1];\n                ELSE\n                    Value := Y[i] +\n                        ((InputValue - X[i]) / (X[i + 1] - X[i])) *\n                        (Y[i + 1] - Y[i]);\n                END_IF;\n                EXIT;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

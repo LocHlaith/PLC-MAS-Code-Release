@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localRunMs : DINT;\n    localCooldownMs : DINT;\n    localSensorFault : BOOL;\n    localHeaterPrev : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nlocalSensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\nIF localSensorFault THEN\n    HeaterOutput := FALSE;\n    localRunMs := 0;\n    IF OverheatProtection THEN\n        localCooldownMs := localCooldownMs + 10;\n        IF localCooldownMs >= 3000 THEN\n            OverheatProtection := FALSE;\n            localCooldownMs := 0;\n        END_IF;\n    END_IF;\nELSIF OverheatProtection THEN\n    HeaterOutput := FALSE;\n    localCooldownMs := localCooldownMs + 10;\n    IF localCooldownMs >= 3000 THEN\n        OverheatProtection := FALSE;\n        localCooldownMs := 0;\n        IF TemperatureSensorInput < SetTemperature THEN\n            HeaterOutput := TRUE;\n            localRunMs := 0;\n        END_IF;\n    END_IF;\nELSE\n    IF TemperatureSensorInput < SetTemperature THEN\n        IF localHeaterPrev THEN\n            localRunMs := localRunMs + 10;\n        ELSE\n            localRunMs := 0;\n        END_IF;\n        HeaterOutput := TRUE;\n        IF localRunMs > 5000 THEN\n            OverheatProtection := TRUE;\n            HeaterOutput := FALSE;\n            localCooldownMs := 0;\n            localRunMs := 0;\n        END_IF;\n    ELSE\n        HeaterOutput := FALSE;\n        localRunMs := 0;\n    END_IF;\nEND_IF;\n\nHeaterStatus := HeaterOutput;\nlocalHeaterPrev := HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The clarification answers for Q1, Q2 and Q3 were unavailable, so the plan defaults were applied: the heater turns off when TemperatureSensorInput is greater than or equal to SetTemperature; a sensor fault on the same scan the run time would cross 5 s preempts a new overheat latch while an already-latched cooldown still completes; and HeaterStatus mirrors HeaterOutput. The continuous-run counter starts at zero on the heater-on transition and advances by 10 ms on each following scan, so overheat latches when it first exceeds 5000 ms; the cooldown starts at zero and clears at 3000 ms."
+}

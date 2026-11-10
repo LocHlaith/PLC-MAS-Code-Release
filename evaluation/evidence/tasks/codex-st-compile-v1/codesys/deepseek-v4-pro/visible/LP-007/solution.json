@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n  Target : LREAL;\n  UpPerSecond : LREAL;\n  DownPerSecond : LREAL;\n  Enable : BOOL;\n  Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n  OutputValue : LREAL;\n  Error : BOOL;\nEND_VAR\nVAR\n  localClamped : LREAL;\n  localStep : LREAL;\nEND_VAR",
+      "implementation": "Error := NOT (UpPerSecond > 0.0 AND UpPerSecond <= 10000.0 AND DownPerSecond > 0.0 AND DownPerSecond <= 10000.0);\n\nIF Reset THEN\n  OutputValue := 0.0;\nELSIF Enable AND NOT Error THEN\n  IF Target > 100.0 THEN\n    localClamped := 100.0;\n  ELSIF Target < 0.0 THEN\n    localClamped := 0.0;\n  ELSE\n    localClamped := Target;\n  END_IF;\n\n  IF localClamped >= OutputValue THEN\n    localStep := 0.01 * UpPerSecond;\n    OutputValue := OutputValue + localStep;\n    IF OutputValue > localClamped THEN\n      OutputValue := localClamped;\n    END_IF;\n  ELSE\n    localStep := 0.01 * DownPerSecond;\n    OutputValue := OutputValue - localStep;\n    IF OutputValue < localClamped THEN\n      OutputValue := localClamped;\n    END_IF;\n  END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Reset takes priority and freezes when disabled or the rates are invalid; the ramp clamps the target into 0..100 and applies the per-second rates at the fixed 10 ms (0.01 s) cycle."
+}

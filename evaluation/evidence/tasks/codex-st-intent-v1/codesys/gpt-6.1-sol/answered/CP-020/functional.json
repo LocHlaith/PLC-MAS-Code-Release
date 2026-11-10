@@ -1,0 +1,103 @@
+{
+  "task_id": "CP-020",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "5a42f490cabae02aa2c5fb97265afcbfd51510cc9f1ec5e70106a915bbee2273",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 40
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 11
+    }
+  ],
+  "assertions": 164,
+  "passed_assertions": 160,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 25,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 27,
+      "case_id": "T02",
+      "expression": "subject2.MotorForward"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 29,
+      "case_id": "T02",
+      "expression": "subject2.kick"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 30,
+      "case_id": "T02",
+      "expression": "subject2.kick"
+    }
+  ]
+}

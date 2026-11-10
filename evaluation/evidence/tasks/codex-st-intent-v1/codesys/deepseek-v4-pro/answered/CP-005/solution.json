@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_WeldGapAlarm",
+  "pous": [
+    {
+      "name": "FB_WeldGapAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_WeldGapAlarm\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localElapsed : TIME;\n    localDebounce : TIME;\nEND_VAR",
+      "implementation": "IF NOT Weld_E_Stop_NC THEN\n    localDebounce := T#0MS;\n    Operator_Alert := FALSE;\n    Weld_Soft_Start_Active := localElapsed < T#5S;\nELSIF localElapsed < T#5S THEN\n    Operator_Alert := FALSE;\n    Weld_Soft_Start_Active := TRUE;\n    localDebounce := T#0MS;\nELSE\n    Weld_Soft_Start_Active := FALSE;\n    IF Gap_Exceeded THEN\n        localDebounce := localDebounce + T#10MS;\n        IF localDebounce > DebounceTime THEN\n            localDebounce := DebounceTime;\n        END_IF;\n        Operator_Alert := localDebounce >= DebounceTime;\n    ELSE\n        localDebounce := T#0MS;\n        Operator_Alert := FALSE;\n    END_IF;\nEND_IF;\n\nlocalElapsed := localElapsed + T#10MS;\nIF localElapsed > T#5S THEN\n    localElapsed := T#5S;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No POU name was specified in the interface, so FB_WeldGapAlarm was chosen. DebounceTime is treated as positive per the requirements. Because clarification answers were unavailable, two assumptions from the plan are retained: Weld_Soft_Start_Active is driven only by the 5-second power-up window and is not forced FALSE by an active emergency stop (Q1), and the 5-second inhibition clock keeps running during an emergency stop so monitoring resumes at an absolute 5 s after power-up (Q2)."
+}

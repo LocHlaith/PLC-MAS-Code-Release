@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB",
+  "notes": "The equality assumption preserves the last applied heater command when the reading is valid and protection permits heating. Protection is assumed to latch if the completed heating interval first exceeds 5 s on the same call that a fault or an above-setpoint reading arrives. Timing uses the specified 10 ms calls. Protection clears after 3 s, and heating can resume on that call if the reading is valid and below setpoint. The simulation caller supplies the measured temperature through TemperatureSensorInput. Physical analog channel mapping and scaling belong to the caller.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localPhase : E_TemperaturePhase := E_TemperaturePhase.Ready;\n    localElapsedTicks : UINT := UINT#0;\n    localSensorValid : BOOL;\n    localHeatRequested : BOOL;\nEND_VAR\nVAR CONSTANT\n    localHeatLimitTicks : UINT := UINT#500;\n    localCooldownTicks : UINT := UINT#300;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nlocalSensorValid := (CurrentTemperature >= REAL#0.0) AND (CurrentTemperature <= REAL#100.0);\nlocalHeatRequested := localSensorValid AND (CurrentTemperature < SetTempDisplay);\n\nCASE localPhase OF\n    E_TemperaturePhase.Ready:\n        IF localHeatRequested THEN\n            localPhase := E_TemperaturePhase.Heating;\n        END_IF;\n\n    E_TemperaturePhase.Heating:\n        (* Count the interval that ended at this sample before applying a new stop. *)\n        localElapsedTicks := localElapsedTicks + UINT#1;\n        IF localElapsedTicks > localHeatLimitTicks THEN\n            localPhase := E_TemperaturePhase.Cooling;\n            localElapsedTicks := UINT#0;\n        ELSIF (NOT localSensorValid) OR (CurrentTemperature > SetTempDisplay) THEN\n            localPhase := E_TemperaturePhase.Ready;\n            localElapsedTicks := UINT#0;\n        END_IF;\n\n    E_TemperaturePhase.Cooling:\n        localElapsedTicks := localElapsedTicks + UINT#1;\n        IF localElapsedTicks >= localCooldownTicks THEN\n            localElapsedTicks := UINT#0;\n            IF localHeatRequested THEN\n                localPhase := E_TemperaturePhase.Heating;\n            ELSE\n                localPhase := E_TemperaturePhase.Ready;\n            END_IF;\n        END_IF;\nEND_CASE;\n\nHeaterOutput := (localPhase = E_TemperaturePhase.Heating);\nHeaterStatus := HeaterOutput;\nOverheatProtection := (localPhase = E_TemperaturePhase.Cooling);"
+    }
+  ],
+  "duts": [
+    {
+      "name": "E_TemperaturePhase",
+      "declaration": "{attribute 'qualified_only'}\n{attribute 'strict'}\nTYPE E_TemperaturePhase :\n(\n    Ready := 0,\n    Heating := 1,\n    Cooling := 2\n);\nEND_TYPE"
+    }
+  ]
+}

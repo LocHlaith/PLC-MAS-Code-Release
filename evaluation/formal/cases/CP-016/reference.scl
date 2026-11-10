@@ -1,0 +1,123 @@
+FUNCTION_BLOCK "FB_Flexible_Processing_Control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    processLength : USINT;
+    sensor1 : BOOL;
+    sensor2 : BOOL;
+    sensor3 : BOOL;
+    sensor4 : BOOL;
+    sensor5 : BOOL;
+    station1Start : BOOL;
+    station2Complete : BOOL;
+    station3Complete : BOOL;
+    station4Complete : BOOL;
+    processSequence : ARRAY[1..8] OF USINT;
+END_VAR
+VAR_OUTPUT
+    conveyorLeft : BOOL;
+    conveyorRight : BOOL;
+END_VAR
+VAR
+    q : INT := 0;
+    pos : INT := 1;
+    j : INT := 0;
+    S : ARRAY[1..8] OF INT;
+    prevStation1Start : BOOL := FALSE;
+    prevStation2Complete : BOOL := FALSE;
+    prevStation3Complete : BOOL := FALSE;
+    prevStation4Complete : BOOL := FALSE;
+END_VAR
+VAR_TEMP
+    i : INT;
+    len : INT;
+    target : INT;
+    sensorAt : BOOL;
+    completeRise : BOOL;
+    riseStart : BOOL;
+    rise2 : BOOL;
+    rise3 : BOOL;
+    rise4 : BOOL;
+END_VAR
+BEGIN
+#riseStart := #station1Start AND NOT #prevStation1Start;
+#rise2 := #station2Complete AND NOT #prevStation2Complete;
+#rise3 := #station3Complete AND NOT #prevStation3Complete;
+#rise4 := #station4Complete AND NOT #prevStation4Complete;
+
+IF #q = 0 THEN
+    IF #sensor1 AND #riseStart THEN
+        #len := USINT_TO_INT(#processLength);
+        IF #len < 1 THEN
+            #len := 1;
+        END_IF;
+        IF #len > 8 THEN
+            #len := 8;
+        END_IF;
+        FOR #i := 1 TO 8 DO
+            #S[#i] := 0;
+        END_FOR;
+        FOR #i := 1 TO #len DO
+            #S[#i] := USINT_TO_INT(#processSequence[#i]);
+        END_FOR;
+        #j := 1;
+        #pos := 1;
+        #q := 1;
+    END_IF;
+ELSIF #q = 1 THEN
+    #target := #S[#j];
+    #sensorAt := FALSE;
+    IF #target = 1 THEN
+        #sensorAt := #sensor1;
+    ELSIF #target = 2 THEN
+        #sensorAt := #sensor2;
+    ELSIF #target = 3 THEN
+        #sensorAt := #sensor3;
+    ELSIF #target = 4 THEN
+        #sensorAt := #sensor4;
+    ELSIF #target = 5 THEN
+        #sensorAt := #sensor5;
+    END_IF;
+    IF #sensorAt OR (#pos = #target) THEN
+        #pos := #target;
+        IF #target = 5 THEN
+            #q := 0;
+        ELSE
+            #q := 2;
+        END_IF;
+    END_IF;
+ELSIF #q = 2 THEN
+    #completeRise := FALSE;
+    IF #pos = 2 THEN
+        #completeRise := #rise2;
+    ELSIF #pos = 3 THEN
+        #completeRise := #rise3;
+    ELSIF #pos = 4 THEN
+        #completeRise := #rise4;
+    END_IF;
+    IF #completeRise THEN
+        #j := #j + 1;
+        IF #S[#j] = #pos THEN
+            #q := 2;
+        ELSE
+            #q := 1;
+        END_IF;
+    END_IF;
+END_IF;
+
+#prevStation1Start := #station1Start;
+#prevStation2Complete := #station2Complete;
+#prevStation3Complete := #station3Complete;
+#prevStation4Complete := #station4Complete;
+
+#conveyorLeft := FALSE;
+#conveyorRight := FALSE;
+IF #q = 1 THEN
+    IF #S[#j] < #pos THEN
+        #conveyorLeft := TRUE;
+    END_IF;
+    IF #S[#j] > #pos THEN
+        #conveyorRight := TRUE;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

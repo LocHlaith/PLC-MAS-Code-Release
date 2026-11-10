@@ -1,0 +1,199 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION_BLOCK "FB_LP_010"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    Start : Bool;
+    Pause : Bool;
+    Reset : Bool;
+    Points : Array[0..3] of Bool;
+    DurationTicks : Array[1..3] of UInt;
+    fv_config_valid : BOOL;
+    fv_at_end : BOOL;
+    fv_calculated_bit : BOOL;
+END_VAR
+
+VAR_OUTPUT
+    Value : Bool;
+    Busy : Bool;
+    Done : Bool;
+    Error : Bool;
+END_VAR
+
+VAR
+    prevStart : Bool := FALSE;
+    Segment : Int := 1;
+    Tick : UInt := 0;
+    accPoints : Array[0..3] of Bool;
+    accDur : Array[1..3] of UInt;
+END_VAR
+
+VAR_TEMP
+    startRise : Bool;
+    validCfg : Bool;
+    uTick : UInt;
+END_VAR
+BEGIN
+#startRise := #Start AND NOT #prevStart;
+
+IF #Reset THEN
+    #Value := FALSE;
+    #Busy := FALSE;
+    #Done := FALSE;
+    #Error := FALSE;
+    #Segment := 1;
+    #Tick := 0;
+    #accPoints[0] := FALSE;
+    #accPoints[1] := FALSE;
+    #accPoints[2] := FALSE;
+    #accPoints[3] := FALSE;
+    #accDur[1] := 0;
+    #accDur[2] := 0;
+    #accDur[3] := 0;
+ELSE
+    #validCfg := #fv_config_valid;
+
+    IF (NOT #Busy) AND #startRise THEN
+        IF #validCfg THEN
+            #accPoints[0] := #Points[0];
+            #accPoints[1] := #Points[1];
+            #accPoints[2] := #Points[2];
+            #accPoints[3] := #Points[3];
+            #accDur[1] := #DurationTicks[1];
+            #accDur[2] := #DurationTicks[2];
+            #accDur[3] := #DurationTicks[3];
+            #Segment := 1;
+            #Tick := 0;
+            #Value := #Points[0];
+            #Busy := TRUE;
+            #Done := FALSE;
+            #Error := FALSE;
+        ELSE
+            #Busy := FALSE;
+            #Done := FALSE;
+            #Error := TRUE;
+        END_IF;
+    ELSIF #Busy AND (NOT #Pause) THEN
+        #uTick := #Tick + 1;
+        IF NOT #fv_at_end THEN
+            #Value := #fv_calculated_bit;
+            #Tick := #uTick;
+            #Busy := TRUE;
+            #Done := FALSE;
+            #Error := FALSE;
+        ELSE
+            CASE #Segment OF
+1: #Value := #accPoints[1];
+2: #Value := #accPoints[2];
+3: #Value := #accPoints[3];
+END_CASE;
+            #Error := FALSE;
+            IF #Segment < 3 THEN
+                #Segment := #Segment + 1;
+                #Tick := 0;
+                #Busy := TRUE;
+                #Done := FALSE;
+            ELSE
+                #Tick := #uTick;
+                #Busy := FALSE;
+                #Done := TRUE;
+            END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+
+#prevStart := #Start;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+Start : Bool;
+    Pause : Bool;
+    Reset : Bool;
+    Points : Array[0..3] of Bool;
+    DurationTicks : Array[1..3] of UInt;
+    fv_config_valid : BOOL;
+    fv_at_end : BOOL;
+    fv_calculated_bit : BOOL;
+END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR
+    subject : "FB_LP_010";
+    first : BOOL := TRUE;
+    previousStart : BOOL;
+    segment : INT := 1;
+    acceptedPoints : ARRAY[0..3] OF BOOL;
+    acceptedDurations : ARRAY[1..3] OF UINT;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+    oldBusy : BOOL;
+    expectedValue : BOOL;
+    busy : BOOL;
+    done : BOOL;
+    error : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.Value AND NOT #subject.Busy AND NOT #subject.Done AND NOT #subject.Error AND #subject.Segment = 1 AND #subject.Tick = 0 AND NOT #subject.prevStart);
+#oldBusy := #subject.Busy;
+#expectedValue := #subject.Value; #busy := #oldBusy; #done := #subject.Done; #error := #subject.Error;
+IF #Reset THEN
+    #expectedValue := FALSE; #busy := FALSE; #done := FALSE; #error := FALSE; #segment := 1;
+#acceptedPoints[0] := FALSE;
+#acceptedPoints[1] := FALSE;
+#acceptedPoints[2] := FALSE;
+#acceptedPoints[3] := FALSE;
+#acceptedDurations[1] := 0;
+#acceptedDurations[2] := 0;
+#acceptedDurations[3] := 0;
+ELSIF NOT #oldBusy AND #Start AND NOT #previousStart THEN
+    #done := FALSE;
+    IF #fv_config_valid THEN
+        #expectedValue := #Points[0]; #busy := TRUE; #error := FALSE; #segment := 1;
+#acceptedPoints[0] := #Points[0];
+#acceptedPoints[1] := #Points[1];
+#acceptedPoints[2] := #Points[2];
+#acceptedPoints[3] := #Points[3];
+#acceptedDurations[1] := #DurationTicks[1];
+#acceptedDurations[2] := #DurationTicks[2];
+#acceptedDurations[3] := #DurationTicks[3];
+    ELSE #busy := FALSE; #error := TRUE; END_IF;
+ELSIF #oldBusy AND NOT #Pause THEN
+    #error := FALSE;
+    IF NOT #fv_at_end THEN
+        #expectedValue := #fv_calculated_bit; #busy := TRUE; #done := FALSE;
+    ELSE
+        CASE #segment OF
+        1: #expectedValue := #acceptedPoints[1];
+        2: #expectedValue := #acceptedPoints[2];
+        3: #expectedValue := #acceptedPoints[3];
+        END_CASE;
+        IF #segment = 3 THEN #busy := FALSE; #done := TRUE;
+        ELSE #segment := #segment + 1; #busy := TRUE; #done := FALSE; END_IF;
+    END_IF;
+END_IF;
+#subject.Start := #Start;
+#subject.Pause := #Pause;
+#subject.Reset := #Reset;
+#subject.fv_config_valid := #fv_config_valid;
+#subject.fv_at_end := #fv_at_end;
+#subject.fv_calculated_bit := #fv_calculated_bit;
+#subject.Points[0] := #Points[0];
+#subject.Points[1] := #Points[1];
+#subject.Points[2] := #Points[2];
+#subject.Points[3] := #Points[3];
+#subject.DurationTicks[1] := #DurationTicks[1];
+#subject.DurationTicks[2] := #DurationTicks[2];
+#subject.DurationTicks[3] := #DurationTicks[3];
+#subject();
+#fv_ok := #initialized AND #subject.Value = #expectedValue AND #subject.Busy = #busy AND #subject.Done = #done AND #subject.Error = #error AND #subject.Segment = #segment AND #subject.prevStart = #Start AND #segment >= 1 AND #segment <= 3
+ AND #subject.accPoints[0] = #acceptedPoints[0]
+ AND #subject.accPoints[1] = #acceptedPoints[1]
+ AND #subject.accPoints[2] = #acceptedPoints[2]
+ AND #subject.accPoints[3] = #acceptedPoints[3]
+ AND #subject.accDur[1] = #acceptedDurations[1]
+ AND #subject.accDur[2] = #acceptedDurations[2]
+ AND #subject.accDur[3] = #acceptedDurations[3]
+;
+#previousStart := #Start; #first := FALSE;
+END_FUNCTION_BLOCK

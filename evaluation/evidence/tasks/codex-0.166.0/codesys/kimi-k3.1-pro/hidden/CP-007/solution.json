@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    i : INT;\n    j : INT;\n    rank : INT;\nEND_VAR",
+      "implementation": "IF stop THEN\n    FOR i := 1 TO 5 DO\n        pumpGroup[i].RunComd := FALSE;\n    END_FOR;\nELSIF start THEN\n    IF mode THEN\n        FOR i := 1 TO 5 DO\n            rank := 1;\n            FOR j := 1 TO 5 DO\n                IF (pumpGroup[j].priority > pumpGroup[i].priority) OR\n                   ((pumpGroup[j].priority = pumpGroup[i].priority) AND (j < i)) THEN\n                    rank := rank + 1;\n                END_IF;\n            END_FOR;\n            pumpGroup[i].RunComd := rank <= 3;\n        END_FOR;\n    ELSE\n        FOR i := 1 TO 5 DO\n            pumpGroup[i].RunComd := pumpGroup[i].selection;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Stop has priority over start. Run commands retain their state when neither button is pressed. In automatic mode, exactly three pumps are selected; equal priorities are resolved deterministically in favor of the lower array index."
+}

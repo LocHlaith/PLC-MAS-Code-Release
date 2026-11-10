@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\nVERSION : '1.0'\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool;\n    RunRight : Bool;\n    Conflict : Bool;\nEND_VAR\nVAR\n    initDone : Bool;\n    leftOffTicks : DInt;\n    rightOffTicks : DInt;\n    lastRunLeft : Bool;\n    lastRunRight : Bool;\nEND_VAR",
+      "implementation": "IF NOT #initDone THEN\n    #initDone := TRUE;\n    #leftOffTicks := 10;\n    #rightOffTicks := 10;\nELSE\n    IF #lastRunLeft THEN\n        #leftOffTicks := 0;\n    ELSE\n        #leftOffTicks := #leftOffTicks + 1;\n    END_IF;\n    IF #lastRunRight THEN\n        #rightOffTicks := 0;\n    ELSE\n        #rightOffTicks := #rightOffTicks + 1;\n    END_IF;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\n#RunLeft := NOT #Conflict AND #Permit AND #Left AND (#rightOffTicks >= 10);\n#RunRight := NOT #Conflict AND #Permit AND #Right AND (#leftOffTicks >= 10);\n\n#lastRunLeft := #RunLeft;\n#lastRunRight := #RunRight;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements FB_PC_006 as a persistent function block using the synthetic 10 ms scan. Internal tick counters track how long each contactor command has been off. The first scan initializes both off counters to the 100 ms threshold (10 ticks) so a fresh instance is immediately ready for either direction; subsequent scans increment the counters while the corresponding command is off, independent of Permit. The 100 ms break-before-make interlock and conflict handling prevent both commands from ever being active together. No OSCAT, LGF, Siemens system functions, hardware addresses, or external files are used. No unsupported features were required."
+}

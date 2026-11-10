@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_ipv4_parsing_with_format_and_range_checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ipText : STRING[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR_TEMP\n    textLength : INT;\n    position : INT;\n    segmentIndex : INT;\n    segmentValue : DINT;\n    digitValue : INT;\n    hasDigits : BOOL;\n    malformed : BOOL;\n    currentChar : CHAR;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(IN := #ipText);\n#segmentIndex := 1;\n#segmentValue := DINT#0;\n#hasDigits := FALSE;\n#malformed := FALSE;\n\nIF #textLength > 0 THEN\n    FOR #position := 1 TO #textLength DO\n        IF NOT #malformed THEN\n            #currentChar := #ipText[#position];\n\n            IF #currentChar = '.' THEN\n                IF (NOT #hasDigits) OR (#segmentIndex >= 4) THEN\n                    #malformed := TRUE;\n                ELSE\n                    #ipValue := (#ipValue * UDINT#256) + DINT_TO_UDINT(#segmentValue);\n                    #segmentIndex := #segmentIndex + 1;\n                    #segmentValue := DINT#0;\n                    #hasDigits := FALSE;\n                END_IF;\n            ELSIF (#currentChar >= '0') AND (#currentChar <= '9') THEN\n                #hasDigits := TRUE;\n                #digitValue := CHAR_TO_INT(#currentChar) - CHAR_TO_INT('0');\n\n                IF (#segmentValue > DINT#25) OR ((#segmentValue = DINT#25) AND (#digitValue > 5)) THEN\n                    #malformed := TRUE;\n                ELSE\n                    #segmentValue := (#segmentValue * DINT#10) + INT_TO_DINT(#digitValue);\n                END_IF;\n            ELSE\n                #malformed := TRUE;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF #malformed OR (#segmentIndex <> 4) OR (NOT #hasDigits) THEN\n    #ipValue := UDINT#0;\nELSE\n    #ipValue := (#ipValue * UDINT#256) + DINT_TO_UDINT(#segmentValue);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Corrected the string declaration to TIA external-source syntax: STRING[254] represents the requested STRING(254) interface. No unsupported features."
+}

@@ -1,0 +1,242 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "interface",
+    "steps",
+    "decisions",
+    "scenarios",
+    "questions"
+  ],
+  "properties": {
+    "interface": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "direction",
+          "name",
+          "type"
+        ],
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "input",
+              "output",
+              "input/output"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "status",
+          "choice",
+          "reason",
+          "alternative",
+          "distinguishing_trace",
+          "anchors"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "initialization",
+              "event_sampling",
+              "priority",
+              "state_transition",
+              "timing",
+              "output_retention",
+              "data_and_numerics",
+              "platform_interface"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "inferred",
+              "unresolved",
+              "not_applicable"
+            ]
+          },
+          "choice": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "alternative": {
+            "type": "string"
+          },
+          "distinguishing_trace": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "quote"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "question",
+                    "environment",
+                    "platform",
+                    "formal"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs",
+          "expected",
+          "anchors"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "quote"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "question",
+                    "environment",
+                    "platform",
+                    "formal"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "initialization",
+              "request_sampling",
+              "reset_priority",
+              "simultaneous_requests",
+              "configuration_capture",
+              "mode_transfer",
+              "completion_event",
+              "timer_boundary",
+              "output_retention",
+              "invalid_input",
+              "numeric_boundary",
+              "array_bounds",
+              "queue_order",
+              "platform_compatibility",
+              "other"
+            ]
+          },
+          "question": {
+            "type": "string"
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default_assumption": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "question",
+                  "environment",
+                  "platform"
+                ]
+              },
+              "quote": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "topic",
+          "question",
+          "alternatives",
+          "default_assumption",
+          "anchor"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

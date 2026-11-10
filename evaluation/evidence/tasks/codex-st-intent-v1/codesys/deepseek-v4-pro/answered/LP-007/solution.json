@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Reset's clarification was unavailable, so Reset is implemented level-sensitive: while Reset is TRUE the retained demand and OutputValue are forced to 0.0, overriding Enable and the freeze condition; rate validity is still reported via Error on those calls. All computation uses LREAL with a fixed 0.01 s tick, truncating each step at Target and clamping the retained demand to the inclusive 0..100 range. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localDemand : LREAL;\nEND_VAR",
+      "implementation": "IF (UpPerSecond > 0.0) AND (UpPerSecond <= 10000.0) AND (DownPerSecond > 0.0) AND (DownPerSecond <= 10000.0) THEN\n    Error := FALSE;\nELSE\n    Error := TRUE;\nEND_IF;\n\nIF Reset THEN\n    localDemand := 0.0;\n    OutputValue := 0.0;\nELSIF (Enable = FALSE) OR Error THEN\n    OutputValue := localDemand;\nELSE\n    IF Target > localDemand THEN\n        localDemand := localDemand + (UpPerSecond * 0.01);\n        IF localDemand > Target THEN\n            localDemand := Target;\n        END_IF;\n    ELSIF Target < localDemand THEN\n        localDemand := localDemand - (DownPerSecond * 0.01);\n        IF localDemand < Target THEN\n            localDemand := Target;\n        END_IF;\n    END_IF;\n\n    IF localDemand < 0.0 THEN\n        localDemand := 0.0;\n    ELSIF localDemand > 100.0 THEN\n        localDemand := 100.0;\n    END_IF;\n\n    OutputValue := localDemand;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

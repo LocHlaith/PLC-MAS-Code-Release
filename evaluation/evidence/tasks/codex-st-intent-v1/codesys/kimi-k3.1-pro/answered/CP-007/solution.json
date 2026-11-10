@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localInitialized : BOOL;\n    localStartHistory : BOOL;\n    localModeHistory : BOOL;\n    localRunAuthorized : BOOL;\n    localMode : BOOL;\n    localStart : BOOL;\n    localStop : BOOL;\n    localStartEdge : BOOL;\n    localModeChanged : BOOL;\n    localPriority : ARRAY[1..5] OF INT;\n    localSelection : ARRAY[1..5] OF BOOL;\n    localIndex : DINT;\n    localOtherIndex : DINT;\n    localRank : DINT;\nEND_VAR",
+      "implementation": "localMode := mode;\nlocalStart := start;\nlocalStop := stop;\n\nFOR localIndex := 1 TO 5 DO\n    localPriority[localIndex] := pumpGroup[localIndex].priority;\n    localSelection[localIndex] := pumpGroup[localIndex].selection;\nEND_FOR;\n\nlocalStartEdge := localStart AND NOT localStartHistory;\nlocalStartHistory := localStart;\n\nIF NOT localInitialized THEN\n    localModeHistory := localMode;\n    localModeChanged := FALSE;\n    localInitialized := TRUE;\nELSE\n    localModeChanged := localMode <> localModeHistory;\n    localModeHistory := localMode;\nEND_IF;\n\nIF localStop THEN\n    localRunAuthorized := FALSE;\nELSIF localModeChanged THEN\n    localRunAuthorized := FALSE;\nELSIF localStartEdge THEN\n    localRunAuthorized := TRUE;\nEND_IF;\n\nFOR localIndex := 1 TO 5 DO\n    IF localMode THEN\n        localRank := 1;\n        FOR localOtherIndex := 1 TO 5 DO\n            IF localOtherIndex <> localIndex THEN\n                IF localPriority[localOtherIndex] > localPriority[localIndex] THEN\n                    localRank := localRank + 1;\n                ELSIF localPriority[localOtherIndex] = localPriority[localIndex] THEN\n                    IF localOtherIndex < localIndex THEN\n                        localRank := localRank + 1;\n                    END_IF;\n                END_IF;\n            END_IF;\n        END_FOR;\n        pumpGroup[localIndex].RunComd := localRunAuthorized AND (localRank <= 3);\n    ELSE\n        pumpGroup[localIndex].RunComd := localRunAuthorized AND localSelection[localIndex];\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "The answered Q1 clause is applied: start is rising-edge sampled, a held start creates no repeated request, and operation remains authorized until the dominant stop level clears it. Stop therefore wins over a coincident start; Q2 supplied no separate answer. Q3 was unavailable, so a mode change after first-call mode initialization is assumed to clear authorization and suppress a coincident start edge, requiring a new rising start. Equal automatic priorities are resolved in favor of the lower array index. The first call still processes stop and start normally. RunComd is recomputed every call from retained authorization and current eligibility; priority and selection are only read. No external libraries or vendor-specific instructions are used."
+}

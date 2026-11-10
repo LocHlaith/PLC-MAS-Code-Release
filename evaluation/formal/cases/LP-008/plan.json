@@ -1,0 +1,23 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "reviewed_source_sha256": "66c84f6eec099fff32e135be048e2712db1c16dd288e36fe7e68786b716f08b3",
+  "evaluation_prompt_sha256": "8544994bbb7ad17a5497e00a1b187d8731ff7c2fb6387d61b8bbf1eb6d045f69",
+  "proof_sha256": "80aa3eeefd8604b8c3a19b2be9e018a2403075e5b197f95cee92cd9348c1dcea",
+  "lemmas": [
+    {
+      "file": "crc-injection-and-bit-step.scl",
+      "sha256": "e101db21d750cc154f54617dbc16ee6536a9f2a85ac64f4015c47fee33b7d1c5",
+      "timeout": 30,
+      "solver": "sat-induction",
+      "max_k": 100,
+      "sat_timeout_seconds": 90
+    }
+  ],
+  "termination_argument": "At most 32 byte iterations, each exactly eight bounded bit steps; CRC remains a 16-bit word."
+}

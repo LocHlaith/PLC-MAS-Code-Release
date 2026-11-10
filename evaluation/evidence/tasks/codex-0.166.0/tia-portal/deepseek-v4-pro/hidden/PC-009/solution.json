@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\nVERSION : '1.0'\nVAR_INPUT\n    LowLevel : Bool;\n    Leak : Bool;\n    Acknowledge : Bool;\nEND_VAR\n\nVAR_OUTPUT\n    Valve : Bool;\n    Alarm : Bool;\n    Cause : USInt;\nEND_VAR\n\nVAR\n    SampleCount : USInt := USINT#0;\n    RefillTicks : UDInt := UDINT#0;\n    AcknowledgePrev : Bool := FALSE;\nEND_VAR\n\nVAR_TEMP\n    AcknowledgeRisingEdge : Bool;\nEND_VAR",
+      "implementation": "#AcknowledgeRisingEdge := #Acknowledge AND NOT #AcknowledgePrev;\n#AcknowledgePrev := #Acknowledge;\n\nIF #Leak THEN\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := USINT#1;\n    #SampleCount := USINT#0;\n    #RefillTicks := UDINT#0;\nELSIF #AcknowledgeRisingEdge AND NOT #LowLevel AND #Alarm THEN\n    #Alarm := FALSE;\n    #Cause := USINT#0;\n    #Valve := FALSE;\n    #SampleCount := USINT#0;\n    #RefillTicks := UDINT#0;\nELSIF #Alarm THEN\n    #Valve := FALSE;\n    #SampleCount := USINT#0;\n    #RefillTicks := UDINT#0;\nELSIF #Valve THEN\n    IF #LowLevel THEN\n        #RefillTicks := #RefillTicks + UDINT#1;\n        IF #RefillTicks >= UDINT#3000 THEN\n            #Valve := FALSE;\n            #Alarm := TRUE;\n            #Cause := USINT#2;\n            #RefillTicks := UDINT#0;\n            #SampleCount := USINT#0;\n        END_IF;\n    ELSE\n        #Valve := FALSE;\n        #RefillTicks := UDINT#0;\n        #SampleCount := USINT#0;\n    END_IF;\nELSE\n    IF #LowLevel THEN\n        #SampleCount := #SampleCount + USINT#1;\n        IF #SampleCount >= USINT#20 THEN\n            #Valve := TRUE;\n            #RefillTicks := UDINT#0;\n        END_IF;\n    ELSE\n        #SampleCount := USINT#0;\n        #Valve := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a single TIA Portal V21 SCL function block. Timing is derived from the 10 ms call contract: 20 consecutive low-level samples qualify refill (200 ms), and 3000 ticks after the valve opens (30 s) trigger the refill-timeout fault. Leak detection has top priority and latches Cause=1. Acknowledgment clears the fault only on a new rising edge while Leak is FALSE and LowLevel is FALSE. No DUTs or platform libraries are required."
+}

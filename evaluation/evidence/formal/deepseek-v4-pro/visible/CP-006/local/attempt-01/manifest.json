@@ -1,0 +1,26 @@
+{
+  "task_id": "CP-006",
+  "original_candidate": "C:\\Users\\39843\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Local\\PLC-MAS\\formal-work\\5b0f868ebe624e528f22e81f2e7a060a\\proposal-02\\native\\candidate.scl",
+  "candidate_sha256": "b67eb80eda566b9562bf939b02488ed88d8858e4cc364f15f7575df1bb4fe2bc",
+  "question_sha256": "13f0b0d0641b89cf69545c45db1d8ac9bf6bc9b9cc589ce57eb4004afe15c07d",
+  "evaluation_prompt_sha256": "b049fccafe529633e11aea9e70589396ca5077e241b095679336dd0ff5e277bc",
+  "specification_version": "2.0",
+  "contract_set": "current",
+  "required_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "bindings": {},
+  "inputs": {
+    "candidate.scl": "b67eb80eda566b9562bf939b02488ed88d8858e4cc364f15f7575df1bb4fe2bc",
+    "harness.scl": "b9d47b710a71f0a96454cfefe817e01d4978cde8e07a6edb96ec2fd853dbfea2",
+    "input.scl": "1d27e4df8f742e684cb3e066c007ea8ac14aa54d5a518cffe70528ddf2d9ca26",
+    "plan.json": "2ba5a015c8687c6c811a914e6f0190b9ec06e2e3bbf9ef591642a45674688b79",
+    "proof.md": "96d8b96d12936f9f741a0ee51abbcad868dd80289a9e694127c8251c05fc6dc5",
+    "runtime.scl": "6537fd5dd63b33aa31272b21269bfbbd6d90ea1eaced84c24ac19c14678ed0ee",
+    "task.json": "02cf8bb975fb5b9d3875f5eb1b90f704fcab5e8141a15f5efd4dde16f68e777d"
+  }
+}

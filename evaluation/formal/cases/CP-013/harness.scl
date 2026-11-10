@@ -1,0 +1,41 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_timer:INT;
+OCCUPANCY_DETECTED : BOOL;
+    ENERGY_SAVING_MODE : BOOL;
+    HVAC_MODE_SELECTOR : INT;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_Office_HVAC_Control";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_b : INT := 0;
+fv_adjust : INT;
+fv_domain : BOOL := TRUE;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR ((#fv_candidate.SUPPLY_FAN_RUN = FALSE) AND (#fv_candidate.TEMP_SETPOINT_ADJUST = 0));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.DelayCounter := #fv_seed_timer;
+#fv_b := #fv_seed_timer;
+#fv_seed_domain := #fv_seed_timer >= 0 AND #fv_seed_timer <= 3000;
+#fv_domain := #fv_domain AND ((#HVAC_MODE_SELECTOR >= 0 AND #HVAC_MODE_SELECTOR <= 3));
+IF #OCCUPANCY_DETECTED AND #HVAC_MODE_SELECTOR <> 3 THEN IF #fv_b < 3000 THEN #fv_b := #fv_b + 1; END_IF; ELSE #fv_b := 0; END_IF;
+IF #HVAC_MODE_SELECTOR = 3 THEN #fv_adjust := 4; ELSIF #OCCUPANCY_DETECTED THEN #fv_adjust := 0; ELSIF #HVAC_MODE_SELECTOR = 0 THEN IF #ENERGY_SAVING_MODE THEN #fv_adjust := 3; ELSE #fv_adjust := 2; END_IF; ELSIF #HVAC_MODE_SELECTOR = 1 THEN #fv_adjust := 1; ELSE #fv_adjust := 4; END_IF;
+#fv_candidate.OCCUPANCY_DETECTED := #OCCUPANCY_DETECTED;
+#fv_candidate.ENERGY_SAVING_MODE := #ENERGY_SAVING_MODE;
+#fv_candidate.HVAC_MODE_SELECTOR := #HVAC_MODE_SELECTOR;
+#fv_candidate();
+#fv_p01 := #fv_candidate.SUPPLY_FAN_RUN = (#fv_b = 3000);
+#fv_p02 := #fv_candidate.TEMP_SETPOINT_ADJUST = #fv_adjust;
+#fv_p03 := #fv_candidate.TEMP_SETPOINT_ADJUST >= -4 AND #fv_candidate.TEMP_SETPOINT_ADJUST <= 4;
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR (((NOT (#fv_domain)) OR (((#fv_p00) AND (#fv_p01)) AND ((#fv_p02) AND (#fv_p03)))) AND (#fv_candidate.DelayCounter = #fv_b AND #fv_b >= 0 AND #fv_b <= 3000)));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

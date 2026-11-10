@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_weld_gap_alarm_and_startup_inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL := FALSE;\n    Weld_Soft_Start_Active : BOOL := TRUE;\nEND_VAR\nVAR\n    StartupElapsed : TIME := T#0MS;\n    DebounceElapsed : TIME := T#0MS;\nEND_VAR",
+      "implementation": "Weld_Soft_Start_Active := StartupElapsed < T#5S;\n\nIF StartupElapsed < T#5S THEN\n    StartupElapsed := StartupElapsed + T#10MS;\nEND_IF;\n\nIF Weld_Soft_Start_Active OR NOT Weld_E_Stop_NC OR NOT Gap_Exceeded THEN\n    DebounceElapsed := T#0MS;\nELSE\n    IF DebounceElapsed >= DebounceTime THEN\n        DebounceElapsed := DebounceTime;\n    ELSIF DebounceTime - DebounceElapsed <= T#10MS THEN\n        DebounceElapsed := DebounceTime;\n    ELSE\n        DebounceElapsed := DebounceElapsed + T#10MS;\n    END_IF;\nEND_IF;\n\nOperator_Alert := NOT Weld_Soft_Start_Active\n    AND Weld_E_Stop_NC\n    AND Gap_Exceeded\n    AND (DebounceElapsed >= DebounceTime);"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks. DebounceTime is assumed positive as required. No platform incompatibilities identified."
+}

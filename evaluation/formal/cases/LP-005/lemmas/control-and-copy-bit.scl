@@ -1,0 +1,79 @@
+FUNCTION_BLOCK "FB_LP_005"
+VERSION : '1.0'
+VAR_INPUT
+    Sample : Bool;
+    Value : Bool;
+    Reset : Bool;
+    lessMinimum : Bool;
+    greaterMaximum : Bool;
+END_VAR
+VAR_OUTPUT
+    Minimum : Bool;
+    Maximum : Bool;
+    Valid : Bool;
+END_VAR
+VAR
+    prevSample : Bool;
+END_VAR
+VAR_TEMP
+    riseSample : Bool;
+END_VAR
+BEGIN
+#riseSample := #Sample AND NOT #prevSample;
+#prevSample := #Sample;
+
+IF #Reset THEN
+    #Minimum := FALSE;
+    #Maximum := FALSE;
+    #Valid := FALSE;
+ELSIF #riseSample THEN
+    IF #Valid THEN
+        IF #lessMinimum THEN
+            #Minimum := #Value;
+        END_IF;
+        IF #greaterMaximum THEN
+            #Maximum := #Value;
+        END_IF;
+    ELSE
+        #Minimum := #Value;
+        #Maximum := #Value;
+        #Valid := TRUE;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Sample : BOOL; Value : BOOL; Reset : BOOL;
+    lessMinimum : BOOL; greaterMaximum : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_LP_005";
+    seenSample : BOOL;
+    minimum : BOOL;
+    maximum : BOOL;
+    valid : BOOL;
+    first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+    edge : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.Minimum AND NOT #subject.Maximum AND NOT #subject.Valid AND NOT #subject.prevSample);
+#edge := #Sample AND NOT #seenSample;
+IF #Reset THEN #minimum := FALSE; #maximum := FALSE; #valid := FALSE;
+ELSIF #edge THEN
+    IF NOT #valid OR #lessMinimum THEN #minimum := #Value; END_IF;
+    IF NOT #valid OR #greaterMaximum THEN #maximum := #Value; END_IF;
+    #valid := TRUE;
+END_IF;
+#subject.Sample := #Sample; #subject.Value := #Value; #subject.Reset := #Reset;
+#subject.lessMinimum := #lessMinimum; #subject.greaterMaximum := #greaterMaximum;
+#subject();
+#fv_ok := #initialized AND #subject.Minimum = #minimum AND #subject.Maximum = #maximum AND #subject.Valid = #valid AND #subject.prevSample = #Sample;
+#seenSample := #Sample; #first := FALSE;
+END_FUNCTION_BLOCK

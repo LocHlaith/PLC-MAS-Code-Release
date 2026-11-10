@@ -1,0 +1,1941 @@
+{
+  "version": "plc-intent-clarifications-v1",
+  "authored_on": "2026-11-07",
+  "source_policy": "Prewritten natural-language clauses from frozen requirements and interpretation records. No test fields, candidate code, or execution results are used to construct answers.",
+  "review_status": "Agent-authored and source-reviewed; no independent human review or runtime validation yet.",
+  "entries": [
+    {
+      "id": "CP-001/completion_event",
+      "task_id": "CP-001",
+      "topic": "completion_event",
+      "match_terms": [
+        [
+          "cleaningConfirmButton",
+          "fillingConfirmButton",
+          "cappingConfirmButton",
+          "packingConfirmButton",
+          "finishedButton"
+        ]
+      ],
+      "answer": "Confirmation buttons are rising-edge acknowledgments accepted only in their current phase. An early press is consumed and must be released and pressed again in the appropriate phase. Advance at most one phase per invocation.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "330401eb70b8aa6a2ddc5786f224d6290f71cbdb9adc3bc02b700779c18ec7a3",
+      "contract_sha256": "1d7756091dc3cc173047c5184ac3bc21f2fbd7fad7cadf3e0d3edbc3c10b06fb",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: q=0 idle, 1 clean, 2 fill, 3 cap, 4 pack, 5 complete. Confirmations are rising edges accepted only in their current phase; edges in other phases are consumed. One transition per call. A held bottleSensor can start the next bottle on the call after finishedButton resets completion. Earlier actuators switch off when their stage ends.",
+        "interpretation": {
+          "cue": "An operator confirms completion after each physical operation.",
+          "preferred": "Use a fresh confirmation edge in the active stage, switch off the completed actuator, and advance one stage per call.",
+          "alternative": "Accept a button already held before its stage, or leave earlier actuators running.",
+          "basis": "A past acknowledgment is not evidence that a later operation has finished. Stage ownership prevents stale confirmations and overlapping cleaning/filling commands.",
+          "residual": "The source does not explicitly say edge-triggered. Fresh acknowledgments are the preferred operator-interaction design; stage-entry latency is an evaluation convention."
+        }
+      }
+    },
+    {
+      "id": "CP-002/initialization",
+      "task_id": "CP-002",
+      "topic": "initialization",
+      "match_terms": [
+        [
+          "value",
+          "risingBits",
+          "fallingBits"
+        ]
+      ],
+      "answer": "The previous input word starts at zero. Compare the first supplied value against that zero word.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "d42ad0a9f7da2a652f2b15c0af1c43fd6c97b0b54bb4c87e8f8ae30c659ffb59",
+      "contract_sha256": "d57c2c86706a23abab4c46577e4a0f50e3b1b8365eefd7655a1ebdcfe179b62f",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: previous input word starts at zero. Bitwise complement is limited to 32 bits.",
+        "interpretation": {
+          "cue": "The FB reports per-bit rising and falling transitions every cycle.",
+          "preferred": "Remember the complete previous DWORD, initially zero; report transition masks, population counts and their Boolean reductions.",
+          "alternative": "Treat any changed bit as rising, or suppress all transitions on the first invocation.",
+          "basis": "Separate directional masks preserve the stated meaning of each output. Zero initialization is the conventional non-retained PLC starting state.",
+          "residual": "A first-sample baseline is also a possible acquisition policy; zero history is the selected initialization convention."
+        }
+      }
+    },
+    {
+      "id": "CP-003/invalid_input",
+      "task_id": "CP-003",
+      "topic": "invalid_input",
+      "match_terms": [
+        [
+          "status",
+          "error",
+          "hiAlarm",
+          "loAlarm"
+        ]
+      ],
+      "answer": "An invalid configuration preserves both alarm outputs. If both specified errors apply, status 8001 has priority over 8002. A valid configuration clears status to zero. Negative hysteresis is outside the specified input domain.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "ccb1513ab827f1d243e41c19bba03685566884e82c44631fb7e7e89e155e1ec5",
+      "contract_sha256": "f3fe36a35b6f62c96329a10ae185981cd743347c94634caee8a33082009acd33",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: finite REAL inputs; hystWindow>=0 is an environmental assumption. Invalid configuration preserves alarm outputs; status resets to zero when valid. Error 8001 takes priority over 8002. Negative hysteresis is outside the evaluation domain because the source assigns no behavior to it.",
+        "interpretation": {
+          "cue": "The source gives strict comparisons and says to exit on a parameter error.",
+          "preferred": "Retain alarm state at equality and during rejected configuration; report 8001 before 8002 and clear status after valid recovery.",
+          "alternative": "Clear an active alarm when configuration becomes invalid, or change state at equality.",
+          "basis": "The strict switching conditions leave a hold region. Skipping the calculation preserves its previous result instead of reporting an unestablished normal condition.",
+          "residual": "Negative hysteresis is outside the evaluated domain; the supplied error rules do not define it."
+        }
+      }
+    },
+    {
+      "id": "CP-004/timer_boundary",
+      "task_id": "CP-004",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "CycleTime",
+          "DebounceTime",
+          "PUMP_RUNTIME_ACC"
+        ]
+      ],
+      "answer": "Each qualifying invocation contributes its represented CycleTime, including the current invocation. Emergency stop clears debounce progress even after qualification.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "947842e8cdfc80c0342f6777a5aaa28ee24d1f602fa16ce77fda46a72dfae6f6",
+      "contract_sha256": "631b78b349138aab56e5269e289176cdb0bf0a2478a5b293bb723d7d70459663",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "CycleTime and DebounceTime are positive. b accumulates represented valid intervals, including the current call. Emergency stop clears b even after completion. Use mathematical elapsed time bounded by LTIME maximum, saturating on overflow.",
+        "interpretation": {
+          "cue": "Runtime uses the actual invocation interval; emergency stop clears incomplete qualification.",
+          "preferred": "Require fresh continuous viscosity qualification after a stop, accumulate only enabled runtime, and keep maintenance informational.",
+          "alternative": "Reuse pre-stop debounce credit, wrap accumulated hours, or stop the pump at the maintenance threshold.",
+          "basis": "Requalification avoids stale permissives; saturating diagnostic time preserves its monotonic maintenance meaning. The source explicitly separates maintenance from permission.",
+          "residual": "Clearing completed qualification as well as incomplete timing is a conservative restart policy; the source only explicitly names incomplete timing."
+        }
+      }
+    },
+    {
+      "id": "CP-005/timer_boundary",
+      "task_id": "CP-005",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "Gap_Exceeded",
+          "Weld_Soft_Start_Active",
+          "DebounceTime"
+        ]
+      ],
+      "answer": "Power-up inhibition uses elapsed wall time and continues during emergency stop. With 10 ms invocations, monitoring first becomes eligible on invocation 501. Each eligible qualifying invocation contributes its current 10 ms interval to debounce.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "eafd94282f7a3e2278315be53b86bd660c4c30e2bb30ca98332653c68c4daa92",
+      "contract_sha256": "b013d730436dbb3ec98d5244b5cec6ec2df2f7d00cbbb29bd666dca5d6192077",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: 10ms cyclic invocation. age is wall-time since power-up and advances during emergency stop. Calls whose pre-age is below 5s are inhibited. First monitoring call is 501. b is accumulated valid monitoring time; current call contributes 10ms.",
+        "interpretation": {
+          "cue": "The inhibition indicates five seconds since power-up, not motor acceleration.",
+          "preferred": "Advance power-up age during an emergency stop while suppressing the alarm and clearing debounce history.",
+          "alternative": "Restart or pause the power-up interval on each emergency stop.",
+          "basis": "Time since power-up and permission to monitor are distinct quantities. A stop cannot make the equipment newly powered up.",
+          "residual": "The first monitoring invocation is fixed by the evaluation clock; the wording alone does not select a scan-index convention."
+        }
+      }
+    },
+    {
+      "id": "CP-006/timer_boundary",
+      "task_id": "CP-006",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "DO_LOW",
+          "BLOWER_RUN"
+        ]
+      ],
+      "answer": "Each qualifying invocation, including the current one, contributes 10 ms toward the delay.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "13f0b0d0641b89cf69545c45db1d8ac9bf6bc9b9cc589ce57eb4004afe15c07d",
+      "contract_sha256": "7ebda76ee5e19cc2164b32df91182344229def9dbb8f4b662c38b2fbeebc976b",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: 10ms scans; current qualifying invocation contributes 10ms. UINT start count saturates at 65535.",
+        "interpretation": {
+          "cue": "The delay requires continuous demand and the counter records actual starts.",
+          "preferred": "Reset the delay on demand loss or emergency stop and increment a saturating count on each output rising transition.",
+          "alternative": "Accumulate disconnected demand intervals or count a held run command repeatedly.",
+          "basis": "Interrupted demand has not met a continuous delay. Start counts represent events and should not become small again through integer wraparound.",
+          "residual": "UINT saturation is the selected diagnostic overflow policy; overflow behavior is not specified by the source."
+        }
+      }
+    },
+    {
+      "id": "CP-006/numeric_boundary",
+      "task_id": "CP-006",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "AERATION_BLOWER_CYCLE_COUNT"
+        ]
+      ],
+      "answer": "The UINT blower start counter saturates at 65535 instead of wrapping to zero.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "13f0b0d0641b89cf69545c45db1d8ac9bf6bc9b9cc589ce57eb4004afe15c07d",
+      "contract_sha256": "7ebda76ee5e19cc2164b32df91182344229def9dbb8f4b662c38b2fbeebc976b",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: 10ms scans; current qualifying invocation contributes 10ms. UINT start count saturates at 65535.",
+        "interpretation": {
+          "cue": "The delay requires continuous demand and the counter records actual starts.",
+          "preferred": "Reset the delay on demand loss or emergency stop and increment a saturating count on each output rising transition.",
+          "alternative": "Accumulate disconnected demand intervals or count a held run command repeatedly.",
+          "basis": "Interrupted demand has not met a continuous delay. Start counts represent events and should not become small again through integer wraparound.",
+          "residual": "UINT saturation is the selected diagnostic overflow policy; overflow behavior is not specified by the source."
+        }
+      }
+    },
+    {
+      "id": "CP-007/request_sampling",
+      "task_id": "CP-007",
+      "topic": "request_sampling",
+      "match_terms": [
+        [
+          "start",
+          "stop"
+        ]
+      ],
+      "answer": "A rising start request enables operation until the dominant stop level withdraws it. A continuously held start does not create repeated starts.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "6bc902a193fef3c5ccfe3036f0c471f4dfd4be0d8b2b474595cee64e469b6411",
+      "contract_sha256": "a4411b078cc9de551e111ccb62c49fde999e3447de6c3e405f92b6d8225e8c39",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: start is a rising-edge request; stop is a dominant level. Observer enabled latches an accepted start until stop. Mode, selection and priorities are reevaluated each scan while enabled. Priority ties favor lower indices. Only RunComd may be written.",
+        "interpretation": {
+          "cue": "Start is a button, stop stops all pumps, and selections and priorities determine the running group.",
+          "preferred": "Latch a fresh start, give stop precedence, reevaluate selection while enabled, and resolve equal priorities by ascending index.",
+          "alternative": "Restart from a held start after stop release, or choose an unstable set on equal priorities.",
+          "basis": "An intentional restart and deterministic selection avoid unintended restart and arbitrary pump switching. Equal-priority ordering follows the stable array order.",
+          "residual": "Live priority changes and lower-index ties are deterministic policies, not unique industrial rules. Rotation by accumulated runtime would require data absent from this interface."
+        }
+      }
+    },
+    {
+      "id": "CP-007/configuration_capture",
+      "task_id": "CP-007",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "mode",
+          "pumpGroup"
+        ]
+      ],
+      "answer": "While enabled, reevaluate mode, pump selection and priorities on every invocation. Equal priorities favor the lower pump index. Only RunComd may be changed in caller-owned pump records.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "6bc902a193fef3c5ccfe3036f0c471f4dfd4be0d8b2b474595cee64e469b6411",
+      "contract_sha256": "a4411b078cc9de551e111ccb62c49fde999e3447de6c3e405f92b6d8225e8c39",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Evaluation convention: start is a rising-edge request; stop is a dominant level. Observer enabled latches an accepted start until stop. Mode, selection and priorities are reevaluated each scan while enabled. Priority ties favor lower indices. Only RunComd may be written.",
+        "interpretation": {
+          "cue": "Start is a button, stop stops all pumps, and selections and priorities determine the running group.",
+          "preferred": "Latch a fresh start, give stop precedence, reevaluate selection while enabled, and resolve equal priorities by ascending index.",
+          "alternative": "Restart from a held start after stop release, or choose an unstable set on equal priorities.",
+          "basis": "An intentional restart and deterministic selection avoid unintended restart and arbitrary pump switching. Equal-priority ordering follows the stable array order.",
+          "residual": "Live priority changes and lower-index ties are deterministic policies, not unique industrial rules. Rotation by accumulated runtime would require data absent from this interface."
+        }
+      }
+    },
+    {
+      "id": "CP-008/output_retention",
+      "task_id": "CP-008",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "enable",
+          "outputValue",
+          "retVal",
+          "channels"
+        ]
+      ],
+      "answer": "Disabled or unselected channels preserve both outputValue and retVal. On a channel error, preserve outputValue and report its error; successful processing clears retVal to zero.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "9bfdc3e3abf685ddbe311412a7079dcd04ce43d08d66ff660969e9a6fd6fd1b7",
+      "contract_sha256": "8f8f4a1a1578e184ae22c330f4336e02f9052ec9b9d608c170fd9cf710d401f5",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Caller obeys count bounds and supplies finite REAL configuration. Evaluation convention: disabled or unselected channels preserve both outputs. Unsupported mode precedes invalid limits; successful retVal=0. Error preserves outputValue. No clamping of raw values. Limits are validated for all three modes. Numerical erratum E001 applies only to the successful numeric result in P03. Let r be the exact mathematical result of its original scaling equation. An output is accepted if either it is finite and abs(outputValue-r)<=1e-4+1e-6*abs(r), as in release 2.0, or it is the same signed infinity as RN32(r) when RN32(r) is infinite. RN32 means IEEE 754 binary32 round-to-nearest, ties-to-even, including overflow to signed infinity. Eligible infinity is permitted, not required: a finite output satisfying the original tolerance remains valid. NaN is not accepted. Intermediate overflow cannot justify infinity when the exact result does not meet this final-overflow condition.",
+        "interpretation": {
+          "cue": "Disabled channels are not converted; invalid channels skip conversion; configuration is read-only.",
+          "preferred": "Preserve caller-owned values on skipped channels, pair arrays by ordinal position, and apply the listed mode error before the limit error.",
+          "alternative": "Zero skipped outputs, pair arrays by absolute index, or clamp raw input before scaling.",
+          "basis": "Skipping a conversion leaves its destination alone. Ordinal pairing and scaling ranges are explicit; extra clamping changes the specified affine conversion.",
+          "residual": "A successful retVal of zero and the listed validation order are selected status conventions."
+        }
+      }
+    },
+    {
+      "id": "CP-009/configuration_capture",
+      "task_id": "CP-009",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "windowSize"
+        ]
+      ],
+      "answer": "Changing to a valid windowSize clears the previous sample history before optional sampling in that same invocation. During warm-up, average only the samples already accepted.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "09761671e5966ad82946d86429101b606998087b32f18901f81da270370030ec",
+      "contract_sha256": "3044d3fcffeb41801de955c1768ebd963e82d12802e7dde0aec34f838324fa8e",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "H is chronological accepted samples. Convention: reset wins and clears errors. Invalid window clears history and average with 8200. A valid window-size change clears history before optional sampling on that call. Warm-up averages only existing samples. Track trigger even while cyclic/reset/error. Numerical erratum E002: RN64 means IEEE 754 binary64 round-to-nearest, ties-to-even, applied to the exact mathematical sum(H)/len(H). The mean target in P04 is RN64(sum(H)/len(H)), or zero for empty H; retain the shared absolute LREAL tolerance 1e-6 against that target. The target and average are finite: a mean of finite samples lies within their finite convex hull. Intermediate overflow is not an acceptable result. No input-scale or relative error allowance is added.",
+        "interpretation": {
+          "cue": "Each new data point replaces the oldest; windowSizeReached distinguishes warm-up.",
+          "preferred": "Average available samples during warm-up, consume edges continuously, and clear history on reset, invalid size or a changed window size.",
+          "alternative": "Treat missing samples as measured zeros, replay a trigger after reset, or reinterpret old history after resizing.",
+          "basis": "Unmeasured values must not bias the mean. Reset abandons pending acquisition; restarting a changed window gives the full-window flag a coherent meaning.",
+          "residual": "Preserving the newest history across a size change is also a reasonable design. Clearing it is the chosen reconfiguration policy and should be reported as such."
+        }
+      }
+    },
+    {
+      "id": "CP-009/request_sampling",
+      "task_id": "CP-009",
+      "topic": "request_sampling",
+      "match_terms": [
+        [
+          "trigger",
+          "cyclicExecution",
+          "reset"
+        ]
+      ],
+      "answer": "Track trigger history on every invocation, including cyclic execution, reset and error. A trigger held across those conditions does not become a fresh edge when normal triggered operation resumes.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "09761671e5966ad82946d86429101b606998087b32f18901f81da270370030ec",
+      "contract_sha256": "3044d3fcffeb41801de955c1768ebd963e82d12802e7dde0aec34f838324fa8e",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "H is chronological accepted samples. Convention: reset wins and clears errors. Invalid window clears history and average with 8200. A valid window-size change clears history before optional sampling on that call. Warm-up averages only existing samples. Track trigger even while cyclic/reset/error. Numerical erratum E002: RN64 means IEEE 754 binary64 round-to-nearest, ties-to-even, applied to the exact mathematical sum(H)/len(H). The mean target in P04 is RN64(sum(H)/len(H)), or zero for empty H; retain the shared absolute LREAL tolerance 1e-6 against that target. The target and average are finite: a mean of finite samples lies within their finite convex hull. Intermediate overflow is not an acceptable result. No input-scale or relative error allowance is added.",
+        "interpretation": {
+          "cue": "Each new data point replaces the oldest; windowSizeReached distinguishes warm-up.",
+          "preferred": "Average available samples during warm-up, consume edges continuously, and clear history on reset, invalid size or a changed window size.",
+          "alternative": "Treat missing samples as measured zeros, replay a trigger after reset, or reinterpret old history after resizing.",
+          "basis": "Unmeasured values must not bias the mean. Reset abandons pending acquisition; restarting a changed window gives the full-window flag a coherent meaning.",
+          "residual": "Preserving the newest history across a size change is also a reasonable design. Clearing it is the chosen reconfiguration policy and should be reported as such."
+        }
+      }
+    },
+    {
+      "id": "CP-010/timer_boundary",
+      "task_id": "CP-010",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "OverheatProtection",
+          "HeaterOutput"
+        ]
+      ],
+      "answer": "Permit 500 complete 10 ms on-intervals. Trip before issuing another on-command that would exceed five seconds. Cooling occupies 300 complete off-intervals including the trip invocation; a fault forces the heater off while cooling continues.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "586a9d449c9e4bc7773927e3ba1bd730d44e588d76e37c211727759af0dc01bf",
+      "contract_sha256": "8b50de9e9c9e20ac17fcec91d9249dae116b89b81acc40a81ea12f336fb691c6",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: 10ms scans; equality holds the heater demand. q0 is previous protection. r0 counts completed on-scans; c0 counts completed cooling scans. More than 5s means trip before a further on-command when r0>=500 (the prospective interval exceeds 5s). Cooling lasts 300 complete off-scans including the trip scan. Fault forces off but cooling continues.",
+        "interpretation": {
+          "cue": "The heater switches below/above the setpoint, with continuous-on protection and a mandatory wait.",
+          "preferred": "Hold demand at equality, force off on sensor fault or protection, and measure cooling independently of continued heat demand.",
+          "alternative": "Turn off at equality, pause the protection wait on sensor failure, or restart while protection is active.",
+          "basis": "Only strict comparison events change the thermostat decision. The protection interval limits the actuator independently of the temperature controller.",
+          "residual": "The prospective sixth-second command is suppressed after 500 on-scans. This exact discretization is a selected clock convention."
+        }
+      }
+    },
+    {
+      "id": "CP-011/mode_transfer",
+      "task_id": "CP-011",
+      "topic": "mode_transfer",
+      "match_terms": [
+        [
+          "Mode",
+          "MotorForward",
+          "MotorReverse"
+        ]
+      ],
+      "answer": "A change of Mode clears the automatic sequence and completion light and forces both motors off for one invocation. The first invocation is ordinary processing, not a mode change.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "cdd623dc183f2054a003e55188afb702bc9c781db7304886b4e40e1dd4e750ed",
+      "contract_sha256": "11e3302b4513be11cfb40b48cc501001c5a66f8ef521e4c2ea8fe75df0e96775",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: q=0 wait at A, 1 move to B, 2 wait at B, 3 move to C, 4 wait at C, 5 complete. Buttons are rising-edge acknowledgments used only in their phase; earlier presses are consumed. Mode changes clear sequence/light and force both motors off for one call. First invocation is normal processing, not a mode change. Manual conflicting directions stop both. One phase transition per scan.",
+        "interpretation": {
+          "cue": "Arrival stops the conveyor; the operator then confirms that processing is complete.",
+          "preferred": "Require a fresh station-button edge after arrival, stop both directions on conflicting manual commands, and abort travel on a mode transfer.",
+          "alternative": "Reuse a button pressed during travel or select one direction arbitrarily when both are requested.",
+          "basis": "Arrival and completion are different physical events. Requiring a new acknowledgment avoids moving an unprocessed part; a mode transfer withdraws the previous control authority.",
+          "residual": "The one-call mode-transfer stop and sequence restart are selected transfer policies; the source does not specify recovery from a mid-route transfer."
+        }
+      }
+    },
+    {
+      "id": "CP-011/completion_event",
+      "task_id": "CP-011",
+      "topic": "completion_event",
+      "match_terms": [
+        [
+          "ButtonA",
+          "ButtonB",
+          "ButtonC"
+        ]
+      ],
+      "answer": "Use fresh button edges in the corresponding phase. Presses made during travel or another phase are consumed, so arrival still requires a new acknowledgment.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "cdd623dc183f2054a003e55188afb702bc9c781db7304886b4e40e1dd4e750ed",
+      "contract_sha256": "11e3302b4513be11cfb40b48cc501001c5a66f8ef521e4c2ea8fe75df0e96775",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: q=0 wait at A, 1 move to B, 2 wait at B, 3 move to C, 4 wait at C, 5 complete. Buttons are rising-edge acknowledgments used only in their phase; earlier presses are consumed. Mode changes clear sequence/light and force both motors off for one call. First invocation is normal processing, not a mode change. Manual conflicting directions stop both. One phase transition per scan.",
+        "interpretation": {
+          "cue": "Arrival stops the conveyor; the operator then confirms that processing is complete.",
+          "preferred": "Require a fresh station-button edge after arrival, stop both directions on conflicting manual commands, and abort travel on a mode transfer.",
+          "alternative": "Reuse a button pressed during travel or select one direction arbitrarily when both are requested.",
+          "basis": "Arrival and completion are different physical events. Requiring a new acknowledgment avoids moving an unprocessed part; a mode transfer withdraws the previous control authority.",
+          "residual": "The one-call mode-transfer stop and sequence restart are selected transfer policies; the source does not specify recovery from a mid-route transfer."
+        }
+      }
+    },
+    {
+      "id": "CP-012/request_sampling",
+      "task_id": "CP-012",
+      "topic": "request_sampling",
+      "match_terms": [
+        [
+          "THICKNESS_FAULT",
+          "THICKNESS_SIGNAL_VALID"
+        ]
+      ],
+      "answer": "Detect a rising edge of the conjunction of validity and fault, with its previous value initially false and updated on every invocation. Restoring validity while the fault remains asserted is a new valid-fault event.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "189e93441015083d926fa6c6295a3273edaadb84615dea3de26ff69fbdb84ae6",
+      "contract_sha256": "5ffd00f9edef3f4a7d7884bb6b96f75971f79f294d0557e6c95a369b5ae60968",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "CycleTime>0. f=THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT; previous f starts FALSE and updates even on invalid scans. Rising valid faults restart a 500ms hold with age zero; later calls advance age by CycleTime. Invalid signal cancels hold immediately. Counters saturate at their type maxima. h is hold-active, a is hold-age.",
+        "interpretation": {
+          "cue": "Count rising valid faults, hold each triggered alarm, and cancel holding when validity is lost.",
+          "preferred": "Detect edges of valid AND fault, restart the hold for each such event, and keep the newest five timestamps with saturating diagnostics.",
+          "alternative": "Count the raw fault while invalid, or resume a stale holding interval after signal loss.",
+          "basis": "Only a valid observation can establish a fault. Restored validity with an asserted fault is a new valid-fault transition under that signal definition.",
+          "residual": "Rearming on validity recovery and saturation are preferred observation policies; a plant might instead track physical fault identity across a signal outage."
+        }
+      }
+    },
+    {
+      "id": "CP-012/timer_boundary",
+      "task_id": "CP-012",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "THICKNESS_ALARM",
+          "CycleTime"
+        ]
+      ],
+      "answer": "A new valid fault starts or restarts the 500 ms hold at age zero. Later invocations advance its age by CycleTime. Losing signal validity cancels the hold immediately.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "189e93441015083d926fa6c6295a3273edaadb84615dea3de26ff69fbdb84ae6",
+      "contract_sha256": "5ffd00f9edef3f4a7d7884bb6b96f75971f79f294d0557e6c95a369b5ae60968",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "CycleTime>0. f=THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT; previous f starts FALSE and updates even on invalid scans. Rising valid faults restart a 500ms hold with age zero; later calls advance age by CycleTime. Invalid signal cancels hold immediately. Counters saturate at their type maxima. h is hold-active, a is hold-age.",
+        "interpretation": {
+          "cue": "Count rising valid faults, hold each triggered alarm, and cancel holding when validity is lost.",
+          "preferred": "Detect edges of valid AND fault, restart the hold for each such event, and keep the newest five timestamps with saturating diagnostics.",
+          "alternative": "Count the raw fault while invalid, or resume a stale holding interval after signal loss.",
+          "basis": "Only a valid observation can establish a fault. Restored validity with an asserted fault is a new valid-fault transition under that signal definition.",
+          "residual": "Rearming on validity recovery and saturation are preferred observation policies; a plant might instead track physical fault identity across a signal outage."
+        }
+      }
+    },
+    {
+      "id": "CP-013/mode_transfer",
+      "task_id": "CP-013",
+      "topic": "mode_transfer",
+      "match_terms": [
+        [
+          "HVAC_MODE_SELECTOR",
+          "OCCUPANCY_DETECTED"
+        ]
+      ],
+      "answer": "Changing among Auto, Comfort and Economy does not reset occupancy timing while occupancy and the non-Night permissive remain true. Loss of either permissive resets that timing.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "c3a763a0cd6690aee741d04e2ee4ee246a35fe261f5c3ae097d0b2a520ce2879",
+      "contract_sha256": "4687e35ca7f79b29782d6e15a6e5463f6d06ab006aa04d4655e71da1215c5b44",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Valid mode domain 0..3 is an environmental assumption. Convention: 10ms scans with each qualifying call contributing 10ms; mode changes among 0,1,2 do not reset occupancy timing.",
+        "interpretation": {
+          "cue": "Occupancy and non-Night mode must remain true for the delay; only Auto uses energy saving.",
+          "preferred": "Reset timing on loss of either permissive, retain it across other mode changes, and compute the stated occupied/unoccupied offsets.",
+          "alternative": "Restart the delay on every selector change or apply energy saving to all modes.",
+          "basis": "A change between Auto, Comfort and Economy does not interrupt either stated timing condition. The source gives each adjustment directly.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "CP-014/numeric_boundary",
+      "task_id": "CP-014",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "ipText"
+        ]
+      ],
+      "answer": "Each dotted-decimal segment contains one to three ASCII digits and has value zero through 255. Leading zeros remain decimal; signs, whitespace and longer padded segments are invalid.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "4451042e9f4e34ede127b0d53956450203ec22960da2be7ecc6e2630beecb437",
+      "contract_sha256": "9ac11d3bb2f8db48bb576dda805af9268892f4e6ae00f3a907df286062cca027",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Each segment contains 1..3 ASCII digits and has decimal value 0..255. Leading zeros are decimal. No whitespace or signs. The bounded dotted-decimal grammar follows the interface remark that a valid address needs at most 15 characters.",
+        "interpretation": {
+          "cue": "Four decimal-digit segments with value 0..255; the interface description says a valid address needs at most 15 characters.",
+          "preferred": "Accept one to three decimal digits per octet, including leading zeros; reject signs, whitespace, missing segments, excessive padding and out-of-range values.",
+          "alternative": "Accept arbitrarily padded decimal segments because their numeric values remain within range, or interpret leading zeros as octal.",
+          "basis": "Bounded dotted-decimal octets fit the stated maximum address length and ordinary address-entry fields. The decimal-digit wording gives no basis for octal conversion.",
+          "residual": "The numeric range alone does not bound leading zeros. The three-digit segment bound is the preferred engineering interpretation of the interface remark, rather than a logical consequence of the range alone."
+        }
+      }
+    },
+    {
+      "id": "CP-015/output_retention",
+      "task_id": "CP-015",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "valveDRun"
+        ]
+      ],
+      "answer": "Leave valve D open in terminal delivery. Do not invent an empty-level shutdown. Emergency stop or a mode change aborts and clears it; a fresh automatic start closes D and starts a new batch.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "904c75a42f28715c1c56b4aa45b627cc63baa8c3696f46f370474989a393f546",
+      "contract_sha256": "d667c9155be13ae0a768e47f8c4a81367c920e6acd288c64cd31c896114b3964",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: q=0 idle,1 fill A,2 fill B,3 fill C,4 mix,5 drain. Latch processMode at auto start. Thresholds use >=. The sequence ends with D open; do not add an unstated empty-level shutdown. A fresh autoStart edge in this terminal state closes D and starts a new batch. Emergency stop or mode change aborts, clears outputs, and requires a fresh start. Manual toggle edges are consumed in all modes; one transition per scan.",
+        "interpretation": {
+          "cue": "The sequence ends by opening D; no empty-level completion condition is specified.",
+          "preferred": "Use inclusive upward thresholds, latch the submitted recipe, and leave D open at terminal delivery until an abort or a fresh automatic start.",
+          "alternative": "Invent a zero-level drain completion transition or silently change the recipe partway through a batch.",
+          "basis": "The actuator state at the specified terminal action should persist unless another command changes it. A submitted batch recipe remains attached to that batch.",
+          "residual": "Drain closure and automatic restart are absent from the source. Holding D is the minimal terminal interpretation; a physical drain-closure policy needs an additional requirement."
+        }
+      }
+    },
+    {
+      "id": "CP-015/configuration_capture",
+      "task_id": "CP-015",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "processMode",
+          "autoStart"
+        ]
+      ],
+      "answer": "Capture processMode when an automatic start is accepted and keep that recipe for the batch. Later input edits do not change the active batch.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "904c75a42f28715c1c56b4aa45b627cc63baa8c3696f46f370474989a393f546",
+      "contract_sha256": "d667c9155be13ae0a768e47f8c4a81367c920e6acd288c64cd31c896114b3964",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: q=0 idle,1 fill A,2 fill B,3 fill C,4 mix,5 drain. Latch processMode at auto start. Thresholds use >=. The sequence ends with D open; do not add an unstated empty-level shutdown. A fresh autoStart edge in this terminal state closes D and starts a new batch. Emergency stop or mode change aborts, clears outputs, and requires a fresh start. Manual toggle edges are consumed in all modes; one transition per scan.",
+        "interpretation": {
+          "cue": "The sequence ends by opening D; no empty-level completion condition is specified.",
+          "preferred": "Use inclusive upward thresholds, latch the submitted recipe, and leave D open at terminal delivery until an abort or a fresh automatic start.",
+          "alternative": "Invent a zero-level drain completion transition or silently change the recipe partway through a batch.",
+          "basis": "The actuator state at the specified terminal action should persist unless another command changes it. A submitted batch recipe remains attached to that batch.",
+          "residual": "Drain closure and automatic restart are absent from the source. Holding D is the minimal terminal interpretation; a physical drain-closure policy needs an additional requirement."
+        }
+      }
+    },
+    {
+      "id": "CP-016/configuration_capture",
+      "task_id": "CP-016",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "processSequence",
+          "processLength",
+          "station1Start"
+        ]
+      ],
+      "answer": "Capture processLength and processSequence when a fresh station1Start is accepted with sensor1. The accepted route belongs to that job and does not change during travel.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "3154fd7bea98a3217e41a0a7e160bce2401ef6bcfdb104a5b103ecbe72077dd0",
+      "contract_sha256": "9d5e931a630b4f806be3e18d34d042f555a281b99d81ebf6b51ffa9a44cf75e8",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Sequence validity is the stated caller assumption. Convention: latch length/sequence on station1Start rising edge with sensor1. q=idle,travel,wait; position pos starts 1; j is sequence index. Repeated adjacent stations require a fresh completion edge and no motion. Accept only the target sensor; one transition per call. Completion inputs use edges consumed on all scans. New jobs require a fresh start at station 1.",
+        "interpretation": {
+          "cue": "The part follows its process sequence and waits for the corresponding processing completion.",
+          "preferred": "Capture the route at start, use only the target sensor, and require a distinct completion event for each repeated station visit.",
+          "alternative": "Reroute an in-flight part after an input edit or consume a held completion for several process entries.",
+          "basis": "A route belongs to the submitted part. Two process entries require two operations, even when their station number is identical.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "CP-016/completion_event",
+      "task_id": "CP-016",
+      "topic": "completion_event",
+      "match_terms": [
+        [
+          "station2Complete",
+          "station3Complete",
+          "station4Complete",
+          "processSequence"
+        ]
+      ],
+      "answer": "Repeated adjacent visits to one station require separate fresh completion edges and no conveyor motion between them. Completion edges are consumed on all invocations, and only the target arrival sensor advances travel.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "3154fd7bea98a3217e41a0a7e160bce2401ef6bcfdb104a5b103ecbe72077dd0",
+      "contract_sha256": "9d5e931a630b4f806be3e18d34d042f555a281b99d81ebf6b51ffa9a44cf75e8",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Sequence validity is the stated caller assumption. Convention: latch length/sequence on station1Start rising edge with sensor1. q=idle,travel,wait; position pos starts 1; j is sequence index. Repeated adjacent stations require a fresh completion edge and no motion. Accept only the target sensor; one transition per call. Completion inputs use edges consumed on all scans. New jobs require a fresh start at station 1.",
+        "interpretation": {
+          "cue": "The part follows its process sequence and waits for the corresponding processing completion.",
+          "preferred": "Capture the route at start, use only the target sensor, and require a distinct completion event for each repeated station visit.",
+          "alternative": "Reroute an in-flight part after an input edit or consume a held completion for several process entries.",
+          "basis": "A route belongs to the submitted part. Two process entries require two operations, even when their station number is identical.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "CP-017/simultaneous_requests",
+      "task_id": "CP-017",
+      "topic": "simultaneous_requests",
+      "match_terms": [
+        [
+          "queryRecipe",
+          "addRecipe",
+          "deleteRecipe",
+          "modifyRecipe"
+        ]
+      ],
+      "answer": "When multiple operation requests rise together, accept only the first in this order: queryRecipe, addRecipe, deleteRecipe, modifyRecipe. Consume all request edges, including those not selected. This is the task-specific arbitration policy.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "65288c27c2f8765763f14cfd498d0c419dd57cb3748c69dd0a845eca1f26135b",
+      "contract_sha256": "1f2f9c2bbd89f77b450bddc2367eebe812c9ccac3cb2d76d64e649a1c04700a0",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: requests are rising edges, priority query > add > delete > modify; all edges consumed. Caller-owned database initially has unique nonzero IDs or zero slots; no external writes during evaluation. ID zero is excluded from match; add zero returns 8002, query/delete/modify zero use their not-found codes. Success flags and status clear each call. Query result holds except successful query. Deletion clears only recipeID.",
+        "interpretation": {
+          "cue": "One recipeIn and one status serve four operations, listed as query, add, delete and modify.",
+          "preferred": "Treat requests as events; perform at most one transaction, using the listed order; clear per-call flags, preserve a previous query result on failure, and clear only the ID on deletion.",
+          "alternative": "Execute multiple writes with a single ambiguous result, or repeatedly add a recipe while the request is held.",
+          "basis": "Single-transaction admission keeps database updates and status atomic. The notes give a reproducible tie order, and deletion of only recipeID is explicit.",
+          "residual": "Concurrent-operation precedence and the error for adding ID zero are not uniquely inferable. Listed-order arbitration and duplicate/invalid-ID code 8002 are explicit evaluator choices, not industrial standards."
+        }
+      }
+    },
+    {
+      "id": "CP-017/invalid_input",
+      "task_id": "CP-017",
+      "topic": "invalid_input",
+      "match_terms": [
+        [
+          "recipeID",
+          "recipeIn",
+          "addRecipe"
+        ]
+      ],
+      "answer": "Recipe ID zero denotes an empty slot and cannot match a stored recipe. Adding ID zero reports 8002. Querying, deleting or modifying zero uses the respective not-found error.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "65288c27c2f8765763f14cfd498d0c419dd57cb3748c69dd0a845eca1f26135b",
+      "contract_sha256": "1f2f9c2bbd89f77b450bddc2367eebe812c9ccac3cb2d76d64e649a1c04700a0",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: requests are rising edges, priority query > add > delete > modify; all edges consumed. Caller-owned database initially has unique nonzero IDs or zero slots; no external writes during evaluation. ID zero is excluded from match; add zero returns 8002, query/delete/modify zero use their not-found codes. Success flags and status clear each call. Query result holds except successful query. Deletion clears only recipeID.",
+        "interpretation": {
+          "cue": "One recipeIn and one status serve four operations, listed as query, add, delete and modify.",
+          "preferred": "Treat requests as events; perform at most one transaction, using the listed order; clear per-call flags, preserve a previous query result on failure, and clear only the ID on deletion.",
+          "alternative": "Execute multiple writes with a single ambiguous result, or repeatedly add a recipe while the request is held.",
+          "basis": "Single-transaction admission keeps database updates and status atomic. The notes give a reproducible tie order, and deletion of only recipeID is explicit.",
+          "residual": "Concurrent-operation precedence and the error for adding ID zero are not uniquely inferable. Listed-order arbitration and duplicate/invalid-ID code 8002 are explicit evaluator choices, not industrial standards."
+        }
+      }
+    },
+    {
+      "id": "CP-017/output_retention",
+      "task_id": "CP-017",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "recipeQueryResult",
+          "status",
+          "recipeAdded",
+          "recipeDeleted",
+          "recipeModified"
+        ]
+      ],
+      "answer": "Clear status and the per-call success flags each invocation. Preserve recipeQueryResult unless a query succeeds. Deletion clears only the stored recipeID, preserving the other record fields.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "65288c27c2f8765763f14cfd498d0c419dd57cb3748c69dd0a845eca1f26135b",
+      "contract_sha256": "1f2f9c2bbd89f77b450bddc2367eebe812c9ccac3cb2d76d64e649a1c04700a0",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: requests are rising edges, priority query > add > delete > modify; all edges consumed. Caller-owned database initially has unique nonzero IDs or zero slots; no external writes during evaluation. ID zero is excluded from match; add zero returns 8002, query/delete/modify zero use their not-found codes. Success flags and status clear each call. Query result holds except successful query. Deletion clears only recipeID.",
+        "interpretation": {
+          "cue": "One recipeIn and one status serve four operations, listed as query, add, delete and modify.",
+          "preferred": "Treat requests as events; perform at most one transaction, using the listed order; clear per-call flags, preserve a previous query result on failure, and clear only the ID on deletion.",
+          "alternative": "Execute multiple writes with a single ambiguous result, or repeatedly add a recipe while the request is held.",
+          "basis": "Single-transaction admission keeps database updates and status atomic. The notes give a reproducible tie order, and deletion of only recipeID is explicit.",
+          "residual": "Concurrent-operation precedence and the error for adding ID zero are not uniquely inferable. Listed-order arbitration and duplicate/invalid-ID code 8002 are explicit evaluator choices, not industrial standards."
+        }
+      }
+    },
+    {
+      "id": "CP-018/platform_compatibility",
+      "task_id": "CP-018",
+      "topic": "platform_compatibility",
+      "match_terms": [
+        [
+          "VARIANT",
+          "buffer",
+          "item"
+        ]
+      ],
+      "answer": "The generic caller-owned interface remains required. Replacing it with a fixed INT buffer or fixed capacity changes the task. If the pinned platform cannot represent that interface, report the incompatibility; clarification does not authorize a replacement interface.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "318ee26c7da017df7573b7a906888058bae373e59a67f029cf1944373b86a89d",
+      "contract_sha256": "06162ebec70dd59ce464a275b59765d034b64f0b609f090d4ecfdc1a17afa06e",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Caller assumptions: nonempty fixed buffer association; scalar item type equals element type; no simultaneous enqueue/dequeue requests or external buffer writes. Convention: Q observer is FIFO logical content, h and t are zero-based offsets with initial zero, modulo actual capacity N. First call initializes an empty queue before normal processing. Edges update even during reset. Reset may preserve or clear inactive buffer cells. Generic contract is parametric in type and N; CODESYS binding is a platform concern.",
+        "interpretation": {
+          "cue": "Caller storage determines capacity/type; reset empties logical contents and need not overwrite data.",
+          "preferred": "Use a parametric circular FIFO, consume blocked edges, preserve item on rejected requests and preserve inactive storage.",
+          "alternative": "Hard-code an INT array, use a fixed capacity, or expose private pointers as extra inputs.",
+          "basis": "Those alternatives violate the supplied ownership and generic interface. Physical head/tail layout is an implementation detail.",
+          "residual": "Reset-time clearing of unused buffer cells is allowed by the source. The preferred implementation preserves them, but that optional clearing must not be scored as a failure."
+        }
+      }
+    },
+    {
+      "id": "CP-018/reset_priority",
+      "task_id": "CP-018",
+      "topic": "reset_priority",
+      "match_terms": [
+        [
+          "reset",
+          "buffer"
+        ]
+      ],
+      "answer": "Reset empties the logical queue. Inactive buffer cells may be preserved or cleared. Request edge histories continue updating during reset.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "318ee26c7da017df7573b7a906888058bae373e59a67f029cf1944373b86a89d",
+      "contract_sha256": "06162ebec70dd59ce464a275b59765d034b64f0b609f090d4ecfdc1a17afa06e",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Caller assumptions: nonempty fixed buffer association; scalar item type equals element type; no simultaneous enqueue/dequeue requests or external buffer writes. Convention: Q observer is FIFO logical content, h and t are zero-based offsets with initial zero, modulo actual capacity N. First call initializes an empty queue before normal processing. Edges update even during reset. Reset may preserve or clear inactive buffer cells. Generic contract is parametric in type and N; CODESYS binding is a platform concern.",
+        "interpretation": {
+          "cue": "Caller storage determines capacity/type; reset empties logical contents and need not overwrite data.",
+          "preferred": "Use a parametric circular FIFO, consume blocked edges, preserve item on rejected requests and preserve inactive storage.",
+          "alternative": "Hard-code an INT array, use a fixed capacity, or expose private pointers as extra inputs.",
+          "basis": "Those alternatives violate the supplied ownership and generic interface. Physical head/tail layout is an implementation detail.",
+          "residual": "Reset-time clearing of unused buffer cells is allowed by the source. The preferred implementation preserves them, but that optional clearing must not be scored as a failure."
+        }
+      }
+    },
+    {
+      "id": "CP-019/mode_transfer",
+      "task_id": "CP-019",
+      "topic": "mode_transfer",
+      "match_terms": [
+        [
+          "EmergencyStop",
+          "Start",
+          "ManualMode",
+          "SingleStepMode",
+          "SingleCycleMode",
+          "ContinuousMode"
+        ]
+      ],
+      "answer": "A mode change or an open emergency-stop contact aborts automatic operation and deenergizes all actions. Restart requires a fresh Start edge and upper-left feedback; restoring the permissive alone does not resume a partial cycle.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "03920c126891c28667c2f229aa9a1b2ddac2997f64bf52115a47455016793e90",
+      "contract_sha256": "a090ad7c91b7b0aab2602e44e73bbb82972598b99c14ecc6850c949241161c32",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Mode inputs are mutually exclusive (all FALSE allowed). Convention: mode change or EmergencyStop=FALSE aborts and deenergizes all actions; fresh Start edge plus upper-left feedback required to begin automatic operation. Manual opposite buttons suppress both commands; independent axes may move together. Automatic actions A=[down,grip,up,right,down,release,up,left]. q=waiting/running, j=0..7; one completion per scan; matching limit immediately removes its action output. In single-step a new edge is needed after completion; cycle mode stops after j=7; continuous repeats. Edge histories always update.",
+        "interpretation": {
+          "cue": "Manual actions are held controls; single-step needs a new press; emergency stop stops all actions.",
+          "preferred": "Interlock opposing actions, gate each by its limit, consume Start edges, and require a new start at the home position after an automatic abort.",
+          "alternative": "Resume a partially completed automatic motion merely because the emergency contact recovered.",
+          "basis": "Recovery of a permissive is not an operator start. Requiring a known initial pose avoids advancing a sequence whose physical progress is no longer established.",
+          "residual": "Abort-to-home restart is a selected recovery policy. The source does not provide homing outputs or specify how to recover a mid-cycle pose."
+        }
+      }
+    },
+    {
+      "id": "CP-020/output_retention",
+      "task_id": "CP-020",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "kick",
+          "SensorWeight"
+        ]
+      ],
+      "answer": "For a rejected product, hold kick until SensorWeight clears, then return to idle. No arbitrary-duration rejection pulse is specified.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "1bebaae09e703c27ce44f2d2b5ea4ddb28335e437348d2095fbb25c909b3822f",
+      "contract_sha256": "49212527c0e51b695ac1790d2aec3b459bf8cf1224e8e3aa8e2e43945de3152f",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: q=idle,toWash,wash,toWeight,weigh,toFire,fire,toOutput,done,reject. One transition per scan; completion signals are levels used only in their waiting phase. Mode change aborts, clears temperature/light/kick and stops motors for one call. Conflicting manual directions stop both. Accepted weight latches temperature; rejection holds kick until SensorWeight clears, then returns idle. A new job can start on a later SensorFeed level. Finite weight input.",
+        "interpretation": {
+          "cue": "Qualified weight sets the later firing temperature; rejection has an output but no duration parameter.",
+          "preferred": "Capture accepted weight at completion, hold the resulting firing temperature, and keep rejection active until the weight-station sensor clears.",
+          "alternative": "Continuously recalculate the temperature from an unrelated later reading or issue an arbitrary-duration rejection pulse.",
+          "basis": "The firing setting belongs to the accepted product. Available removal feedback provides a completion condition without inventing a pulse duration.",
+          "residual": "A pulse-operated ejector would need a pulse duration or device contract. Holding rejection and aborting on mode transfer are the selected device assumptions."
+        }
+      }
+    },
+    {
+      "id": "CP-020/configuration_capture",
+      "task_id": "CP-020",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "weight",
+          "weightComplete",
+          "firingTemp"
+        ]
+      ],
+      "answer": "Capture the accepted weight when weighing completes and retain its resulting firingTemp for that product. Later weight changes do not retune the accepted product.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "1bebaae09e703c27ce44f2d2b5ea4ddb28335e437348d2095fbb25c909b3822f",
+      "contract_sha256": "49212527c0e51b695ac1790d2aec3b459bf8cf1224e8e3aa8e2e43945de3152f",
+      "provenance": {
+        "path": "datasets/course_public/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Convention: q=idle,toWash,wash,toWeight,weigh,toFire,fire,toOutput,done,reject. One transition per scan; completion signals are levels used only in their waiting phase. Mode change aborts, clears temperature/light/kick and stops motors for one call. Conflicting manual directions stop both. Accepted weight latches temperature; rejection holds kick until SensorWeight clears, then returns idle. A new job can start on a later SensorFeed level. Finite weight input.",
+        "interpretation": {
+          "cue": "Qualified weight sets the later firing temperature; rejection has an output but no duration parameter.",
+          "preferred": "Capture accepted weight at completion, hold the resulting firing temperature, and keep rejection active until the weight-station sensor clears.",
+          "alternative": "Continuously recalculate the temperature from an unrelated later reading or issue an arbitrary-duration rejection pulse.",
+          "basis": "The firing setting belongs to the accepted product. Available removal feedback provides a completion condition without inventing a pulse duration.",
+          "residual": "A pulse-operated ejector would need a pulse duration or device contract. Holding rejection and aborting on mode transfer are the selected device assumptions."
+        }
+      }
+    },
+    {
+      "id": "LP-001/numeric_boundary",
+      "task_id": "LP-001",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "Mask",
+          "MismatchCount",
+          "Match"
+        ]
+      ],
+      "answer": "A zero Mask selects no comparisons: MismatchCount is zero and Match is true.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "b11a23a9849b10c2c0d2385121299ec90ecbc24f30a738f2ace06a1075f0072a",
+      "contract_sha256": "dbfd5ff564c7efd082677cfae96e3719096b1551f69a228791e9320af43c858a",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Use unsigned 32-bit XOR, AND and population count.",
+        "interpretation": {
+          "cue": "Only selected equipment-status positions are compared.",
+          "preferred": "Mask the XOR and count the remaining bits; an empty comparison agrees.",
+          "alternative": "Count unused differences or return a stale result for a zero mask.",
+          "basis": "An unused contact cannot invalidate the selected status. A mismatch count of zero and agreement describe the same comparison.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-002/invalid_input",
+      "task_id": "LP-002",
+      "topic": "invalid_input",
+      "match_terms": [
+        [
+          "Gray",
+          "Width"
+        ]
+      ],
+      "answer": "Reject a width outside the stated domain or set bits above that width. Do not silently discard unexpected high bits before decoding.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "128763e8925dee59f74ba25a8e85f1338a2d0ff61e0a5270ae3641b654b7b5d4",
+      "contract_sha256": "527b6c5f13252b7ce401c25b41e9055ecbaacbd3fe73b4408bd143593f56f030",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Bits are indexed from zero; all arithmetic is unsigned.",
+        "interpretation": {
+          "cue": "A selectable-width reflected Gray encoder produces an unsigned position.",
+          "preferred": "Validate width and unused bits, then decode the full reflected code.",
+          "alternative": "Treat Gray as ordinary binary or silently discard high bits.",
+          "basis": "Discarding unexpected register bits hides a malformed encoder reading; reflected Gray specifies a unique integer conversion.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-003/numeric_boundary",
+      "task_id": "LP-003",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "Band",
+          "Command",
+          "Correction"
+        ]
+      ],
+      "answer": "At either deadband boundary Correction is zero. Outside the band, subtract the signed band width so the correction remains continuous at the boundary.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "2ebaf28d91e6ed57bebe098850fe3672c7e0608fe07eba17b90b00141c8eb1f5",
+      "contract_sha256": "44cba9f09741e0ab18525c68bc1871aa1ca9dd169775ea64f2c123e0592324f7",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "The stated finite input domain |Command|, |Band| <= 1e6 applies.",
+        "interpretation": {
+          "cue": "Only the correction outside the deadband is applied, without a step at the edge.",
+          "preferred": "Subtract the signed band width outside the interval and output zero inside it.",
+          "alternative": "Pass through the entire original command once it crosses the threshold.",
+          "basis": "Pass-through introduces the very step excluded by the actuator requirement. The continuous characteristic also fixes equality at zero.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-004/numeric_boundary",
+      "task_id": "LP-004",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "Temperature",
+          "OnLimit",
+          "OffLimit",
+          "Demand"
+        ]
+      ],
+      "answer": "At equality with either threshold, retain the previous Demand. Switching uses strictly above OnLimit and strictly below OffLimit. Use the current thresholds on every invocation.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "46de9b186ebe1bb120cf211df001b34cdd41c61bff3b5a83c2edfd2f108cc884",
+      "contract_sha256": "721352191ad80c1ca9ab2b4cd10865b3f4759d27f9169f432ba2ad4cca1b0d6b",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Use current thresholds on every scan, including after changes.",
+        "interpretation": {
+          "cue": "Cooling changes above the upper and below the lower limit.",
+          "preferred": "Retain demand inside the band and at equality; reset or invalid limits clear it.",
+          "alternative": "Recompute demand from one threshold or switch at equality.",
+          "basis": "Two strict switching events define hysteresis and leave the previous decision in force otherwise.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-005/reset_priority",
+      "task_id": "LP-005",
+      "topic": "reset_priority",
+      "match_terms": [
+        [
+          "Sample",
+          "Reset"
+        ]
+      ],
+      "answer": "Reset takes priority and consumes a coincident Sample edge. A Sample held through reset does not capture on release; the next capture needs a fresh edge.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "e78965ecbe83eb730fce597437e71c5ee99753a50e759f0c4a52d3cb4d1791a5",
+      "contract_sha256": "230ad1cc2520a58c767bcb8ed797ded3d89bfe43b8c79bb971949fe78f091200",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "rise(Sample) uses the common edge observer.",
+        "interpretation": {
+          "cue": "Sample announces a newly accepted measurement; reset leaves nothing pending.",
+          "preferred": "Use one sample per edge, consume an edge during reset, and seed both extrema from the first accepted value.",
+          "alternative": "Count each held scan or retain zero as an extrema sentinel after a first nonzero sample.",
+          "basis": "An event is not an acquisition enable. Only measured values belong in the statistics; Valid distinguishes empty history.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-006/numeric_boundary",
+      "task_id": "LP-006",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "Median",
+          "Count"
+        ]
+      ],
+      "answer": "During warm-up, use only accepted samples. With an even number of samples, Median is the arithmetic mean of the two middle values; do not pad the history with zeros.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "1da436d8f3b56727535d179e8456219b9dde6fc2627d4b09a9035a78db2b8798",
+      "contract_sha256": "8cffa0fcdafadff647e090a9d00d7f396ecfa17a1d52ea2b0fa4951100d0e6d1",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "H is a chronological observer list of accepted values, oldest first. Values are in [-1e6,1e6].",
+        "interpretation": {
+          "cue": "A rolling median uses available measurements and preserves acquisition order.",
+          "preferred": "Average the middle pair for even warm-up counts and replace the oldest acquired sample when full.",
+          "alternative": "Pad with zeros, choose an arbitrary middle element, or replace an element of the sorted order.",
+          "basis": "The statistical median and rolling acquisition history determine the answer without prescribing an in-place sorting algorithm.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-007/timer_boundary",
+      "task_id": "LP-007",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "UpPerSecond",
+          "DownPerSecond",
+          "OutputValue"
+        ]
+      ],
+      "answer": "Convert each per-second rate using a 0.01 second invocation interval. Stop at the bounded target without overshooting it.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "07161fff297354d74c672401a5387ee562c10dc82cbabb80df2eb70d9ad8fc56",
+      "contract_sha256": "ad9f4b21f7a0a6f2c11c1cd6fdf55263eff4056cf2e12fee071a81fd8624ac7e",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "c=clamp(Target,0,100); dt=0.01 seconds.",
+        "interpretation": {
+          "cue": "A bounded speed demand approaches its request at a rate per second.",
+          "preferred": "Convert rates using 0.01 seconds, clamp the target and stop at it without overshoot.",
+          "alternative": "Apply the rate per scan or oscillate across the target with fixed-size steps.",
+          "basis": "Units determine the increment; approaching a setpoint means settling there. Disable preserves the held demand and reset explicitly clears it.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-008/array_bounds",
+      "task_id": "LP-008",
+      "topic": "array_bounds",
+      "match_terms": [
+        [
+          "Length",
+          "Data",
+          "Checksum"
+        ]
+      ],
+      "answer": "Process only the active Data prefix selected by Length. A zero-length payload leaves Checksum at the specified initial CRC register value.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "1b843669d82b6ecf33997b09e7c3b51edf87698b95a625d543fe2ca535e7a3b0",
+      "contract_sha256": "7c9a009d980b73a6d79cf8615689963f49424c8e1cbaf6f8869ff1dd439cb2b8",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "crc(data,n) is the finite recurrence below; each shift is masked to 16 bits.",
+        "interpretation": {
+          "cue": "The frame format fixes polynomial, initial register, bit order and final operation.",
+          "preferred": "Apply the stated 16-bit recurrence to the active prefix; an empty payload leaves the initial register.",
+          "alternative": "Use a reflected CRC variant, process inactive bytes or use zero initialization.",
+          "basis": "CRC variants are protocol choices and therefore remain explicit in the question. The implementation algorithm can be derived from those parameters.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-009/mode_transfer",
+      "task_id": "LP-009",
+      "topic": "mode_transfer",
+      "match_terms": [
+        [
+          "Enable",
+          "Flow",
+          "Volume"
+        ]
+      ],
+      "answer": "Discard sampling continuity after disable or a rejected interval. The first accepted Flow after that gap only primes history; do not integrate across the unobserved gap.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "c7c7e037c106d34381cd063ae1680f1b6f036e242fcd4c137227c4986d493746",
+      "contract_sha256": "9841f8f482bbfc33acb4abae02ad8890e78c0f48e01cb3b18ee9f119309adbcf",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "v0 is the previous accepted Flow, h0 its validity. Observer post-state is v,h. a=0.005*(v0+Flow).",
+        "interpretation": {
+          "cue": "Only intervals bounded by consecutive accepted measurements are integrated.",
+          "preferred": "Prime history without adding volume, use the trapezoid between successive valid samples, and discard continuity after a pause or rejected interval.",
+          "alternative": "Bridge a disabled gap or assume a missing sample had zero flow.",
+          "basis": "Neither missing measurement has been accepted; counting that interval would invent transferred volume.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-010/configuration_capture",
+      "task_id": "LP-010",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "Points",
+          "DurationTicks",
+          "Start"
+        ]
+      ],
+      "answer": "Capture Points and DurationTicks when Start is accepted. Present the first point at acceptance, and advance time only on later unpaused invocations. Live configuration edits do not alter the accepted profile.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "9290895eea9e609f1bb71d2c3703b6f5255b37d9c551c3e6f1ce0ebd92b6cbf6",
+      "contract_sha256": "a60ea92cea4b8551e4a82c966e367d0e39084c75549a16884e2666bc6c7e14e9",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Observer C stores accepted Points and DurationTicks. j in 1..3 and t track the active segment. valid means all points in [-1000,1000] and all durations in 1..60000.",
+        "interpretation": {
+          "cue": "Start submits one profile; pause suspends progress and completion remains available.",
+          "preferred": "Capture configuration at acceptance, present its first point, advance only on later unpaused scans and latch completion.",
+          "alternative": "Apply live configuration edits, charge time before the initial point is presented, or pulse Done for one scan.",
+          "basis": "A submitted job has stable identity and timing. Pause stops its clock, not its admission, and a retained result supports a slower caller.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-011/array_bounds",
+      "task_id": "LP-011",
+      "topic": "array_bounds",
+      "match_terms": [
+        [
+          "Bytes",
+          "LittleEndian"
+        ]
+      ],
+      "answer": "Assemble the complete unsigned 32-bit value according to the selected wire byte order. Do not modify the caller-owned Bytes array.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "f6e663966767957ea46ef6084895f2dcba23fc55be7275f37f0f9d403e66426b",
+      "contract_sha256": "ef836638181dc9fbee32f328e1a1534bf77dc65287e37d2cade96c791dbbc16d",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Unsigned byte arithmetic; input memory is observed before and after invocation.",
+        "interpretation": {
+          "cue": "Bytes arrive in a declared wire order and the register is unsigned.",
+          "preferred": "Assemble all 32 bits by position without altering caller storage.",
+          "alternative": "Use host byte order or sign-extend individual bytes.",
+          "basis": "Wire representation is independent of host memory layout. Unsigned assembly preserves the high bit.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-012/invalid_input",
+      "task_id": "LP-012",
+      "topic": "invalid_input",
+      "match_terms": [
+        [
+          "Text"
+        ]
+      ],
+      "answer": "The whole Text must match an optional leading sign followed by one or more ASCII decimal digits. Leading zeros are permitted; spaces, trailing characters and machine-integer overflow are invalid.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "c3410396a1fe9d91757a3d2b4ceb31fe2f9fe0904023d8b5b2fa5141076a4501",
+      "contract_sha256": "b35676da99566a38b1a0c77652eb67d7ccb8383a4802166a6fce36680e9907d9",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Parse using unbounded mathematical integers in the predicate; an implementation must check before machine-integer overflow. ASCII grammar is [+-]?[0-9]+ over the complete string.",
+        "interpretation": {
+          "cue": "The entire HMI field must be an integer; partial conversion is excluded.",
+          "preferred": "Consume every character, permit the optional sign and leading zeros, and reject range overflow before arithmetic wraps.",
+          "alternative": "Accept a numeric prefix, ignore surrounding spaces or allow an intermediate overflow.",
+          "basis": "An HMI validation result must describe the entered field, not a convenient prefix. The numeric domain explicitly includes -32768.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-013/numeric_boundary",
+      "task_id": "LP-013",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "Bins",
+          "Values"
+        ]
+      ],
+      "answer": "The four bins are 0 inclusive to 10 exclusive, 10 inclusive to 20 exclusive, 20 inclusive to 30 exclusive, and 30 through 40 inclusive. Each active measurement belongs to at most one bin.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "a420f3a4549fabbb1203d9b72c30609b83e71637eed2a73a6cd8f37a16de367e",
+      "contract_sha256": "718ff01387f956103cec49d0ac281f7b7a8be43b062ae00dbb8f15aed113481f",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Intervals B0=[0,10), B1=[10,20), B2=[20,30), B3=[30,40].",
+        "interpretation": {
+          "cue": "A fresh batch summary accounts for every active measurement once.",
+          "preferred": "Clear counts each call, honor the displayed interval endpoints and ignore inactive array entries.",
+          "alternative": "Accumulate across batches or count a boundary in two bins.",
+          "basis": "The interface defines a disjoint partition. Count conservation follows from classifying each active observation exactly once.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-014/numeric_boundary",
+      "task_id": "LP-014",
+      "topic": "numeric_boundary",
+      "match_terms": [
+        [
+          "Clamped",
+          "InputValue",
+          "X"
+        ]
+      ],
+      "answer": "An input exactly at a calibration endpoint is not clamped. Set Clamped only for inputs strictly outside the valid table range.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "17922aa14c2f1ea84bfed2572c93da60d4c48c60e64b0c7be891d8b381153fe7",
+      "contract_sha256": "8868ebe2fe3b69336ff26229dee08cce0a22c029ed84db8cc1574843d4922a28",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "All numeric inputs are finite and bounded as in the task. Exact inequalities apply to table validation.",
+        "interpretation": {
+          "cue": "Use only a valid calibration table and clamp outside its range.",
+          "preferred": "Validate the whole table, interpolate between adjacent points and mark Clamped only strictly outside the endpoints.",
+          "alternative": "Validate only the interval used by the current reading or mark an exact endpoint as clamped.",
+          "basis": "A table-level configuration error is independent of the present sensor reading; an endpoint is a calibrated point.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "LP-015/invalid_input",
+      "task_id": "LP-015",
+      "topic": "invalid_input",
+      "match_terms": [
+        [
+          "Packed",
+          "BatchNumber"
+        ]
+      ],
+      "answer": "Validate all four decimal nibbles, including leading positions. Any nibble above nine makes the packed decimal input invalid.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "e5a1c2f019b51fa5de838c1867fba4240180c02da9ed9a31e9f19bbec30d9e23",
+      "contract_sha256": "d2bbe2e77fdfad0e4c1f697e6c59adc7a5a7f72e4108f789b633e08fc35c9a07",
+      "provenance": {
+        "path": "datasets/library_primitives/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "d[i]=(Packed >> (4*i)) AND 15 for i=0..3.",
+        "interpretation": {
+          "cue": "The complete reading is four packed decimal thumbwheel digits.",
+          "preferred": "Validate every nibble, decode decimal place values and reject any digit A..F.",
+          "alternative": "Ignore an invalid leading nibble or interpret the WORD as an ordinary binary integer.",
+          "basis": "Every thumbwheel contributes a decimal digit, including a leading position; no digit can represent a hexadecimal letter.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-001/output_retention",
+      "task_id": "PC-001",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "Request",
+          "RunCommand",
+          "Permit"
+        ]
+      ],
+      "answer": "This panel reports the current contact-chain permissive and gates the current Request. It does not latch a restart authorization; the calling controller owns restart policy.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "12a5287d75c76857e784ae988e2a515ad429835a089cf7fa49fe9af160587116",
+      "contract_sha256": "0f4d7432107d7a7f9d8e29c2359e5e84501379e445f152f5c9217da7821ca8a3",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Contacts are normally closed and TRUE means healthy.",
+        "interpretation": {
+          "cue": "A diagnostic panel reports the contact chain; restart authorization belongs to its caller.",
+          "preferred": "Use active-low stop indications, AND the healthy contacts and gate the current request without a latch.",
+          "alternative": "Add restart memory or choose a changing fault index while the same contacts remain open.",
+          "basis": "The panel supplies a current permissive, while the external controller owns restart. The lowest-index display is an explicit diagnostic convention.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-002/request_sampling",
+      "task_id": "PC-002",
+      "topic": "request_sampling",
+      "match_terms": [
+        [
+          "Button",
+          "Available",
+          "Reset"
+        ]
+      ],
+      "answer": "Consume Button edges even during reset or unavailability. A held unavailable press is discarded and cannot toggle Requested merely because availability returns.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "39dce0dcc97390f91646a28db3220498760c9917c40df071c9f3a298822d795c",
+      "contract_sha256": "f0861b5e0e20fac1fb3bffb2316151735ce52bbe12d4340d08d492763de476d9",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Button history updates on every scan.",
+        "interpretation": {
+          "cue": "The operator presses once to request and again to withdraw; unavailable presses are discarded.",
+          "preferred": "Toggle on fresh presses and clear on reset or lost availability, consuming blocked edges.",
+          "alternative": "Toggle every scan or replay a held press when availability returns.",
+          "basis": "One gesture denotes one change. Restoring availability is not a new gesture.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-003/reset_priority",
+      "task_id": "PC-003",
+      "topic": "reset_priority",
+      "match_terms": [
+        [
+          "Advance",
+          "Reset"
+        ]
+      ],
+      "answer": "Reset wins over a simultaneous Advance edge. Consume that edge and derive the lamp outputs from the resulting post-update Pattern.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "c0cf609d8eb992694b57b1c50eea2fc96e225ab2f784a3011622e25209cbd674",
+      "contract_sha256": "27f61f9b4c8db31ef72d56f57684ea9af66d754dc00aac2c8419ddd603ace40b",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "All outputs derive from the post-update Pattern.",
+        "interpretation": {
+          "cue": "Each press selects the next service pattern; reset returns to off.",
+          "preferred": "Advance once per press, wrap after all-on and let reset cancel a simultaneous advance.",
+          "alternative": "Advance while held or show lamps from the previous pattern.",
+          "basis": "The display and reported pattern refer to the same selection. Reset establishes a known display rather than queuing a later change.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-004/initialization",
+      "task_id": "PC-004",
+      "topic": "initialization",
+      "match_terms": [
+        [
+          "MinLatencyMs",
+          "MaxLatencyMs",
+          "HaveValid"
+        ]
+      ],
+      "answer": "The first accepted usable sample seeds both minimum and maximum. Zero is an empty-history value, not a measured minimum; HaveValid distinguishes the two states.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "147b51168d3d54ceee24679cb8bf7e000317cd90fbc5f604f98f226065d83dfa",
+      "contract_sha256": "2c30d360fdbbd660f78816f8b15b1caa9becafe8646113cc7a6ecfd0dc2885ea",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "ok = NodeOK AND 1<=LatencyMs<=60000.",
+        "interpretation": {
+          "cue": "A sample announces one observation; only usable observations enter extrema.",
+          "preferred": "Seed extrema with the first usable latency, count each rejected event once and saturate the diagnostic count.",
+          "alternative": "Use zero as a measured minimum or repeatedly count a held invalid sample.",
+          "basis": "Zero is outside the usable domain, and a held notification is still one observation.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-005/output_retention",
+      "task_id": "PC-005",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "Finished",
+          "Tick",
+          "Data"
+        ]
+      ],
+      "answer": "After four complete frames, keep the completed recording unchanged until reset. Further Tick events neither roll the buffer nor overwrite its last frame.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "5b30e83c14193d1642e9f4b30b9ba005a4e8044283bdbf7901eb7f7b129f75aa",
+      "contract_sha256": "0d3949f2c453c9fec07c25107095ba03cba4af4d1473845716c708801c750262",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Use pre(Frames) when choosing the destination slice.",
+        "interpretation": {
+          "cue": "A finished recording is kept available until reset.",
+          "preferred": "Store four complete frames in chronological/channel order and ignore all later ticks.",
+          "alternative": "Roll the buffer or overwrite the last frame after completion.",
+          "basis": "The downstream diagnostic consumer needs a stable completed recording; the task specifies a finite capture rather than a rolling history.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-006/simultaneous_requests",
+      "task_id": "PC-006",
+      "topic": "simultaneous_requests",
+      "match_terms": [
+        [
+          "Left",
+          "Right",
+          "Conflict"
+        ]
+      ],
+      "answer": "Simultaneous Left and Right requests deenergize both directions and report Conflict. No arbitrary winning direction is selected.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "0dd6a440604957432d554e16288b15b946f3a21a9bc83a1c9ebc98ae952f0015",
+      "contract_sha256": "e77bd757f61d25536f5694eca15e4e0cbe285ed7c7420aa4fa4c3afce16cbac6",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Observer l,r counts off-time in ticks. Updated counters are used immediately in the output rule.",
+        "interpretation": {
+          "cue": "Jog requests persist only while held and require the opposite command off for 100 ms.",
+          "preferred": "Use break-before-make timing, deenergize on conflict or lost permission, and cancel withdrawn requests.",
+          "alternative": "Latch a pending reversal or count the scan that still had the opposite output on as released time.",
+          "basis": "A canceled jog is no longer authorized. Release time starts when the old command is removed and continues while permission is absent.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-007/simultaneous_requests",
+      "task_id": "PC-007",
+      "topic": "simultaneous_requests",
+      "match_terms": [
+        [
+          "Store",
+          "Retrieve"
+        ]
+      ],
+      "answer": "Simultaneous Store and Retrieve edges are a conflict: leave occupancy unchanged, set SelectedSlot to zero, and report status 8003. Consume both edges instead of executing either operation.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "1863e20b2ecc71e542b5b833f0480a06c6ec9bcd1a120479dfb874c418c9d874",
+      "contract_sha256": "d3586c6d52024dc96a5fd5af7f8d7f476845d243d1677dd40d26bef3032f5db5",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "O0 is pre(Occupied). s=rise(Store), r=rise(Retrieve).",
+        "interpretation": {
+          "cue": "Store and Retrieve are individual transactions and their result describes the current call.",
+          "preferred": "Reject simultaneous edges atomically, follow the stated shelf order and clear transient result fields on idle calls.",
+          "alternative": "Retrieve first to make room for a simultaneous store or retain an old SelectedSlot as a new result.",
+          "basis": "The conflict code specifies rejection; unchanged occupancy and a per-call result keep transaction status consistent.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-008/configuration_capture",
+      "task_id": "PC-008",
+      "topic": "configuration_capture",
+      "match_terms": [
+        [
+          "Destination",
+          "Start"
+        ]
+      ],
+      "answer": "Latch Destination when a valid Start is accepted. Input edits during travel do not reroute the accepted part.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "e8c567ac7587ba533d041ca12f44000d532cae98799121defd1ae1a741e99b24",
+      "contract_sha256": "35505fbd5c9c488d26cbdbda85b1d67316c2e186e3e9e147b1c79f9c4c1642ef",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "q0=pre(State); d is latched destination; t,u count later travel/unload calls. Rules below apply in priority order: Reset, loss of Permit, then the q0 branch. Each branch executes once.",
+        "interpretation": {
+          "cue": "A job has an assigned destination and up to a stated time to supply each feedback.",
+          "preferred": "Capture the destination, accept matching feedback at the deadline, enter unloading before consuming unload completion and count only completed deliveries.",
+          "alternative": "Reroute from live input edits, fault before examining deadline feedback or use another station sensor.",
+          "basis": "Job identity and causality fix the sensor association. A deadline includes a completion observed at that deadline.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-009/reset_priority",
+      "task_id": "PC-009",
+      "topic": "reset_priority",
+      "match_terms": [
+        [
+          "Acknowledge",
+          "Alarm",
+          "Leak"
+        ]
+      ],
+      "answer": "Acknowledge clears an existing latched alarm only when its clearing conditions hold. It does not mask a newly detected hazardous condition in the same invocation.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "9247c084c1e5198010eededef37764664d24951d744faf30bdab82a501f79e6e",
+      "contract_sha256": "1bfe3cc1a0b73a2ed6235a0c88f00577fc36db652eba2e9c331c608670cea750",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "a0=pre(Alarm); b counts consecutive low-level scans before opening; t counts later open-valve scans. Process branches in the listed priority order.",
+        "interpretation": {
+          "cue": "Acknowledge clears a fault once the leak and refill demand have cleared; it is not a refill command.",
+          "preferred": "Require a fresh acknowledgment under those conditions, give leak priority and close normally when low level clears at the deadline.",
+          "alternative": "Clear an active leak, reopen on acknowledgment or time out despite completed filling.",
+          "basis": "Acknowledgment cannot remove the physical fault or substitute for a demand qualification. Completion removes the timeout condition.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-010/timer_boundary",
+      "task_id": "PC-010",
+      "topic": "timer_boundary",
+      "match_terms": [
+        [
+          "Demand",
+          "Manual",
+          "Pump"
+        ]
+      ],
+      "answer": "The request is Demand or Manual, and both obey the same minimum on/off dwell. Update elapsed time for the previous pump state before deciding the current command.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "823d9fb5e3aae26feb169115cc0a980d910ee98954df76e721698af287aec692",
+      "contract_sha256": "e198642617f910d5695d47dd8d78a46b34b648dd248078da9cec97dff13b87e4",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "e0 is elapsed ticks in the previous pump state. Before decision e=min(threshold,e0+1), threshold=200 when pre(Pump), otherwise 100. request=Demand OR Manual.",
+        "interpretation": {
+          "cue": "Both request sources share minimum dwell; loss of permission stops immediately.",
+          "preferred": "Override minimum-on time for permission loss, restart minimum-off time at the actual stop and let it elapse during the outage.",
+          "alternative": "Let manual bypass permission or restart immediately on permission recovery.",
+          "basis": "The equipment dwell constraint belongs to the pump rather than the request source. It measures physical command transitions.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-011/queue_order",
+      "task_id": "PC-011",
+      "topic": "queue_order",
+      "match_terms": [
+        [
+          "Put",
+          "Take",
+          "Slots"
+        ]
+      ],
+      "answer": "Treat slot order as row-major order when selecting a storage or retrieval position. Slot coordinates retain that ordering throughout a transaction.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "cd5c2d9827a0ac09956f55c6d0f106fa32d8d866ca92a487c3924f61e1a4b9e9",
+      "contract_sha256": "92821a4cace4b1c850815902e79df010d11b96182068268c3b4c2092abbc628b",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "S0=pre(Slots); flatten indices in row-major order. p=rise(Put), t=rise(Take).",
+        "interpretation": {
+          "cue": "IDs identify pallets and each call handles one transaction.",
+          "preferred": "Validate ID before space, reject conflicts without mutation and allocate/retrieve in the stated row/column order.",
+          "alternative": "Treat an existing ID as a new pallet or modify part of the inventory before discovering an error.",
+          "basis": "Identity validation precedes reservation. An unsuccessful inventory transaction cannot consume or release a location.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-012/queue_order",
+      "task_id": "PC-012",
+      "topic": "queue_order",
+      "match_terms": [
+        [
+          "Priority",
+          "Dispatch",
+          "Enqueue"
+        ]
+      ],
+      "answer": "Among jobs with equal priority, dispatch the one accepted earliest. Preserve that acceptance order when another equal-priority job is enqueued.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "448f8f8da812ac60ea615bb67795daf73822d466d2d54099d18a59c86483646b",
+      "contract_sha256": "8885a10909d3bd4751e469749ec3c7f168e39ef857c89424b010aa13331750e7",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Q is an observer list in acceptance order of (ID,priority). e=rise(Enqueue), d=rise(Dispatch).",
+        "interpretation": {
+          "cue": "Equal-priority jobs retain arrival order and accepted jobs keep their submitted values.",
+          "preferred": "Store ID/priority at enqueue, remove the earliest lowest-priority item and preserve remaining order.",
+          "alternative": "Read current input fields at dispatch or reorder ties after an earlier removal.",
+          "basis": "A queue entry denotes a particular submitted job. Stable ties apply throughout its waiting lifetime.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-013/output_retention",
+      "task_id": "PC-013",
+      "topic": "output_retention",
+      "match_terms": [
+        [
+          "Owner",
+          "Request",
+          "Release"
+        ]
+      ],
+      "answer": "An owner may retain ownership while it keeps requesting and does not release. Do not promise unconditional round-robin progress against an owner that never relinquishes the resource.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "65f3b9cf71117148277958a7eb3bd345c4e43ec0c526141c70dabe1cfc6cd9d3",
+      "contract_sha256": "1b0f8c3165a52549df0c3015d09a89a0c087946d2d178c632187912a28f13c0f",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "l0 is last owner, o0=pre(Owner). No unconditional fairness is assumed: an owner may keep its request forever.",
+        "interpretation": {
+          "cue": "The rotation continues after the last owner, including across disable.",
+          "preferred": "Retain ownership until release/withdrawal, preserve the rotation marker and insert the stated unallocated scan.",
+          "alternative": "Preempt an active owner or restart every reenable at station 1.",
+          "basis": "Ownership must be stable during use. Restarting the rotation at each disable would systematically favor one requester; eventual service still depends on owners releasing.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-014/mode_transfer",
+      "task_id": "PC-014",
+      "topic": "mode_transfer",
+      "match_terms": [
+        [
+          "Automatic",
+          "ModeCode"
+        ]
+      ],
+      "answer": "Automatic changing restarts the lamp phase. ModeCode changing restarts it only while manual; changes to an unused manual code during automatic operation do not restart the automatic cycle.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "e496bc09c4ade97a83e89d4f9d80fcf872f2a8298aa9b4ce4a91b51cf0d92027",
+      "contract_sha256": "4c6741c24309e78b2bc36163e4bbbd93688f09c68c5b7ae5c967d3a6a987d324",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "Observer phase p and valid-history h. Relevant change is Automatic changing or ModeCode changing while manual. Period=300 automatic, 200 manual code 1, 100 manual codes 2/3, 1 manual code 0.",
+        "interpretation": {
+          "cue": "Newly selected indications start from the beginning; ModeCode is manual-only.",
+          "preferred": "Reset phase on effective selection changes, ignore ModeCode edits in automatic mode and use the stated dark-first equal-duty blinks.",
+          "alternative": "Restart automatic timing on an irrelevant manual-code edit or treat 0.5 Hz as a half-second period.",
+          "basis": "Only the active selection determines the display. Frequency and equal duty determine the interval lengths.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    },
+    {
+      "id": "PC-015/simultaneous_requests",
+      "task_id": "PC-015",
+      "topic": "simultaneous_requests",
+      "match_terms": [
+        [
+          "Activate",
+          "Deactivate"
+        ]
+      ],
+      "answer": "Deactivation takes precedence over activation in states zero through two. Reset has higher priority than both, and request histories still consume coincident edges.",
+      "information_class": "selected_contract_clause",
+      "prompt_sha256": "d32ac9508a06ddfbc6469a3358664097e744dc01d2df87d7f77035147d710c1d",
+      "contract_sha256": "572c5136711335cc0e981f1fd632d7af7e0fe7d97e0e78c66d1ca1008403f550",
+      "provenance": {
+        "path": "datasets/process_control/tasks.json",
+        "fields": [
+          "formal_specification.conventions",
+          "formal_specification.interpretation",
+          "formal_specification.properties"
+        ],
+        "conventions": "q0=pre(State); a=rise(Activate), d=rise(Deactivate); t counts calls after entry. Branch priority is Reset, deactivation in states 0..2, then state processing.",
+        "interpretation": {
+          "cue": "Deactivation withdraws the command; repeated requests do not extend its deadline.",
+          "preferred": "Give deactivation precedence, accept boundary completion, ignore health during shutdown and latch protocol faults.",
+          "alternative": "Delay shutdown for health recovery, restart its timer on each press or fault before checking due feedback.",
+          "basis": "Removal of an activation command does not require a healthy device. A fixed deadline prevents repeated requests from keeping a failed handshake alive.",
+          "residual": "None beyond the shared execution profile."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Values : ARRAY[0..15] OF INT;\n      Count : USINT;\n   END_VAR\n\n   VAR_OUTPUT\n      Bins : ARRAY[0..3] OF USINT;\n      Outside : USINT;\n      Error : BOOL;\n   END_VAR\n\n   VAR_TEMP\n      Index : INT;\n      ActiveCount : INT;\n   END_VAR",
+      "implementation": "#Bins[0] := 0;\n#Bins[1] := 0;\n#Bins[2] := 0;\n#Bins[3] := 0;\n#Outside := 0;\n\nIF #Count > 16 THEN\n   #Error := TRUE;\nELSE\n   #Error := FALSE;\n   #ActiveCount := USINT_TO_INT(#Count);\n\n   IF #ActiveCount > 0 THEN\n      FOR #Index := 0 TO #ActiveCount - 1 DO\n         IF (#Values[#Index] < 0) OR (#Values[#Index] > 40) THEN\n            #Outside := #Outside + 1;\n         ELSIF #Values[#Index] < 10 THEN\n            #Bins[0] := #Bins[0] + 1;\n         ELSIF #Values[#Index] < 20 THEN\n            #Bins[1] := #Bins[1] + 1;\n         ELSIF #Values[#Index] < 30 THEN\n            #Bins[2] := #Bins[2] + 1;\n         ELSE\n            #Bins[3] := #Bins[3] + 1;\n         END_IF;\n      END_FOR;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Outputs are recomputed on every invocation, invalid Count clears all counts, and Values is never modified. No persistent state, external libraries, or system functions are used."
+}

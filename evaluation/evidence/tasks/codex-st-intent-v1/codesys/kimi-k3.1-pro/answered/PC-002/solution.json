@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousButton : BOOL := FALSE;\n    localButton : BOOL;\n    localAvailable : BOOL;\n    localReset : BOOL;\n    localRisingEdge : BOOL;\nEND_VAR",
+      "implementation": "localButton := Button;\nlocalAvailable := Available;\nlocalReset := Reset;\nlocalRisingEdge := localButton AND NOT localPreviousButton;\n\nIF localReset OR NOT localAvailable THEN\n    Requested := FALSE;\nELSIF localRisingEdge THEN\n    Requested := NOT Requested;\nEND_IF;\n\nlocalPreviousButton := localButton;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is assumed to dominate a simultaneous available Button rising edge, and that edge is consumed. Button history updates on every invocation, including Reset and unavailable calls, so held or unavailable presses are not replayed. Requested and Button history initialize to FALSE."
+}

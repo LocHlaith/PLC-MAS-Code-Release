@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localPhase : INT;\n    localPeriod : INT;\n    localValid : BOOL;\n    localPreviousAutomatic : BOOL;\n    localPreviousModeCode : USINT;\n    localRelevantChange : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    Error := FALSE;\n    localValid := FALSE;\n    localPhase := 0;\nELSE\n    IF Automatic OR (ModeCode <= USINT#3) THEN\n        Error := FALSE;\n\n        IF Automatic THEN\n            localPeriod := 300;\n        ELSIF ModeCode = USINT#1 THEN\n            localPeriod := 200;\n        ELSIF (ModeCode = USINT#2) OR (ModeCode = USINT#3) THEN\n            localPeriod := 100;\n        ELSE\n            localPeriod := 1;\n        END_IF;\n\n        localRelevantChange := (Automatic <> localPreviousAutomatic) OR ((NOT Automatic) AND (ModeCode <> localPreviousModeCode));\n\n        IF (NOT localValid) OR localRelevantChange THEN\n            localPhase := 0;\n        ELSE\n            localPhase := (localPhase + 1) MOD localPeriod;\n        END_IF;\n\n        localValid := TRUE;\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\n\n        IF Automatic THEN\n            Green := localPhase < 100;\n            Red := (localPhase >= 100) AND (localPhase < 200);\n            Yellow := localPhase >= 200;\n        ELSIF ModeCode = USINT#1 THEN\n            Green := TRUE;\n            Red := localPhase >= 100;\n        ELSIF ModeCode = USINT#2 THEN\n            Red := TRUE;\n            Yellow := localPhase >= 50;\n        ELSIF ModeCode = USINT#3 THEN\n            Yellow := TRUE;\n            Green := localPhase >= 50;\n        END_IF;\n    ELSE\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\n        Error := TRUE;\n        localValid := FALSE;\n        localPhase := 0;\n    END_IF;\nEND_IF;\n\nlocalPreviousAutomatic := Automatic;\nlocalPreviousModeCode := ModeCode;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

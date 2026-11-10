@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL;\n    Maximum : LREAL;\n    Valid : BOOL;\nEND_VAR\nVAR\n    SamplePrevious : BOOL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Minimum := 0.0;\n    #Maximum := 0.0;\n    #Valid := FALSE;\nELSIF #Sample AND NOT #SamplePrevious THEN\n    IF #Valid THEN\n        IF #Value < #Minimum THEN\n            #Minimum := #Value;\n        END_IF;\n        IF #Value > #Maximum THEN\n            #Maximum := #Value;\n        END_IF;\n    ELSE\n        #Minimum := #Value;\n        #Maximum := #Value;\n        #Valid := TRUE;\n    END_IF;\nEND_IF;\n\n#SamplePrevious := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over sampling. Sample edge history is updated on every invocation, including Reset, so a Sample edge occurring during Reset is consumed and is not replayed afterward."
+}

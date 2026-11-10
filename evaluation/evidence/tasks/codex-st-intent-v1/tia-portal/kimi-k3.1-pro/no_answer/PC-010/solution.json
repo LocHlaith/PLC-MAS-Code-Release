@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\nVERSION : 1.0\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    Initialized : BOOL;\n    RunTicks : UDINT;\n    StoppedTicks : UDINT;\nEND_VAR\nVAR_TEMP\n    RequestActive : BOOL;\nEND_VAR",
+      "implementation": "#RequestActive := #Demand OR #Manual;\n\nIF NOT #Initialized THEN\n    #Pump := FALSE;\n    #Starts := UINT#0;\n    #RunTicks := UDINT#0;\n    #StoppedTicks := UDINT#100;\n    #Initialized := TRUE;\nELSE\n    IF #Pump THEN\n        IF #RunTicks < UDINT#200 THEN\n            #RunTicks := #RunTicks + UDINT#1;\n        END_IF;\n    ELSE\n        IF #StoppedTicks < UDINT#100 THEN\n            #StoppedTicks := #StoppedTicks + UDINT#1;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF NOT #Permit THEN\n    IF #Pump THEN\n        #Pump := FALSE;\n        #RunTicks := UDINT#0;\n        #StoppedTicks := UDINT#0;\n    END_IF;\nELSIF #Pump THEN\n    IF (#RunTicks >= UDINT#200) AND (NOT #RequestActive) THEN\n        #Pump := FALSE;\n        #RunTicks := UDINT#0;\n        #StoppedTicks := UDINT#0;\n    END_IF;\nELSE\n    IF #RequestActive AND (#StoppedTicks >= UDINT#100) THEN\n        #Pump := TRUE;\n        #RunTicks := UDINT#0;\n        #StoppedTicks := UDINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the exact 10 ms invocation interval: 200 subsequent ticks for the minimum running period and 100 subsequent ticks for the minimum stopped period. Stopped-time accumulation is independent of Permit. No external libraries, system functions, or unsupported features are required."
+}

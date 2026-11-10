@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    TextLength : INT;\n    Position : INT;\n    DigitValue : INT;\n    Magnitude : DINT;\n    MagnitudeLimit : DINT;\n    IsNegative : BOOL;\n    IsValid : BOOL;\nEND_VAR",
+      "implementation": "Value := 0;\nError := TRUE;\n\nTextLength := LEN(Text);\nPosition := 1;\nDigitValue := 0;\nMagnitude := 0;\nMagnitudeLimit := 32767;\nIsNegative := FALSE;\nIsValid := TRUE;\n\nIF TextLength = 0 THEN\n    IsValid := FALSE;\nELSE\n    IF Text[1] = BYTE#16#2B THEN\n        Position := 2;\n    ELSIF Text[1] = BYTE#16#2D THEN\n        Position := 2;\n        IsNegative := TRUE;\n        MagnitudeLimit := 32768;\n    END_IF;\n\n    IF Position > TextLength THEN\n        IsValid := FALSE;\n    END_IF;\n\n    WHILE (Position <= TextLength) AND IsValid DO\n        IF (Text[Position] < BYTE#16#30) OR (Text[Position] > BYTE#16#39) THEN\n            IsValid := FALSE;\n        ELSE\n            DigitValue := BYTE_TO_INT(Text[Position]) - 48;\n            IF Magnitude > (MagnitudeLimit - DigitValue) / 10 THEN\n                IsValid := FALSE;\n            ELSE\n                Magnitude := Magnitude * 10 + DigitValue;\n            END_IF;\n        END_IF;\n        Position := Position + 1;\n    END_WHILE;\nEND_IF;\n\nIF IsValid THEN\n    IF IsNegative THEN\n        Value := DINT_TO_INT(-Magnitude);\n    ELSE\n        Value := DINT_TO_INT(Magnitude);\n    END_IF;\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No known platform incompatibilities. Uses only standard CODESYS V3.5 string indexing, LEN, and integer conversions; magnitude is checked before every accumulation to prevent arithmetic wraparound."
+}

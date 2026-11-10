@@ -1,0 +1,64 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_debounce:INT; fv_seed_elapsed:INT; fv_seed_valve:BOOL; fv_seed_alarm:BOOL; fv_seed_cause:USINT; fv_seed_ack:BOOL;
+LowLevel : Bool;
+    Leak : Bool;
+    Acknowledge : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+fv_p05 : BOOL;
+fv_p06 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_009";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_debounce : INT := 0;
+fv_elapsed : INT := 0;
+fv_valve : BOOL;
+fv_alarm : BOOL;
+fv_cause : USINT;
+fv_history_Acknowledge : Bool := FALSE;
+fv_pre_Alarm : Bool;
+fv_pre_Valve : Bool;
+fv_pre_Cause : USInt;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((#fv_candidate.Valve = FALSE)) AND ((#fv_candidate.Alarm = FALSE) AND (#fv_candidate.Cause = 0)));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.DebounceCnt := #fv_seed_debounce;
+#fv_debounce := #fv_seed_debounce;
+#fv_candidate.ElapsedCnt := #fv_seed_elapsed;
+#fv_elapsed := #fv_seed_elapsed;
+#fv_candidate.Valve := #fv_seed_valve;
+#fv_candidate.PrevValve := #fv_seed_valve;
+#fv_candidate.Alarm := #fv_seed_alarm;
+#fv_candidate.PrevAlarm := #fv_seed_alarm;
+#fv_candidate.Cause := #fv_seed_cause;
+#fv_candidate.PrevAcknowledge := #fv_seed_ack;
+#fv_history_Acknowledge := #fv_seed_ack;
+#fv_seed_domain := #fv_seed_debounce >= 0 AND #fv_seed_debounce <= 20 AND #fv_seed_elapsed >= 0 AND #fv_seed_elapsed <= 3000 AND ((NOT #fv_seed_valve) OR #fv_seed_elapsed < 3000) AND #fv_seed_cause <= 2 AND ((NOT #fv_seed_alarm) OR #fv_seed_cause >= 1);
+#fv_pre_Alarm := #fv_candidate.Alarm;
+#fv_pre_Valve := #fv_candidate.Valve;
+#fv_pre_Cause := #fv_candidate.Cause;
+#fv_valve := FALSE; #fv_alarm := FALSE; #fv_cause := 0; IF #Leak THEN #fv_alarm := TRUE; #fv_cause := 1; #fv_debounce := 0; #fv_elapsed := 0; ELSIF #fv_pre_Alarm THEN #fv_debounce := 0; #fv_elapsed := 0; IF NOT (((#Acknowledge) AND (NOT #fv_history_Acknowledge)) AND NOT #LowLevel) THEN #fv_alarm := TRUE; #fv_cause := #fv_pre_Cause; END_IF; ELSIF NOT #LowLevel THEN #fv_debounce := 0; #fv_elapsed := 0; ELSIF NOT #fv_pre_Valve THEN IF #fv_debounce < 20 THEN #fv_debounce := #fv_debounce + 1; END_IF; #fv_valve := #fv_debounce = 20; #fv_elapsed := 0; ELSE #fv_elapsed := #fv_elapsed + 1; #fv_valve := #fv_elapsed < 3000; #fv_alarm := #fv_elapsed >= 3000; IF #fv_alarm THEN #fv_cause := 2; END_IF; END_IF;
+#fv_candidate.LowLevel := #LowLevel;
+#fv_candidate.Leak := #Leak;
+#fv_candidate.Acknowledge := #Acknowledge;
+#fv_candidate();
+#fv_p01 := (NOT (#Leak)) OR (((#fv_candidate.Valve = #fv_valve)) AND ((#fv_candidate.Alarm = #fv_alarm) AND (#fv_candidate.Cause = #fv_cause)));
+#fv_p02 := (NOT ((NOT #Leak) AND (#fv_pre_Alarm))) OR (((#fv_candidate.Valve = #fv_valve)) AND ((#fv_candidate.Alarm = #fv_alarm) AND (#fv_candidate.Cause = #fv_cause)));
+#fv_p03 := (NOT (((NOT #Leak)) AND ((NOT #fv_pre_Alarm) AND (NOT #LowLevel)))) OR (((#fv_candidate.Valve = #fv_valve)) AND ((#fv_candidate.Alarm = #fv_alarm) AND (#fv_candidate.Cause = #fv_cause)));
+#fv_p04 := (NOT (((NOT #Leak) AND (NOT #fv_pre_Alarm)) AND ((#LowLevel) AND (NOT #fv_pre_Valve)))) OR (((#fv_candidate.Valve = #fv_valve)) AND ((#fv_candidate.Alarm = #fv_alarm) AND (#fv_candidate.Cause = #fv_cause)));
+#fv_p05 := (NOT (((NOT #Leak) AND (NOT #fv_pre_Alarm)) AND ((#LowLevel) AND (#fv_pre_Valve)))) OR (((#fv_candidate.Valve = #fv_valve)) AND ((#fv_candidate.Alarm = #fv_alarm) AND (#fv_candidate.Cause = #fv_cause)));
+#fv_p06 := (NOT (#fv_candidate.Alarm)) OR (NOT #fv_candidate.Valve);
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR (((((#fv_p00)) AND ((#fv_p01) AND (#fv_p02))) AND (((#fv_p03) AND (#fv_p04)) AND ((#fv_p05) AND (#fv_p06)))) AND (#fv_candidate.DebounceCnt = #fv_debounce AND #fv_candidate.ElapsedCnt = #fv_elapsed AND #fv_debounce >= 0 AND #fv_debounce <= 20 AND #fv_elapsed >= 0 AND #fv_elapsed <= 3000 AND ((NOT #fv_candidate.Valve) OR #fv_elapsed < 3000) AND #fv_candidate.PrevValve = #fv_candidate.Valve AND #fv_candidate.PrevAlarm = #fv_candidate.Alarm AND #fv_candidate.PrevAcknowledge = #Acknowledge AND #fv_candidate.Cause <= 2 AND ((NOT #fv_candidate.Alarm) OR #fv_candidate.Cause >= 1))));
+#fv_history_Acknowledge := #Acknowledge;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Targets TIA Portal V21 SCL per the invocation instructions. Release history updates every call, including reset, disabled and ownerless calls. The withdrawal invocation supplies the required unallocated 10 ms scan.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    lastAllocatedStation : INT := 0;\n    previousRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    releaseRise : BOOL;\n    ownerIndex : INT;\n    candidateStation : INT;\n    searchStep : INT;\n    grantIndex : INT;\nEND_VAR",
+      "implementation": "#releaseRise := #Release AND NOT #previousRelease;\n#previousRelease := #Release;\n\nIF #Reset THEN\n    #Owner := USINT#0;\n    #lastAllocatedStation := 0;\nELSIF NOT #Enable THEN\n    #Owner := USINT#0;\nELSIF #Owner <> USINT#0 THEN\n    #ownerIndex := USINT_TO_INT(#Owner);\n    IF NOT #Request[#ownerIndex] OR #releaseRise THEN\n        #Owner := USINT#0;\n    END_IF;\nELSE\n    #candidateStation := #lastAllocatedStation;\n    FOR #searchStep := 1 TO 4 DO\n        #candidateStation := #candidateStation + 1;\n        IF #candidateStation > 4 THEN\n            #candidateStation := 1;\n        END_IF;\n        IF #Request[#candidateStation] THEN\n            #Owner := INT_TO_USINT(#candidateStation);\n            #lastAllocatedStation := #candidateStation;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR #grantIndex := 1 TO 4 DO\n    #Grant[#grantIndex] := (#Owner = INT_TO_USINT(#grantIndex));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

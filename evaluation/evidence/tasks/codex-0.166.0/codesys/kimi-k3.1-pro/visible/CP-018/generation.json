@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 942.297,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 9668,
+          "cached_input_tokens": 5632,
+          "output_tokens": 8954
+        },
+        "process": {
+          "elapsed_seconds": 210.281
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "69a1ccd89b78f0882fe26268db4a554cfdd4ad68815837fe8c761dca5ddb3693"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "69a1ccd89b78f0882fe26268db4a554cfdd4ad68815837fe8c761dca5ddb3693",
+        "warning_count": 0,
+        "error_count": 17,
+        "elapsed_seconds": 18.45
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 11333,
+          "cached_input_tokens": 5632,
+          "output_tokens": 10976
+        },
+        "process": {
+          "elapsed_seconds": 329.672
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "1b544a3483f40bdf94bf46a015279aa140b2f965ed28f87eaa14431a9abfa78b"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "1b544a3483f40bdf94bf46a015279aa140b2f965ed28f87eaa14431a9abfa78b",
+        "warning_count": 0,
+        "error_count": 36,
+        "elapsed_seconds": 17.492
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 11761,
+          "cached_input_tokens": 5632,
+          "output_tokens": 10029
+        },
+        "process": {
+          "elapsed_seconds": 292.547
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "9099b4ae7d78b1f254f342a082b8b3631736a4088eaa30ddd95f39df6326f1c5"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "9099b4ae7d78b1f254f342a082b8b3631736a4088eaa30ddd95f39df6326f1c5",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 18.655
+      }
+    }
+  ]
+}

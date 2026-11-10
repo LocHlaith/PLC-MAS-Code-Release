@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "During warm-up, average uses the samples collected so far. Reset suppresses sampling. Window changes and invalid settings clear calculation history. Trigger history is tracked every call.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    samples : ARRAY[1..100] OF LREAL;\n    sampleSum : LREAL := LREAL#0.0;\n    sampleCount : INT := 0;\n    writeIndex : INT := 1;\n    activeWindow : INT := 0;\n    previousTrigger : BOOL := FALSE;\n    risingTrigger : BOOL;\nEND_VAR",
+      "implementation": "risingTrigger := trigger AND NOT previousTrigger;\npreviousTrigger := trigger;\n\nIF (windowSize < 1) OR (windowSize > 100) THEN\n    error := TRUE;\n    status := WORD#16#8200;\n    average := LREAL#0.0;\n    windowSizeReached := FALSE;\n    sampleSum := LREAL#0.0;\n    sampleCount := 0;\n    writeIndex := 1;\n    activeWindow := 0;\nELSE\n    error := FALSE;\n    status := WORD#16#0000;\n\n    IF reset OR (activeWindow <> windowSize) THEN\n        average := LREAL#0.0;\n        windowSizeReached := FALSE;\n        sampleSum := LREAL#0.0;\n        sampleCount := 0;\n        writeIndex := 1;\n        activeWindow := windowSize;\n    END_IF;\n\n    IF NOT reset AND (cyclicExecution OR risingTrigger) THEN\n        IF sampleCount < windowSize THEN\n            sampleCount := sampleCount + 1;\n        ELSE\n            sampleSum := sampleSum - samples[writeIndex];\n        END_IF;\n\n        samples[writeIndex] := value;\n        sampleSum := sampleSum + value;\n        average := sampleSum / INT_TO_LREAL(sampleCount);\n        windowSizeReached := (sampleCount = windowSize);\n\n        writeIndex := writeIndex + 1;\n        IF writeIndex > windowSize THEN\n            writeIndex := 1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\nVERSION : '1.0'\nVAR_INPUT\n  Tick : Bool;\n  Signals : Array[1..5] of Bool;\n  Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n  Data : Array[1..20] of Bool;\n  Frames : USInt;\n  Finished : Bool;\nEND_VAR\nVAR\n  PrevTick : Bool;\nEND_VAR\nVAR_TEMP\n  i : Int;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n  FOR #i := 1 TO 20 DO\n    #Data[#i] := FALSE;\n  END_FOR;\n  #Frames := 0;\n  #Finished := FALSE;\n  #PrevTick := #Tick;\nELSE\n  IF (#Tick AND NOT #PrevTick) THEN\n    IF #Frames = 0 THEN\n      #Data[1] := #Signals[1];\n      #Data[2] := #Signals[2];\n      #Data[3] := #Signals[3];\n      #Data[4] := #Signals[4];\n      #Data[5] := #Signals[5];\n      #Frames := 1;\n    ELSIF #Frames = 1 THEN\n      #Data[6] := #Signals[1];\n      #Data[7] := #Signals[2];\n      #Data[8] := #Signals[3];\n      #Data[9] := #Signals[4];\n      #Data[10] := #Signals[5];\n      #Frames := 2;\n    ELSIF #Frames = 2 THEN\n      #Data[11] := #Signals[1];\n      #Data[12] := #Signals[2];\n      #Data[13] := #Signals[3];\n      #Data[14] := #Signals[4];\n      #Data[15] := #Signals[5];\n      #Frames := 3;\n    ELSIF #Frames = 3 THEN\n      #Data[16] := #Signals[1];\n      #Data[17] := #Signals[2];\n      #Data[18] := #Signals[3];\n      #Data[19] := #Signals[4];\n      #Data[20] := #Signals[5];\n      #Frames := 4;\n      #Finished := TRUE;\n    END_IF;\n  END_IF;\n  #PrevTick := #Tick;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset dominates a coincident Tick edge. A fresh instance starts empty (Data all FALSE, Frames 0, Finished FALSE, edge memory FALSE), so a first-call Tick=TRUE is treated as a rising edge. No unsupported platform features or external libraries were required."
+}

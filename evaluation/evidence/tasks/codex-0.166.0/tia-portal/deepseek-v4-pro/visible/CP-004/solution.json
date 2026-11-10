@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "Implements the jam-pump viscosity debounce, emergency-stop priority, LTIME runtime accumulation with LTIME_MAX saturation, and the 500-hour maintenance indication. The POU name is derived from the task title because no entry name was supplied. No unsupported features; no DUTs are required.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_jam_pump_debouncing_and_runtime_maintenance\"\nVERSION : '0.1'\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\n\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\n\nVAR\n    debounce : LTIME;\nEND_VAR\n\nVAR_TEMP\n    cycleNs : LTIME;\n    debounceLimit : LTIME;\n    maxLtime : LTIME;\nEND_VAR",
+      "implementation": "cycleNs := TIME_TO_LTIME(CycleTime);\ndebounceLimit := TIME_TO_LTIME(DebounceTime);\nmaxLtime := LTIME#106751D23H47M16S854MS775US807NS;\n\nIF (NOT VISCOSITY_OK) OR (NOT PASTE_E_STOP_NC) THEN\n    debounce := LTIME#0NS;\nELSE\n    debounce := debounce + cycleNs;\n    IF debounce > debounceLimit THEN\n        debounce := debounceLimit;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND VISCOSITY_OK AND (debounce >= debounceLimit);\n\nIF VFD_RUN THEN\n    IF PUMP_RUNTIME_ACC <= (maxLtime - cycleNs) THEN\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + cycleNs;\n    ELSE\n        PUMP_RUNTIME_ACC := maxLtime;\n    END_IF;\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LTIME#20D20H;"
+    }
+  ],
+  "duts": []
+}

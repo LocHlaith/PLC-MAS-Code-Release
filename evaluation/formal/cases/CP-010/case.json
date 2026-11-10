@@ -1,0 +1,22 @@
+{
+  "task_id": "CP-010",
+  "entry_point": "FB_Temperature_Logic_Control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-010/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "333f1e5e5987ffb7b9da54722dd19002f22eba249ebcd2048884d1c005033d94",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use exact raw binary32 widening for fault and heater-demand comparisons; retain exact REAL display copies and all original scan counters."
+  ],
+  "reference_sha256": "098bc0837c5fb69f5db9778a4a0d0b0e7e7c748b8ca736afcf015afeba1a37c1",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

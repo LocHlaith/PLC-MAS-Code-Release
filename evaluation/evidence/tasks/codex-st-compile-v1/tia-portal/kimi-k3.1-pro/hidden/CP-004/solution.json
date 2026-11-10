@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0NS;\nEND_VAR\nVAR\n    Initialized : BOOL := FALSE;\n    ViscosityValid : BOOL := FALSE;\n    DebounceElapsed : TIME := T#0MS;\nEND_VAR",
+      "implementation": "IF NOT #Initialized THEN\n    #VFD_RUN := FALSE;\n    #PUMP_RUNTIME_ACC := LTIME#0NS;\n    #PUMP_MAINT_DUE := FALSE;\n    #ViscosityValid := FALSE;\n    #DebounceElapsed := T#0MS;\n    #Initialized := TRUE;\nEND_IF;\n\nIF (NOT #PASTE_E_STOP_NC) OR (NOT #VISCOSITY_OK) THEN\n    #ViscosityValid := FALSE;\n    #DebounceElapsed := T#0MS;\nELSIF NOT #ViscosityValid THEN\n    IF (#DebounceTime > T#0MS) AND (#CycleTime > T#0MS) THEN\n        IF #CycleTime >= (#DebounceTime - #DebounceElapsed) THEN\n            #DebounceElapsed := #DebounceTime;\n            #ViscosityValid := TRUE;\n        ELSE\n            #DebounceElapsed := #DebounceElapsed + #CycleTime;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #ViscosityValid;\n\nIF #VFD_RUN AND (#CycleTime > T#0MS) THEN\n    #PUMP_RUNTIME_ACC := #PUMP_RUNTIME_ACC + TIME_TO_LTIME(#CycleTime);\nEND_IF;\n\n#PUMP_MAINT_DUE := #PUMP_RUNTIME_ACC >= LTIME#500H;"
+    }
+  ],
+  "duts": [],
+  "notes": "Debounce timing and runtime accumulation use the supplied CycleTime. Non-positive timing inputs do not advance timing. Emergency stop or loss of viscosity immediately disables VFD_RUN and resets debounce state while preserving accumulated runtime. PUMP_MAINT_DUE is set at 500 hours and does not affect pump operation. No unsupported features are required."
+}

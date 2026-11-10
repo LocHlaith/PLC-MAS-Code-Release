@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_011\nVAR_INPUT\n\tBytes : ARRAY[0..3] OF BYTE;\n\tLittleEndian : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tValue : DWORD;\nEND_VAR",
+      "implementation": "IF LittleEndian THEN\n\tValue := BYTE_TO_DWORD(Bytes[0]) OR (SHL(BYTE_TO_DWORD(Bytes[1]), 8)) OR (SHL(BYTE_TO_DWORD(Bytes[2]), 16)) OR (SHL(BYTE_TO_DWORD(Bytes[3]), 24));\nELSE\n\tValue := (SHL(BYTE_TO_DWORD(Bytes[0]), 24)) OR (SHL(BYTE_TO_DWORD(Bytes[1]), 16)) OR (SHL(BYTE_TO_DWORD(Bytes[2]), 8)) OR BYTE_TO_DWORD(Bytes[3]);\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

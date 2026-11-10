@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localLen : INT;\n    localIndex : INT;\n    localStart : INT;\n    localNeg : BOOL;\n    localLimit : DINT;\n    localDigit : DINT;\n    localAccum : DINT;\n    localChar : BYTE;\nEND_VAR",
+      "implementation": "Value := 0;\nError := FALSE;\n\nlocalLen := Standard.LEN(Text);\nIF localLen < 1 THEN\n    Error := TRUE;\n    RETURN;\nEND_IF\n\nlocalStart := 0;\nlocalNeg := FALSE;\nlocalAccum := 0;\nlocalLimit := 32767;\n\nIF Text[0] = 16#2B THEN\n    localStart := 1;\nELSIF Text[0] = 16#2D THEN\n    localStart := 1;\n    localNeg := TRUE;\n    localLimit := 32768;\nEND_IF\n\nIF localStart >= localLen THEN\n    Error := TRUE;\n    RETURN;\nEND_IF\n\nFOR localIndex := localStart TO localLen - 1 BY 1 DO\n    localChar := Text[localIndex];\n    IF localChar < 16#30 OR localChar > 16#39 THEN\n        Error := TRUE;\n        RETURN;\n    END_IF\n    localDigit := BYTE_TO_DINT(localChar) - 48;\n    localAccum := localAccum * 10 + localDigit;\n    IF localAccum > localLimit THEN\n        Error := TRUE;\n        RETURN;\n    END_IF\nEND_FOR\n\nIF localNeg THEN\n    Value := DINT_TO_INT(-localAccum);\nELSE\n    Value := DINT_TO_INT(localAccum);\nEND_IF"
+    }
+  ],
+  "duts": []
+}

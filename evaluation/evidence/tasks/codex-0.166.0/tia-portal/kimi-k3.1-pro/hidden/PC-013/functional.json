@@ -1,0 +1,147 @@
+{
+  "task_id": "PC-013",
+  "collection": "process_control",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "f8a904697098721b0cda7142a102cf068c1cdf4a0bf50c0d32455b92fc74c39c",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 25
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 45
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 12
+    }
+  ],
+  "assertions": 169,
+  "passed_assertions": 163,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 3,
+      "expression": "#subject1.Owner",
+      "expected": "2",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0011",
+      "actual_type": "USINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[11]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[11]",
+      "executed": true,
+      "passed": false,
+      "actual": "1"
+    },
+    {
+      "case_id": "T01",
+      "tick": 3,
+      "expression": "#subject1.Grant[1]",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0012",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[12]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[12]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 3,
+      "expression": "#subject1.Grant[2]",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0013",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[13]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[13]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 5,
+      "expression": "#subject1.Owner",
+      "expected": "3",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0021",
+      "actual_type": "USINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[21]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[21]",
+      "executed": true,
+      "passed": false,
+      "actual": "2"
+    },
+    {
+      "case_id": "T01",
+      "tick": 5,
+      "expression": "#subject1.Grant[2]",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0023",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[23]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[23]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 5,
+      "expression": "#subject1.Grant[3]",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0024",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[24]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[24]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

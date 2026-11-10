@@ -1,0 +1,14 @@
+{
+  "id": "codesys-3.5.22.40-standard-variant-unavailable",
+  "codesys_profile": "CODESYS V3.5 SP22 Patch 4",
+  "codesys_executable": "C:/Program Files/CODESYS 3.5.22.40/CODESYS/Common/CODESYS.exe",
+  "template_sha256": "096c1502efdda7cbe2884847943ba1d682bdc23255b4211fad7a60ce67d69844",
+  "variant_probe": "evaluation/qualification/codex-st-compile-v1/dialect/invalid_variant/codesys/result.json",
+  "files": {
+    "C:/Program Files/CODESYS 3.5.22.40/CODESYS/Common/CODESYS.exe": "6bb1fb0b7aa4870b3a909726050d536aea7b3c1d6e69fa4798725b9ab82e7516",
+    "evaluation/templates/codesys-default/template.project": "096c1502efdda7cbe2884847943ba1d682bdc23255b4211fad7a60ce67d69844",
+    "evaluation/qualification/codex-st-compile-v1/dialect/invalid_variant/codesys/result.json": "5c96fba23ff8649494e9d0ee13ee2bf16dd74ac9b0af8a70c662421580375074",
+    "evaluation/qualification/codex-st-compile-v1/dialect/qualification.json": "43c2e1dc88a3fe8c40eea688042f8c3dab33dbd173a1959a94624b8c51edea13"
+  },
+  "scope": "The existing independent negative control establishes unavailability only for this pinned executable and template. Unmatched interfaces remain unqualified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\nVERSION : '0.1'\nVAR_INPUT\n   Tick : Bool;\n   Signals : Array[1..5] of Bool;\n   Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n   Data : Array[1..20] of Bool;\n   Frames : USInt;\n   Finished : Bool;\nEND_VAR\nVAR\n   lastTick : Bool;\n   frameCount : Int;\nEND_VAR\nVAR_TEMP\n   rising : Bool;\n   i : Int;\nEND_VAR",
+      "implementation": "#rising := #Tick AND NOT #lastTick;\n#lastTick := #Tick;\nIF #Reset THEN\n    #frameCount := 0;\n    #Finished := FALSE;\n    FOR #i := 1 TO 20 DO\n        #Data[#i] := FALSE;\n    END_FOR;\nELSIF #rising AND (#frameCount < 4) THEN\n    #Data[(#frameCount * 5) + 1] := #Signals[1];\n    #Data[(#frameCount * 5) + 2] := #Signals[2];\n    #Data[(#frameCount * 5) + 3] := #Signals[3];\n    #Data[(#frameCount * 5) + 4] := #Signals[4];\n    #Data[(#frameCount * 5) + 5] := #Signals[5];\n    #frameCount := #frameCount + 1;\n    IF #frameCount >= 4 THEN\n        #Finished := TRUE;\n    END_IF;\nEND_IF;\n#Frames := INT_TO_USINT(#frameCount);"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Reset dominates a Tick rising edge that occurs in the same invocation."
+}

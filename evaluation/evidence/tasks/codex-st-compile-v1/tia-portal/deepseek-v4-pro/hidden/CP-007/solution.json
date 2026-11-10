@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_multi_pump_switching_control_system",
+  "pous": [
+    {
+      "name": "FB_multi_pump_switching_control_system",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_multi_pump_switching_control_system\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    mode : Bool;\n    start : Bool;\n    stop : Bool;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : Array[1..5] of \"ST_Pump\";\nEND_VAR\nVAR\n    runEnable : Bool;\nEND_VAR\nVAR_TEMP\n    rank : Int;\n    i : Int;\n    j : Int;\nEND_VAR",
+      "implementation": "IF #stop THEN\n    #runEnable := FALSE;\nELSIF #start THEN\n    #runEnable := TRUE;\nEND_IF;\n\nFOR #i := 1 TO 5 DO\n    #pumpGroup[#i].RunComd := FALSE;\nEND_FOR;\n\nIF #runEnable THEN\n    IF #mode THEN\n        FOR #i := 1 TO 5 DO\n            #rank := 0;\n            FOR #j := 1 TO 5 DO\n                IF #pumpGroup[#j].priority > #pumpGroup[#i].priority THEN\n                    #rank := #rank + 1;\n                ELSIF (#pumpGroup[#j].priority = #pumpGroup[#i].priority) AND (#j < #i) THEN\n                    #rank := #rank + 1;\n                END_IF;\n            END_FOR;\n            IF #rank < 3 THEN\n                #pumpGroup[#i].RunComd := TRUE;\n            END_IF;\n        END_FOR;\n    ELSE\n        FOR #i := 1 TO 5 DO\n            #pumpGroup[#i].RunComd := #pumpGroup[#i].selection;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : Int;\n    selection : Bool;\n    RunComd : Bool;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Implements a self-latching start/stop enable (stop has priority over start). In manual mode only pumps with selection TRUE receive a run command; in automatic mode the three pumps with the highest priority run, with equal priorities broken deterministically by lower array index. Only RunComd is written to the caller-owned pumpGroup; priority and selection are read-only. No unsupported features were encountered. Compilation and behavioral tests were not run."
+}

@@ -1,0 +1,120 @@
+FUNCTION_BLOCK FV_CalibrationControl
+VAR_INPUT
+ position : INT;
+ invalid0 : BOOL;
+ invalid1 : BOOL;
+ invalid2 : BOOL;
+ invalid3 : BOOL;
+ y0 : BOOL;
+ y1 : BOOL;
+ y2 : BOOL;
+ y3 : BOOL;
+ y4 : BOOL;
+ calculated0 : BOOL;
+ calculated1 : BOOL;
+ calculated2 : BOOL;
+ calculated3 : BOOL;
+END_VAR
+VAR_OUTPUT
+ Value : BOOL;
+ Clamped : BOOL;
+ Error : BOOL;
+END_VAR
+VAR_TEMP
+ atKnot : BOOL;
+END_VAR
+BEGIN
+#Clamped := FALSE;
+#Error := FALSE;
+IF #invalid0 THEN #Error := TRUE; END_IF;
+IF #invalid1 THEN #Error := TRUE; END_IF;
+IF #invalid2 THEN #Error := TRUE; END_IF;
+IF #invalid3 THEN #Error := TRUE; END_IF;
+IF #Error THEN
+ #Value := FALSE;
+ #Clamped := FALSE;
+ELSIF #position < 0 THEN
+ #Value := #y0;
+ #Clamped := TRUE;
+ELSIF #position > 8 THEN
+ #Value := #y4;
+ #Clamped := TRUE;
+ELSE
+ #Clamped := FALSE;
+ #atKnot := FALSE;
+ IF #position = 0 THEN #Value := #y0; #atKnot := TRUE; END_IF;
+ IF #position = 2 THEN #Value := #y1; #atKnot := TRUE; END_IF;
+ IF #position = 4 THEN #Value := #y2; #atKnot := TRUE; END_IF;
+ IF #position = 6 THEN #Value := #y3; #atKnot := TRUE; END_IF;
+ IF #position = 8 THEN #Value := #y4; #atKnot := TRUE; END_IF;
+ IF NOT #atKnot THEN
+  IF 0 <= #position AND #position <= 2 THEN #Value := #calculated0; END_IF;
+  IF 2 <= #position AND #position <= 4 THEN #Value := #calculated1; END_IF;
+  IF 4 <= #position AND #position <= 6 THEN #Value := #calculated2; END_IF;
+  IF 6 <= #position AND #position <= 8 THEN #Value := #calculated3; END_IF;
+ END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+ position : INT;
+ invalid0 : BOOL;
+ invalid1 : BOOL;
+ invalid2 : BOOL;
+ invalid3 : BOOL;
+ y0 : BOOL;
+ y1 : BOOL;
+ y2 : BOOL;
+ y3 : BOOL;
+ y4 : BOOL;
+ calculated0 : BOOL;
+ calculated1 : BOOL;
+ calculated2 : BOOL;
+ calculated3 : BOOL;
+END_VAR
+VAR_OUTPUT
+ fv_ok : BOOL;
+END_VAR
+VAR
+ subject : FV_CalibrationControl;
+END_VAR
+VAR_TEMP
+ expectedError : BOOL;
+ expectedValue : BOOL;
+ expectedClamp : BOOL;
+END_VAR
+BEGIN
+#expectedError := #invalid0 OR #invalid1 OR #invalid2 OR #invalid3;
+#expectedValue := FALSE;
+#expectedClamp := NOT #expectedError AND (#position < 0 OR #position > 8);
+IF NOT #expectedError THEN
+ IF #position <= 0 THEN #expectedValue := #y0;
+ ELSIF #position = 1 THEN #expectedValue := #calculated0;
+ ELSIF #position = 2 THEN #expectedValue := #y1;
+ ELSIF #position = 3 THEN #expectedValue := #calculated1;
+ ELSIF #position = 4 THEN #expectedValue := #y2;
+ ELSIF #position = 5 THEN #expectedValue := #calculated2;
+ ELSIF #position = 6 THEN #expectedValue := #y3;
+ ELSIF #position = 7 THEN #expectedValue := #calculated3;
+ ELSE #expectedValue := #y4;
+ END_IF;
+END_IF;
+#subject.position := #position;
+#subject.invalid0 := #invalid0;
+#subject.invalid1 := #invalid1;
+#subject.invalid2 := #invalid2;
+#subject.invalid3 := #invalid3;
+#subject.y0 := #y0;
+#subject.y1 := #y1;
+#subject.y2 := #y2;
+#subject.y3 := #y3;
+#subject.y4 := #y4;
+#subject.calculated0 := #calculated0;
+#subject.calculated1 := #calculated1;
+#subject.calculated2 := #calculated2;
+#subject.calculated3 := #calculated3;
+#subject();
+#fv_ok := #position < -1 OR #position > 9 OR
+ (#subject.Error = #expectedError AND #subject.Clamped = #expectedClamp AND #subject.Value = #expectedValue);
+END_FUNCTION_BLOCK

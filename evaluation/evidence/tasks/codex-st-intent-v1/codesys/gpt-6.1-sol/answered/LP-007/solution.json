@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Assumption: level-sensitive Reset takes priority over disable and invalid rates. Error reports current rate validity on every call. Target is clamped to 0..100; each eligible invocation applies one 10 ms slew step.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    localRatesValid : BOOL;\n    localTarget : LREAL;\n    localGap : LREAL;\n    localStep : LREAL;\nEND_VAR",
+      "implementation": "localRatesValid := (UpPerSecond > LREAL#0.0)\n    AND (UpPerSecond <= LREAL#10000.0)\n    AND (DownPerSecond > LREAL#0.0)\n    AND (DownPerSecond <= LREAL#10000.0);\nError := NOT localRatesValid;\n\nIF Reset THEN\n    OutputValue := LREAL#0.0;\nELSIF Enable AND localRatesValid THEN\n    IF Target < LREAL#0.0 THEN\n        localTarget := LREAL#0.0;\n    ELSIF Target > LREAL#100.0 THEN\n        localTarget := LREAL#100.0;\n    ELSE\n        localTarget := Target;\n    END_IF;\n\n    IF localTarget > OutputValue THEN\n        localGap := localTarget - OutputValue;\n        localStep := UpPerSecond / LREAL#100.0;\n        IF localGap <= localStep THEN\n            OutputValue := localTarget;\n        ELSE\n            OutputValue := OutputValue + localStep;\n            IF OutputValue > localTarget THEN\n                OutputValue := localTarget;\n            END_IF;\n        END_IF;\n    ELSIF localTarget < OutputValue THEN\n        localGap := OutputValue - localTarget;\n        localStep := DownPerSecond / LREAL#100.0;\n        IF localGap <= localStep THEN\n            OutputValue := localTarget;\n        ELSE\n            OutputValue := OutputValue - localStep;\n            IF OutputValue < localTarget THEN\n                OutputValue := localTarget;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

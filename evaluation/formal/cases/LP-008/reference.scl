@@ -1,0 +1,43 @@
+FUNCTION_BLOCK "FB_LP_008"
+VERSION : 0.1
+VAR_INPUT
+    Data : Array[0..31] of Byte;
+    Length : USInt;
+END_VAR
+VAR_OUTPUT
+    Checksum : Word;
+    Error : Bool;
+END_VAR
+VAR_TEMP
+    crc : DWord;
+    byteValue : DWord;
+    i : Int;
+    bit : Int;
+    limit : Int;
+END_VAR
+BEGIN
+IF #Length > 32 THEN
+    #Error := TRUE;
+    #Checksum := 16#0000;
+ELSE
+    #Error := FALSE;
+    #crc := 16#0000FFFF;
+    #limit := USINT_TO_INT(#Length);
+    FOR #i := 0 TO #limit - 1 DO
+        #byteValue := INT_TO_DWORD(BYTE_TO_INT(#Data[#i]));
+        #byteValue := SHL(IN := #byteValue, N := 8);
+        #crc := #crc XOR #byteValue;
+        FOR #bit := 1 TO 8 DO
+            IF (#crc AND 16#00008000) = 16#00008000 THEN
+                #crc := SHL(IN := #crc, N := 1);
+                #crc := #crc AND 16#0000FFFF;
+                #crc := #crc XOR 16#00001021;
+            ELSE
+                #crc := SHL(IN := #crc, N := 1);
+                #crc := #crc AND 16#0000FFFF;
+            END_IF;
+        END_FOR;
+    END_FOR;
+    #Checksum := DWORD_TO_WORD(#crc);
+END_IF;
+END_FUNCTION_BLOCK

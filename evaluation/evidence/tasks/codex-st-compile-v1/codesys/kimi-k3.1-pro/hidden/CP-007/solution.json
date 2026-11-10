@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localRunning : BOOL;\n    localIndex : INT;\n    localOtherIndex : INT;\n    localRank : INT;\nEND_VAR",
+      "implementation": "IF stop THEN\n    localRunning := FALSE;\nELSIF start THEN\n    localRunning := TRUE;\nEND_IF;\n\nFOR localIndex := 1 TO 5 DO\n    pumpGroup[localIndex].RunComd := FALSE;\nEND_FOR;\n\nIF localRunning THEN\n    IF mode THEN\n        FOR localIndex := 1 TO 5 DO\n            localRank := 0;\n            FOR localOtherIndex := 1 TO 5 DO\n                IF (pumpGroup[localOtherIndex].priority > pumpGroup[localIndex].priority) OR ((pumpGroup[localOtherIndex].priority = pumpGroup[localIndex].priority) AND (localOtherIndex < localIndex)) THEN\n                    localRank := localRank + 1;\n                END_IF;\n            END_FOR;\n            pumpGroup[localIndex].RunComd := localRank < 3;\n        END_FOR;\n    ELSE\n        FOR localIndex := 1 TO 5 DO\n            pumpGroup[localIndex].RunComd := pumpGroup[localIndex].selection;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Stop has priority over start. Starting latches operation until stop; while running, manual commands follow selection and automatic commands continuously select exactly three pumps. Equal priorities are resolved deterministically in favor of the lower array index. No platform incompatibilities identified."
+}

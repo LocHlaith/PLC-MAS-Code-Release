@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localText : STRING(16);\n    localLength : INT;\n    localIndex : INT;\n    localFirstDigit : INT;\n    localNegative : BOOL;\n    localValid : BOOL;\n    localMagnitude : DINT;\n    localLimit : DINT;\n    localDigit : DINT;\n    localByte : BYTE;\nEND_VAR",
+      "implementation": "Value := INT#0;\nError := TRUE;\n\nlocalText := Text;\nlocalLength := Standard.LEN(localText);\nlocalFirstDigit := 1;\nlocalNegative := FALSE;\nlocalValid := TRUE;\nlocalMagnitude := DINT#0;\nlocalLimit := DINT#32767;\n\nIF localLength = 0 THEN\n    localValid := FALSE;\nELSE\n    localByte := localText[0];\n    IF localByte = BYTE#43 THEN\n        localFirstDigit := 2;\n    ELSIF localByte = BYTE#45 THEN\n        localFirstDigit := 2;\n        localNegative := TRUE;\n    END_IF;\n\n    IF localFirstDigit > localLength THEN\n        localValid := FALSE;\n    ELSE\n        IF localNegative THEN\n            localLimit := DINT#32768;\n        END_IF;\n\n        FOR localIndex := localFirstDigit TO localLength DO\n            IF localValid THEN\n                localByte := localText[localIndex - 1];\n                IF (localByte < BYTE#48) OR (localByte > BYTE#57) THEN\n                    localValid := FALSE;\n                ELSE\n                    localDigit := BYTE_TO_DINT(localByte) - DINT#48;\n                    IF localMagnitude > ((localLimit - localDigit) / DINT#10) THEN\n                        localValid := FALSE;\n                    ELSE\n                        localMagnitude := localMagnitude * DINT#10 + localDigit;\n                    END_IF;\n                END_IF;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;\n\nIF localValid THEN\n    IF localNegative THEN\n        localMagnitude := -localMagnitude;\n    END_IF;\n    Value := DINT_TO_INT(localMagnitude);\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Per-call validation accepts only an optional leading sign followed by ASCII decimal digits. Checked DINT accumulation prevents arithmetic wraparound and handles the asymmetric INT limits. No external dependencies or platform incompatibilities are identified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_OFFICE_HVAC_MULTI_MODE_ENERGY_SAVING_CONTROL",
+  "pous": [
+    {
+      "name": "FB_OFFICE_HVAC_MULTI_MODE_ENERGY_SAVING_CONTROL",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_OFFICE_HVAC_MULTI_MODE_ENERGY_SAVING_CONTROL\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    localOccupancyDetected : BOOL;\n    localEnergySavingMode : BOOL;\n    localModeSelector : INT;\n    localQualificationTicks : DINT := 0;\nEND_VAR",
+      "implementation": "localOccupancyDetected := OCCUPANCY_DETECTED;\nlocalEnergySavingMode := ENERGY_SAVING_MODE;\nlocalModeSelector := HVAC_MODE_SELECTOR;\n\nCASE localModeSelector OF\n    0:\n        IF localOccupancyDetected THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSIF localEnergySavingMode THEN\n            TEMP_SETPOINT_ADJUST := 3;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 2;\n        END_IF;\n    1:\n        IF localOccupancyDetected THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF localOccupancyDetected THEN\n            TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    3:\n        TEMP_SETPOINT_ADJUST := 4;\nEND_CASE;\n\nIF (NOT localOccupancyDetected) OR (localModeSelector = 3) THEN\n    localQualificationTicks := 0;\n    SUPPLY_FAN_RUN := FALSE;\nELSE\n    IF localQualificationTicks < 3000 THEN\n        localQualificationTicks := localQualificationTicks + 1;\n    END_IF;\n\n    IF localQualificationTicks >= 3000 THEN\n        SUPPLY_FAN_RUN := TRUE;\n    ELSE\n        SUPPLY_FAN_RUN := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was supplied, so the POU name is derived from the task title. Each qualifying 10 ms invocation contributes one tick; the fan enables on the 3000th consecutive qualifying call and the counter saturates at 3000. Occupancy loss or Night mode stops the fan and clears timing in the same call. Mode and energy-selection changes otherwise preserve timing. Only the guaranteed selector values 0 through 3 are mapped. No platform incompatibilities are anticipated."
+}

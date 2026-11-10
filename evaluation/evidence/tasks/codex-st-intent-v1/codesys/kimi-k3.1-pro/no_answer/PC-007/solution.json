@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    localPreviousStore : BOOL;\n    localPreviousRetrieve : BOOL;\n    localStoreEdge : BOOL;\n    localRetrieveEdge : BOOL;\n    localIndex : DINT;\n    localFound : BOOL;\n    localOccupiedTotal : DINT;\nEND_VAR",
+      "implementation": "localStoreEdge := Store AND NOT localPreviousStore;\nlocalRetrieveEdge := Retrieve AND NOT localPreviousRetrieve;\nlocalPreviousStore := Store;\nlocalPreviousRetrieve := Retrieve;\n\nSelectedSlot := USINT#0;\nStatus := WORD#16#0000;\n\nIF Reset THEN\n    FOR localIndex := 1 TO 9 DO\n        Occupied[localIndex] := FALSE;\n    END_FOR;\nELSE\n    IF localStoreEdge AND localRetrieveEdge THEN\n        Status := WORD#16#8003;\n    ELSIF localStoreEdge THEN\n        localFound := FALSE;\n        FOR localIndex := 9 TO 1 BY -1 DO\n            IF (NOT localFound) AND (NOT Occupied[localIndex]) THEN\n                localFound := TRUE;\n                SelectedSlot := DINT_TO_USINT(localIndex);\n                Occupied[localIndex] := TRUE;\n            END_IF;\n        END_FOR;\n        IF NOT localFound THEN\n            Status := WORD#16#8001;\n        END_IF;\n    ELSIF localRetrieveEdge THEN\n        localFound := FALSE;\n        FOR localIndex := 1 TO 9 DO\n            IF (NOT localFound) AND Occupied[localIndex] THEN\n                localFound := TRUE;\n                SelectedSlot := DINT_TO_USINT(localIndex);\n                Occupied[localIndex] := FALSE;\n            END_IF;\n        END_FOR;\n        IF NOT localFound THEN\n            Status := WORD#16#8002;\n        END_IF;\n    END_IF;\nEND_IF;\n\nlocalOccupiedTotal := DINT#0;\nFOR localIndex := 1 TO 9 DO\n    IF Occupied[localIndex] THEN\n        localOccupiedTotal := localOccupiedTotal + DINT#1;\n    END_IF;\nEND_FOR;\nCount := DINT_TO_USINT(localOccupiedTotal);\nFree := DINT_TO_USINT(DINT#9 - localOccupiedTotal);"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is level-sensitive and has priority over requests. Store and Retrieve edge histories are refreshed on every call, including Reset and conflict calls, so edges during Reset are consumed. Simultaneous fresh request edges are rejected with 16#8003 before capacity checks."
+}

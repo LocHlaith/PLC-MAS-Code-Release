@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Slab_Thickness_Alarm_and_Fault_History",
+  "notes": "Entry name is derived from the task title because no task ID was supplied. Timing uses CycleTime. Counter and runtime saturate at their type maxima. History is an output with external writing disabled.",
+  "pous": [
+    {
+      "name": "FB_Slab_Thickness_Alarm_and_Fault_History",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Slab_Thickness_Alarm_and_Fault_History\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL := FALSE;\n    Slab_Fault_Counter : UINT := UINT#0;\n    Slab_Runtime_Accumulator : LTIME := LTIME#0ns;\n    Slab_Fault_History { ExternalWritable := 'False' } : ARRAY[0..4] OF DINT;\nEND_VAR\nVAR\n    previousValidFault : BOOL := FALSE;\n    holdActive : BOOL := FALSE;\n    holdAge : TIME := T#0ms;\nEND_VAR\nVAR_TEMP\n    validFault : BOOL;\n    faultRising : BOOL;\n    historyIndex : INT;\n    elapsedNanoseconds : LINT;\n    runtimeNanoseconds : LINT;\nEND_VAR",
+      "implementation": "#validFault := #THICKNESS_SIGNAL_VALID AND #THICKNESS_FAULT;\n#faultRising := #validFault AND NOT #previousValidFault;\n\nIF NOT #THICKNESS_SIGNAL_VALID THEN\n    #holdActive := FALSE;\n    #holdAge := T#0ms;\nELSE\n    IF #faultRising THEN\n        #holdAge := T#0ms;\n    ELSIF #CycleTime >= (T#500ms - #holdAge) THEN\n        #holdAge := T#500ms;\n    ELSE\n        #holdAge := #holdAge + #CycleTime;\n    END_IF;\n    #holdActive := #validFault OR (#holdActive AND (#holdAge < T#500ms));\nEND_IF;\n#THICKNESS_ALARM := #holdActive;\n\nIF #faultRising THEN\n    IF #Slab_Fault_Counter < UINT#65535 THEN\n        #Slab_Fault_Counter := #Slab_Fault_Counter + UINT#1;\n    END_IF;\n    FOR #historyIndex := 4 TO 1 BY -1 DO\n        #Slab_Fault_History[#historyIndex] := #Slab_Fault_History[#historyIndex - 1];\n    END_FOR;\n    #Slab_Fault_History[0] := #FaultTimestamp;\nEND_IF;\n\nIF #CUTTING_RUN AND #THICKNESS_SIGNAL_VALID AND NOT #THICKNESS_FAULT THEN\n    #elapsedNanoseconds := DINT_TO_LINT(TIME_TO_DINT(#CycleTime)) * LINT#1000000;\n    #runtimeNanoseconds := LTIME_TO_LINT(#Slab_Runtime_Accumulator);\n    IF #runtimeNanoseconds >= (LINT#9223372036854775807 - #elapsedNanoseconds) THEN\n        #runtimeNanoseconds := LINT#9223372036854775807;\n    ELSE\n        #runtimeNanoseconds := #runtimeNanoseconds + #elapsedNanoseconds;\n    END_IF;\n    #Slab_Runtime_Accumulator := LINT_TO_LTIME(#runtimeNanoseconds);\nEND_IF;\n\n#previousValidFault := #validFault;"
+    }
+  ],
+  "duts": []
+}

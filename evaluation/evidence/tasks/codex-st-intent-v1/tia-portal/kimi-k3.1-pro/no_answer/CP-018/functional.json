@@ -1,0 +1,259 @@
+{
+  "task_id": "CP-018",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "89b5eaf35a2e91ed02fa60536452057ee6d1b8d3af43748c95c99a249811130a",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 21
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 26
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 31
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 21
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 46
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 36
+    }
+  ],
+  "assertions": 237,
+  "passed_assertions": 223,
+  "failed_assertions": [
+    {
+      "case_id": "T02",
+      "tick": 5,
+      "expression": "#subject2.elementCount",
+      "expected": "1",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0022",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[22]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[22]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T02",
+      "tick": 5,
+      "expression": "#local2_storage[0]",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0024",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[24]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[24]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 3,
+      "expression": "#subject8.elementCount",
+      "expected": "1",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0135",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[135]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[135]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T08",
+      "tick": 5,
+      "expression": "#subject8.elementCount",
+      "expected": "2",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0137",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[137]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[137]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T08",
+      "tick": 7,
+      "expression": "#subject8.elementCount",
+      "expected": "2",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0139",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[139]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[139]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T08",
+      "tick": 7,
+      "expression": "#subject8.status",
+      "expected": "16#8002",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0140",
+      "actual_type": "WORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[140]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[140]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#0000"
+    },
+    {
+      "case_id": "T08",
+      "tick": 10,
+      "expression": "#subject8.elementCount",
+      "expected": "1",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0141",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[141]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[141]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T08",
+      "tick": 10,
+      "expression": "#subject8.status",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0142",
+      "actual_type": "WORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[142]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[142]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#8001"
+    },
+    {
+      "case_id": "T08",
+      "tick": 10,
+      "expression": "#local8_value",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0143",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[143]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[143]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 13,
+      "expression": "#subject8.elementCount",
+      "expected": "2",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0144",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[144]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[144]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T08",
+      "tick": 16,
+      "expression": "#subject8.elementCount",
+      "expected": "1",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0146",
+      "actual_type": "DINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[146]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[146]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T08",
+      "tick": 16,
+      "expression": "#subject8.status",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0147",
+      "actual_type": "WORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[147]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[147]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#8001"
+    },
+    {
+      "case_id": "T08",
+      "tick": 16,
+      "expression": "#local8_value",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0148",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[148]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[148]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 18,
+      "expression": "#subject8.status",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0150",
+      "actual_type": "WORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[150]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[150]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#8001"
+    }
+  ]
+}

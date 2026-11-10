@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\nVERSION : 0.1\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    sampledGray : WORD;\n    sampledWidth : USINT;\n    unusedMask : WORD;\n    decodedValue : WORD;\n    malformed : BOOL;\nEND_VAR",
+      "implementation": "#sampledGray := #Gray;\n#sampledWidth := #Width;\n#unusedMask := WORD#16#0000;\n#decodedValue := WORD#16#0000;\n#malformed := FALSE;\n#Position := UINT#0;\n#Error := FALSE;\n\nIF (#sampledWidth < USINT#1) OR (#sampledWidth > USINT#16) THEN\n    #malformed := TRUE;\nELSE\n    CASE #sampledWidth OF\n        1:\n            #unusedMask := WORD#16#FFFE;\n        2:\n            #unusedMask := WORD#16#FFFC;\n        3:\n            #unusedMask := WORD#16#FFF8;\n        4:\n            #unusedMask := WORD#16#FFF0;\n        5:\n            #unusedMask := WORD#16#FFE0;\n        6:\n            #unusedMask := WORD#16#FFC0;\n        7:\n            #unusedMask := WORD#16#FF80;\n        8:\n            #unusedMask := WORD#16#FF00;\n        9:\n            #unusedMask := WORD#16#FE00;\n        10:\n            #unusedMask := WORD#16#FC00;\n        11:\n            #unusedMask := WORD#16#F800;\n        12:\n            #unusedMask := WORD#16#F000;\n        13:\n            #unusedMask := WORD#16#E000;\n        14:\n            #unusedMask := WORD#16#C000;\n        15:\n            #unusedMask := WORD#16#8000;\n        16:\n            #unusedMask := WORD#16#0000;\n    END_CASE;\n\n    IF (#sampledGray AND #unusedMask) <> WORD#16#0000 THEN\n        #malformed := TRUE;\n    END_IF;\nEND_IF;\n\nIF #malformed THEN\n    #Position := UINT#0;\n    #Error := TRUE;\nELSE\n    #decodedValue := #sampledGray;\n    #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 1);\n    #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 2);\n    #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 4);\n    #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 8);\n    #Position := WORD_TO_UINT(#decodedValue);\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Retargeted to TIA Portal V21 SCL as instructed. The block recomputes both outputs on every invocation without retained decoding state, timers, external libraries, or helper blocks. Width-specific masks avoid shifting a WORD by 16 at full width."
+}

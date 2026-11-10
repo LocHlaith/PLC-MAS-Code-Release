@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_005\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL;\n    Maximum : LREAL;\n    Valid : BOOL;\nEND_VAR\nVAR\n    localPrevSample : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Valid := FALSE;\n    Minimum := 0.0;\n    Maximum := 0.0;\nELSIF Sample AND NOT localPrevSample THEN\n    IF Valid THEN\n        IF Value < Minimum THEN\n            Minimum := Value;\n        END_IF;\n        IF Value > Maximum THEN\n            Maximum := Value;\n        END_IF;\n    ELSE\n        Minimum := Value;\n        Maximum := Value;\n        Valid := TRUE;\n    END_IF;\nEND_IF;\n\nlocalPrevSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Sample is edge-triggered on a FALSE-to-TRUE transition with initial history FALSE. Reset takes precedence over a simultaneous rising edge and leaves Valid FALSE with zero extrema; the edge history is still updated so a sustained Sample TRUE cannot produce a phantom edge. An empty record reports Minimum and Maximum as 0.0."
+}

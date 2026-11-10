@@ -1,0 +1,21 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "699822c56b619b63deae2156414b7a744ac8dfb821ac5c954f916259949fdf3d",
+  "evaluation_prompt_sha256": "904f5fea3a4b5178e18221f0f9499f3ef62f9c5ff609f6a586765772f4c87d02",
+  "proof_sha256": "edf8571b8a29074e11ecd9267e17a74fc03fff1f9335f9506e66338b23569a1a",
+  "termination_argument": "Loop-free source; bounded integer arithmetic and arbitrary-bit storage projection proved in proof.md.",
+  "lemmas": [
+    {
+      "file": "control-and-storage-bit.scl",
+      "sha256": "faebda5978a428b2bffdb4c44b169b1d2a1d03d2919b407f740fa4b01818efc9",
+      "timeout": 30
+    }
+  ]
+}

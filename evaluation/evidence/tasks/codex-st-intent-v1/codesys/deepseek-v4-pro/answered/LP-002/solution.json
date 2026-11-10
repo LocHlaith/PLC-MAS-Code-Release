@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localValue : WORD;\n    localShift : INT;\n    unusedMask : WORD;\nEND_VAR",
+      "implementation": "IF (Width < 1) OR (Width > 16) THEN\n    Position := 0;\n    Error := TRUE;\n    RETURN;\nEND_IF\nunusedMask := SHL(WORD#16#FFFF, Width);\nIF (Gray AND unusedMask) <> 0 THEN\n    Position := 0;\n    Error := TRUE;\n    RETURN;\nEND_IF\nlocalValue := Gray;\nFOR localShift := 1 TO 15 DO\n    localValue := localValue XOR SHR(Gray, localShift);\nEND_FOR\nPosition := WORD_TO_UINT(localValue);\nError := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The block is combinational and recomputes Position and Error from the current Gray and Width on every call. A valid reading clears Error; an unsupported Width or a set bit at positions Width through 15 reports Error with Position zero. Decoding folds Gray with Gray shifted right by 1 through 15, which reduces to the reflected-binary conversion because unused bits are verified clear beforehand."
+}

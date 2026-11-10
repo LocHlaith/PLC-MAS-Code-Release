@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL;\nEND_VAR\nVAR\n    localEffectiveTarget : LREAL;\n    localSelectedRate : LREAL;\n    localStep : LREAL;\n    localRemaining : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= LREAL#0.0) OR (UpPerSecond > LREAL#10000.0) OR (DownPerSecond <= LREAL#0.0) OR (DownPerSecond > LREAL#10000.0);\n\nIF Reset THEN\n    OutputValue := LREAL#0.0;\nELSIF Enable AND NOT Error THEN\n    IF Target < LREAL#0.0 THEN\n        localEffectiveTarget := LREAL#0.0;\n    ELSIF Target > LREAL#100.0 THEN\n        localEffectiveTarget := LREAL#100.0;\n    ELSE\n        localEffectiveTarget := Target;\n    END_IF;\n\n    IF localEffectiveTarget > OutputValue THEN\n        localSelectedRate := UpPerSecond;\n        localStep := localSelectedRate * LREAL#0.01;\n        localRemaining := localEffectiveTarget - OutputValue;\n        IF localRemaining <= localStep THEN\n            OutputValue := localEffectiveTarget;\n        ELSE\n            OutputValue := OutputValue + localStep;\n        END_IF;\n    ELSIF localEffectiveTarget < OutputValue THEN\n        localSelectedRate := DownPerSecond;\n        localStep := localSelectedRate * LREAL#0.01;\n        localRemaining := OutputValue - localEffectiveTarget;\n        IF localRemaining <= localStep THEN\n            OutputValue := localEffectiveTarget;\n        ELSE\n            OutputValue := OutputValue - localStep;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is given priority over disable and invalid-rate retention, while Error independently reports current rate validity on every invocation. Finite Target values outside 0..100 are clamped to the nearest boundary before slewing; Error remains rate-only. These assumptions resolve unspecified simultaneous Reset priority and out-of-range Target handling because clarification answers were unavailable. Each eligible invocation applies one exact 10 ms slew interval."
+}

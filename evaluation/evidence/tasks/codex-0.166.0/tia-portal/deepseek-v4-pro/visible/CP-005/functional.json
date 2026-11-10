@@ -1,0 +1,62 @@
+{
+  "task_id": "CP-005",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "f3d7cc3defdc3df6a412b30779b70e521d7570568e479df97e51d35d088be254",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 9
+    }
+  ],
+  "assertions": 72,
+  "passed_assertions": 72,
+  "failed_assertions": []
+}

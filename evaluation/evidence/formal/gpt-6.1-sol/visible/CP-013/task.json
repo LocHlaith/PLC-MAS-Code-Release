@@ -1,0 +1,50 @@
+{
+  "id": "CP-013",
+  "collection": "course_public",
+  "prompt": "# Office HVAC Multi-mode Energy-Saving Control\n\n- **Difficulty:** Medium (medium)\n\n## Requirements\n\nControl an office-building supply fan and generate a temperature-setpoint adjustment from occupancy, operating mode and the energy-saving selection.\n\n1. Valid HVAC_MODE_SELECTOR values are 0 (Auto), 1 (Comfort), 2 (Economy) and 3 (Night).\n2. Start a 30-second delay only when occupancy is detected and Night mode is not selected. SUPPLY_FAN_RUN becomes TRUE only after these conditions remain satisfied for 30 seconds. Immediately stop the fan and reset timing if occupancy is lost or Night mode is selected. Wait the full 30 seconds again when the conditions recover.\n3. Auto mode: use a 0\u00b0C adjustment when occupied. When unoccupied, use +3\u00b0C in energy-saving mode or +2\u00b0C in standard mode.\n4. Comfort mode: use 0\u00b0C when occupied or +1\u00b0C when unoccupied. Economy mode: use 0\u00b0C when occupied or +4\u00b0C when unoccupied.\n5. Night mode: use +4\u00b0C regardless of occupancy. The energy-saving selection affects only Auto mode.\n6. Keep TEMP_SETPOINT_ADJUST within \u00b14\u00b0C. Initialize outputs to OFF and zero at power-up; update them from current inputs when normal calculation begins.\n7. The start delay controls only the BOOL fan enable; no continuous speed ramp is required.\n\n## Interface Definition\n\n| Direction | Variable/Field | Data Type | Description |\n| --- | --- | --- | --- |\n| Input | `OCCUPANCY_DETECTED` | `BOOL` | Occupancy-detection result derived from the CO\u2082 sensor. |\n| Input | `ENERGY_SAVING_MODE` | `BOOL` | TRUE selects energy saving; FALSE selects standard operation; affects Auto mode only. |\n| Input | `HVAC_MODE_SELECTOR` | `INT` | 0 Auto, 1 Comfort, 2 Economy, 3 Night; callers supply a valid value. |\n| Output | `SUPPLY_FAN_RUN` | `BOOL` | Supply-fan run enable. |\n| Output | `TEMP_SETPOINT_ADJUST` | `INT` | Temperature-setpoint adjustment in \u00b0C. |",
+  "prompt_sha256": "c3a763a0cd6690aee741d04e2ee4ee246a35fe261f5c3ae097d0b2a520ce2879",
+  "entry_point": null,
+  "interface": null,
+  "evaluation_prompt_sha256": "155b537d4c8399c40f001169eb9e27075fc6c69fbf2d72208c797bb8507e3551",
+  "formal_specification": {
+    "version": "2.0",
+    "semantics": "predicate-ltl-scan-v1",
+    "conventions": "Valid mode domain 0..3 is an environmental assumption. Convention: 10ms scans with each qualifying call contributing 10ms; mode changes among 0,1,2 do not reset occupancy timing.",
+    "properties": [
+      {
+        "id": "P00",
+        "name": "Initialization",
+        "formula": "initial",
+        "predicate": "initial",
+        "definition": "b0=0; pre(SUPPLY_FAN_RUN)=FALSE; pre(TEMP_SETPOINT_ADJUST)=0.",
+        "covers": "Initialization"
+      },
+      {
+        "id": "P01",
+        "name": "Fan delay",
+        "formula": "G(p01)",
+        "predicate": "p01",
+        "definition": "b=min(3000,b0+1) if OCCUPANCY_DETECTED AND HVAC_MODE_SELECTOR<>3 else 0; SUPPLY_FAN_RUN <-> b=3000.",
+        "covers": "R1,R2,R7"
+      },
+      {
+        "id": "P02",
+        "name": "Setpoint adjustment",
+        "formula": "G(p02)",
+        "predicate": "p02",
+        "definition": "TEMP_SETPOINT_ADJUST=4 if HVAC_MODE_SELECTOR=3 else 0 if OCCUPANCY_DETECTED else (3 if ENERGY_SAVING_MODE else 2) if HVAC_MODE_SELECTOR=0 else 1 if HVAC_MODE_SELECTOR=1 else 4.",
+        "covers": "R3,R4,R5"
+      },
+      {
+        "id": "P03",
+        "name": "Bounds",
+        "formula": "G(p03)",
+        "predicate": "p03",
+        "definition": "-4<=TEMP_SETPOINT_ADJUST<=4.",
+        "covers": "R6"
+      }
+    ],
+    "contract": "initial & G(p01) & G(p02) & G(p03)",
+    "semantics_sha256": "4876579f0dd79f8c84ac6f7328f6e0be69818f481eaf64da04447204c0410d27"
+  }
+}

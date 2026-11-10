@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "The entry point uses the title-derived task ID aeration-blower-delayed-start. The first qualifying call starts the delay at zero, and the blower starts after 500 elapsed 10 ms intervals of continuous qualification. The Q1 clarification changes the planned counter overflow behavior to saturation at 65535.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    localQualificationActive : BOOL := FALSE;\n    localElapsedTicks : UINT := UINT#0;\n    localPreviousRun : BOOL;\nEND_VAR\nVAR CONSTANT\n    localStartDelayTicks : UINT := UINT#500;\nEND_VAR",
+      "implementation": "localPreviousRun := BLOWER_RUN;\n\nIF NOT (DO_LOW AND AERATION_E_STOP_NC) THEN\n    localQualificationActive := FALSE;\n    localElapsedTicks := UINT#0;\nELSIF NOT localQualificationActive THEN\n    // The first qualifying sample establishes elapsed time zero.\n    localQualificationActive := TRUE;\nELSIF localElapsedTicks < localStartDelayTicks THEN\n    localElapsedTicks := localElapsedTicks + UINT#1;\nEND_IF;\n\nBLOWER_RUN := localElapsedTicks >= localStartDelayTicks;\nIF BLOWER_RUN AND NOT localPreviousRun AND (AERATION_BLOWER_CYCLE_COUNT < UINT#65535) THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

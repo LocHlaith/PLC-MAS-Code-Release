@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    SampleHistory : ARRAY[0..4] OF LREAL;\n    StoredCount : USINT;\n    NextWriteIndex : INT;\n    SampleWasHigh : BOOL;\nEND_VAR\nVAR_TEMP\n    AcceptSample : BOOL;\n    SortedHistory : ARRAY[0..4] OF LREAL;\n    ActiveCount : INT;\n    ClearIndex : INT;\n    CopyIndex : INT;\n    OuterIndex : INT;\n    InnerIndex : INT;\n    SwapValue : LREAL;\nEND_VAR",
+      "implementation": "#AcceptSample := #Sample AND (NOT #SampleWasHigh);\n#SampleWasHigh := #Sample;\n\nIF #Reset THEN\n    #StoredCount := USINT#0;\n    #NextWriteIndex := 0;\n    FOR #ClearIndex := 0 TO 4 DO\n        #SampleHistory[#ClearIndex] := 0.0;\n    END_FOR;\nELSIF #AcceptSample THEN\n    #SampleHistory[#NextWriteIndex] := #Value;\n    IF #StoredCount < USINT#5 THEN\n        #StoredCount := #StoredCount + USINT#1;\n    END_IF;\n    #NextWriteIndex := #NextWriteIndex + 1;\n    IF #NextWriteIndex >= 5 THEN\n        #NextWriteIndex := 0;\n    END_IF;\nEND_IF;\n\n#ActiveCount := USINT_TO_INT(#StoredCount);\nFOR #CopyIndex := 0 TO 4 DO\n    #SortedHistory[#CopyIndex] := 0.0;\nEND_FOR;\n\nIF #ActiveCount > 0 THEN\n    FOR #CopyIndex := 0 TO #ActiveCount - 1 DO\n        #SortedHistory[#CopyIndex] := #SampleHistory[#CopyIndex];\n    END_FOR;\nEND_IF;\n\nIF #ActiveCount > 1 THEN\n    FOR #OuterIndex := 0 TO #ActiveCount - 2 DO\n        FOR #InnerIndex := 0 TO #ActiveCount - 2 - #OuterIndex DO\n            IF #SortedHistory[#InnerIndex] > #SortedHistory[#InnerIndex + 1] THEN\n                #SwapValue := #SortedHistory[#InnerIndex];\n                #SortedHistory[#InnerIndex] := #SortedHistory[#InnerIndex + 1];\n                #SortedHistory[#InnerIndex + 1] := #SwapValue;\n            END_IF;\n        END_FOR;\n    END_FOR;\nEND_IF;\n\n#Count := #StoredCount;\nCASE #ActiveCount OF\n    0:\n        #Median := 0.0;\n    1:\n        #Median := #SortedHistory[0];\n    2:\n        #Median := (#SortedHistory[0] + #SortedHistory[1]) / 2.0;\n    3:\n        #Median := #SortedHistory[1];\n    4:\n        #Median := (#SortedHistory[1] + #SortedHistory[2]) / 2.0;\n    5:\n        #Median := #SortedHistory[2];\nELSE\n    #Median := 0.0;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes priority over sample acceptance, while Sample edge history is updated on every invocation. A circular write index preserves chronological replacement order, and median sorting uses only a temporary copy of the active samples."
+}

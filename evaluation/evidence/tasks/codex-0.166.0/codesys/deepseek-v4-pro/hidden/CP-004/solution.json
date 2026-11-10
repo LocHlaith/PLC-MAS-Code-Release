@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    ViscosityValid : BOOL;\n    DebounceAcc : LTIME;\n    PrevVFD : BOOL;\n    Init : BOOL := TRUE;\nEND_VAR",
+      "implementation": "IF Init THEN\n    VFD_RUN := FALSE;\n    PUMP_RUNTIME_ACC := LTIME#0s;\n    PUMP_MAINT_DUE := FALSE;\n    ViscosityValid := FALSE;\n    DebounceAcc := LTIME#0s;\n    PrevVFD := FALSE;\n    Init := FALSE;\nEND_IF;\n\nIF VISCOSITY_OK THEN\n    IF NOT ViscosityValid THEN\n        DebounceAcc := DebounceAcc + TO_LTIME(CycleTime);\n        IF DebounceAcc >= TO_LTIME(DebounceTime) THEN\n            ViscosityValid := TRUE;\n            DebounceAcc := TO_LTIME(DebounceTime);\n        END_IF;\n    END_IF;\nELSE\n    ViscosityValid := FALSE;\n    DebounceAcc := LTIME#0s;\nEND_IF;\n\nIF NOT PASTE_E_STOP_NC AND NOT ViscosityValid THEN\n    DebounceAcc := LTIME#0s;\nEND_IF;\n\nVFD_RUN := ViscosityValid AND PASTE_E_STOP_NC;\n\nIF VFD_RUN AND PrevVFD THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + TO_LTIME(CycleTime);\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LTIME#500h;\n\nPrevVFD := VFD_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was supplied, so the function block is named FB_jam_pump_debouncing_and_runtime_maintenance per the fallback convention. Debounce and runtime accumulation both use the supplied CycleTime. The emergency stop clears incomplete debounce timing while leaving an already-valid viscosity condition intact, matching the specification wording. Runtime accumulation starts at zero on the VFD_RUN transition and advances on subsequent calls. No platform-specific incompatibilities identified; LTIME and TO_LTIME are used as provided by CODESYS V3.5."
+}

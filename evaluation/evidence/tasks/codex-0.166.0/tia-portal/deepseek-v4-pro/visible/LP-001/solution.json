@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n  Actual : DWord;\n  Expected : DWord;\n  Mask : DWord;\nEND_VAR\nVAR_OUTPUT\n  Match : Bool;\n  MismatchCount : USInt;\nEND_VAR\nVAR_TEMP\n  diff : DWord;\n  bitmask : DWord;\n  i : Int;\n  count : USInt;\nEND_VAR",
+      "implementation": "#diff := ((#Actual XOR #Expected) AND #Mask);\n#bitmask := DW#16#1;\n#count := USINT#0;\nFOR #i := 0 TO 31 DO\n    IF (#diff AND #bitmask) <> DW#16#0 THEN\n        #count := #count + USINT#1;\n    END_IF;\n    #bitmask := SHL(IN := #bitmask, N := 1);\nEND_FOR;\n#MismatchCount := #count;\n#Match := (#count = USINT#0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Population count of the 32-bit masked difference is computed with an explicit 0..31 bit loop using DWord AND and SHL, since no native popcount is available. No persistent FB state is used."
+}

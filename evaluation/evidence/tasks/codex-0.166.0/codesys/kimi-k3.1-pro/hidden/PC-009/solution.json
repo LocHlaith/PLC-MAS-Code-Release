@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    LowLevelSamples : UINT;\n    RefillTicks : UDINT;\n    AcknowledgePrevious : BOOL;\n    AcknowledgeRising : BOOL;\nEND_VAR",
+      "implementation": "AcknowledgeRising := Acknowledge AND NOT AcknowledgePrevious;\nAcknowledgePrevious := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := 1;\n    LowLevelSamples := 0;\n    RefillTicks := 0;\nELSIF Alarm THEN\n    Valve := FALSE;\n    LowLevelSamples := 0;\n    RefillTicks := 0;\n    IF AcknowledgeRising AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := 0;\n    END_IF;\nELSE\n    IF NOT LowLevel THEN\n        Valve := FALSE;\n        LowLevelSamples := 0;\n        RefillTicks := 0;\n    ELSIF Valve THEN\n        RefillTicks := RefillTicks + 1;\n        IF RefillTicks >= 3000 THEN\n            Valve := FALSE;\n            Alarm := TRUE;\n            Cause := 2;\n            LowLevelSamples := 0;\n            RefillTicks := 0;\n        END_IF;\n    ELSE\n        Valve := FALSE;\n        IF LowLevelSamples < 20 THEN\n            LowLevelSamples := LowLevelSamples + 1;\n        END_IF;\n        IF LowLevelSamples >= 20 THEN\n            Valve := TRUE;\n            RefillTicks := 0;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the specified 10 ms invocation period: 20 consecutive low-level samples and 3000 refill ticks for 30 seconds. No external libraries or hardware dependencies."
+}

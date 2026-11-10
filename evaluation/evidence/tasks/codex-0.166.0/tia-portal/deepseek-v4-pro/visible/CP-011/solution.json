@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_production_line_control",
+  "pous": [
+    {
+      "name": "FB_automated_production_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_automated_production_line_control\"\nVERSION : '1.0'\nVAR_INPUT\n    Mode : Bool;\n    ForwardButton : Bool;\n    ReverseButton : Bool;\n    SensorA : Bool;\n    SensorB : Bool;\n    SensorC : Bool;\n    ButtonA : Bool;\n    ButtonB : Bool;\n    ButtonC : Bool;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : Bool;\n    MotorReverse : Bool;\n    CompletionLight : Bool;\nEND_VAR\nVAR\n    q : Int := 0;\n    prevMode : Bool := FALSE;\n    prevButtonA : Bool := FALSE;\n    prevButtonB : Bool := FALSE;\n    prevButtonC : Bool := FALSE;\n    first : Bool := TRUE;\nEND_VAR\nVAR_TEMP\n    modeChanged : Bool;\n    riseA : Bool;\n    riseB : Bool;\n    riseC : Bool;\nEND_VAR",
+      "implementation": "    #modeChanged := (NOT #first) AND (#Mode <> #prevMode);\n    #riseA := #ButtonA AND (NOT #prevButtonA);\n    #riseB := #ButtonB AND (NOT #prevButtonB);\n    #riseC := #ButtonC AND (NOT #prevButtonC);\n\n    IF #modeChanged THEN\n        #q := 0;\n        #MotorForward := FALSE;\n        #MotorReverse := FALSE;\n        #CompletionLight := FALSE;\n    ELSIF NOT #Mode THEN\n        #q := 0;\n        #MotorForward := #ForwardButton AND (NOT #ReverseButton);\n        #MotorReverse := #ReverseButton AND (NOT #ForwardButton);\n        #CompletionLight := FALSE;\n    ELSE\n        IF (#q = 0) AND #SensorA AND #riseA THEN\n            #q := 1;\n        ELSIF (#q = 1) AND #SensorB THEN\n            #q := 2;\n        ELSIF (#q = 2) AND #riseB THEN\n            #q := 3;\n        ELSIF (#q = 3) AND #SensorC THEN\n            #q := 4;\n        ELSIF (#q = 4) AND #riseC THEN\n            #q := 5;\n        ELSIF (#q = 5) AND (NOT #SensorC) THEN\n            #q := 0;\n        END_IF;\n\n        #MotorForward := (#q = 1) OR (#q = 3);\n        #MotorReverse := FALSE;\n        #CompletionLight := (#q = 5);\n    END_IF;\n\n    #prevMode := #Mode;\n    #prevButtonA := #ButtonA;\n    #prevButtonB := #ButtonB;\n    #prevButtonC := #ButtonC;\n    #first := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the supplied BOOL interface as a single SCL function block. The 10 ms scan semantics are handled by per-invocation edge detection on the sampled buttons and mode input (input history initially FALSE), with the first invocation treated as normal processing and at most one automatic phase transition per call. No unsupported features are required and no external libraries are used."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_ipv4_parsing_with_format_and_range_checks\"\nVERSION : 0.1\nVAR_INPUT\n    ipText : String[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDInt;\nEND_VAR\nVAR_TEMP\n    textLength : Int;\n    charPosition : Int;\n    segmentCount : Int;\n    octetValue : UInt;\n    digitValue : UInt;\n    candidateAddress : UDInt;\n    digitPresent : Bool;\n    inputValid : Bool;\n    currentChar : Char;\nEND_VAR",
+      "implementation": "#textLength := LEN(#ipText);\n#segmentCount := 0;\n#octetValue := UINT#0;\n#digitValue := UINT#0;\n#candidateAddress := UDINT#0;\n#digitPresent := FALSE;\n#inputValid := TRUE;\n\nIF #textLength = 0 THEN\n    #inputValid := FALSE;\nEND_IF;\n\nFOR #charPosition := 1 TO #textLength DO\n    #currentChar := #ipText[#charPosition];\n\n    IF #currentChar = '.' THEN\n        IF (NOT #digitPresent) OR (#segmentCount >= 3) THEN\n            #inputValid := FALSE;\n        ELSE\n            #candidateAddress := (#candidateAddress * UDINT#256) + UINT_TO_UDINT(#octetValue);\n            #segmentCount := #segmentCount + 1;\n            #octetValue := UINT#0;\n            #digitPresent := FALSE;\n        END_IF;\n    ELSIF (#currentChar >= '0') AND (#currentChar <= '9') THEN\n        #digitValue := CHAR_TO_UINT(#currentChar) - CHAR_TO_UINT('0');\n\n        IF (#octetValue > UINT#25) OR ((#octetValue = UINT#25) AND (#digitValue > UINT#5)) THEN\n            #inputValid := FALSE;\n        ELSE\n            #octetValue := (#octetValue * UINT#10) + #digitValue;\n            #digitPresent := TRUE;\n        END_IF;\n    ELSE\n        #inputValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF #inputValid THEN\n    IF (NOT #digitPresent) OR (#segmentCount <> 3) THEN\n        #inputValid := FALSE;\n    ELSE\n        #candidateAddress := (#candidateAddress * UDINT#256) + UINT_TO_UDINT(#octetValue);\n    END_IF;\nEND_IF;\n\nIF #inputValid THEN\n    #ipValue := #candidateAddress;\nELSE\n    #ipValue := UDINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The function block reparses the complete input on every 10 ms invocation and writes the output on every call. Leading zeros are accepted because validation is based on each segment's numerical value; no additional three-digit-per-segment or 15-character canonical-form restriction is imposed."
+}

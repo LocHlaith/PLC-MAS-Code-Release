@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    localBinary : WORD;\nEND_VAR",
+      "implementation": "IF (Width >= USINT#1) AND (Width <= USINT#16) THEN\n    (* Widen before shifting so a width of 16 is within the operand size. *)\n    Error := SHR(WORD_TO_DWORD(Gray), USINT_TO_INT(Width)) <> DWORD#0;\nELSE\n    Error := TRUE;\nEND_IF;\n\nIF Error THEN\n    Position := UINT#0;\nELSE\n    (* Each shift doubles the span of Gray bits XORed into each binary bit. *)\n    localBinary := Gray;\n    localBinary := localBinary XOR SHR(localBinary, 1);\n    localBinary := localBinary XOR SHR(localBinary, 2);\n    localBinary := localBinary XOR SHR(localBinary, 4);\n    localBinary := localBinary XOR SHR(localBinary, 8);\n    Position := WORD_TO_UINT(localBinary);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

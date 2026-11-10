@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Timing uses exact 10 ms invocation ticks, reset to zero on each Pump transition.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    ElapsedTicks : UINT := UINT#100;\n    NextPump : BOOL := FALSE;\nEND_VAR",
+      "implementation": "(* Advance elapsed time in the previous output state. *)\nIF Pump THEN\n    IF ElapsedTicks < UINT#200 THEN\n        ElapsedTicks := ElapsedTicks + UINT#1;\n    END_IF;\nELSE\n    IF ElapsedTicks < UINT#100 THEN\n        ElapsedTicks := ElapsedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\n(* Permission loss overrides the minimum running period. *)\nIF NOT Permit THEN\n    NextPump := FALSE;\nELSIF Pump THEN\n    NextPump := Demand OR Manual OR (ElapsedTicks < UINT#200);\nELSE\n    NextPump := (Demand OR Manual) AND (ElapsedTicks >= UINT#100);\nEND_IF;\n\n(* Each transition starts its new timing period at zero. *)\nIF NextPump <> Pump THEN\n    ElapsedTicks := UINT#0;\n    IF NextPump AND (Starts < UINT#65535) THEN\n        Starts := Starts + UINT#1;\n    END_IF;\nEND_IF;\n\nPump := NextPump;"
+    }
+  ],
+  "duts": []
+}

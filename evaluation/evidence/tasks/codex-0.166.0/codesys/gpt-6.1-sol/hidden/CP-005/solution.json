@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_And_Startup_Inhibition",
+  "notes": "Timing uses the specified 10 ms calls, with the first initialization call at elapsed time zero. Initialization continues during emergency stop. Nonpositive DebounceTime inhibits the alarm.",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_And_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_And_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    FirstCall : BOOL := TRUE;\n    InitializationElapsed : TIME := T#0ms;\n    GapElapsed : TIME := T#0ms;\nEND_VAR\nVAR CONSTANT\n    ScanInterval : TIME := T#10ms;\n    InitializationDuration : TIME := T#5s;\n    MaximumElapsed : TIME := T#49d17h2m47s295ms;\nEND_VAR",
+      "implementation": "(* The first power-up call represents elapsed time zero. *)\nIF FirstCall THEN\n    FirstCall := FALSE;\nELSIF InitializationElapsed < InitializationDuration THEN\n    InitializationElapsed := InitializationElapsed + ScanInterval;\nEND_IF;\n\nWeld_Soft_Start_Active := InitializationElapsed < InitializationDuration;\nOperator_Alert := FALSE;\n\nIF (NOT Weld_E_Stop_NC)\n    OR Weld_Soft_Start_Active\n    OR (NOT Gap_Exceeded)\n    OR (DebounceTime <= T#0ms) THEN\n    GapElapsed := T#0ms;\nELSE\n    (* Each qualifying sample contributes one interval.\n       Saturation prevents TIME overflow during a prolonged gap. *)\n    IF GapElapsed <= (MaximumElapsed - ScanInterval) THEN\n        GapElapsed := GapElapsed + ScanInterval;\n    ELSE\n        GapElapsed := MaximumElapsed;\n    END_IF;\n\n    Operator_Alert := GapElapsed >= DebounceTime;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

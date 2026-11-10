@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      mode : BOOL;\n      start : BOOL;\n      stop : BOOL;\n   END_VAR\n\n   VAR_IN_OUT\n      pumpGroup : Array[1..5] of \"ST_Pump\";\n   END_VAR\n\n   VAR\n      prevStart : BOOL;\n      prevStop : BOOL;\n      runActive : BOOL;\n   END_VAR\n\n   VAR_TEMP\n      modeSnap : BOOL;\n      startSnap : BOOL;\n      stopSnap : BOOL;\n      startEdge : BOOL;\n      stopEdge : BOOL;\n      selSnap : Array[1..5] of BOOL;\n      prioSnap : Array[1..5] of INT;\n      selected : Array[1..5] of BOOL;\n      roundIdx : INT;\n      idx : INT;\n      bestIdx : INT;\n      bestPriority : INT;\n      firstFound : BOOL;\n   END_VAR",
+      "implementation": "#modeSnap := #mode;\n#startSnap := #start;\n#stopSnap := #stop;\n\nFOR #idx := 1 TO 5 DO\n    #selSnap[#idx] := #pumpGroup[#idx].selection;\n    #prioSnap[#idx] := #pumpGroup[#idx].priority;\nEND_FOR;\n\n#startEdge := #startSnap AND NOT #prevStart;\n#stopEdge := #stopSnap AND NOT #prevStop;\n\nIF #stopEdge THEN\n    #runActive := FALSE;\nELSIF #startEdge THEN\n    #runActive := TRUE;\nEND_IF;\n\nIF NOT #modeSnap THEN\n    FOR #idx := 1 TO 5 DO\n        #selected[#idx] := #selSnap[#idx];\n    END_FOR;\nELSE\n    FOR #idx := 1 TO 5 DO\n        #selected[#idx] := FALSE;\n    END_FOR;\n\n    FOR #roundIdx := 1 TO 3 DO\n        #firstFound := FALSE;\n        #bestPriority := 0;\n        #bestIdx := 0;\n\n        FOR #idx := 1 TO 5 DO\n            IF NOT #selected[#idx] THEN\n                IF NOT #firstFound THEN\n                    #firstFound := TRUE;\n                    #bestPriority := #prioSnap[#idx];\n                    #bestIdx := #idx;\n                ELSIF #prioSnap[#idx] > #bestPriority THEN\n                    #bestPriority := #prioSnap[#idx];\n                    #bestIdx := #idx;\n                END_IF;\n            END_IF;\n        END_FOR;\n\n        #selected[#bestIdx] := TRUE;\n    END_FOR;\nEND_IF;\n\nFOR #idx := 1 TO 5 DO\n    #pumpGroup[#idx].RunComd := #runActive AND #selected[#idx];\nEND_FOR;\n\n#prevStart := #startSnap;\n#prevStop := #stopSnap;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\n   STRUCT\n      priority : INT;\n      selection : BOOL;\n      RunComd : BOOL;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Assumptions: start and stop are treated as rising-edge commands with FALSE-initialized history; a stop edge dominates a simultaneous start edge. The run-active latch is preserved across mode changes, so only the pump set is re-selected. Automatic-mode ties are broken by lower array index (1 before 5). No entry-point name was supplied, so the block is named FB_Multi_Pump_Switching_Control_System from the task title. The 10 ms scan period is not consumed by any timing requirement, so behavior is scan-period agnostic. No unsupported features were identified."
+}

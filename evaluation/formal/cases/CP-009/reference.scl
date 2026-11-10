@@ -1,0 +1,239 @@
+FUNCTION "FV_ExactMean" : LREAL
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    samples : ARRAY[0..99] OF LREAL;
+    size : INT;
+END_VAR
+VAR_TEMP
+    stored : LREAL;
+    bits AT stored : LWORD;
+    positive : ARRAY[0..65] OF UDINT;
+    negative : ARRAY[0..65] OF UDINT;
+    magnitude : ARRAY[0..65] OF UDINT;
+    sampleIndex : INT;
+    i : INT;
+    j : INT;
+    bitNo : INT;
+    exponent : INT;
+    shift : INT;
+    limbIndex : INT;
+    carryIndex : INT;
+    offset : INT;
+    comparison : INT;
+    msb : INT;
+    cut : INT;
+    signNegative : BOOL;
+    guard : BOOL;
+    sticky : BOOL;
+    roundUp : BOOL;
+    mantissa : ULINT;
+    factor : ULINT;
+    carry : ULINT;
+    total : ULINT;
+    subtrahend : ULINT;
+    borrow : ULINT;
+    remainder : ULINT;
+    divisor : ULINT;
+    significand : ULINT;
+    top : ULINT;
+    oneBit : ULINT;
+    packed : ULINT;
+END_VAR
+BEGIN
+// Integer units are 2^-1074; 66 base-2^32 limbs hold 100 finite inputs.
+FOR #i := 0 TO 65 DO
+    #positive[#i] := 0; #negative[#i] := 0;
+END_FOR;
+FOR #sampleIndex := 0 TO #size - 1 DO
+    #stored := #samples[#sampleIndex];
+    #signNegative := (#bits AND LWORD#16#8000000000000000) <> LWORD#0;
+    #exponent := ULINT_TO_INT((LWORD_TO_ULINT(#bits) / ULINT#16#10000000000000) MOD 2048);
+    #mantissa := LWORD_TO_ULINT(#bits AND LWORD#16#000FFFFFFFFFFFFF);
+    #shift := 0;
+    IF #exponent > 0 THEN
+        #mantissa := #mantissa + ULINT#16#10000000000000;
+        #shift := #exponent - 1;
+    END_IF;
+    #limbIndex := #shift / 32; #offset := #shift MOD 32;
+    #factor := 1;
+    FOR #j := 1 TO #offset DO #factor := #factor * 2; END_FOR;
+    FOR #bitNo := 0 TO 52 DO
+        IF (#mantissa MOD 2) <> 0 THEN
+            #carry := #factor; #carryIndex := #limbIndex;
+            WHILE #carry > 0 DO
+                IF #signNegative THEN #total := UDINT_TO_ULINT(#negative[#carryIndex]) + #carry;
+                ELSE #total := UDINT_TO_ULINT(#positive[#carryIndex]) + #carry; END_IF;
+                IF #signNegative THEN #negative[#carryIndex] := ULINT_TO_UDINT(#total MOD ULINT#16#100000000);
+                ELSE #positive[#carryIndex] := ULINT_TO_UDINT(#total MOD ULINT#16#100000000); END_IF;
+                #carry := #total / ULINT#16#100000000;
+                #carryIndex := #carryIndex + 1;
+            END_WHILE;
+        END_IF;
+        #mantissa := #mantissa / 2;
+        IF #offset = 31 THEN #factor := 1; #offset := 0; #limbIndex := #limbIndex + 1;
+        ELSE #factor := #factor * 2; #offset := #offset + 1; END_IF;
+    END_FOR;
+END_FOR;
+
+#comparison := 0;
+FOR #i := 65 TO 0 BY -1 DO
+    IF #comparison = 0 THEN
+        IF #positive[#i] > #negative[#i] THEN #comparison := 1;
+        ELSIF #positive[#i] < #negative[#i] THEN #comparison := -1; END_IF;
+    END_IF;
+END_FOR;
+#packed := 0;
+IF #comparison <> 0 THEN
+    #signNegative := #comparison < 0;
+    #borrow := 0;
+    FOR #i := 0 TO 65 DO
+        IF #signNegative THEN
+            #total := UDINT_TO_ULINT(#negative[#i]);
+            #subtrahend := UDINT_TO_ULINT(#positive[#i]) + #borrow;
+        ELSE
+            #total := UDINT_TO_ULINT(#positive[#i]);
+            #subtrahend := UDINT_TO_ULINT(#negative[#i]) + #borrow;
+        END_IF;
+        IF #total >= #subtrahend THEN
+            #magnitude[#i] := ULINT_TO_UDINT(#total - #subtrahend); #borrow := 0;
+        ELSE
+            #magnitude[#i] := ULINT_TO_UDINT((#total + ULINT#16#100000000) - #subtrahend); #borrow := 1;
+        END_IF;
+    END_FOR;
+
+    // Exact base-2^32 long division. The remainder is always below size.
+    #divisor := INT_TO_ULINT(#size); #remainder := 0;
+    FOR #i := 65 TO 0 BY -1 DO
+        #total := #remainder * ULINT#16#100000000 + UDINT_TO_ULINT(#magnitude[#i]);
+        #magnitude[#i] := ULINT_TO_UDINT(#total / #divisor);
+        #remainder := #total MOD #divisor;
+    END_FOR;
+
+    #msb := -1;
+    FOR #i := 65 TO 0 BY -1 DO
+        IF (#msb < 0) AND (#magnitude[#i] <> 0) THEN
+            #msb := #i * 32; #top := UDINT_TO_ULINT(#magnitude[#i]);
+            WHILE #top > 1 DO #top := #top / 2; #msb := #msb + 1; END_WHILE;
+        END_IF;
+    END_FOR;
+    #cut := 0;
+    IF #msb > 52 THEN #cut := #msb - 52; END_IF;
+    #significand := 0;
+    IF #msb >= 0 THEN
+        #limbIndex := #msb / 32; #offset := #msb MOD 32; #factor := 1;
+        FOR #j := 1 TO #offset DO #factor := #factor * 2; END_FOR;
+        FOR #bitNo := #msb TO #cut BY -1 DO
+            #oneBit := (UDINT_TO_ULINT(#magnitude[#limbIndex]) / #factor) MOD 2;
+            #significand := #significand * 2 + #oneBit;
+            IF #offset = 0 THEN #offset := 31; #factor := ULINT#16#80000000; #limbIndex := #limbIndex - 1;
+            ELSE #offset := #offset - 1; #factor := #factor / 2; END_IF;
+        END_FOR;
+    END_IF;
+
+    IF #cut = 0 THEN
+        #roundUp := (#remainder * 2 > #divisor) OR ((#remainder * 2 = #divisor) AND ((#significand MOD 2) <> 0));
+    ELSE
+        #limbIndex := (#cut - 1) / 32; #offset := (#cut - 1) MOD 32; #factor := 1;
+        FOR #j := 1 TO #offset DO #factor := #factor * 2; END_FOR;
+        #guard := ((UDINT_TO_ULINT(#magnitude[#limbIndex]) / #factor) MOD 2) <> 0;
+        #sticky := (#remainder > 0) OR ((UDINT_TO_ULINT(#magnitude[#limbIndex]) MOD #factor) <> 0);
+        FOR #i := 0 TO #limbIndex - 1 DO
+            IF #magnitude[#i] <> 0 THEN #sticky := TRUE; END_IF;
+        END_FOR;
+        #roundUp := #guard AND (#sticky OR ((#significand MOD 2) <> 0));
+    END_IF;
+    IF #roundUp THEN #significand := #significand + 1; END_IF;
+    IF #significand = ULINT#16#20000000000000 THEN
+        #significand := #significand / 2; #msb := #msb + 1;
+    END_IF;
+    IF #msb < 52 THEN
+        // Also covers rounding the largest subnormal up to the first normal.
+        #packed := #significand;
+    ELSE
+        #packed := INT_TO_ULINT(#msb - 51) * ULINT#16#10000000000000 + (#significand - ULINT#16#10000000000000);
+    END_IF;
+    IF #signNegative THEN #packed := #packed + ULINT#16#8000000000000000; END_IF;
+END_IF;
+#bits := ULINT_TO_LWORD(#packed);
+#FV_ExactMean := #stored;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_Calculate_Moving_Average"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+  cyclicExecution : Bool;
+  trigger : Bool;
+  value : LReal;
+  windowSize : Int;
+  reset : Bool;
+END_VAR
+VAR_OUTPUT
+  average : LReal;
+  windowSizeReached : Bool;
+  error : Bool;
+  status : Word;
+END_VAR
+VAR
+  history : Array[0..99] of LReal;
+  count : Int;
+  fill : LReal;
+  lastTrigger : Bool;
+  lastWindowSize : Int;
+END_VAR
+VAR_TEMP
+  i : Int;
+END_VAR
+BEGIN
+IF #reset THEN
+    #count := 0;
+    #fill := LREAL#0.0;
+    #lastWindowSize := 0;
+    #average := LREAL#0.0;
+    #windowSizeReached := FALSE;
+    #error := FALSE;
+    #status := W#16#0000;
+ELSIF (#windowSize < 1) OR (#windowSize > 100) THEN
+    #count := 0;
+    #fill := LREAL#0.0;
+    #lastWindowSize := 0;
+    #average := LREAL#0.0;
+    #windowSizeReached := FALSE;
+    #error := TRUE;
+    #status := W#16#8200;
+ELSE
+    IF #lastWindowSize <> #windowSize THEN
+        #count := 0;
+        #fill := LREAL#0.0;
+    END_IF;
+
+    IF #cyclicExecution OR (#trigger AND NOT #lastTrigger) THEN
+        IF #count < #windowSize THEN
+            #history[#count] := #value;
+            #count := #count + 1;
+            #fill := #fill + LREAL#1.0;
+        ELSE
+            IF #windowSize > 1 THEN
+                FOR #i := 0 TO #windowSize - 2 DO
+                    #history[#i] := #history[#i + 1];
+                END_FOR;
+            END_IF;
+            #history[#windowSize - 1] := #value;
+        END_IF;
+    END_IF;
+
+    IF #count > 0 THEN
+        #average := "FV_ExactMean"(samples := #history, size := #count);
+    ELSE
+        #average := LREAL#0.0;
+    END_IF;
+
+    #windowSizeReached := (#count >= #windowSize);
+    #error := FALSE;
+    #status := W#16#0000;
+    #lastWindowSize := #windowSize;
+END_IF;
+
+#lastTrigger := #trigger;
+END_FUNCTION_BLOCK

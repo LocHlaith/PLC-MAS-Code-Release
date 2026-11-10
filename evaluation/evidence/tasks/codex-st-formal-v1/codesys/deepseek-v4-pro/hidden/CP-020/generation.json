@@ -1,0 +1,58 @@
+{
+  "task_id": "CP-020",
+  "status": "compiled",
+  "elapsed_seconds": 703.0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 16275,
+          "cached_input_tokens": 7168,
+          "output_tokens": 12983
+        },
+        "process": {
+          "elapsed_seconds": 202.375
+        },
+        "reused_from": false,
+        "status": "artifact_error"
+      },
+      "compile": {}
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 17786,
+          "cached_input_tokens": 7168,
+          "output_tokens": 2979
+        },
+        "process": {
+          "elapsed_seconds": 38.704
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "31380a97f39028b113f0035e3d18be20dea42658a60326225a34aeadc15d4e9c"
+      },
+      "compile": {
+        "status": "pass",
+        "solution_sha256": "31380a97f39028b113f0035e3d18be20dea42658a60326225a34aeadc15d4e9c",
+        "warning_count": 0,
+        "error_count": 0,
+        "elapsed_seconds": 32.06
+      }
+    }
+  ],
+  "planning": {
+    "usage": {
+      "input_tokens": 12868,
+      "cached_input_tokens": 7808,
+      "output_tokens": 28469
+    },
+    "process": {
+      "elapsed_seconds": 401.297
+    },
+    "reused_from": false,
+    "status": "pass"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    HoldDemand : BOOL;\nEND_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\nIF #Reset OR #Error THEN\n    #HoldDemand := FALSE;\nELSIF #Temperature > #OnLimit THEN\n    #HoldDemand := TRUE;\nELSIF #Temperature < #OffLimit THEN\n    #HoldDemand := FALSE;\nEND_IF;\n#Demand := #HoldDemand;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as level-sensitive: Demand stays FALSE on every call while Reset is TRUE, and normal hysteresis resumes once Reset is FALSE; the clarification for this was unavailable. The 10 ms period only defines sampling cadence; no timers or counters are used. No libraries or external resources are required."
+}

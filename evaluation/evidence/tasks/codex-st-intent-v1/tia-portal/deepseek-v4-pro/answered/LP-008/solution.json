@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : '1.0'\nVAR_INPUT\n    Data : Array[0..31] of Byte;\n    Length : USInt;\nEND_VAR\nVAR_OUTPUT\n    Checksum : Word;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    crc : Word;\n    tempWord : Word;\n    i : Int;\n    bitIdx : Int;\n    cnt : Int;\n    shift1 : UInt;\n    shift8 : UInt;\n    maxLen : USInt;\nEND_VAR",
+      "implementation": "#maxLen := USINT#32;\n#Error := FALSE;\n#Checksum := WORD#16#0000;\nIF #Length > #maxLen THEN\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#crc := WORD#16#FFFF;\n#cnt := USINT_TO_INT(#Length);\n#shift1 := UINT#1;\n#shift8 := UINT#8;\n\nFOR #i := 0 TO #cnt - 1 DO\n    #tempWord := BYTE_TO_WORD(#Data[#i]);\n    #tempWord := SHL(IN := #tempWord, N := #shift8);\n    #crc := #crc XOR #tempWord;\n    FOR #bitIdx := 0 TO 7 DO\n        IF (#crc AND WORD#16#8000) <> WORD#16#0000 THEN\n            #crc := SHL(IN := #crc, N := #shift1);\n            #crc := #crc XOR WORD#16#1021;\n        ELSE\n            #crc := SHL(IN := #crc, N := #shift1);\n        END_IF;\n    END_FOR;\nEND_FOR;\n\n#Checksum := #crc;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements CRC-16/CCITT-FALSE with polynomial 16#1021, initial register 16#FFFF, most-significant-bit-first processing, no reflection, and no final XOR. Length greater than 32 clears Checksum to zero and sets Error; otherwise Error is cleared. An empty active prefix yields 16#FFFF."
+}

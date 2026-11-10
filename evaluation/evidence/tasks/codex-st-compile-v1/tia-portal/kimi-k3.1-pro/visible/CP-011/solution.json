@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Production_Line_Control\"\nVERSION : 0.1\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    SequencePhase : USINT;\n    PreviousMode : BOOL;\n    PreviousButtonA : BOOL;\n    PreviousButtonB : BOOL;\n    PreviousButtonC : BOOL;\n    Initialized : BOOL;\nEND_VAR\nVAR_TEMP\n    ModeChanged : BOOL;\n    RiseButtonA : BOOL;\n    RiseButtonB : BOOL;\n    RiseButtonC : BOOL;\nEND_VAR",
+      "implementation": "#RiseButtonA := #ButtonA AND NOT #PreviousButtonA;\n#RiseButtonB := #ButtonB AND NOT #PreviousButtonB;\n#RiseButtonC := #ButtonC AND NOT #PreviousButtonC;\n\n#ModeChanged := #Initialized AND (#Mode <> #PreviousMode);\n\nIF #ModeChanged THEN\n    #SequencePhase := 0;\n    #MotorForward := FALSE;\n    #MotorReverse := FALSE;\n    #CompletionLight := FALSE;\nELSIF NOT #Mode THEN\n    #SequencePhase := 0;\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\n    #CompletionLight := FALSE;\nELSE\n    IF (#SequencePhase = 0) AND #SensorA AND #RiseButtonA THEN\n        #SequencePhase := 1;\n    ELSIF (#SequencePhase = 1) AND #SensorB THEN\n        #SequencePhase := 2;\n    ELSIF (#SequencePhase = 2) AND #RiseButtonB THEN\n        #SequencePhase := 3;\n    ELSIF (#SequencePhase = 3) AND #SensorC THEN\n        #SequencePhase := 4;\n    ELSIF (#SequencePhase = 4) AND #RiseButtonC THEN\n        #SequencePhase := 5;\n    ELSIF (#SequencePhase = 5) AND NOT #SensorC THEN\n        #SequencePhase := 0;\n    END_IF;\n\n    #MotorForward := (#SequencePhase = 1) OR (#SequencePhase = 3);\n    #MotorReverse := FALSE;\n    #CompletionLight := (#SequencePhase = 5);\nEND_IF;\n\n#PreviousMode := #Mode;\n#PreviousButtonA := #ButtonA;\n#PreviousButtonB := #ButtonB;\n#PreviousButtonC := #ButtonC;\n#Initialized := TRUE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the six-phase automatic sequence, rising-edge button acknowledgments, manual direction interlock, and one-call reset on mode changes. The initialization flag suppresses mode-change detection on the first invocation. No unsupported features are required."
+}

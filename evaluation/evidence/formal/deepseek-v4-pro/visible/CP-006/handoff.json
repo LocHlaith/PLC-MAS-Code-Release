@@ -1,0 +1,43 @@
+{
+  "format": "plc-mas-integrated-verification-v1",
+  "task_id": "CP-006",
+  "platform": "codesys",
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "site_url": "https://verify.agents4ics.com/",
+  "specification_version": "2.0",
+  "candidate_file": "candidate.st",
+  "task_file": "task.json",
+  "source_artifact_sha256": "dee6b37c1dcedc48245786b41874a4d5ca13867a91b60529317035114335d5c1",
+  "inputs": {
+    "candidate.st": "5b5e6e035fc7fe9491b97ec1405dd417d5e231ea0fbc3e14cf83a288e57c894e",
+    "EXECUTION_CONTRACT.md": "98f056cb78ef7a4211f22282d8ed73e2ac50d5abe9920fd6ea60bf1081bd75da",
+    "FORMAL_SPECIFICATIONS.md": "4876579f0dd79f8c84ac6f7328f6e0be69818f481eaf64da04447204c0410d27",
+    "solution.json": "dee6b37c1dcedc48245786b41874a4d5ca13867a91b60529317035114335d5c1",
+    "task.json": "f93a063c12bbbd77b23b7d9ce58af4dea20703f9fac08055c6256f0855213143",
+    ".agents/skills/plcmodelchecker-web/SKILL.md": "bb4947468e078aad57f42c0c54a156440ddb48e4edbc1f61dab822384e0e4e85",
+    ".agents/skills/plcverif-blind-verify/SKILL.md": "6d49ff13893c135ea5ddf3f4522f111082dd9c930f8253b8239b53c358059179",
+    ".agents/skills/plcmodelchecker-web/agents/openai.yaml": "657a4d2b818ece25bfa6d944c2212375f86d7ce5019777a7851dd9f2647b1261",
+    ".agents/skills/plcverif-blind-verify/agents/openai.yaml": "d11f03d165cf5fe31103090cbfffa9c1e2da10c171609ce40f89b738d099de54",
+    ".agents/skills/plcverif-blind-verify/references/proof-package.md": "7c2a344b52c312acad122f079642d89e73333ecea06d88d70bb13fd6f7563968"
+  },
+  "skills": {
+    "local": ".agents/skills/plcverif-blind-verify/SKILL.md",
+    "web": ".agents/skills/plcmodelchecker-web/SKILL.md"
+  },
+  "backends": {
+    "local": {
+      "status": "PENDING",
+      "dialect": "Siemens SCL",
+      "binding_required": true
+    },
+    "web": {
+      "status": "PENDING",
+      "site_url": "https://verify.agents4ics.com/"
+    }
+  },
+  "output_directory": "web/attempt-01",
+  "status": "ready",
+  "submitted": false,
+  "formal_specification_disclosed_to": "generation_and_verification",
+  "instruction": "Execute both bundled skills against these same frozen inputs. Prepare a local blind kit with verification.py local-kit, then collect its packed evidence. Submit the original source through the web skill. No reference answers or private tests are needed."
+}

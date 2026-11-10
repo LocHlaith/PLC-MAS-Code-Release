@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : INT;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "Value := 0.0;\nClamped := FALSE;\nError := FALSE;\nlocalValid := TRUE;\n\nFOR localIndex := 0 TO 3 DO\n    IF X[localIndex + 1] - X[localIndex] < 0.001 THEN\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF NOT localValid THEN\n    Error := TRUE;\n    Value := 0.0;\n    Clamped := FALSE;\n    RETURN;\nEND_IF;\n\nIF InputValue < X[0] THEN\n    Value := Y[0];\n    Clamped := TRUE;\nELSIF InputValue > X[4] THEN\n    Value := Y[4];\n    Clamped := TRUE;\nELSE\n    FOR localIndex := 0 TO 3 DO\n        IF InputValue >= X[localIndex] AND InputValue <= X[localIndex + 1] THEN\n            Value := Y[localIndex] + (Y[localIndex + 1] - Y[localIndex]) * (InputValue - X[localIndex]) / (X[localIndex + 1] - X[localIndex]);\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

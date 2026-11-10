@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    localDifference : DWORD;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "localDifference := (Actual XOR Expected) AND Mask;\nMismatchCount := USINT#0;\n\nFOR localIndex := 0 TO 31 DO\n    IF (localDifference AND DWORD#1) <> DWORD#0 THEN\n        MismatchCount := MismatchCount + USINT#1;\n    END_IF;\n    localDifference := SHR(localDifference, 1);\nEND_FOR;\n\nMatch := MismatchCount = USINT#0;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a 32-iteration population count of the masked difference. A zero mask yields Match = TRUE and MismatchCount = 0. No platform incompatibilities identified."
+}

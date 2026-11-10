@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    LastOwner : USINT;\n    ReleasePrevious : BOOL;\nEND_VAR\nVAR_TEMP\n    Index : INT;\n    Candidate : INT;\n    ReleaseRising : BOOL;\nEND_VAR",
+      "implementation": "ReleaseRising := Release AND NOT ReleasePrevious;\nReleasePrevious := Release;\n\nFOR Index := 1 TO 4 DO\n    Grant[Index] := FALSE;\nEND_FOR;\n\nIF Reset THEN\n    Owner := 0;\n    LastOwner := 0;\n    RETURN;\nEND_IF;\n\nIF NOT Enable THEN\n    Owner := 0;\n    RETURN;\nEND_IF;\n\nIF Owner > 0 THEN\n    IF (Owner <= 4) AND Request[Owner] AND NOT ReleaseRising THEN\n        Grant[Owner] := TRUE;\n        RETURN;\n    END_IF;\n\n    LastOwner := Owner;\n    Owner := 0;\n    RETURN;\nEND_IF;\n\nFOR Index := 1 TO 4 DO\n    IF LastOwner = 0 THEN\n        Candidate := Index;\n    ELSE\n        Candidate := ((USINT_TO_INT(LastOwner) + Index - 1) MOD 4) + 1;\n    END_IF;\n\n    IF Request[Candidate] THEN\n        Owner := INT_TO_USINT(Candidate);\n        Grant[Candidate] := TRUE;\n        RETURN;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has highest priority and returns with Owner = 0 and LastOwner = 0. LastOwner = 0 starts the search at station 1; subsequent searches start after the last actual owner. Disabling clears the allocation but preserves LastOwner. Request withdrawal or a rising Release edge clears the owner and returns immediately, leaving that invocation unallocated before another owner can be selected. Release edge history is updated once per invocation, including during Reset and while disabled."
+}

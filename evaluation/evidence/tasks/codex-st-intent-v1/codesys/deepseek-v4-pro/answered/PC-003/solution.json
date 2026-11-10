@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    localPrevAdvance : BOOL;\n    localPattern : USINT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localPattern := 0;\nELSIF Advance AND NOT localPrevAdvance THEN\n    localPattern := localPattern + 1;\n    IF localPattern > 4 THEN\n        localPattern := 0;\n    END_IF;\nEND_IF;\n\nlocalPrevAdvance := Advance;\n\nCASE localPattern OF\n    0:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\n    1:\n        Green := TRUE;\n        Red := FALSE;\n        Yellow := FALSE;\n    2:\n        Green := FALSE;\n        Red := TRUE;\n        Yellow := FALSE;\n    3:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := TRUE;\n    4:\n        Green := TRUE;\n        Red := TRUE;\n        Yellow := TRUE;\nEND_CASE;\n\nPattern := localPattern;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is implemented as a level: while Reset is TRUE the pattern is forced to 0 and all lamps are off, and any simultaneous Advance rising edge is consumed and ignored (clarification Q2 answered: Reset wins). Clarifications Q1 (level vs edge) and Q3 (edge consumed vs latched) had no recorded answer, so the plan's level and consumed-and-ignored interpretation is retained; an Advance edge observed while Reset is TRUE does not re-fire after Reset is released. Pattern index cycles 0=off, 1=green, 2=red, 3=yellow, 4=all three, wrapping back to 0. No platform incompatibilities identified."
+}

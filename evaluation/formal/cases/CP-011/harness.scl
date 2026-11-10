@@ -1,0 +1,68 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+Mode : Bool;
+    ForwardButton : Bool;
+    ReverseButton : Bool;
+    SensorA : Bool;
+    SensorB : Bool;
+    SensorC : Bool;
+    ButtonA : Bool;
+    ButtonB : Bool;
+    ButtonC : Bool;
+END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR
+    subject : "FB_AutomatedProductionLine";
+    seen : BOOL;
+    lastMode : BOOL;
+    phase : INT;
+    previousA : BOOL;
+    previousB : BOOL;
+    previousC : BOOL;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+    changed : BOOL;
+    expectedForward : BOOL;
+    expectedReverse : BOOL;
+    expectedComplete : BOOL;
+END_VAR
+BEGIN
+#initialized := #seen OR (#subject.q = 0 AND NOT #subject.ModeValid AND NOT #subject.ModePrev AND NOT #subject.MotorForward AND NOT #subject.MotorReverse AND NOT #subject.CompletionLight AND NOT #subject.ButtonAPrev AND NOT #subject.ButtonBPrev AND NOT #subject.ButtonCPrev);
+#changed := #seen AND (#Mode <> #lastMode);
+IF #changed OR NOT #Mode THEN
+    #phase := 0;
+ELSE
+    CASE #phase OF
+    0: IF #SensorA AND #ButtonA AND NOT #previousA THEN #phase := 1; END_IF;
+    1: IF #SensorB THEN #phase := 2; END_IF;
+    2: IF #ButtonB AND NOT #previousB THEN #phase := 3; END_IF;
+    3: IF #SensorC THEN #phase := 4; END_IF;
+    4: IF #ButtonC AND NOT #previousC THEN #phase := 5; END_IF;
+    5: IF NOT #SensorC THEN #phase := 0; END_IF;
+    END_CASE;
+END_IF;
+#expectedForward := FALSE; #expectedReverse := FALSE; #expectedComplete := FALSE;
+IF NOT #changed THEN
+    IF #Mode THEN
+        #expectedForward := #phase = 1 OR #phase = 3;
+        #expectedComplete := #phase = 5;
+    ELSE
+        #expectedForward := #ForwardButton AND NOT #ReverseButton;
+        #expectedReverse := #ReverseButton AND NOT #ForwardButton;
+    END_IF;
+END_IF;
+#subject.Mode := #Mode;
+#subject.ForwardButton := #ForwardButton;
+#subject.ReverseButton := #ReverseButton;
+#subject.SensorA := #SensorA;
+#subject.SensorB := #SensorB;
+#subject.SensorC := #SensorC;
+#subject.ButtonA := #ButtonA;
+#subject.ButtonB := #ButtonB;
+#subject.ButtonC := #ButtonC;
+#subject();
+#fv_ok := #initialized AND #subject.q = #phase AND #subject.MotorForward = #expectedForward AND #subject.MotorReverse = #expectedReverse AND #subject.CompletionLight = #expectedComplete AND NOT (#subject.MotorForward AND #subject.MotorReverse) AND #subject.ModeValid AND #subject.ModePrev = #Mode AND #subject.ButtonAPrev = #ButtonA AND #subject.ButtonBPrev = #ButtonB AND #subject.ButtonCPrev = #ButtonC;
+#seen := TRUE; #lastMode := #Mode;
+#previousA := #ButtonA; #previousB := #ButtonB; #previousC := #ButtonC;
+END_FUNCTION_BLOCK

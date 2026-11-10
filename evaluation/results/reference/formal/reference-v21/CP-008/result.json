@@ -1,0 +1,17 @@
+{
+  "task_id": "CP-008",
+  "verdict": "PROVED",
+  "native_result": "all_lemmas_satisfied",
+  "lemmas": [
+    {
+      "name": "arbitrary-channel-and-output-bit",
+      "verdict": "PROVED",
+      "native_result": "Satisfied",
+      "result_sha256": "0441edc6f9532ef62dd2af0386109c969b99482a932b503bb395d1a918f6f9d2"
+    }
+  ],
+  "reason": "All explicit native lemmas and the pinned complete-source composition argument passed",
+  "candidate_sha256": "811646c86d9f0900eb4e7925c5958e30e7c7c57e785bd97f8b5bcb0706037f88",
+  "task_sha256": "b4320fb7ba336c294262dc95994c2851fd0461b37d17470e48d52b72b3540b35",
+  "plan_sha256": "fda8c86d8fe35db574ec6c71383c1959461b4a9155a420077dabac8bc907533c"
+}

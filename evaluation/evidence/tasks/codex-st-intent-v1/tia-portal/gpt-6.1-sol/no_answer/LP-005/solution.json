@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "notes": "Uses Siemens TIA Portal V21 SCL in place of the benchmark's CODESYS source format. Each invocation represents the supplied 10 ms scan. Reset takes priority over sampling; Sample history advances during reset, preventing deferred acceptance on reset release.",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL := LREAL#0.0;\n    Maximum : LREAL := LREAL#0.0;\n    Valid : BOOL := FALSE;\nEND_VAR\nVAR\n    previousSample : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    sampleRising : BOOL;\nEND_VAR",
+      "implementation": "#sampleRising := #Sample AND NOT #previousSample;\n#previousSample := #Sample;\n\nIF #Reset THEN\n    #Minimum := LREAL#0.0;\n    #Maximum := LREAL#0.0;\n    #Valid := FALSE;\nELSIF #sampleRising THEN\n    IF NOT #Valid THEN\n        #Minimum := #Value;\n        #Maximum := #Value;\n        #Valid := TRUE;\n    ELSE\n        IF #Value < #Minimum THEN\n            #Minimum := #Value;\n        END_IF;\n        IF #Value > #Maximum THEN\n            #Maximum := #Value;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

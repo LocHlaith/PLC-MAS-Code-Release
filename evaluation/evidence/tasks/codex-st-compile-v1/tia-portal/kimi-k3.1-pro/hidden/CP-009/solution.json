@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_calculate_moving_average",
+  "pous": [
+    {
+      "name": "FB_calculate_moving_average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_calculate_moving_average\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      cyclicExecution : Bool;\n      trigger : Bool;\n      value : LReal;\n      windowSize : Int;\n      reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      average : LReal;\n      windowSizeReached : Bool;\n      error : Bool;\n      status : Word;\n   END_VAR\n   VAR\n      sampleBuffer : Array[0..99] of LReal;\n      nextIndex : Int;\n      retainedCount : Int;\n      previousTrigger : Bool;\n   END_VAR\n   VAR_TEMP\n      acceptSample : Bool;\n      activeCount : Int;\n      readIndex : Int;\n      sampleIndex : Int;\n      sampleSum : LReal;\n   END_VAR",
+      "implementation": "#acceptSample := #cyclicExecution OR (#trigger AND NOT #previousTrigger);\n#previousTrigger := #trigger;\n\n#error := (#windowSize < 1) OR (#windowSize > 100);\n#status := WORD#16#0000;\nIF #error THEN\n   #status := WORD#16#8200;\nEND_IF;\n\nIF #reset THEN\n   #nextIndex := 0;\n   #retainedCount := 0;\n   #average := LREAL#0.0;\n   #windowSizeReached := FALSE;\nELSIF NOT #error THEN\n   IF #acceptSample THEN\n      #sampleBuffer[#nextIndex] := #value;\n      #nextIndex := #nextIndex + 1;\n      IF #nextIndex >= 100 THEN\n         #nextIndex := 0;\n      END_IF;\n      IF #retainedCount < 100 THEN\n         #retainedCount := #retainedCount + 1;\n      END_IF;\n   END_IF;\n\n   #activeCount := #retainedCount;\n   IF #activeCount > #windowSize THEN\n      #activeCount := #windowSize;\n   END_IF;\n   #windowSizeReached := (#activeCount = #windowSize);\n\n   IF #activeCount > 0 THEN\n      #sampleSum := LREAL#0.0;\n      #readIndex := #nextIndex - 1;\n      IF #readIndex < 0 THEN\n         #readIndex := 99;\n      END_IF;\n      FOR #sampleIndex := 1 TO #activeCount DO\n         #sampleSum := #sampleSum + #sampleBuffer[#readIndex];\n         #readIndex := #readIndex - 1;\n         IF #readIndex < 0 THEN\n            #readIndex := 99;\n         END_IF;\n      END_FOR;\n      #average := #sampleSum / INT_TO_LREAL(#activeCount);\n   ELSE\n      #average := LREAL#0.0;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a 100-sample ring buffer and averages the most recent samples up to the current window size. Reset clears the retained history and dominates sampling. Trigger history is updated every call, including cyclic, reset, and error calls. Invalid window sizes suppress sampling and report 16#8200; unless reset is active, the previous average and windowSizeReached values are retained. No external libraries or unsupported features are used."
+}

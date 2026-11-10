@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Reset has priority over sampling. Sample edge history is updated on every invocation, including reset calls.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := LREAL#0.0;\n    Count : USINT := USINT#0;\nEND_VAR\nVAR\n    PreviousSample : BOOL := FALSE;\n    History : ARRAY[1..5] OF LREAL;\nEND_VAR\nVAR_TEMP\n    ActiveCount : INT;\n    OuterIndex : INT;\n    InnerIndex : INT;\n    SortedValues : ARRAY[1..5] OF LREAL;\n    SwapValue : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Median := LREAL#0.0;\n    #Count := USINT#0;\n    FOR #OuterIndex := 1 TO 5 DO\n        #History[#OuterIndex] := LREAL#0.0;\n    END_FOR;\nELSIF #Sample AND NOT #PreviousSample THEN\n    IF #Count < USINT#5 THEN\n        #Count := #Count + USINT#1;\n    ELSE\n        FOR #OuterIndex := 1 TO 4 DO\n            #History[#OuterIndex] := #History[#OuterIndex + 1];\n        END_FOR;\n    END_IF;\n\n    #ActiveCount := USINT_TO_INT(#Count);\n    #History[#ActiveCount] := #Value;\n\n    FOR #OuterIndex := 1 TO #ActiveCount DO\n        #SortedValues[#OuterIndex] := #History[#OuterIndex];\n    END_FOR;\n\n    FOR #OuterIndex := 1 TO (#ActiveCount - 1) DO\n        FOR #InnerIndex := (#OuterIndex + 1) TO #ActiveCount DO\n            IF #SortedValues[#InnerIndex] < #SortedValues[#OuterIndex] THEN\n                #SwapValue := #SortedValues[#OuterIndex];\n                #SortedValues[#OuterIndex] := #SortedValues[#InnerIndex];\n                #SortedValues[#InnerIndex] := #SwapValue;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    CASE #Count OF\n        USINT#1:\n            #Median := #SortedValues[1];\n        USINT#2:\n            #Median := (#SortedValues[1] + #SortedValues[2]) / LREAL#2.0;\n        USINT#3:\n            #Median := #SortedValues[2];\n        USINT#4:\n            #Median := (#SortedValues[2] + #SortedValues[3]) / LREAL#2.0;\n        USINT#5:\n            #Median := #SortedValues[3];\n    END_CASE;\nEND_IF;\n\n#PreviousSample := #Sample;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,91 @@
+{
+  "task_id": "CP-008",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "e3799fcdc2824be0b7e8073f6cf137e9a336a2b488f27bb9dc3ec7b5e23c9ff6",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 4
+    }
+  ],
+  "assertions": 56,
+  "passed_assertions": 54,
+  "failed_assertions": [
+    {
+      "case_id": "T08",
+      "tick": 1,
+      "expression": "#local8_channels[-2].retVal",
+      "expected": "32770",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0045",
+      "actual_type": "WORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[45]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[45]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#0000"
+    },
+    {
+      "case_id": "T08",
+      "tick": 1,
+      "expression": "ABS(#local8_channels[-2].outputValue - (7)) < 0.0001",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0046",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[46]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[46]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "task_id": "LP-010",
+  "collection": "library_primitives",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "d3b1fa4e2f872d982873e8c11350be3e416850f8ef30caef44b7535acbae28df",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 10
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 12
+    }
+  ],
+  "assertions": 88,
+  "passed_assertions": 88,
+  "failed_assertions": []
+}

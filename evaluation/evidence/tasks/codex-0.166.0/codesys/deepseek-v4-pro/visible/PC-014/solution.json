@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n\tAutomatic : BOOL;\n\tModeCode : USINT;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tGreen : BOOL;\n\tRed : BOOL;\n\tYellow : BOOL;\n\tError : BOOL;\nEND_VAR\nVAR\n\th : BOOL := FALSE;\n\tp : UINT := 0;\n\tlastAutomatic : BOOL := FALSE;\n\tlastModeCode : USINT := 0;\n\thPrev : BOOL;\n\tpPrev : UINT;\n\tchanged : BOOL;\n\tperiod : UINT;\nEND_VAR",
+      "implementation": "hPrev := h;\npPrev := p;\n\nIF Reset THEN\n\tGreen := FALSE;\n\tRed := FALSE;\n\tYellow := FALSE;\n\tError := FALSE;\n\th := FALSE;\n\tp := 0;\nELSE\n\tIF (NOT Automatic) AND (ModeCode > 3) THEN\n\t\tGreen := FALSE;\n\t\tRed := FALSE;\n\t\tYellow := FALSE;\n\t\tError := TRUE;\n\t\th := FALSE;\n\t\tp := 0;\n\tELSE\n\t\tError := FALSE;\n\t\th := TRUE;\n\t\tchanged := (Automatic <> lastAutomatic) OR ((NOT Automatic) AND (ModeCode <> lastModeCode));\n\n\t\tIF Automatic THEN\n\t\t\tperiod := 300;\n\t\tELSIF ModeCode = 0 THEN\n\t\t\tperiod := 1;\n\t\tELSIF ModeCode = 1 THEN\n\t\t\tperiod := 200;\n\t\tELSE\n\t\t\tperiod := 100;\n\t\tEND_IF;\n\n\t\tIF (NOT hPrev) OR changed THEN\n\t\t\tp := 0;\n\t\tELSE\n\t\t\tp := (pPrev + 1) MOD period;\n\t\tEND_IF;\n\n\t\tIF Automatic THEN\n\t\t\tGreen := (p < 100);\n\t\t\tRed := (p >= 100) AND (p < 200);\n\t\t\tYellow := (p >= 200);\n\t\tELSIF ModeCode = 0 THEN\n\t\t\tGreen := FALSE;\n\t\t\tRed := FALSE;\n\t\t\tYellow := FALSE;\n\t\tELSIF ModeCode = 1 THEN\n\t\t\tGreen := TRUE;\n\t\t\tRed := (p >= 100);\n\t\t\tYellow := FALSE;\n\t\tELSIF ModeCode = 2 THEN\n\t\t\tGreen := FALSE;\n\t\t\tRed := TRUE;\n\t\t\tYellow := (p >= 50);\n\t\tELSE\n\t\t\tGreen := (p >= 50);\n\t\t\tRed := FALSE;\n\t\t\tYellow := TRUE;\n\t\tEND_IF;\n\tEND_IF;\nEND_IF;\n\nlastAutomatic := Automatic;\nlastModeCode := ModeCode;"
+    }
+  ],
+  "duts": []
+}

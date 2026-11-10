@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "notes": "Implements the 10 ms sampled semantics with a persistent lastSample flag for rising-edge detection. Reset takes priority over a coincident Sample edge and clears ErrorCount, MinLatencyMs, MaxLatencyMs and HaveValid. An observation is usable only when NodeOK is TRUE and LatencyMs is in 1..60000 ms; otherwise ErrorCount is incremented with saturation at 65535. Valid observations update the extrema, and HaveValid distinguishes an empty record from measured data.",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_004\"\nVERSION : 0.1\nVAR_INPUT\n    Sample : Bool;\n    LatencyMs : DInt;\n    NodeOK : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UInt;\n    MinLatencyMs : DInt;\n    MaxLatencyMs : DInt;\n    HaveValid : Bool;\nEND_VAR\nVAR\n    lastSample : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #ErrorCount := UINT#0;\n    #MinLatencyMs := DINT#0;\n    #MaxLatencyMs := DINT#0;\n    #HaveValid := FALSE;\nELSIF #Sample AND NOT #lastSample THEN\n    IF #NodeOK AND (#LatencyMs >= DINT#1) AND (#LatencyMs <= DINT#60000) THEN\n        IF NOT #HaveValid THEN\n            #MinLatencyMs := #LatencyMs;\n            #MaxLatencyMs := #LatencyMs;\n            #HaveValid := TRUE;\n        ELSE\n            IF #LatencyMs < #MinLatencyMs THEN\n                #MinLatencyMs := #LatencyMs;\n            END_IF;\n            IF #LatencyMs > #MaxLatencyMs THEN\n                #MaxLatencyMs := #LatencyMs;\n            END_IF;\n        END_IF;\n    ELSE\n        IF #ErrorCount < UINT#65535 THEN\n            #ErrorCount := #ErrorCount + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;\n#lastSample := #Sample;"
+    }
+  ],
+  "duts": []
+}

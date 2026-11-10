@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool;\n    RunRight : Bool;\n    Conflict : Bool;\nEND_VAR\nVAR\n    LeftOffTime : Int;\n    RightOffTime : Int;\n    Initialized : Bool;\nEND_VAR",
+      "implementation": "IF NOT #Initialized THEN\n    #Initialized := TRUE;\n    #LeftOffTime := 10;\n    #RightOffTime := 10;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n#RunLeft := #Left AND #Permit AND NOT #Right AND (#RightOffTime >= 10);\n#RunRight := #Right AND #Permit AND NOT #Left AND (#LeftOffTime >= 10);\n\nIF #RunLeft THEN\n    #LeftOffTime := 0;\nELSIF #LeftOffTime < 10 THEN\n    #LeftOffTime := #LeftOffTime + 1;\nEND_IF;\n\nIF #RunRight THEN\n    #RightOffTime := 0;\nELSIF #RightOffTime < 10 THEN\n    #RightOffTime := #RightOffTime + 1;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Break-before-make is implemented with 10 ms tick counters that saturate at the 10-tick threshold (100 ms). No external libraries or hardware references are used."
+}

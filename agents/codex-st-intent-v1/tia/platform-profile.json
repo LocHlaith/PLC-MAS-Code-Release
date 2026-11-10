@@ -1,0 +1,15 @@
+{
+  "id": "tia-v21-cpu1511-public-capabilities",
+  "platform": "tia",
+  "tia_cpu": "OrderNumber:6ES7 511-1AK02-0AB0/V2.9",
+  "tia_portal_build": "2100.0.121.1",
+  "template_sha256": "4c4428ab1ba969346efc899cd18407b1aee8b74c3c51df55b7d18340965492ff",
+  "files": {
+    "agents/codex-st-compile-v1/tia/context.py": "630d889a0adf33ee30bb52493f7dfefadb20e4b0af1962da4d54bf18fbcdd07e",
+    "agents/codex-st-compile-v1/tia/knowledge/common.md": "82ad10c2e08266938c818394a514a095b583adcb9fa64d9184b58abd47b5c437",
+    "agents/codex-st-compile-v1/tia/knowledge/cards.json": "59889ceeed9a8f625164e7246c8a411149d297f98fa55113670bf0a304186c2a",
+    "evaluation/tia/Bridge.cs": "fc7ebfcd94306b6c465962015bfcf7a2feefde10be46787ee3f7d45953116dd8"
+  },
+  "unsupported_rules": [],
+  "scope": "No pre-generation TIA rejection rule is registered. CODESYS VARIANT unavailability does not apply to Siemens SCL. Instruction-specific limits do not establish impossibility of an entire public task. Retain all tasks in the denominator and require native compilation and private functional evaluation."
+}

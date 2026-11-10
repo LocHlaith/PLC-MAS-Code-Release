@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    prevTick : BOOL;\n    localIndex : INT;\nEND_VAR\n",
+      "implementation": "IF Reset THEN\n    FOR localIndex := 1 TO 20 DO\n        Data[localIndex] := FALSE;\n    END_FOR;\n    Frames := 0;\nELSIF Tick AND NOT prevTick THEN\n    IF Frames < 4 THEN\n        FOR localIndex := 1 TO 5 DO\n            Data[5 * TO_INT(Frames) + localIndex] := Signals[localIndex];\n        END_FOR;\n        Frames := Frames + 1;\n    END_IF;\nEND_IF;\nFinished := Frames = 4;\nprevTick := Tick;\n"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

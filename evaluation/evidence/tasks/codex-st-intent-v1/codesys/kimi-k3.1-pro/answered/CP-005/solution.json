@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_and_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localInitializationTicks : DINT := 0;\n    localDebounceTime : TIME := T#0MS;\nEND_VAR",
+      "implementation": "Weld_Soft_Start_Active := localInitializationTicks < 500;\n\nIF localInitializationTicks < 500 THEN\n    localInitializationTicks := localInitializationTicks + 1;\nEND_IF;\n\nIF NOT Weld_E_Stop_NC THEN\n    Operator_Alert := FALSE;\n    localDebounceTime := T#0MS;\nELSIF Weld_Soft_Start_Active THEN\n    Operator_Alert := FALSE;\n    localDebounceTime := T#0MS;\nELSIF NOT Gap_Exceeded THEN\n    Operator_Alert := FALSE;\n    localDebounceTime := T#0MS;\nELSE\n    IF Operator_Alert THEN\n        localDebounceTime := DebounceTime;\n    ELSIF DebounceTime <= T#0MS THEN\n        Operator_Alert := TRUE;\n        localDebounceTime := T#0MS;\n    ELSE\n        localDebounceTime := localDebounceTime + T#10MS;\n        IF localDebounceTime >= DebounceTime THEN\n            Operator_Alert := TRUE;\n            localDebounceTime := DebounceTime;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks. The first call is initialization elapsed time zero; the soft-start output is TRUE for 500 calls (5 seconds), and debounce accumulation starts on the next call. Emergency stop immediately clears the alarm and debounce timing without resetting the power-up inhibition interval. DebounceTime <= T#0MS is handled as immediate qualification outside initialization; the specified interface requires a positive value."
+}

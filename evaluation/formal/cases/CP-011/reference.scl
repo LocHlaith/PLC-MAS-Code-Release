@@ -1,0 +1,61 @@
+FUNCTION_BLOCK "FB_AutomatedProductionLine"
+VAR_INPUT
+    Mode : Bool;
+    ForwardButton : Bool;
+    ReverseButton : Bool;
+    SensorA : Bool;
+    SensorB : Bool;
+    SensorC : Bool;
+    ButtonA : Bool;
+    ButtonB : Bool;
+    ButtonC : Bool;
+END_VAR
+VAR_OUTPUT
+    MotorForward : Bool;
+    MotorReverse : Bool;
+    CompletionLight : Bool;
+END_VAR
+VAR
+    q : Int;
+    ModePrev : Bool;
+    ModeValid : Bool;
+    ButtonAPrev : BOOL;
+    ButtonBPrev : BOOL;
+    ButtonCPrev : BOOL;
+END_VAR
+BEGIN
+IF #ModeValid AND (#Mode <> #ModePrev) THEN
+    #q := 0;
+    #MotorForward := FALSE;
+    #MotorReverse := FALSE;
+    #CompletionLight := FALSE;
+ELSIF NOT #Mode THEN
+    #q := 0;
+    #MotorForward := #ForwardButton AND (NOT #ReverseButton);
+    #MotorReverse := #ReverseButton AND (NOT #ForwardButton);
+    #CompletionLight := FALSE;
+ELSE
+    IF (#q = 0) AND #SensorA AND #ButtonA AND NOT #ButtonAPrev THEN
+        #q := 1;
+    ELSIF (#q = 1) AND #SensorB THEN
+        #q := 2;
+    ELSIF (#q = 2) AND #ButtonB AND NOT #ButtonBPrev THEN
+        #q := 3;
+    ELSIF (#q = 3) AND #SensorC THEN
+        #q := 4;
+    ELSIF (#q = 4) AND #ButtonC AND NOT #ButtonCPrev THEN
+        #q := 5;
+    ELSIF (#q = 5) AND (NOT #SensorC) THEN
+        #q := 0;
+    END_IF;
+    #MotorForward := (#q = 1) OR (#q = 3);
+    #MotorReverse := FALSE;
+    #CompletionLight := (#q = 5);
+END_IF;
+#ModeValid := TRUE;
+#ModePrev := #Mode;
+// Consume acknowledgments during travel, manual control and mode transfer.
+#ButtonAPrev := #ButtonA;
+#ButtonBPrev := #ButtonB;
+#ButtonCPrev := #ButtonC;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    nChars : INT;\n    i : INT;\n    idx : INT;\n    ch : BYTE;\n    mag : LINT;\n    isNeg : BOOL;\nEND_VAR",
+      "implementation": "Value := 0;\nError := FALSE;\nmag := 0;\nisNeg := FALSE;\nnChars := LEN(Text);\n\nIF nChars = 0 THEN\n    Error := TRUE;\n    RETURN;\nEND_IF;\n\nch := Text[1];\nIF ch = 16#2D THEN\n    isNeg := TRUE;\n    idx := 2;\nELSIF ch = 16#2B THEN\n    idx := 2;\nELSE\n    idx := 1;\nEND_IF;\n\nIF idx > nChars THEN\n    Error := TRUE;\n    RETURN;\nEND_IF;\n\nFOR i := idx TO nChars BY 1 DO\n    ch := Text[i];\n    IF ch < 16#30 OR ch > 16#39 THEN\n        Error := TRUE;\n        RETURN;\n    END_IF;\n    mag := mag * 10 + (BYTE_TO_LINT(ch) - 16#30);\nEND_FOR;\n\nIF isNeg THEN\n    IF mag > 32768 THEN\n        Error := TRUE;\n    ELSE\n        Value := TO_INT(-mag);\n    END_IF;\nELSE\n    IF mag > 32767 THEN\n        Error := TRUE;\n    ELSE\n        Value := TO_INT(mag);\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Renamed the local variable len to nChars because it shadowed the Standard library LEN() string function, which caused the compile error. No platform incompatibilities identified."
+}

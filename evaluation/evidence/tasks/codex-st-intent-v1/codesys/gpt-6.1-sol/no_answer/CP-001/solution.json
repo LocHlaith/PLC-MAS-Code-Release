@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "notes": "The entry point follows the requested FB naming rule using the task title as the ID. Bottle detection and operator confirmations are assumed to require a rising edge on a call that begins in the corresponding phase. If bottleSensor stays TRUE through pickup, it must be sampled FALSE before a new rise in Idle can start cleaning.",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_filling_line_control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    localPhase : E_FillingLinePhase := E_FillingLinePhase.Idle;\n    localBottleRise : R_TRIG;\n    localCleaningConfirmRise : R_TRIG;\n    localFillingConfirmRise : R_TRIG;\n    localCappingConfirmRise : R_TRIG;\n    localPackingConfirmRise : R_TRIG;\n    localFinishedRise : R_TRIG;\nEND_VAR",
+      "implementation": "localBottleRise(CLK := bottleSensor);\nlocalCleaningConfirmRise(CLK := cleaningConfirmButton);\nlocalFillingConfirmRise(CLK := fillingConfirmButton);\nlocalCappingConfirmRise(CLK := cappingConfirmButton);\nlocalPackingConfirmRise(CLK := packingConfirmButton);\nlocalFinishedRise(CLK := finishedButton);\n\nCASE localPhase OF\n    E_FillingLinePhase.Idle:\n        IF localBottleRise.Q THEN\n            localPhase := E_FillingLinePhase.Cleaning;\n        END_IF;\n\n    E_FillingLinePhase.Cleaning:\n        IF localCleaningConfirmRise.Q THEN\n            localPhase := E_FillingLinePhase.Filling;\n        END_IF;\n\n    E_FillingLinePhase.Filling:\n        IF localFillingConfirmRise.Q THEN\n            localPhase := E_FillingLinePhase.Capping;\n        END_IF;\n\n    E_FillingLinePhase.Capping:\n        IF localCappingConfirmRise.Q THEN\n            localPhase := E_FillingLinePhase.Packing;\n        END_IF;\n\n    E_FillingLinePhase.Packing:\n        IF localPackingConfirmRise.Q THEN\n            localPhase := E_FillingLinePhase.AwaitingPickup;\n        END_IF;\n\n    E_FillingLinePhase.AwaitingPickup:\n        IF localFinishedRise.Q THEN\n            localPhase := E_FillingLinePhase.Idle;\n        END_IF;\nEND_CASE;\n\nPump_Motor := (localPhase = E_FillingLinePhase.Cleaning);\nFilling_Valve := (localPhase = E_FillingLinePhase.Filling);\nCapping_Machine := (localPhase = E_FillingLinePhase.Capping);\nPacking_Machine := (localPhase = E_FillingLinePhase.Packing);\nCompletion_Light := (localPhase = E_FillingLinePhase.AwaitingPickup);"
+    }
+  ],
+  "duts": [
+    {
+      "name": "E_FillingLinePhase",
+      "declaration": "TYPE E_FillingLinePhase :\n(\n    Idle := 0,\n    Cleaning,\n    Filling,\n    Capping,\n    Packing,\n    AwaitingPickup\n);\nEND_TYPE"
+    }
+  ]
+}

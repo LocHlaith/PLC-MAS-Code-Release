@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localIndex : INT;\n    localLen : INT;\n    localByte : BYTE;\n    localSeg : DINT;\n    localDigits : INT;\n    localSegCount : INT;\n    localValid : BOOL;\n    localValue : UDINT;\nEND_VAR",
+      "implementation": "localLen := Standard.LEN(ipText);\nlocalValid := TRUE;\nlocalSeg := 0;\nlocalDigits := 0;\nlocalSegCount := 0;\nlocalValue := 0;\n\nFOR localIndex := 0 TO localLen - 1 DO\n    localByte := ipText[localIndex];\n    IF localByte = BYTE#46 THEN\n        IF (localDigits = 0) OR (localSeg > DINT#255) THEN\n            localValid := FALSE;\n        END_IF;\n        IF localSegCount < 4 THEN\n            localValue := SHL(localValue, 8) OR (DINT_TO_UDINT(localSeg) AND UDINT#16#FF);\n        END_IF;\n        localSeg := 0;\n        localDigits := 0;\n        localSegCount := localSegCount + 1;\n    ELSIF (localByte >= BYTE#48) AND (localByte <= BYTE#57) THEN\n        localDigits := localDigits + 1;\n        IF localSeg <= DINT#255 THEN\n            localSeg := localSeg * 10 + INT_TO_DINT(BYTE_TO_INT(localByte) - 48);\n        END_IF;\n    ELSE\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF (localDigits = 0) OR (localSeg > DINT#255) THEN\n    localValid := FALSE;\nEND_IF;\nIF localSegCount < 4 THEN\n    localValue := SHL(localValue, 8) OR (DINT_TO_UDINT(localSeg) AND UDINT#16#FF);\nEND_IF;\nlocalSegCount := localSegCount + 1;\n\nIF localValid AND (localSegCount = 4) THEN\n    ipValue := localValue;\nELSE\n    ipValue := 0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit POU name was supplied, so the entry-point name was inferred from the task slug as FB_ipv4_parsing_with_format_and_range_checks. The parser uses Standard.LEN for the current length and zero-based byte indexing with ASCII digit range BYTE#48..BYTE#57. Leading zeros are accepted as nonempty digit segments. The valid address 0.0.0.0 produces ipValue = 0, which is indistinguishable from an invalid-input result by value alone."
+}

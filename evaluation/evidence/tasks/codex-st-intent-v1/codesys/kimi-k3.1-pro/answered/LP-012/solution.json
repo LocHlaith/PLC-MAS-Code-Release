@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localText : STRING(16);\n    localLength : INT;\n    localIndex : INT;\n    localDigit : DINT;\n    localMagnitude : DINT;\n    localLimit : DINT;\n    localNegative : BOOL;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "Value := 0;\nError := TRUE;\n\nlocalText := Text;\nlocalLength := Standard.LEN(localText);\nlocalIndex := 0;\nlocalDigit := 0;\nlocalMagnitude := 0;\nlocalLimit := 32767;\nlocalNegative := FALSE;\nlocalValid := TRUE;\n\nIF localLength = 0 THEN\n    localValid := FALSE;\nELSE\n    IF localText[0] = BYTE#45 THEN\n        localNegative := TRUE;\n        localLimit := 32768;\n        localIndex := 1;\n    ELSIF localText[0] = BYTE#43 THEN\n        localIndex := 1;\n    END_IF;\n\n    IF localIndex >= localLength THEN\n        localValid := FALSE;\n    ELSE\n        WHILE (localIndex < localLength) AND localValid DO\n            IF (localText[localIndex] >= BYTE#48) AND (localText[localIndex] <= BYTE#57) THEN\n                localDigit := TO_DINT(localText[localIndex]) - 48;\n\n                IF localMagnitude > ((localLimit - localDigit) / 10) THEN\n                    localValid := FALSE;\n                ELSE\n                    localMagnitude := localMagnitude * 10 + localDigit;\n                    localIndex := localIndex + 1;\n                END_IF;\n            ELSE\n                localValid := FALSE;\n            END_IF;\n        END_WHILE;\n    END_IF;\nEND_IF;\n\nIF localValid THEN\n    IF localNegative THEN\n        localMagnitude := -localMagnitude;\n    END_IF;\n\n    Value := TO_INT(localMagnitude);\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Each invocation parses a fresh copy of Text and fully determines both outputs. Only an optional leading ASCII plus or minus sign followed by one or more decimal digits is accepted. Checked DINT accumulation prevents wraparound and applies limits of 32767 for nonnegative values and 32768 for negative magnitudes before explicit conversion to INT. No external libraries, custom data types, or platform-specific services are required."
+}

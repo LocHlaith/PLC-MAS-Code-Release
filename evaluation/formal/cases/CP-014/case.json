@@ -1,0 +1,21 @@
+{
+  "task_id": "CP-014",
+  "entry_point": "FB_IPv4_Parsing",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-014/attempt-01/tia/candidate.scl",
+  "original_source_sha256": "45ce079b97955ddad57c02c56709f189e38fa8f543e79fff6bf631f7217368be",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Reject a fifth octet before packing; every intermediate UDINT operation stays in range.",
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect."
+  ],
+  "reference_sha256": "a2b075d55545ae005e939d58d8d08427ac5e825aeebc09fb410c8e8d5bab529e",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

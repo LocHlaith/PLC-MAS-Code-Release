@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : 0.1\nVAR_INPUT\n    Data : Array[0..31] of Byte;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : Word;\n    Error : Bool;\nEND_VAR\nVAR\n    crc : Word;\n    i : Int;\n    bit : Int;\n    lenMinus1 : Int;\n    byteWord : Word;\n    highBit : Bool;\nEND_VAR",
+      "implementation": "IF #Length > 32 THEN\n    #Error := TRUE;\n    #Checksum := 16#0000;\nELSE\n    #Error := FALSE;\n    #crc := 16#FFFF;\n    #lenMinus1 := USINT_TO_INT(#Length) - 1;\n    FOR #i := 0 TO #lenMinus1 DO\n        #byteWord := BYTE_TO_WORD(#Data[#i]);\n        #byteWord := SHL(IN := #byteWord, N := 8);\n        #crc := #crc XOR #byteWord;\n        FOR #bit := 0 TO 7 DO\n            #highBit := (#crc AND 16#8000) <> 16#0000;\n            #crc := SHL(IN := #crc, N := 1);\n            IF #highBit THEN\n                #crc := #crc XOR 16#1021;\n            END_IF;\n        END_FOR;\n    END_FOR;\n    #Checksum := #crc;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements CRC-16 with polynomial 16#1021, initial register 16#FFFF, processing MSB first with no reflection and no final XOR. When Length exceeds 32, Error is set and Checksum is 16#0000; otherwise Error is cleared and Checksum holds the CRC of the active prefix (an empty prefix yields 16#FFFF). No external libraries are required."
+}

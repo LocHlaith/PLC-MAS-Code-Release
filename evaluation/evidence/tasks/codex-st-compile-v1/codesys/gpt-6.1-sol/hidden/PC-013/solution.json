@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Reset takes precedence over Enable. The scan that clears Owner counts as the unallocated scan before the next grant. Release edge detection runs on every scan, including while reset or disabled.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localLastOwner : USINT;\n    localPreviousRelease : BOOL;\n    localReleaseEdge : BOOL;\n    localOffset : DINT;\n    localStation : DINT;\nEND_VAR",
+      "implementation": "localReleaseEdge := Release AND NOT localPreviousRelease;\nlocalPreviousRelease := Release;\n\nIF Reset THEN\n    Owner := USINT#0;\n    localLastOwner := USINT#0;\nELSIF NOT Enable THEN\n    Owner := USINT#0;\nELSIF (Owner >= USINT#1) AND (Owner <= USINT#4) THEN\n    IF localReleaseEdge OR NOT Request[USINT_TO_DINT(Owner)] THEN\n        Owner := USINT#0;\n    END_IF;\nELSE\n    Owner := USINT#0;\n    FOR localOffset := 0 TO 3 DO\n        localStation := ((USINT_TO_DINT(localLastOwner) + localOffset) MOD 4) + 1;\n        IF Request[localStation] THEN\n            Owner := DINT_TO_USINT(localStation);\n            localLastOwner := Owner;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR localStation := 1 TO 4 DO\n    Grant[localStation] := (Owner = DINT_TO_USINT(localStation));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

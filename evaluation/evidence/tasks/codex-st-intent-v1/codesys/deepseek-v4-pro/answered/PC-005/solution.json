@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    localTickHistory : BOOL;\n    localIndex : INT;\n    localBase : INT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Frames := USINT#0;\n    Finished := FALSE;\n    FOR localIndex := 1 TO 20 DO\n        Data[localIndex] := FALSE;\n    END_FOR;\nELSIF Tick AND NOT localTickHistory THEN\n    IF Frames < USINT#4 THEN\n        localBase := USINT_TO_INT(Frames) * INT#5;\n        FOR localIndex := 1 TO 5 DO\n            Data[localBase + localIndex] := Signals[localIndex];\n        END_FOR;\n        Frames := Frames + USINT#1;\n        IF Frames >= USINT#4 THEN\n            Finished := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\nlocalTickHistory := Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Q1 clarification was unavailable, so Reset wins over a coincident Tick rising edge: a Reset-asserted call captures no frame, per the plan's default assumption. Reset also clears Data to erase the recording. No platform incompatibilities identified."
+}

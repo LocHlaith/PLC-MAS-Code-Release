@@ -1,0 +1,43 @@
+[
+  {
+    "id": "strings",
+    "patterns": ["\\b(?:W?STRING)(?:\\s*[\\[(]|\\b)", "\\btext\\b", "\\bIPv4\\b", "\\bcharacter", "\\bW?CHAR\\b"],
+    "text": "Use a TIA STRING declaration with its requested capacity, for example String[40]. LEN(#localText) gives the current length. MID(IN := #localText, L := #localCount, P := #localPosition) returns a substring; L is a character count and P is a position starting at 1. Direct STRING character indexing also starts at 1. Check indices against the current length before reading, and keep destination capacity sufficient for the result. Use explicit CHAR/BYTE conversions when changing character representations. LEN and MID are Siemens instructions here; do not qualify them with a CODESYS Standard namespace. Keep scratch strings and byte arrays distinct rather than assuming the in-memory STRING header is character data.",
+    "sources": [
+      "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/extended-instructions/string-and-character/string-operation-instructions/len-determine-the-length-of-a-character-string",
+      "https://docs.tia.siemens.cloud/r/en-us/v20/extended-instructions-s7-1200-s7-1500/string-char-s7-1200-s7-1500/mid-read-middle-characters-of-a-character-string-s7-1200-s7-1500",
+      "https://docs.tia.siemens.cloud/r/en-us/v20/data-types/character-strings/character-strings/addressing-individual-characters-of-a-string-or-wstring-s7-1200-s7-1500?contentId=QsLDgcFpSa0E9OGRoQp_ag"
+    ],
+    "probes": ["valid_strings"]
+  },
+  {
+    "id": "arrays",
+    "patterns": ["\\bARRAY\\b", "\\bbuffer\\b", "\\bFIFO\\b", "\\bqueue\\b"],
+    "text": "Preserve fixed ARRAY bounds and element types. In an optimized S7-1500 function block, ARRAY[*] belongs in VAR_IN_OUT. Use LOWER_BOUND(ARR := #localValues, DIM := 1) and UPPER_BOUND(ARR := #localValues, DIM := 1) to read a variable array's first-dimension bounds; the returned bound is DINT. These calls require a compatible ARRAY operand and do not expose arbitrary VARIANT storage as an array. Check bounds before dereferencing, including nonzero lower bounds. Keep caller-owned storage and use separate validation statements where access depends on a valid index. Do not replace an open or generic public interface with a hidden fixed array.",
+    "sources": [
+      "https://docs.tia.siemens.cloud/r/en-us/v20/data-types/array/basic-information-on-array",
+      "https://docs.tia.siemens.cloud/r/en-us/v20/scl-s7-1200-s7-1500/move-operations-s7-1200-s7-1500/array-s7-1200-s7-1500/lower_bound-read-out-low-array-limit-s7-1200-s7-1500?contentId=BIU_eor0aVRAPQ6RBW~NKQ"
+    ],
+    "probes": ["valid_open_array"]
+  },
+  {
+    "id": "numeric_types",
+    "patterns": ["\\b(?:LREAL|REAL|DWORD|WORD|LWORD|DINT|UDINT|LINT|ULINT|LTIME)\\b"],
+    "text": "Select the arithmetic type before evaluating an expression. A wider destination does not repair a calculation already performed in a narrower type. Use type-consistent literals and explicit conversions when widening an operand before arithmetic or narrowing a result. Keep signed arithmetic distinct from unsigned bit-string operations. Preserve public REAL/LREAL widths and TIME/LTIME types rather than changing an interface to silence a diagnostic. Check the Siemens instruction's accepted operand types and use a bit-string literal of the required width for masks and shifts. A numeric conversion that rounds is not a replacement for intentional integer division.",
+    "sources": [
+      "https://docs.tia.siemens.cloud/r/en-us/v21/creating-scl-programs/basics-of-scl/calculating-with-constants-in-scl"
+    ],
+    "probes": ["valid_numeric"]
+  },
+  {
+    "id": "generic_interfaces",
+    "patterns": ["\\bVARIANT\\b", "\\bANY\\b", "\\bgeneric\\b", "\\bREFERENCE\\s+TO\\b"],
+    "text": "S7-1500 provides native VARIANT interfaces and instructions. Preserve a requested VARIANT parameter and bind caller storage through that interface; do not invent a replacement DUT or CODESYS-style pointer descriptor. A VARIANT carries a reference and its runtime type, so it is not an ordinary arithmetic value. The documented instruction set includes TypeOf, TypeOfElements, IS_ARRAY, CountOfElements, VariantGet, VariantPut and MOVE_BLK_VARIANT. For a scalar transfer, VariantGet reads referenced data into a matching typed destination and VariantPut writes matching typed data through a bound destination VARIANT. Validate type compatibility and instruction status where required. Use the documented direction and parameter names, and do not invent fields or operations such as .pValue, .diSize or VariantGetElement. An uninitialized temporary VARIANT is not a bound destination. A native instruction's supported types and copying behavior still require qualification on the configured CPU.",
+    "sources": [
+      "https://docs.tia.siemens.cloud/r/en-us/v20/data-types/pointer/variant-s7-1200-s7-1500/variant-instructions-s7-1200-s7-1500?contentId=GksN6rVKjr8dis59wfdBHQ",
+      "https://docs.tia.siemens.cloud/r/en-us/v20/data-types/pointer/variant-s7-1200-s7-1500/application-options-for-variant-instructions-s7-1200-s7-1500?contentId=cE1R8F5u28GWSs9f6plHDQ",
+      "https://docs.tia.siemens.cloud/r/en-us/v20/scl-s7-1200-s7-1500/move-operations-s7-1200-s7-1500/variant-s7-1200-s7-1500/variantget-read-out-variant-tag-value-s7-1200-s7-1500"
+    ],
+    "probes": ["valid_variant_interface"]
+  }
+]

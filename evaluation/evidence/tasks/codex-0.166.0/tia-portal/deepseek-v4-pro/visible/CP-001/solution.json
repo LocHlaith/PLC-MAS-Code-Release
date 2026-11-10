@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Filling_Line\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    bottleSensor : Bool;\n    cleaningConfirmButton : Bool;\n    fillingConfirmButton : Bool;\n    cappingConfirmButton : Bool;\n    packingConfirmButton : Bool;\n    finishedButton : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : Bool;\n    Filling_Valve : Bool;\n    Capping_Machine : Bool;\n    Packing_Machine : Bool;\n    Completion_Light : Bool;\nEND_VAR\nVAR\n    q : Int := 0;\n    prev_cleaningConfirmButton : Bool := FALSE;\n    prev_fillingConfirmButton : Bool := FALSE;\n    prev_cappingConfirmButton : Bool := FALSE;\n    prev_packingConfirmButton : Bool := FALSE;\n    prev_finishedButton : Bool := FALSE;\nEND_VAR",
+      "implementation": "IF (#q = 0) AND #bottleSensor THEN\n    #q := 1;\nELSIF (#q = 1) AND #cleaningConfirmButton AND (NOT #prev_cleaningConfirmButton) THEN\n    #q := 2;\nELSIF (#q = 2) AND #fillingConfirmButton AND (NOT #prev_fillingConfirmButton) THEN\n    #q := 3;\nELSIF (#q = 3) AND #cappingConfirmButton AND (NOT #prev_cappingConfirmButton) THEN\n    #q := 4;\nELSIF (#q = 4) AND #packingConfirmButton AND (NOT #prev_packingConfirmButton) THEN\n    #q := 5;\nELSIF (#q = 5) AND #finishedButton AND (NOT #prev_finishedButton) THEN\n    #q := 0;\nEND_IF;\n\n#Pump_Motor := (#q = 1);\n#Filling_Valve := (#q = 2);\n#Capping_Machine := (#q = 3);\n#Packing_Machine := (#q = 4);\n#Completion_Light := (#q = 5);\n\n#prev_cleaningConfirmButton := #cleaningConfirmButton;\n#prev_fillingConfirmButton := #fillingConfirmButton;\n#prev_cappingConfirmButton := #cappingConfirmButton;\n#prev_packingConfirmButton := #packingConfirmButton;\n#prev_finishedButton := #finishedButton;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. No explicit task ID or entry name was supplied, so the block is named FB_Automated_Filling_Line. All interface names, types, directions and polarities are preserved. State q encodes 0=idle, 1=clean, 2=fill, 3=cap, 4=pack, 5=complete. Confirm/finished buttons use rising edges with per-call history updated on every invocation, so edges outside their phase are consumed and the 10 ms synthetic scan contract is respected."
+}

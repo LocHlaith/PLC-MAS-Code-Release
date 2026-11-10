@@ -1,0 +1,161 @@
+{
+  "task_id": "PC-014",
+  "collection": "process_control",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "fc9bc0cf34a8bbaeec9927d965b086bc80c4a791f9726652ded37f26eb1af69f",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 5
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 8
+    }
+  ],
+  "assertions": 72,
+  "passed_assertions": 65,
+  "failed_assertions": [
+    {
+      "case_id": "T04",
+      "tick": 201,
+      "expression": "#subject4.Red",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0032",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[32]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[32]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 101,
+      "expression": "#subject5.Yellow",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0039",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[39]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[39]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 101,
+      "expression": "#subject6.Green",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0046",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[46]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[46]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 101,
+      "expression": "#subject7.Green",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0050",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[50]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[50]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 101,
+      "expression": "#subject7.Red",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0051",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[51]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[51]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 301,
+      "expression": "#subject9.Green",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0063",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[63]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[63]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 301,
+      "expression": "#subject9.Yellow",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0064",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[64]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[64]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    }
+  ]
+}

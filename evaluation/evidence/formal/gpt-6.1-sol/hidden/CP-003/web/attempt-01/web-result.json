@@ -1,0 +1,33 @@
+{
+  "site_url": "https://verify.agents4ics.com/",
+  "recorded_at": "2026-11-08T09:56:06.947202+00:00",
+  "task_id": "CP-003",
+  "specification_version": "2.0",
+  "submitted": false,
+  "site_result": null,
+  "assessment": "BLOCKED",
+  "checked_property_ids": [],
+  "missing_property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "method_and_bound": null,
+  "assumptions_and_adjustments": [],
+  "counterexample_confirmed": false,
+  "limitations": [
+    "Browser navigation returned net::ERR_CERT_AUTHORITY_INVALID. The browser requires user takeover to resolve the certificate warning; no warning was bypassed.",
+    "No browser transport is configured for the unattended CLI worker."
+  ],
+  "evidence_files": [
+    "web-evidence.txt"
+  ],
+  "sha256": {
+    "candidate.st": "40bce488bf0bb8fa48e5cf08e7fb1efd315d5afa98e6c17be8c644d2d0300934",
+    "contract.json": "6a09b838bc3b5474117aae37bf4ff8dbada9a5c53b92acc35b5f77f5f45a5ae4",
+    "properties.txt": "bc210a3178c7792f9d18168186a139f776ee4d6ebbe03056d2dc1fc43cc0e76b",
+    "web-evidence.txt": "0726070779ee277791452c89f7be238834b3025dc1dd12047262b6cf3510937f"
+  }
+}

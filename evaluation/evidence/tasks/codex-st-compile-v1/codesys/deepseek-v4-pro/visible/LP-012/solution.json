@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n\tText : STRING(16);\nEND_VAR\nVAR_OUTPUT\n\tValue : INT;\n\tError : BOOL;\nEND_VAR\nVAR\n\tlocalLen : INT;\n\tlocalIndex : INT;\n\tlocalChInt : INT;\n\tlocalDigit : INT;\n\tlocalMagnitude : DINT;\n\tlocalSigned : DINT;\n\tlocalDigits : INT;\n\tlocalStarted : BOOL;\n\tlocalOk : BOOL;\n\tlocalNegative : BOOL;\nEND_VAR",
+      "implementation": "Value := 0;\nError := FALSE;\nlocalLen := LEN(Text);\nlocalOk := TRUE;\nlocalNegative := FALSE;\nlocalMagnitude := 0;\nlocalDigits := 0;\nlocalStarted := FALSE;\nlocalIndex := 0;\n\nIF localLen = 0 THEN\n    localOk := FALSE;\nELSE\n    localChInt := BYTE_TO_INT(Text[0]);\n    IF localChInt = 43 THEN\n        localIndex := 1;\n    ELSIF localChInt = 45 THEN\n        localNegative := TRUE;\n        localIndex := 1;\n    END_IF\n\n    IF localIndex >= localLen THEN\n        localOk := FALSE;\n    END_IF\n\n    IF localOk THEN\n        FOR localIndex := localIndex TO localLen - 1 BY 1 DO\n            localChInt := BYTE_TO_INT(Text[localIndex]);\n            IF (localChInt < 48) OR (localChInt > 57) THEN\n                localOk := FALSE;\n                EXIT;\n            END_IF\n\n            IF localStarted THEN\n                localDigits := localDigits + 1;\n                IF localDigits > 5 THEN\n                    localOk := FALSE;\n                    EXIT;\n                END_IF\n                localDigit := localChInt - 48;\n                localMagnitude := localMagnitude * 10 + INT_TO_DINT(localDigit);\n            ELSIF localChInt <> 48 THEN\n                localStarted := TRUE;\n                localDigits := 1;\n                localDigit := localChInt - 48;\n                localMagnitude := INT_TO_DINT(localDigit);\n            END_IF\n        END_FOR\n    END_IF\nEND_IF\n\nIF localOk THEN\n    IF localNegative THEN\n        IF localMagnitude > 32768 THEN\n            localOk := FALSE;\n        END_IF\n    ELSE\n        IF localMagnitude > 32767 THEN\n            localOk := FALSE;\n        END_IF\n    END_IF\nEND_IF\n\nIF localOk THEN\n    IF localNegative THEN\n        localSigned := -localMagnitude;\n    ELSE\n        localSigned := localMagnitude;\n    END_IF\n    Value := DINT_TO_INT(localSigned);\n    Error := FALSE;\nELSE\n    Value := 0;\n    Error := TRUE;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform-specific incompatibilities identified. The parser accumulates the magnitude in DINT, skips leading zeros, and rejects any entry with more than five significant digits before narrowing to INT, preventing arithmetic wraparound for long numeric fields."
+}

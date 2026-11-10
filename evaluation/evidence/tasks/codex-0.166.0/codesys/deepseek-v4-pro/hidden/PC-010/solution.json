@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand: BOOL;\n    Manual: BOOL;\n    Permit: BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump: BOOL;\n    Starts: UINT;\nEND_VAR\nVAR\n    Request: BOOL;\n    PermitL: BOOL;\n    RunTime: TIME := T#0S;\n    StopTime: TIME := T#1S;\nEND_VAR",
+      "implementation": "Request := Demand OR Manual;\nPermitL := Permit;\n\nIF Pump THEN\n    IF PermitL THEN\n        IF RunTime < T#2S THEN\n            RunTime := RunTime + T#10MS;\n        END_IF;\n        IF RunTime >= T#2S THEN\n            Pump := Request;\n            IF NOT Request THEN\n                StopTime := T#0S;\n            END_IF;\n        END_IF;\n    ELSE\n        Pump := FALSE;\n        StopTime := T#0S;\n    END_IF;\nELSE\n    IF StopTime < T#1S THEN\n        StopTime := StopTime + T#10MS;\n    END_IF;\n    IF PermitL AND Request AND (StopTime >= T#1S) THEN\n        Pump := TRUE;\n        RunTime := T#0S;\n        IF Starts < 65535 THEN\n            Starts := Starts + 1;\n        END_IF;\n    END_IF;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Previous input history starts at zero. Outputs are recomputed on every invocation; no external libraries are required.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := DW#16#00000000;\nEND_VAR\nVAR_TEMP\n    sampledValue : DWORD;\n    risingWork : DWORD;\n    fallingWork : DWORD;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#sampledValue := #value;\n\n#risingBits := #sampledValue AND (NOT #previousValue);\n#fallingBits := #previousValue AND (NOT #sampledValue);\n\n#hasChanged := #sampledValue <> #previousValue;\n#hasRisingEdges := #risingBits <> DW#16#00000000;\n#hasFallingEdges := #fallingBits <> DW#16#00000000;\n\n#noOfRisingBits := USINT#0;\n#noOfFallingBits := USINT#0;\n#risingWork := #risingBits;\n#fallingWork := #fallingBits;\n\nFOR #bitIndex := 0 TO 31 DO\n    IF (#risingWork AND DW#16#00000001) <> DW#16#00000000 THEN\n        #noOfRisingBits := #noOfRisingBits + USINT#1;\n    END_IF;\n    IF (#fallingWork AND DW#16#00000001) <> DW#16#00000000 THEN\n        #noOfFallingBits := #noOfFallingBits + USINT#1;\n    END_IF;\n    #risingWork := SHR(IN := #risingWork, N := 1);\n    #fallingWork := SHR(IN := #fallingWork, N := 1);\nEND_FOR;\n\n#previousValue := #sampledValue;"
+    }
+  ],
+  "duts": []
+}

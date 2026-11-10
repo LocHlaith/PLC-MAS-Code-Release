@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localCount : DINT;\n    localValue : DINT;\n    localBin0 : DINT;\n    localBin1 : DINT;\n    localBin2 : DINT;\n    localBin3 : DINT;\n    localOutside : DINT;\nEND_VAR",
+      "implementation": "localCount := USINT_TO_DINT(Count);\nlocalBin0 := 0;\nlocalBin1 := 0;\nlocalBin2 := 0;\nlocalBin3 := 0;\nlocalOutside := 0;\nError := FALSE;\n\nIF localCount > 16 THEN\n    Error := TRUE;\nELSIF localCount > 0 THEN\n    FOR localIndex := 0 TO localCount - 1 BY 1 DO\n        localValue := INT_TO_DINT(Values[localIndex]);\n        IF localValue < 0 THEN\n            localOutside := localOutside + 1;\n        ELSIF localValue < 10 THEN\n            localBin0 := localBin0 + 1;\n        ELSIF localValue < 20 THEN\n            localBin1 := localBin1 + 1;\n        ELSIF localValue < 30 THEN\n            localBin2 := localBin2 + 1;\n        ELSIF localValue <= 40 THEN\n            localBin3 := localBin3 + 1;\n        ELSE\n            localOutside := localOutside + 1;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nBins[0] := DINT_TO_USINT(localBin0);\nBins[1] := DINT_TO_USINT(localBin1);\nBins[2] := DINT_TO_USINT(localBin2);\nBins[3] := DINT_TO_USINT(localBin3);\nOutside := DINT_TO_USINT(localOutside);"
+    }
+  ],
+  "duts": [],
+  "notes": "Computes a fresh summary on every invocation. Invalid Count values above 16 suppress all Values access and publish cleared counts with Error set; empty and otherwise valid batches clear Error. No platform-specific dependencies are used."
+}

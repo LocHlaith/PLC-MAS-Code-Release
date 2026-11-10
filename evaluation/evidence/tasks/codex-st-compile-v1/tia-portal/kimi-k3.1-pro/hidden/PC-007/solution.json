@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    PreviousStore : BOOL;\n    PreviousRetrieve : BOOL;\nEND_VAR\nVAR_TEMP\n    StoreRising : BOOL;\n    RetrieveRising : BOOL;\n    SlotIndex : INT;\nEND_VAR",
+      "implementation": "#SelectedSlot := 0;\n#Status := 16#0000;\n#StoreRising := #Store AND NOT #PreviousStore;\n#RetrieveRising := #Retrieve AND NOT #PreviousRetrieve;\n\nIF #Reset THEN\n    FOR #SlotIndex := 1 TO 9 DO\n        #Occupied[#SlotIndex] := FALSE;\n    END_FOR;\nELSIF #StoreRising AND #RetrieveRising THEN\n    #Status := 16#8003;\nELSIF #StoreRising THEN\n    FOR #SlotIndex := 9 TO 1 BY -1 DO\n        IF (NOT #Occupied[#SlotIndex]) AND (#SelectedSlot = 0) THEN\n            #Occupied[#SlotIndex] := TRUE;\n            #SelectedSlot := INT_TO_USINT(#SlotIndex);\n        END_IF;\n    END_FOR;\n    IF #SelectedSlot = 0 THEN\n        #Status := 16#8001;\n    END_IF;\nELSIF #RetrieveRising THEN\n    FOR #SlotIndex := 1 TO 9 DO\n        IF #Occupied[#SlotIndex] AND (#SelectedSlot = 0) THEN\n            #Occupied[#SlotIndex] := FALSE;\n            #SelectedSlot := INT_TO_USINT(#SlotIndex);\n        END_IF;\n    END_FOR;\n    IF #SelectedSlot = 0 THEN\n        #Status := 16#8002;\n    END_IF;\nEND_IF;\n\n#Count := 0;\nFOR #SlotIndex := 1 TO 9 DO\n    IF #Occupied[#SlotIndex] THEN\n        #Count := #Count + 1;\n    END_IF;\nEND_FOR;\n#Free := USINT#9 - #Count;\n\n#PreviousStore := #Store;\n#PreviousRetrieve := #Retrieve;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features or external libraries are required. Reset has priority over requests and clears the current operation result. Request edge history is updated on every call, so reset does not create or replay a request edge."
+}

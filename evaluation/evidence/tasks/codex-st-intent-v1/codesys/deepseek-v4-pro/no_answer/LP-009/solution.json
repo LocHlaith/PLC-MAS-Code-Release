@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    prevAcceptedFlow : LREAL;\n    baseValid : BOOL;\n    localInterval : LREAL;\n    localCandidate : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := 0.0;\n    Error := FALSE;\n    baseValid := FALSE;\n    prevAcceptedFlow := 0.0;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    baseValid := FALSE;\n    prevAcceptedFlow := 0.0;\nELSE\n    IF (Flow < 0.0) OR (Flow > 1000.0) THEN\n        Error := TRUE;\n        baseValid := FALSE;\n        prevAcceptedFlow := 0.0;\n    ELSIF NOT baseValid THEN\n        prevAcceptedFlow := Flow;\n        baseValid := TRUE;\n        Error := FALSE;\n    ELSE\n        localInterval := 0.5 * (prevAcceptedFlow + Flow) * 0.01;\n        localCandidate := Volume + localInterval;\n        IF localCandidate > 1.0E9 THEN\n            Error := TRUE;\n            baseValid := FALSE;\n            prevAcceptedFlow := 0.0;\n        ELSE\n            Volume := localCandidate;\n            prevAcceptedFlow := Flow;\n            Error := FALSE;\n        END_IF;\n    END_IF;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Error is recomputed each call under the provisional assumption (clarification Q1 unavailable): a valid enabled sample clears Error to FALSE, and both Reset and a disabled call also clear it. Volume is retained across calls and zeroed by Reset. The first accepted sample establishes the base and adds no volume. The cap is strict greater-than, so a total landing exactly at 1.0E9 is accepted."
+}

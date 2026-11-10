@@ -1,0 +1,23 @@
+{
+  "task_id": "CP-012",
+  "entry_point": "FB_SlabAlarmFaultHistory",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-012/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "1667dbad792caf895dd88b7d1f2f2aadc8b7e09c6bc62e36e34cf60a12eeae11",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Saturate hold age by comparing the remaining interval before TIME addition.",
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect."
+  ],
+  "reference_sha256": "cf2324ba394285804b4a63c2e57e603521c2b01e812f1343f01c86a80336c470",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

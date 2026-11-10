@@ -1,0 +1,23 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06"
+  ],
+  "reviewed_source_sha256": "edd3ee10cf9b1ae19275a5f285cfc1d36148ddf8ac82a4bdb1137ba755eaaaa5",
+  "evaluation_prompt_sha256": "f75240c753d872740f2d932c0f68786d598842e407608c83b4b51294eb0204e7",
+  "proof_sha256": "10497beb4848793a70063bf49ce2700e5b8dbde6b0ed36d8b652084bd917d94f",
+  "lemmas": [
+    {
+      "file": "control-and-storage-bit.scl",
+      "sha256": "0d64eb18b8612216104e0de348fca3c11da098f2e8dadd2e200cceccfa136c97",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free source/helpers; complete exact-guard, arithmetic and arbitrary-bit state composition."
+}

@@ -1,0 +1,8 @@
+{
+  "protocol": "single-round-paired-plans-v1",
+  "bank": "evaluation/clarifications/plc-intent-v1.json",
+  "bank_sha256": "c041d389c4d6ba60753bb07fa43b2bb13d28df111cb93407c29f1cd149a045c0",
+  "max_questions": 3,
+  "max_answer_characters": 600,
+  "disclosure": "Selected natural-language contract clauses; full specification and tests remain hidden."
+}

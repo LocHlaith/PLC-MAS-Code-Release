@@ -1,0 +1,71 @@
+FUNCTION_BLOCK "FB_PC_009"
+VERSION : 0.1
+VAR_INPUT
+    LowLevel : Bool;
+    Leak : Bool;
+    Acknowledge : Bool;
+END_VAR
+VAR_OUTPUT
+    Valve : Bool;
+    Alarm : Bool;
+    Cause : USInt;
+END_VAR
+VAR
+    PrevAcknowledge : Bool;
+    PrevValve : Bool;
+    PrevAlarm : Bool;
+    DebounceCnt : Int;
+    ElapsedCnt : Int;
+END_VAR
+BEGIN
+IF #Leak THEN
+    #Valve := FALSE;
+    #Alarm := TRUE;
+    #Cause := 1;
+    #DebounceCnt := 0;
+    #ElapsedCnt := 0;
+ELSIF #PrevAlarm THEN
+    IF #Acknowledge AND NOT #PrevAcknowledge AND NOT #LowLevel THEN
+        #Valve := FALSE;
+        #Alarm := FALSE;
+        #Cause := 0;
+        #DebounceCnt := 0;
+        #ElapsedCnt := 0;
+    ELSE
+        #Valve := FALSE;
+        #Alarm := TRUE;
+        #DebounceCnt := 0;
+        #ElapsedCnt := 0;
+    END_IF;
+ELSIF NOT #LowLevel THEN
+    #Valve := FALSE;
+    #Alarm := FALSE;
+    #Cause := 0;
+    #DebounceCnt := 0;
+    #ElapsedCnt := 0;
+ELSIF NOT #PrevValve THEN
+    #DebounceCnt := #DebounceCnt + 1;
+    IF #DebounceCnt > 20 THEN
+        #DebounceCnt := 20;
+    END_IF;
+    #Valve := (#DebounceCnt >= 20);
+    #ElapsedCnt := 0;
+    #Alarm := FALSE;
+    #Cause := 0;
+ELSE
+    #ElapsedCnt := #ElapsedCnt + 1;
+    IF #ElapsedCnt >= 3000 THEN
+        #Valve := FALSE;
+        #Alarm := TRUE;
+        #Cause := 2;
+    ELSE
+        #Valve := TRUE;
+        #Alarm := FALSE;
+        #Cause := 0;
+    END_IF;
+END_IF;
+
+#PrevAcknowledge := #Acknowledge;
+#PrevValve := #Valve;
+#PrevAlarm := #Alarm;
+END_FUNCTION_BLOCK

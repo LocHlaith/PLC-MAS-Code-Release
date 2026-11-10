@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "Level-based comparator with no retained state. Each call computes (Actual XOR Expected) AND Mask, counts the selected differing bits across all 32 positions, writes MismatchCount as USINT, and sets Match TRUE only when the count is zero. An all-zero Mask therefore yields MismatchCount = 0 and Match = TRUE.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    Diff : DWORD;\n    BitMask : DWORD;\n    Count : DINT;\n    Index : INT;\nEND_VAR",
+      "implementation": "#Diff := (#Actual XOR #Expected) AND #Mask;\n#Count := 0;\n#BitMask := DW#16#00000001;\nFOR #Index := 0 TO 31 DO\n    IF (#Diff AND #BitMask) <> DW#16#00000000 THEN\n        #Count := #Count + 1;\n    END_IF;\n    #BitMask := SHL(IN := #BitMask, N := 1);\nEND_FOR;\n#MismatchCount := DINT_TO_USINT(#Count);\n#Match := (#Count = 0);"
+    }
+  ],
+  "duts": []
+}

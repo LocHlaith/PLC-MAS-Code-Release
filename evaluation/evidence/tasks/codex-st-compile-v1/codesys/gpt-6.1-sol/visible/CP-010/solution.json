@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Uses FB as the entry-point name given in the task statement. The caller supplies the analog module reading through TemperatureSensorInput.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localOnScans : UINT := UINT#0;\n    localCoolingScans : UINT := UINT#0;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\n(* Evaluate protection using the previous heater command. *)\nIF OverheatProtection THEN\n    IF localCoolingScans < UINT#300 THEN\n        localCoolingScans := localCoolingScans + UINT#1;\n    ELSE\n        OverheatProtection := FALSE;\n        localCoolingScans := UINT#0;\n    END_IF;\nELSIF HeaterOutput AND (localOnScans >= UINT#500) THEN\n    OverheatProtection := TRUE;\n    localCoolingScans := UINT#1; (* The trip scan is the first cooling scan. *)\nEND_IF;\n\n(* With a valid sensor and protection clear, equality holds the previous command. *)\nIF OverheatProtection OR (TemperatureSensorInput < REAL#0.0) OR (TemperatureSensorInput > REAL#100.0) THEN\n    HeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    HeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    HeaterOutput := FALSE;\nEND_IF;\n\nIF HeaterOutput THEN\n    localOnScans := localOnScans + UINT#1;\nELSE\n    localOnScans := UINT#0;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

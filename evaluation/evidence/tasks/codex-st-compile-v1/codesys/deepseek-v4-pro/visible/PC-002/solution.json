@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL;\nEND_VAR\nVAR\n    localLastButton : BOOL := FALSE;\n    localButtonRise : BOOL;\nEND_VAR",
+      "implementation": "localButtonRise := Button AND NOT localLastButton;\nIF Reset OR NOT Available THEN\n    Requested := FALSE;\nELSE\n    Requested := Requested XOR localButtonRise;\nEND_IF;\nlocalLastButton := Button;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

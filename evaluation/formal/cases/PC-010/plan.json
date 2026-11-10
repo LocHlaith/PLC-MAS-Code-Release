@@ -1,0 +1,20 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "harness_sha256": "eca35b55451c74c60d3b00edbb2127329e0b5d3c9baeba5b99ee57068c8bceae",
+  "reviewed_source_sha256": "cece15bce8508202409b7abb5cddcd61e121155b92485f60f8c21a3b7275d3a2",
+  "evaluation_prompt_sha256": "bdca50d81f0933dd74fae3f44fafd3284b375a4b0289d257f401b8bacb22d491",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; elapsed counters remain within their caps and Starts increments only below its type maximum.",
+  "observer_definitions": {
+    "P02": "Independent elapsed recurrence: increment with the old-state cap, then reset only when the expected pump state changes."
+  },
+  "missing_obligations": [],
+  "proof_sha256": "2a649c73ac10db3e6b1c22080e7d61f865a69ee47a39d540ed1fc9777fd23dc9"
+}

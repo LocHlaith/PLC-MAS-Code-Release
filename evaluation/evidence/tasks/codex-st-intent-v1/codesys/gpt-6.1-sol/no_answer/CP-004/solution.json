@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "The entry point uses a task ID derived from the title. Completed viscosity qualification survives an emergency stop while VISCOSITY_OK stays TRUE, allowing VFD_RUN to resume on the release call. Pending qualification uses the current DebounceTime. Changes after qualification apply to the next attempt. Duration arithmetic uses ULINT nanosecond counts, and runtime saturates at the LTIME limit.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    localViscosityQualified : BOOL := FALSE;\n    localDebounceElapsedNs : ULINT := ULINT#0;\n    localDebounceThresholdNs : ULINT;\n    localCycleNs : ULINT;\n    localRuntimeNs : ULINT;\nEND_VAR\nVAR CONSTANT\n    localNanosecondsPerMillisecond : ULINT := ULINT#1000000;\n    localMaxRuntimeNs : ULINT := ULINT#16#FFFFFFFFFFFFFFFF;\nEND_VAR",
+      "implementation": "localCycleNs := UDINT_TO_ULINT(TIME_TO_UDINT(CycleTime)) * localNanosecondsPerMillisecond;\n\nIF NOT VISCOSITY_OK THEN\n    localViscosityQualified := FALSE;\n    localDebounceElapsedNs := ULINT#0;\nELSIF NOT PASTE_E_STOP_NC THEN\n    localDebounceElapsedNs := ULINT#0;\nELSIF NOT localViscosityQualified THEN\n    localDebounceThresholdNs := UDINT_TO_ULINT(TIME_TO_UDINT(DebounceTime)) * localNanosecondsPerMillisecond;\n    (* Pending elapsed time plus one interval fits in ULINT even at the TIME limit. *)\n    localDebounceElapsedNs := localDebounceElapsedNs + localCycleNs;\n    IF localDebounceElapsedNs >= localDebounceThresholdNs THEN\n        localViscosityQualified := TRUE;\n        localDebounceElapsedNs := ULINT#0;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND localViscosityQualified;\n\nlocalRuntimeNs := LTIME_TO_ULINT(PUMP_RUNTIME_ACC);\nIF VFD_RUN THEN\n    IF localCycleNs > localMaxRuntimeNs - localRuntimeNs THEN\n        localRuntimeNs := localMaxRuntimeNs;\n    ELSE\n        localRuntimeNs := localRuntimeNs + localCycleNs;\n    END_IF;\n    PUMP_RUNTIME_ACC := ULINT_TO_LTIME(localRuntimeNs);\nEND_IF;\n\nPUMP_MAINT_DUE := localRuntimeNs >= LTIME_TO_ULINT(LTIME#500h);"
+    }
+  ],
+  "duts": []
+}

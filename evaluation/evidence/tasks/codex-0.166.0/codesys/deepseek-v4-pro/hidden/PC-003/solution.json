@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    PatternIdx : USINT;\n    PrevAdvance : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    PatternIdx := 0;\n    PrevAdvance := Advance;\nELSIF Advance AND NOT PrevAdvance THEN\n    IF PatternIdx >= 4 THEN\n        PatternIdx := 0;\n    ELSE\n        PatternIdx := PatternIdx + 1;\n    END_IF;\n    PrevAdvance := Advance;\nELSE\n    PrevAdvance := Advance;\nEND_IF;\n\nCASE PatternIdx OF\n    0:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\n    1:\n        Green := TRUE;\n        Red := FALSE;\n        Yellow := FALSE;\n    2:\n        Green := FALSE;\n        Red := TRUE;\n        Yellow := FALSE;\n    3:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := TRUE;\n    4:\n        Green := TRUE;\n        Red := TRUE;\n        Yellow := TRUE;\nEND_CASE;\n\nPattern := PatternIdx;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as level-sensitive (holding Reset TRUE holds the display off), while Advance is rising-edge triggered per the specification. Pattern index cycles 0 (off) -> 1 (green) -> 2 (red) -> 3 (yellow) -> 4 (all three) -> 0. On a fresh instance PatternIdx is zero and PrevAdvance is FALSE, so an Advance already TRUE on the first call is recognized as a rising edge per the input-history rules."
+}

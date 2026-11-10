@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_multi_pump_switching_control_system",
+  "notes": "The entry-point name is derived from the task title. Stop takes precedence, and start authorizes a run on a rising edge with stop released. Start history updates while stop is asserted, so a start held through stop release requires a new rising edge. Authorization persists across mode changes and empty manual selections. Each call applies the current mode and pump data. Equal automatic priorities favor lower array indices.",
+  "pous": [
+    {
+      "name": "FB_multi_pump_switching_control_system",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_multi_pump_switching_control_system\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localPreviousStart : BOOL := FALSE;\n    localRunAuthorized : BOOL := FALSE;\n    localStartSample : BOOL;\n    localAutomaticMode : BOOL;\n    localPumpIndex : DINT;\n    localCandidateIndex : DINT;\n    localPumpPriority : INT;\n    localCandidatePriority : INT;\n    localRank : INT;\nEND_VAR",
+      "implementation": "localStartSample := start;\nlocalAutomaticMode := mode;\n\nIF stop THEN\n    localRunAuthorized := FALSE;\nELSIF localStartSample AND NOT localPreviousStart THEN\n    localRunAuthorized := TRUE;\nEND_IF;\nlocalPreviousStart := localStartSample;\n\nFOR localPumpIndex := 1 TO 5 DO\n    IF NOT localRunAuthorized THEN\n        pumpGroup[localPumpIndex].RunComd := FALSE;\n    ELSIF NOT localAutomaticMode THEN\n        pumpGroup[localPumpIndex].RunComd := pumpGroup[localPumpIndex].selection;\n    ELSE\n        localPumpPriority := pumpGroup[localPumpIndex].priority;\n        localRank := 0;\n        FOR localCandidateIndex := 1 TO 5 DO\n            localCandidatePriority := pumpGroup[localCandidateIndex].priority;\n            IF (localCandidatePriority > localPumpPriority) OR\n               ((localCandidatePriority = localPumpPriority) AND\n                (localCandidateIndex < localPumpIndex)) THEN\n                localRank := localRank + 1;\n            END_IF;\n        END_FOR;\n        pumpGroup[localPumpIndex].RunComd := localRank < 3;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

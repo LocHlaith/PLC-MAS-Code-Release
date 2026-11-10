@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Timing derives from the 10 ms invocation: minimum run = 200 ticks (2 s), minimum stop = 100 ticks (1 s). The HasRun flag implements the fresh-instance 'ready to start' behavior so a never-started block starts immediately; after the first run, each stop transition starts the 1 s stop timer. Stop time accumulates without Permit. Starts saturates at 65535 (UINT).",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\n\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\n\nVAR\n    RunTime : Int;\n    StopTime : Int;\n    HasRun : Bool;\nEND_VAR\n\nVAR_TEMP\n    Request : Bool;\nEND_VAR",
+      "implementation": "#Request := #Demand OR #Manual;\n\nIF NOT #Pump THEN\n    IF #StopTime < 100 THEN\n        #StopTime := #StopTime + 1;\n    END_IF;\n    IF #Permit AND #Request AND (#StopTime >= 100 OR NOT #HasRun) THEN\n        #Pump := TRUE;\n        #HasRun := TRUE;\n        #RunTime := 0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nELSE\n    IF #RunTime < 200 THEN\n        #RunTime := #RunTime + 1;\n    END_IF;\n    IF NOT #Permit THEN\n        #Pump := FALSE;\n        #StopTime := 0;\n    ELSIF (#RunTime >= 200) AND (NOT #Request) THEN\n        #Pump := FALSE;\n        #StopTime := 0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

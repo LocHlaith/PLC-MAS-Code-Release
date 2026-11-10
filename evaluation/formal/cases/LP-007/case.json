@@ -1,0 +1,24 @@
+{
+  "task_id": "LP-007",
+  "entry_point": "FB_LP_007",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-007/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "8960324675585345ba25b9a36edf4696112d743b2b93e27e11884357e2f8ee87",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use exact finite IEEE ordering for rate validation, target clamps and monotone output holds.",
+    "Floor the exact rate/100 cap using Dekker splitting and an encoding predecessor; direct proposal rounding with scaled TwoSum, removing artificial absolute-reserve stalls for active rates."
+  ],
+  "reference_sha256": "4a5608573487810d1da0f58de774a8071298c69184a06174e352ec955390fc49",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

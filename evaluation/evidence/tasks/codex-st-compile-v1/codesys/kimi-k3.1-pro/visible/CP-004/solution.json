@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    localValidElapsed : LTIME := LTIME#0ns;\n    localCycleDuration : LTIME;\n    localDebounceDuration : LTIME;\nEND_VAR\nVAR CONSTANT\n    LOCAL_MAX_RUNTIME : LTIME := LTIME#9223372036854775807ns;\n    LOCAL_MAINTENANCE_DUE_TIME : LTIME := LTIME#500h;\nEND_VAR",
+      "implementation": "localCycleDuration := TIME_TO_LTIME(CycleTime);\nlocalDebounceDuration := TIME_TO_LTIME(DebounceTime);\n\nIF VISCOSITY_OK AND PASTE_E_STOP_NC THEN\n    IF localValidElapsed < localDebounceDuration THEN\n        localValidElapsed := localValidElapsed + localCycleDuration;\n        IF localValidElapsed > localDebounceDuration THEN\n            localValidElapsed := localDebounceDuration;\n        END_IF;\n    END_IF;\nELSE\n    localValidElapsed := LTIME#0ns;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND VISCOSITY_OK AND (localValidElapsed >= localDebounceDuration);\n\nIF VFD_RUN THEN\n    IF PUMP_RUNTIME_ACC >= (LOCAL_MAX_RUNTIME - localCycleDuration) THEN\n        PUMP_RUNTIME_ACC := LOCAL_MAX_RUNTIME;\n    ELSE\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + localCycleDuration;\n    END_IF;\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LOCAL_MAINTENANCE_DUE_TIME;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

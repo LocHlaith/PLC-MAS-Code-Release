@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_005\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL;\n    Maximum : LREAL;\n    Valid : BOOL;\nEND_VAR\nVAR\n    lastSample : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Minimum := 0.0;\n    Maximum := 0.0;\n    Valid := FALSE;\nELSIF Sample AND NOT lastSample THEN\n    IF Valid THEN\n        IF Value < Minimum THEN\n            Minimum := Value;\n        END_IF;\n        IF Value > Maximum THEN\n            Maximum := Value;\n        END_IF;\n    ELSE\n        Minimum := Value;\n        Maximum := Value;\n        Valid := TRUE;\n    END_IF;\nEND_IF;\n\nlastSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Edge-triggered extrema tracking with reset priority. The Sample edge history is updated on every scan, so a reset coinciding with a rising Sample consumes that edge and leaves no measurement waiting to be recorded. Explicit comparisons are used instead of MIN/MAX. No platform incompatibilities identified."
+}

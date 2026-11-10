@@ -1,0 +1,147 @@
+FUNCTION_BLOCK "FB_mechanical_arm_control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    ManualMode : Bool;
+    SingleStepMode : Bool;
+    SingleCycleMode : Bool;
+    ContinuousMode : Bool;
+    EmergencyStop : Bool;
+    Start : Bool;
+    DownButton : Bool;
+    UpButton : Bool;
+    LeftButton : Bool;
+    RightButton : Bool;
+    GripButton : Bool;
+    ReleaseButton : Bool;
+    DownLimitSwitch : Bool;
+    UpLimitSwitch : Bool;
+    LeftLimitSwitch : Bool;
+    RightLimitSwitch : Bool;
+    GripLimitSwitch : Bool;
+    ReleaseLimitSwitch : Bool;
+END_VAR
+VAR_OUTPUT
+    MoveDown : Bool;
+    MoveUp : Bool;
+    MoveLeft : Bool;
+    MoveRight : Bool;
+    ActivateGrip : Bool;
+    ActivateRelease : Bool;
+END_VAR
+VAR
+    running : Bool := FALSE;
+    j : Int := 0;
+    prevManualMode : Bool := FALSE;
+    prevSingleStepMode : Bool := FALSE;
+    prevSingleCycleMode : Bool := FALSE;
+    prevContinuousMode : Bool := FALSE;
+    prevStart : Bool := FALSE;
+    firstScan : Bool := TRUE;
+END_VAR
+VAR_TEMP
+    q0 : Bool;
+    j0 : Int;
+    modeChanged : Bool;
+    startRise : Bool;
+    autoPermitted : Bool;
+    completionFeedback : Bool;
+    newRunning : Bool;
+    newJ : Int;
+END_VAR
+BEGIN
+// Capture previous observer state before this scan.
+#q0 := #running;
+#j0 := #j;
+
+// changed(mode) is FALSE on the first invocation; afterwards it compares
+// the sampled mode vector with the previous sampled mode vector.
+#modeChanged := NOT #firstScan AND (#ManualMode <> #prevManualMode OR
+                                    #SingleStepMode <> #prevSingleStepMode OR
+                                    #SingleCycleMode <> #prevSingleCycleMode OR
+                                    #ContinuousMode <> #prevContinuousMode);
+#startRise := #Start AND NOT #prevStart;
+#autoPermitted := #EmergencyStop AND NOT #modeChanged AND
+                  (#SingleStepMode OR #SingleCycleMode OR #ContinuousMode);
+
+IF NOT #EmergencyStop OR #modeChanged OR
+   NOT (#ManualMode OR #SingleStepMode OR #SingleCycleMode OR #ContinuousMode) THEN
+    // P01: abort and deenergize everything.
+    #newRunning := FALSE;
+    #newJ := 0;
+    #MoveDown := FALSE;
+    #MoveUp := FALSE;
+    #MoveLeft := FALSE;
+    #MoveRight := FALSE;
+    #ActivateGrip := FALSE;
+    #ActivateRelease := FALSE;
+ELSIF #ManualMode THEN
+    // P02: manual controls with opposing-button and limit interlocks.
+    #newRunning := FALSE;
+    #newJ := 0;
+    #MoveDown := #DownButton AND NOT #UpButton AND NOT #DownLimitSwitch;
+    #MoveUp := #UpButton AND NOT #DownButton AND NOT #UpLimitSwitch;
+    #MoveLeft := #LeftButton AND NOT #RightButton AND NOT #LeftLimitSwitch;
+    #MoveRight := #RightButton AND NOT #LeftButton AND NOT #RightLimitSwitch;
+    #ActivateGrip := #GripButton AND NOT #ReleaseButton AND NOT #GripLimitSwitch;
+    #ActivateRelease := #ReleaseButton AND NOT #GripButton AND NOT #ReleaseLimitSwitch;
+ELSIF #autoPermitted THEN
+    // Completion feedback of the action indexed by j0.
+    CASE #j0 OF
+        0: #completionFeedback := #DownLimitSwitch;
+        1: #completionFeedback := #GripLimitSwitch;
+        2: #completionFeedback := #UpLimitSwitch;
+        3: #completionFeedback := #RightLimitSwitch;
+        4: #completionFeedback := #DownLimitSwitch;
+        5: #completionFeedback := #ReleaseLimitSwitch;
+        6: #completionFeedback := #UpLimitSwitch;
+        7: #completionFeedback := #LeftLimitSwitch;
+    END_CASE;
+
+    IF NOT #q0 THEN
+        // P03: waiting state; a fresh Start edge starts or resumes the sequence.
+        #newJ := #j0;
+        IF #startRise AND (#j0 <> 0 OR (#UpLimitSwitch AND #LeftLimitSwitch)) THEN
+            #newRunning := TRUE;
+        ELSE
+            #newRunning := FALSE;
+        END_IF;
+    ELSE
+        // P04: running state; advance at most one action per scan.
+        IF NOT #completionFeedback THEN
+            #newRunning := TRUE;
+            #newJ := #j0;
+        ELSE
+            #newJ := (#j0 + 1) MOD 8;
+            IF #SingleStepMode THEN
+                #newRunning := FALSE;
+            ELSIF (#j0 = 7) AND #SingleCycleMode THEN
+                #newRunning := FALSE;
+                #newJ := 0;
+            ELSE
+                #newRunning := TRUE;
+            END_IF;
+        END_IF;
+    END_IF;
+
+    // P05: automatic outputs are active exactly for the current running action.
+    #MoveDown := #newRunning AND ((#newJ = 0) OR (#newJ = 4)) AND NOT #DownLimitSwitch;
+    #MoveUp := #newRunning AND ((#newJ = 2) OR (#newJ = 6)) AND NOT #UpLimitSwitch;
+    #MoveLeft := #newRunning AND (#newJ = 7) AND NOT #LeftLimitSwitch;
+    #MoveRight := #newRunning AND (#newJ = 3) AND NOT #RightLimitSwitch;
+    #ActivateGrip := #newRunning AND (#newJ = 1) AND NOT #GripLimitSwitch;
+    #ActivateRelease := #newRunning AND (#newJ = 5) AND NOT #ReleaseLimitSwitch;
+END_IF;
+
+// Commit the new sequencer state.
+#running := #newRunning;
+#j := #newJ;
+
+// Edge and mode histories always update, including aborted scans.
+#prevManualMode := #ManualMode;
+#prevSingleStepMode := #SingleStepMode;
+#prevSingleCycleMode := #SingleCycleMode;
+#prevContinuousMode := #ContinuousMode;
+#prevStart := #Start;
+#firstScan := FALSE;
+END_FUNCTION_BLOCK

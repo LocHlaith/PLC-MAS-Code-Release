@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "notes": "The entry-point name derives from the task title. Bottle detection and operator confirmations are rising-edge events. Each event is accepted only if its corresponding stage is active at the start of the call.",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_filling_line_control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR CONSTANT\n    localIdleStep : USINT := 0;\n    localCleaningStep : USINT := 1;\n    localFillingStep : USINT := 2;\n    localCappingStep : USINT := 3;\n    localPackingStep : USINT := 4;\n    localPickupStep : USINT := 5;\nEND_VAR\nVAR\n    localStep : USINT := localIdleStep;\n    localBottleEdge : R_TRIG;\n    localCleaningConfirmEdge : R_TRIG;\n    localFillingConfirmEdge : R_TRIG;\n    localCappingConfirmEdge : R_TRIG;\n    localPackingConfirmEdge : R_TRIG;\n    localFinishedEdge : R_TRIG;\nEND_VAR",
+      "implementation": "localBottleEdge(CLK := bottleSensor);\nlocalCleaningConfirmEdge(CLK := cleaningConfirmButton);\nlocalFillingConfirmEdge(CLK := fillingConfirmButton);\nlocalCappingConfirmEdge(CLK := cappingConfirmButton);\nlocalPackingConfirmEdge(CLK := packingConfirmButton);\nlocalFinishedEdge(CLK := finishedButton);\n\nCASE localStep OF\n    localIdleStep:\n        IF localBottleEdge.Q THEN\n            localStep := localCleaningStep;\n        END_IF;\n    localCleaningStep:\n        IF localCleaningConfirmEdge.Q THEN\n            localStep := localFillingStep;\n        END_IF;\n    localFillingStep:\n        IF localFillingConfirmEdge.Q THEN\n            localStep := localCappingStep;\n        END_IF;\n    localCappingStep:\n        IF localCappingConfirmEdge.Q THEN\n            localStep := localPackingStep;\n        END_IF;\n    localPackingStep:\n        IF localPackingConfirmEdge.Q THEN\n            localStep := localPickupStep;\n        END_IF;\n    localPickupStep:\n        IF localFinishedEdge.Q THEN\n            localStep := localIdleStep;\n        END_IF;\nEND_CASE;\n\nPump_Motor := (localStep = localCleaningStep);\nFilling_Valve := (localStep = localFillingStep);\nCapping_Machine := (localStep = localCappingStep);\nPacking_Machine := (localStep = localPackingStep);\nCompletion_Light := (localStep = localPickupStep);"
+    }
+  ],
+  "duts": []
+}

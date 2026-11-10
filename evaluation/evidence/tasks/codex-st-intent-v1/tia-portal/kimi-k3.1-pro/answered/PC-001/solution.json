@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_001\"\nVERSION : 1.0\nVAR_INPUT\n    ContactOK : ARRAY[1..3] OF BOOL;\n    Request : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : ARRAY[1..3] OF BOOL;\n    Permit : BOOL;\n    RunCommand : BOOL;\n    FirstOpen : USINT;\nEND_VAR",
+      "implementation": "#ActiveStop[1] := NOT #ContactOK[1];\n#ActiveStop[2] := NOT #ContactOK[2];\n#ActiveStop[3] := NOT #ContactOK[3];\n\n#Permit := #ContactOK[1] AND #ContactOK[2] AND #ContactOK[3];\n#RunCommand := #Request AND #Permit;\n\nIF NOT #ContactOK[1] THEN\n    #FirstOpen := 1;\nELSIF NOT #ContactOK[2] THEN\n    #FirstOpen := 2;\nELSIF NOT #ContactOK[3] THEN\n    #FirstOpen := 3;\nELSE\n    #FirstOpen := 0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the current-state diagnostic and permissive behavior on each 10 ms invocation. No retained history or unsupported features are required."
+}

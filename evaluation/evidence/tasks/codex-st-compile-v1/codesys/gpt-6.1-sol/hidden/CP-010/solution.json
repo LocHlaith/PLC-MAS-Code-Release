@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_temperature_logic_control",
+  "notes": "The entry point name is derived from the task title. The caller supplies the scaled analog reading through TemperatureSensorInput. At the set temperature, the heater keeps its previous state while the sensor is valid and protection is inactive. Protection trips at 5.01 s of continuous heater output and clears 3 s after the trip.",
+  "pous": [
+    {
+      "name": "FB_temperature_logic_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_temperature_logic_control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR CONSTANT\n    localHeatingLimitTicks : UINT := UINT#500;\n    localCooldownTicks : UINT := UINT#300;\nEND_VAR\nVAR\n    localElapsedTicks : UINT := UINT#0;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\n(* Count the 10 ms interval spent in the state held since the previous call. *)\nIF OverheatProtection THEN\n    localElapsedTicks := localElapsedTicks + UINT#1;\n    IF localElapsedTicks >= localCooldownTicks THEN\n        OverheatProtection := FALSE;\n        localElapsedTicks := UINT#0;\n    END_IF;\nELSIF HeaterOutput THEN\n    localElapsedTicks := localElapsedTicks + UINT#1;\n    IF localElapsedTicks > localHeatingLimitTicks THEN\n        OverheatProtection := TRUE;\n        localElapsedTicks := UINT#0;\n    END_IF;\nEND_IF;\n\nIF OverheatProtection OR (CurrentTemperature < REAL#0.0) OR (CurrentTemperature > REAL#100.0) THEN\n    HeaterOutput := FALSE;\nELSIF CurrentTemperature < SetTempDisplay THEN\n    HeaterOutput := TRUE;\nELSIF CurrentTemperature > SetTempDisplay THEN\n    HeaterOutput := FALSE;\nEND_IF;\n\nIF NOT OverheatProtection AND NOT HeaterOutput THEN\n    localElapsedTicks := UINT#0;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

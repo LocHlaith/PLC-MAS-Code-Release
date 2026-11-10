@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "Implements the leak-latched refill controller per the supplied contract. Acknowledge is handled as a FALSE-to-TRUE rising edge. The 30 second refill timeout is measured as 300 invocations at the fixed 10 ms cycle; the fill tick counter uses UINT because 300 exceeds the USINT range. No external libraries, helper POUs, or additional public parameters are required.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    localConsecutiveLow : USINT;\n    localFillTicks : UINT;\n    localPrevAcknowledge : BOOL;\n    localAckRising : BOOL;\nEND_VAR",
+      "implementation": "localAckRising := Acknowledge AND NOT localPrevAcknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := 1;\n    localConsecutiveLow := 0;\n    localFillTicks := 0;\nELSE\n    IF Alarm THEN\n        Valve := FALSE;\n        IF localAckRising AND NOT LowLevel AND NOT Leak THEN\n            Alarm := FALSE;\n            Cause := 0;\n        END_IF\n    ELSE\n        IF NOT LowLevel THEN\n            Valve := FALSE;\n            localConsecutiveLow := 0;\n            localFillTicks := 0;\n        ELSE\n            IF NOT Valve THEN\n                IF localConsecutiveLow < 20 THEN\n                    localConsecutiveLow := localConsecutiveLow + 1;\n                END_IF\n                IF localConsecutiveLow >= 20 THEN\n                    Valve := TRUE;\n                    localFillTicks := 0;\n                END_IF\n            ELSE\n                localFillTicks := localFillTicks + 1;\n                IF localFillTicks >= 300 THEN\n                    Valve := FALSE;\n                    Alarm := TRUE;\n                    Cause := 2;\n                    localConsecutiveLow := 0;\n                    localFillTicks := 0;\n                END_IF\n            END_IF\n        END_IF\n    END_IF\nEND_IF\n\nlocalPrevAcknowledge := Acknowledge;"
+    }
+  ],
+  "duts": []
+}

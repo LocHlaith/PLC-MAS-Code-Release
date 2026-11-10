@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_015",
+  "notes": "Timing uses exact 10 ms scan counts, starting at zero on handshake entry. Feedback is accepted at the deadline. Edge history updates on every invocation, including Reset. No external dependencies.",
+  "pous": [
+    {
+      "name": "FB_PC_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_015\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Activate : BOOL;\n    Deactivate : BOOL;\n    ActiveFeedback : BOOL;\n    Healthy : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Command : BOOL := FALSE;\n    State : USINT := 0;\n    Fault : BOOL := FALSE;\nEND_VAR\nVAR\n    previousActivate : BOOL := FALSE;\n    previousDeactivate : BOOL := FALSE;\n    elapsedTicks : UINT := 0;\nEND_VAR\nVAR_TEMP\n    activationEdge : BOOL;\n    deactivationEdge : BOOL;\nEND_VAR",
+      "implementation": "#activationEdge := #Activate AND NOT #previousActivate;\n#deactivationEdge := #Deactivate AND NOT #previousDeactivate;\n#previousActivate := #Activate;\n#previousDeactivate := #Deactivate;\n\nIF #Reset THEN\n    #State := USINT#0;\n    #elapsedTicks := UINT#0;\nELSIF (#State <= USINT#2) AND #deactivationEdge THEN\n    #State := USINT#3;\n    #elapsedTicks := UINT#0;\nELSE\n    CASE #State OF\n        0:\n            IF #activationEdge THEN\n                IF #Healthy AND NOT #ActiveFeedback THEN\n                    #State := USINT#1;\n                    #elapsedTicks := UINT#0;\n                ELSE\n                    #State := USINT#4;\n                END_IF;\n            END_IF;\n        1:\n            IF NOT #Healthy THEN\n                #State := USINT#4;\n            ELSIF #ActiveFeedback THEN\n                #State := USINT#2;\n            ELSE\n                #elapsedTicks := #elapsedTicks + UINT#1;\n                IF #elapsedTicks >= UINT#100 THEN\n                    #State := USINT#4;\n                END_IF;\n            END_IF;\n        2:\n            IF NOT #Healthy OR NOT #ActiveFeedback THEN\n                #State := USINT#4;\n            END_IF;\n        3:\n            IF NOT #ActiveFeedback THEN\n                #State := USINT#0;\n            ELSE\n                #elapsedTicks := #elapsedTicks + UINT#1;\n                IF #elapsedTicks >= UINT#100 THEN\n                    #State := USINT#4;\n                END_IF;\n            END_IF;\n        4:\n            #State := USINT#4;\n        ELSE\n            #State := USINT#4;\n    END_CASE;\nEND_IF;\n\n#Command := (#State = USINT#1) OR (#State = USINT#2);\n#Fault := (#State = USINT#4);"
+    }
+  ],
+  "duts": []
+}

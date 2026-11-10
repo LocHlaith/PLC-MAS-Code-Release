@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_multi_pump_switching_control_system",
+  "notes": "No platform incompatibilities identified. In automatic mode, equal priorities are resolved by the lower array index so exactly three pumps are selected.",
+  "pous": [
+    {
+      "name": "FB_multi_pump_switching_control_system",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_multi_pump_switching_control_system\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localRunning : BOOL;\n    localStartPrev : BOOL;\n    localStopPrev : BOOL;\n    localIndex : INT;\n    localInnerIndex : INT;\n    localRank : INT;\n    localChosen : ARRAY[1..5] OF BOOL;\nEND_VAR",
+      "implementation": "IF localStopPrev = FALSE AND stop THEN\n    localRunning := FALSE;\nELSIF localStartPrev = FALSE AND start THEN\n    localRunning := TRUE;\nEND_IF;\nlocalStartPrev := start;\nlocalStopPrev := stop;\n\nIF NOT mode THEN\n    FOR localIndex := 1 TO 5 BY 1 DO\n        pumpGroup[localIndex].RunComd := localRunning AND pumpGroup[localIndex].selection;\n    END_FOR;\nELSE\n    FOR localIndex := 1 TO 5 BY 1 DO\n        localRank := 0;\n        FOR localInnerIndex := 1 TO 5 BY 1 DO\n            IF pumpGroup[localInnerIndex].priority > pumpGroup[localIndex].priority THEN\n                localRank := localRank + 1;\n            ELSIF (pumpGroup[localInnerIndex].priority = pumpGroup[localIndex].priority) AND (localInnerIndex < localIndex) THEN\n                localRank := localRank + 1;\n            END_IF;\n        END_FOR;\n        localChosen[localIndex] := localRank < 3;\n    END_FOR;\n    FOR localIndex := 1 TO 5 BY 1 DO\n        pumpGroup[localIndex].RunComd := localRunning AND localChosen[localIndex];\n    END_FOR;\nEND_IF"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

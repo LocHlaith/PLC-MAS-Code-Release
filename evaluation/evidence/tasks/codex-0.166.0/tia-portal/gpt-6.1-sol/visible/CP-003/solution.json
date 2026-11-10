@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Alarm_Handling",
+  "notes": "Entry name derived from the task title because no task ID was supplied. Threshold arithmetic uses LREAL intermediates while preserving the REAL interface.",
+  "pous": [
+    {
+      "name": "FB_Alarm_Handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Alarm_Handling\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL := FALSE;\n    loAlarm : BOOL := FALSE;\n    error : BOOL := FALSE;\n    status : WORD := W#16#0000;\nEND_VAR\nVAR_TEMP\n    valueWide : LREAL;\n    highWide : LREAL;\n    lowWide : LREAL;\n    windowWide : LREAL;\nEND_VAR",
+      "implementation": "#error := FALSE;\n#status := W#16#0000;\n\nIF #loLevel >= #hiLevel THEN\n    #error := TRUE;\n    #status := W#16#8001;\n    RETURN;\nEND_IF;\n\n#valueWide := REAL_TO_LREAL(#Value);\n#highWide := REAL_TO_LREAL(#hiLevel);\n#lowWide := REAL_TO_LREAL(#loLevel);\n#windowWide := REAL_TO_LREAL(#hystWindow);\n\nIF #windowWide >= (#highWide - #lowWide) THEN\n    #error := TRUE;\n    #status := W#16#8002;\n    RETURN;\nEND_IF;\n\nIF #valueWide > #highWide THEN\n    #hiAlarm := TRUE;\nELSIF #valueWide < (#highWide - #windowWide) THEN\n    #hiAlarm := FALSE;\nEND_IF;\n\nIF #valueWide < #lowWide THEN\n    #loAlarm := TRUE;\nELSIF #valueWide > (#lowWide + #windowWide) THEN\n    #loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

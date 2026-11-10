@@ -1,0 +1,93 @@
+{
+  "task_id": "PC-008",
+  "collection": "process_control",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "1bd8ac57e0fd2a61bc0e0986d4bcb70c8c2a3b31043927f45d61b690443da4d3",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 10
+    }
+  ],
+  "assertions": 85,
+  "passed_assertions": 82,
+  "failed_assertions": [
+    {
+      "expected": "0",
+      "actual": "'3'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T08",
+      "expression": "subject8.State"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T08",
+      "expression": "subject8.Fault"
+    },
+    {
+      "expected": "0",
+      "actual": "'3'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T08",
+      "expression": "subject8.State"
+    }
+  ]
+}

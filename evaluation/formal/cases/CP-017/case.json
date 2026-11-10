@@ -1,0 +1,21 @@
+{
+  "task_id": "CP-017",
+  "entry_point": "FB_RecipeManagementSystem",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-017/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "e0fad2388890ba26595d0ac52dc4f893a01c9369f841a56715a9be3c4f19424f",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [],
+  "reference_sha256": "7d035e4f696c5e3c7d1286f183f39297c323dc5667c160024c917c95ccd57219",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

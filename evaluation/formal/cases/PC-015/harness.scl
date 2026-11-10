@@ -1,0 +1,61 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_state:USINT; fv_seed_time:INT; fv_seed_activate:BOOL; fv_seed_deactivate:BOOL;
+Activate : BOOL;
+    Deactivate : BOOL;
+    ActiveFeedback : BOOL;
+    Healthy : BOOL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+fv_p05 : BOOL;
+fv_p06 : BOOL;
+fv_p07 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_015";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_pre_State : USINT;
+fv_state : USINT;
+fv_time : INT := 0;
+fv_history_Activate : BOOL := FALSE;
+fv_history_Deactivate : BOOL := FALSE;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((#fv_candidate.State = 0)) AND ((#fv_candidate.Command = FALSE) AND (#fv_candidate.Fault = FALSE)));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.State := #fv_seed_state;
+#fv_candidate.elapsed := #fv_seed_time;
+#fv_time := #fv_seed_time;
+#fv_candidate.prevActivate := #fv_seed_activate;
+#fv_history_Activate := #fv_seed_activate;
+#fv_candidate.prevDeactivate := #fv_seed_deactivate;
+#fv_history_Deactivate := #fv_seed_deactivate;
+#fv_seed_domain := #fv_seed_state <= 4 AND #fv_seed_time >= 0 AND #fv_seed_time <= 100 AND ((#fv_seed_state <> 1 AND #fv_seed_state <> 3) OR #fv_seed_time < 100);
+#fv_pre_State := #fv_candidate.State;
+#fv_state := #fv_pre_State; IF #Reset THEN #fv_state := 0; #fv_time := 0; ELSIF (#fv_pre_State <= 2) AND ((#Deactivate) AND (NOT #fv_history_Deactivate)) THEN #fv_state := 3; #fv_time := 0; ELSIF #fv_pre_State = 0 THEN IF (#Activate) AND (NOT #fv_history_Activate) THEN IF #Healthy AND NOT #ActiveFeedback THEN #fv_state := 1; #fv_time := 0; ELSE #fv_state := 4; END_IF; END_IF; ELSIF #fv_pre_State = 1 THEN IF NOT #Healthy THEN #fv_state := 4; ELSIF #ActiveFeedback THEN #fv_state := 2; ELSE #fv_time := #fv_time + 1; IF #fv_time >= 100 THEN #fv_state := 4; END_IF; END_IF; ELSIF #fv_pre_State = 2 THEN IF NOT #Healthy OR NOT #ActiveFeedback THEN #fv_state := 4; END_IF; ELSIF #fv_pre_State = 3 THEN IF NOT #ActiveFeedback THEN #fv_state := 0; ELSE #fv_time := #fv_time + 1; IF #fv_time >= 100 THEN #fv_state := 4; END_IF; END_IF; END_IF;
+#fv_candidate.Activate := #Activate;
+#fv_candidate.Deactivate := #Deactivate;
+#fv_candidate.ActiveFeedback := #ActiveFeedback;
+#fv_candidate.Healthy := #Healthy;
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := (NOT (#Reset)) OR (#fv_candidate.State = 0);
+#fv_p02 := (NOT ((NOT #Reset) AND ((#fv_pre_State <= 2) AND ((#Deactivate) AND (NOT #fv_history_Deactivate))))) OR (#fv_candidate.State = 3);
+#fv_p03 := (NOT (((NOT #Reset)) AND ((#fv_pre_State = 0) AND (NOT ((#Deactivate) AND (NOT #fv_history_Deactivate)))))) OR (#fv_candidate.State = #fv_state);
+#fv_p04 := (NOT (((NOT #Reset)) AND ((#fv_pre_State = 1) AND (NOT ((#Deactivate) AND (NOT #fv_history_Deactivate)))))) OR (#fv_candidate.State = #fv_state);
+#fv_p05 := (NOT (((NOT #Reset)) AND ((#fv_pre_State = 2) AND (NOT ((#Deactivate) AND (NOT #fv_history_Deactivate)))))) OR (#fv_candidate.State = #fv_state);
+#fv_p06 := (NOT (((NOT #Reset)) AND ((#fv_pre_State = 3) AND (TRUE)))) OR (#fv_candidate.State = #fv_state);
+#fv_p07 := (((NOT ((NOT #Reset) AND (#fv_pre_State = 4))) OR (#fv_candidate.State = 4))) AND ((#fv_candidate.Fault = (#fv_candidate.State = 4)) AND (#fv_candidate.Command = (#fv_candidate.State = 1 OR #fv_candidate.State = 2)));
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR (((((#fv_p00) AND (#fv_p01)) AND ((#fv_p02) AND (#fv_p03))) AND (((#fv_p04) AND (#fv_p05)) AND ((#fv_p06) AND (#fv_p07)))) AND (#fv_candidate.State = #fv_state AND #fv_candidate.elapsed = #fv_time AND #fv_time >= 0 AND #fv_time <= 100 AND ((#fv_state <> 1 AND #fv_state <> 3) OR #fv_time < 100) AND #fv_candidate.prevActivate = #Activate AND #fv_candidate.prevDeactivate = #Deactivate)));
+#fv_history_Activate := #Activate;
+#fv_history_Deactivate := #Deactivate;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "The block tracks button state during reset and unavailability, so a press sampled in either condition is discarded even if the button stays held.",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousButton : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF Reset OR NOT Available THEN\n    Requested := FALSE;\nELSIF Button AND NOT localPreviousButton THEN\n    Requested := NOT Requested;\nEND_IF;\n\nlocalPreviousButton := Button;"
+    }
+  ],
+  "duts": []
+}

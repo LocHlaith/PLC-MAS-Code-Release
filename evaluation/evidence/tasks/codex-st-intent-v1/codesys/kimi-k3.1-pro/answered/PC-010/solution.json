@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := 0;\nEND_VAR\nVAR\n    localRequest : BOOL;\n    localPermitted : BOOL;\n    localHasTransition : BOOL := FALSE;\n    localRunningTicks : UINT := 0;\n    localStoppedTicks : UINT := 0;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\nlocalPermitted := Permit;\n\nIF Pump THEN\n    IF localRunningTicks < UINT#200 THEN\n        localRunningTicks := localRunningTicks + UINT#1;\n    END_IF;\n\n    IF NOT localPermitted THEN\n        Pump := FALSE;\n        localStoppedTicks := UINT#0;\n        localHasTransition := TRUE;\n    ELSIF (localRunningTicks >= UINT#200) AND NOT localRequest THEN\n        Pump := FALSE;\n        localStoppedTicks := UINT#0;\n        localHasTransition := TRUE;\n    END_IF;\nELSE\n    IF localHasTransition AND (localStoppedTicks < UINT#100) THEN\n        localStoppedTicks := localStoppedTicks + UINT#1;\n    END_IF;\n\n    IF localPermitted AND localRequest THEN\n        IF (NOT localHasTransition) OR (localStoppedTicks >= UINT#100) THEN\n            Pump := TRUE;\n            localRunningTicks := UINT#0;\n            localHasTransition := TRUE;\n\n            IF Starts < UINT#65535 THEN\n                Starts := Starts + UINT#1;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Timing uses the specified 10 ms invocation interval, with zero elapsed ticks on each output-transition call. Running and stopped tick counters saturate at their respective thresholds to prevent overflow during prolonged states. A fresh instance has no transition history, allowing the first permitted request to start without an initial stopped delay. Elapsed stopped time accumulates regardless of Permit."
+}

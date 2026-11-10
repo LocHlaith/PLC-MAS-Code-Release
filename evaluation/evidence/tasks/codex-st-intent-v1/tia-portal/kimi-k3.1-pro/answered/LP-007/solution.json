@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Target : LREAL;\n      UpPerSecond : LREAL;\n      DownPerSecond : LREAL;\n      Enable : BOOL;\n      Reset : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      OutputValue : LREAL;\n      Error : BOOL;\n   END_VAR\n   VAR\n      currentDemand : LREAL := LREAL#0.0;\n   END_VAR\n   VAR_TEMP\n      limitedTarget : LREAL;\n      stepSize : LREAL;\n   END_VAR",
+      "implementation": "#Error := (#UpPerSecond <= LREAL#0.0) OR (#UpPerSecond > LREAL#10000.0) OR (#DownPerSecond <= LREAL#0.0) OR (#DownPerSecond > LREAL#10000.0);\n\nIF #Reset THEN\n   #currentDemand := LREAL#0.0;\nELSIF #Enable AND (NOT #Error) THEN\n   #limitedTarget := #Target;\n   IF #limitedTarget < LREAL#0.0 THEN\n      #limitedTarget := LREAL#0.0;\n   ELSIF #limitedTarget > LREAL#100.0 THEN\n      #limitedTarget := LREAL#100.0;\n   END_IF;\n\n   IF #limitedTarget > #currentDemand THEN\n      #stepSize := #UpPerSecond * LREAL#0.01;\n      IF (#limitedTarget - #currentDemand) <= #stepSize THEN\n         #currentDemand := #limitedTarget;\n      ELSE\n         #currentDemand := #currentDemand + #stepSize;\n      END_IF;\n   ELSIF #limitedTarget < #currentDemand THEN\n      #stepSize := #DownPerSecond * LREAL#0.01;\n      IF (#currentDemand - #limitedTarget) <= #stepSize THEN\n         #currentDemand := #limitedTarget;\n      ELSE\n         #currentDemand := #currentDemand - #stepSize;\n      END_IF;\n   END_IF;\nEND_IF;\n\n#OutputValue := #currentDemand;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in Siemens TIA Portal V21 SCL for the configured S7-1500 target. Reset is assumed to have priority over disable and invalid-rate freezing because no clarification answer was available; Error still independently reports the validity of both current rates. Each eligible invocation applies one 10 ms linear slew step, with Target clamped to 0..100 and exact target assignment to prevent overshoot."
+}

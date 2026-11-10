@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "notes": "No task ID was supplied; the entry name derives from the title. Positive DebounceTime and CycleTime are assumed as specified. Timing uses the supplied CycleTime, including the current invocation. Runtime saturates at LTIME_MAX.",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    DebounceElapsedMs : DINT := 0;\nEND_VAR\nVAR_TEMP\n    DebounceLimitMs : DINT;\n    CycleMs : DINT;\n    IntervalNs : LINT;\n    RuntimeNs : LINT;\nEND_VAR",
+      "implementation": "#DebounceLimitMs := TIME_TO_DINT(#DebounceTime);\n#CycleMs := TIME_TO_DINT(#CycleTime);\n\n// Clamp before adding to avoid overflowing the debounce accumulator.\nIF (NOT #VISCOSITY_OK) OR (NOT #PASTE_E_STOP_NC) THEN\n    #DebounceElapsedMs := 0;\nELSIF #DebounceElapsedMs >= #DebounceLimitMs THEN\n    #DebounceElapsedMs := #DebounceLimitMs;\nELSIF #CycleMs >= (#DebounceLimitMs - #DebounceElapsedMs) THEN\n    #DebounceElapsedMs := #DebounceLimitMs;\nELSE\n    #DebounceElapsedMs := #DebounceElapsedMs + #CycleMs;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #VISCOSITY_OK\n    AND (#DebounceElapsedMs >= #DebounceLimitMs);\n\n// LTIME is represented in nanoseconds; TIME inputs are in milliseconds.\n#RuntimeNs := LTIME_TO_LINT(#PUMP_RUNTIME_ACC);\nIF #VFD_RUN THEN\n    #IntervalNs := DINT_TO_LINT(#CycleMs) * LINT#1000000;\n    IF #RuntimeNs >= (LINT#9223372036854775807 - #IntervalNs) THEN\n        #RuntimeNs := LINT#9223372036854775807;\n    ELSE\n        #RuntimeNs := #RuntimeNs + #IntervalNs;\n    END_IF;\nEND_IF;\n#PUMP_RUNTIME_ACC := LINT_TO_LTIME(#RuntimeNs);\n\n// 500 hours expressed in nanoseconds.\n#PUMP_MAINT_DUE := #RuntimeNs >= LINT#1800000000000000;"
+    }
+  ],
+  "duts": []
+}

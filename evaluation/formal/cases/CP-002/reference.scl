@@ -1,0 +1,95 @@
+FUNCTION_BLOCK "FB_dual_word_edge_detection"
+VERSION : 0.1
+VAR_INPUT
+    value : DWord;
+END_VAR
+VAR_OUTPUT
+    hasChanged : Bool;
+    hasRisingEdges : Bool;
+    risingBits : DWord;
+    noOfRisingBits : USInt;
+    hasFallingEdges : Bool;
+    fallingBits : DWord;
+    noOfFallingBits : USInt;
+END_VAR
+VAR
+    previousValue : DWord;
+END_VAR
+VAR_TEMP
+    bitIndex : Int;
+    testMask : DWord;
+    shiftCount : UInt;
+END_VAR
+BEGIN
+#risingBits := #value AND NOT #previousValue;
+#fallingBits := #previousValue AND NOT #value;
+#noOfRisingBits := 0; #noOfFallingBits := 0;
+IF (#risingBits AND DWORD#16#00000001) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000001) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000002) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000002) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000004) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000004) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000008) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000008) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000010) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000010) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000020) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000020) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000040) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000040) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000080) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000080) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000100) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000100) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000200) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000200) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000400) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000400) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00000800) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00000800) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00001000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00001000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00002000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00002000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00004000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00004000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00008000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00008000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00010000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00010000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00020000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00020000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00040000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00040000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00080000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00080000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00100000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00100000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00200000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00200000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00400000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00400000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#00800000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#00800000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#01000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#01000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#02000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#02000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#04000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#04000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#08000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#08000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#10000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#10000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#20000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#20000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#40000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#40000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+IF (#risingBits AND DWORD#16#80000000) <> DWORD#0 THEN #noOfRisingBits := #noOfRisingBits + 1; END_IF;
+IF (#fallingBits AND DWORD#16#80000000) <> DWORD#0 THEN #noOfFallingBits := #noOfFallingBits + 1; END_IF;
+#hasRisingEdges := #risingBits <> DWORD#0;
+#hasFallingEdges := #fallingBits <> DWORD#0;
+#hasChanged := #value <> #previousValue;
+#previousValue := #value;
+END_FUNCTION_BLOCK

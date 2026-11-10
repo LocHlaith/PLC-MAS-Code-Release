@@ -1,0 +1,117 @@
+{
+  "task_id": "CP-009",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "23c3e2daa326fb56efdef3135a8cc69d03d5fd3b18988908b84bdb64eb64cac2",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 16
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 8
+    }
+  ],
+  "assertions": 115,
+  "passed_assertions": 112,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 4,
+      "expression": "#subject1.average",
+      "expected": "9",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0013",
+      "actual_type": "LREAL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[13]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[13]",
+      "executed": true,
+      "passed": false,
+      "actual": "5.0"
+    },
+    {
+      "case_id": "T07",
+      "tick": 7,
+      "expression": "#subject7.average",
+      "expected": {
+        "erratum": "E002",
+        "kind": "LREAL",
+        "value": "9007199254740992"
+      },
+      "tolerance": 1e-06,
+      "numeric_erratum": "E002",
+      "actual_encoding": "LWORD",
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0076",
+      "actual_type": "LWORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[76]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[76]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#4340_0000_0000_0004"
+    },
+    {
+      "case_id": "T07",
+      "tick": 8,
+      "expression": "#subject7.average",
+      "expected": {
+        "erratum": "E002",
+        "kind": "LREAL",
+        "value": "0.33333333333333331"
+      },
+      "tolerance": 1e-06,
+      "numeric_erratum": "E002",
+      "actual_encoding": "LWORD",
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0080",
+      "actual_type": "LWORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[80]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[80]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#0000_0000_0000_0000"
+    }
+  ]
+}

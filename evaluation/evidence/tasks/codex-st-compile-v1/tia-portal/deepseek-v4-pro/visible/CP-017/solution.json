@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_RecipeManagementSystem",
+  "pous": [
+    {
+      "name": "FB_RecipeManagementSystem",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_RecipeManagementSystem\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    addRecipe : BOOL;\n    deleteRecipe : BOOL;\n    modifyRecipe : BOOL;\n    queryRecipe : BOOL;\n    recipeIn : \"ST_Recipe\";\nEND_VAR\nVAR_OUTPUT\n    recipeAdded : BOOL;\n    recipeDeleted : BOOL;\n    recipeModified : BOOL;\n    recipeQueryResult : \"ST_Recipe\";\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    recipe : ARRAY[1..10] OF \"ST_Recipe\";\nEND_VAR\nVAR\n    prevAddRecipe : BOOL;\n    prevDeleteRecipe : BOOL;\n    prevModifyRecipe : BOOL;\n    prevQueryRecipe : BOOL;\nEND_VAR\nVAR_TEMP\n    op : INT;\n    matchIndex : INT;\n    emptyIndex : INT;\n    i : INT;\nEND_VAR",
+      "implementation": "#op := 0;\nIF #queryRecipe AND NOT #prevQueryRecipe THEN\n    #op := 1;\nELSIF #addRecipe AND NOT #prevAddRecipe THEN\n    #op := 2;\nELSIF #deleteRecipe AND NOT #prevDeleteRecipe THEN\n    #op := 3;\nELSIF #modifyRecipe AND NOT #prevModifyRecipe THEN\n    #op := 4;\nEND_IF;\n\n#matchIndex := 0;\n#emptyIndex := 0;\nFOR #i := 1 TO 10 DO\n    IF #recipe[#i].recipeID <> 0 AND #recipe[#i].recipeID = #recipeIn.recipeID THEN\n        #matchIndex := #i;\n    END_IF;\n    IF #recipe[#i].recipeID = 0 AND #emptyIndex = 0 THEN\n        #emptyIndex := #i;\n    END_IF;\nEND_FOR;\n\n#recipeAdded := FALSE;\n#recipeDeleted := FALSE;\n#recipeModified := FALSE;\n#error := FALSE;\n#status := 0;\n\nCASE #op OF\n    1:\n        IF #matchIndex <> 0 THEN\n            #recipeQueryResult := #recipe[#matchIndex];\n        ELSE\n            #error := TRUE;\n            #status := 16#8001;\n        END_IF;\n    2:\n        IF (#recipeIn.recipeID = 0) OR (#matchIndex <> 0) THEN\n            #error := TRUE;\n            #status := 16#8002;\n        ELSIF #emptyIndex = 0 THEN\n            #error := TRUE;\n            #status := 16#8003;\n        ELSE\n            #recipe[#emptyIndex] := #recipeIn;\n            #recipeAdded := TRUE;\n        END_IF;\n    3:\n        IF #matchIndex = 0 THEN\n            #error := TRUE;\n            #status := 16#8004;\n        ELSE\n            #recipe[#matchIndex].recipeID := 0;\n            #recipeDeleted := TRUE;\n        END_IF;\n    4:\n        IF #matchIndex = 0 THEN\n            #error := TRUE;\n            #status := 16#8005;\n        ELSE\n            #recipe[#matchIndex] := #recipeIn;\n            #recipeModified := TRUE;\n        END_IF;\nEND_CASE;\n\n#prevQueryRecipe := #queryRecipe;\n#prevAddRecipe := #addRecipe;\n#prevDeleteRecipe := #deleteRecipe;\n#prevModifyRecipe := #modifyRecipe;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE \"ST_Recipe\"\nVERSION : '0.1'\nSTRUCT\n    recipeID : INT;\n    ingredientType : INT;\n    ingredientRatio : REAL;\n    productionTemperature : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Implemented as an S7-1500 SCL function block using rising-edge request detection with priority query > add > delete > modify; all consumed edges are latched via persistent previous-value flags. The database is caller-owned VAR_IN_OUT storage and is only written on successful add, delete, or modify. recipeQueryResult is only written on a successful query and otherwise holds its previous value. No unsupported features or external libraries are required."
+}

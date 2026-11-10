@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Dual_Word_Edge_Detection\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      value : DWORD;\n   END_VAR\n\n   VAR_OUTPUT\n      hasChanged : BOOL;\n      hasRisingEdges : BOOL;\n      risingBits : DWORD;\n      noOfRisingBits : USINT;\n      hasFallingEdges : BOOL;\n      fallingBits : DWORD;\n      noOfFallingBits : USINT;\n   END_VAR\n\n   VAR\n      previousValue : DWORD;\n   END_VAR\n\n   VAR_TEMP\n      risingWork : DWORD;\n      fallingWork : DWORD;\n      bitIndex : INT;\n   END_VAR",
+      "implementation": "#risingBits := #value AND (NOT #previousValue);\n#fallingBits := (NOT #value) AND #previousValue;\n\n#hasChanged := #value <> #previousValue;\n#hasRisingEdges := #risingBits <> DWORD#16#0000_0000;\n#hasFallingEdges := #fallingBits <> DWORD#16#0000_0000;\n\n#noOfRisingBits := USINT#0;\n#noOfFallingBits := USINT#0;\n#risingWork := #risingBits;\n#fallingWork := #fallingBits;\n\nFOR #bitIndex := 0 TO 31 DO\n   IF (#risingWork AND DWORD#16#0000_0001) <> DWORD#16#0000_0000 THEN\n      #noOfRisingBits := #noOfRisingBits + USINT#1;\n   END_IF;\n\n   IF (#fallingWork AND DWORD#16#0000_0001) <> DWORD#16#0000_0000 THEN\n      #noOfFallingBits := #noOfFallingBits + USINT#1;\n   END_IF;\n\n   #risingWork := SHR(IN := #risingWork, N := 1);\n   #fallingWork := SHR(IN := #fallingWork, N := 1);\nEND_FOR;\n\n#previousValue := #value;"
+    }
+  ],
+  "duts": [],
+  "notes": "The persistent previous value defaults to zero, providing FALSE initial history for every input bit. Therefore, bits set on the first invocation produce rising edges. All outputs and bit counts are recomputed on every invocation."
+}

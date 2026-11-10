@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousRunLeft : BOOL;\n    localPreviousRunRight : BOOL;\n    localLeftReleaseTicks : INT := 0;\n    localRightReleaseTicks : INT := 0;\n    localLeftRequest : BOOL;\n    localRightRequest : BOOL;\n    localPermit : BOOL;\nEND_VAR",
+      "implementation": "localLeftRequest := Left;\nlocalRightRequest := Right;\nlocalPermit := Permit;\nlocalPreviousRunLeft := RunLeft;\nlocalPreviousRunRight := RunRight;\n\nConflict := localLeftRequest AND localRightRequest;\n\nIF NOT localPreviousRunLeft THEN\n    IF localLeftReleaseTicks > 0 THEN\n        localLeftReleaseTicks := localLeftReleaseTicks - 1;\n    END_IF;\nEND_IF;\n\nIF NOT localPreviousRunRight THEN\n    IF localRightReleaseTicks > 0 THEN\n        localRightReleaseTicks := localRightReleaseTicks - 1;\n    END_IF;\nEND_IF;\n\nRunLeft := FALSE;\nRunRight := FALSE;\n\nIF localPermit AND NOT Conflict THEN\n    IF localLeftRequest AND NOT localRightRequest THEN\n        IF NOT localPreviousRunRight AND (localRightReleaseTicks = 0) THEN\n            RunLeft := TRUE;\n        END_IF;\n    ELSIF localRightRequest AND NOT localLeftRequest THEN\n        IF NOT localPreviousRunLeft AND (localLeftReleaseTicks = 0) THEN\n            RunRight := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF localPreviousRunLeft AND NOT RunLeft THEN\n    localLeftReleaseTicks := 10;\nEND_IF;\n\nIF localPreviousRunRight AND NOT RunRight THEN\n    localRightReleaseTicks := 10;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Release timing uses the specified 10 ms invocation ticks. An ON-to-OFF transition loads ten intervals, and the opposite direction becomes eligible on the subsequent call that reduces the count to zero. Conflict reflects simultaneous requests regardless of Permit."
+}

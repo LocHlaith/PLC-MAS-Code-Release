@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    diff : DWORD;\n    i : INT;\nEND_VAR",
+      "implementation": "diff := (Actual XOR Expected) AND Mask;\nMismatchCount := 0;\nFOR i := 0 TO 31 DO\n    IF (diff AND DWORD#1) <> DWORD#0 THEN\n        MismatchCount := MismatchCount + 1;\n    END_IF;\n    diff := SHR(diff, 1);\nEND_FOR;\nMatch := (MismatchCount = 0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Pure IEC 61131-3 Structured Text using only Standard library features. Population count is computed with a 32-iteration bit loop because the CODESYS V3.5 Standard library provides no native bit-count function. Parenthesization respects CODESYS operator precedence (AND binds tighter than XOR). Zero mask yields Match=TRUE and MismatchCount=0."
+}

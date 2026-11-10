@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Weld_Gap_Alarm_and_Startup_Inhibition\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Gap_Exceeded : BOOL;\n      Weld_E_Stop_NC : BOOL;\n      DebounceTime : TIME;\n   END_VAR\n\n   VAR_OUTPUT\n      Operator_Alert : BOOL;\n      Weld_Soft_Start_Active : BOOL;\n   END_VAR\n\n   VAR\n      InitializationTicks : DINT := 0;\n      GapDebounceTicks : DINT := 0;\n   END_VAR\n\n   VAR_TEMP\n      DebounceMilliseconds : DINT;\n      RequiredDebounceTicks : DINT;\n   END_VAR",
+      "implementation": "#Weld_Soft_Start_Active := #InitializationTicks < 500;\n\nIF NOT #Weld_E_Stop_NC THEN\n    #Operator_Alert := FALSE;\n    #GapDebounceTicks := 0;\nELSIF #Weld_Soft_Start_Active THEN\n    #Operator_Alert := FALSE;\n    #GapDebounceTicks := 0;\nELSE\n    IF #Gap_Exceeded THEN\n        #DebounceMilliseconds := TIME_TO_DINT(#DebounceTime);\n        #RequiredDebounceTicks := #DebounceMilliseconds / 10;\n\n        IF (#DebounceMilliseconds MOD 10) <> 0 THEN\n            #RequiredDebounceTicks := #RequiredDebounceTicks + 1;\n        END_IF;\n\n        IF #RequiredDebounceTicks < 1 THEN\n            #RequiredDebounceTicks := 1;\n        END_IF;\n\n        IF #GapDebounceTicks < #RequiredDebounceTicks THEN\n            #GapDebounceTicks := #GapDebounceTicks + 1;\n        END_IF;\n\n        #Operator_Alert := #GapDebounceTicks >= #RequiredDebounceTicks;\n    ELSE\n        #Operator_Alert := FALSE;\n        #GapDebounceTicks := 0;\n    END_IF;\nEND_IF;\n\nIF #InitializationTicks < 500 THEN\n    #InitializationTicks := #InitializationTicks + 1;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the shared 10 ms synthetic scan interval without wall-clock timers. The first 500 calls form the power-up inhibition period; monitoring begins on call 501 at elapsed time 5 seconds. DebounceTime is converted from milliseconds to qualifying samples, rounding up for durations not divisible by 10 ms. Each qualifying Gap_Exceeded sample contributes one interval, and the accumulated count saturates at the required threshold. Gap_Exceeded=FALSE or an active emergency stop clears the debounce count. The emergency stop immediately forces Operator_Alert=FALSE. The initialization clock continues during an emergency stop, and Weld_Soft_Start_Active reflects only the original 5-second power-up inhibition period. DebounceTime is specified to be positive; a nonpositive value is defensively treated as requiring one qualifying sample."
+}

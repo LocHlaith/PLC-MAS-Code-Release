@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\nVERSION : 0.1\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    CurrentPattern : USINT := USINT#0;\n    PreviousAdvance : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    AdvanceSample : BOOL;\n    ResetSample : BOOL;\n    AdvanceRising : BOOL;\nEND_VAR",
+      "implementation": "#AdvanceSample := #Advance;\n#ResetSample := #Reset;\n#AdvanceRising := #AdvanceSample AND NOT #PreviousAdvance;\n#PreviousAdvance := #AdvanceSample;\n\nIF #ResetSample THEN\n    #CurrentPattern := USINT#0;\nELSIF #AdvanceRising THEN\n    CASE #CurrentPattern OF\n        0:\n            #CurrentPattern := USINT#1;\n        1:\n            #CurrentPattern := USINT#2;\n        2:\n            #CurrentPattern := USINT#3;\n        3:\n            #CurrentPattern := USINT#4;\n        4:\n            #CurrentPattern := USINT#0;\n        ELSE\n            #CurrentPattern := USINT#0;\n    END_CASE;\nEND_IF;\n\n#Pattern := #CurrentPattern;\n#Green := FALSE;\n#Red := FALSE;\n#Yellow := FALSE;\n\nCASE #CurrentPattern OF\n    1:\n        #Green := TRUE;\n    2:\n        #Red := TRUE;\n    3:\n        #Yellow := TRUE;\n    4:\n        #Green := TRUE;\n        #Red := TRUE;\n        #Yellow := TRUE;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in Siemens SCL for the configured TIA Portal V21 S7-1500 target; the original CODESYS V3 source-format wording is not followed, but the requested block name, public interface, and behavior are preserved. Reset is assumed to dominate and discard a simultaneous Advance rising edge. Previous-Advance history updates on every invocation, including Reset invocations, so a held Advance does not create a delayed transition after Reset clears. A fresh instance explicitly starts at pattern 0 with previous Advance FALSE. Outputs are decoded from retained state on every invocation, and no timers or external libraries are used."
+}

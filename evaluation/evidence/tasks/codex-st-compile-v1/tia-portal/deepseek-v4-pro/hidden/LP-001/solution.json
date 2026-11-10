@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    xored : DWORD;\n    work : DWORD;\n    i : DINT;\n    count : USINT;\nEND_VAR",
+      "implementation": "#xored := #Actual XOR #Expected;\n#work := #xored AND #Mask;\n#count := USINT#0;\nFOR #i := 0 TO 31 DO\n    IF (#work AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #count := #count + USINT#1;\n    END_IF;\n    #work := SHR(IN := #work, N := UINT#1);\nEND_FOR;\n#MismatchCount := #count;\n#Match := (#count = USINT#0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the masked status comparator by computing (Actual XOR Expected) AND Mask and counting the set bits with a 32-iteration shift loop. No CODESYS/OSCAT/LGF or hardware-specific functions are required."
+}

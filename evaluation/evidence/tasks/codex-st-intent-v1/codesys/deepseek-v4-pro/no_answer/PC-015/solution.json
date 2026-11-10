@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_015",
+  "pous": [
+    {
+      "name": "FB_PC_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_015\nVAR_INPUT\n\tActivate : BOOL;\n\tDeactivate : BOOL;\n\tActiveFeedback : BOOL;\n\tHealthy : BOOL;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tCommand : BOOL;\n\tState : USINT;\n\tFault : BOOL;\nEND_VAR\nVAR\n\tlocalState : USINT := 0;\n\tlocalElapsed : UDINT := 0;\n\tlocalPrevActivate : BOOL := FALSE;\n\tlocalPrevDeactivate : BOOL := FALSE;\n\tlocalActivateEdge : BOOL;\n\tlocalDeactivateEdge : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n\tlocalState := USINT#0;\n\tlocalElapsed := UDINT#0;\n\tlocalPrevActivate := Activate;\n\tlocalPrevDeactivate := Deactivate;\nELSIF localState <> USINT#4 THEN\n\tlocalActivateEdge := Activate AND NOT localPrevActivate;\n\tlocalDeactivateEdge := Deactivate AND NOT localPrevDeactivate;\n\tlocalPrevActivate := Activate;\n\tlocalPrevDeactivate := Deactivate;\n\n\tIF localDeactivateEdge AND (localState <> USINT#3) THEN\n\t\tlocalState := USINT#3;\n\t\tlocalElapsed := UDINT#0;\n\tELSIF localState = USINT#0 THEN\n\t\tIF localActivateEdge THEN\n\t\t\tIF Healthy AND NOT ActiveFeedback THEN\n\t\t\t\tlocalState := USINT#1;\n\t\t\t\tlocalElapsed := UDINT#0;\n\t\t\tELSE\n\t\t\t\tlocalState := USINT#4;\n\t\t\tEND_IF\n\t\tEND_IF\n\tELSIF localState = USINT#1 THEN\n\t\tlocalElapsed := localElapsed + UDINT#10;\n\t\tIF ActiveFeedback THEN\n\t\t\tlocalState := USINT#2;\n\t\tELSIF NOT Healthy THEN\n\t\t\tlocalState := USINT#4;\n\t\tELSIF localElapsed >= UDINT#1000 THEN\n\t\t\tlocalState := USINT#4;\n\t\tEND_IF\n\tELSIF localState = USINT#2 THEN\n\t\tIF NOT (Healthy AND ActiveFeedback) THEN\n\t\t\tlocalState := USINT#4;\n\t\tEND_IF\n\tELSE\n\t\tlocalElapsed := localElapsed + UDINT#10;\n\t\tIF NOT ActiveFeedback THEN\n\t\t\tlocalState := USINT#0;\n\t\t\tlocalElapsed := UDINT#0;\n\t\tELSIF localElapsed >= UDINT#1000 THEN\n\t\t\tlocalState := USINT#4;\n\t\tEND_IF\n\tEND_IF\nEND_IF\n\nState := localState;\nCommand := (localState = USINT#1) OR (localState = USINT#2);\nFault := (localState = USINT#4);"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Timing is counted in exact 10 ms ticks using a UDINT millisecond counter. Reset is treated as a level-sensitive clear that re-latches the Activate and Deactivate edge history, and a Deactivate edge is honored before a simultaneous Activate edge."
+}

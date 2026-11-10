@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "notes": "Each qualifying sample contributes CycleTime; each invocation with VFD_RUN TRUE adds CycleTime to runtime. Emergency stop clears incomplete debounce timing. Completed qualification persists while VISCOSITY_OK remains TRUE.",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    ViscosityValid : BOOL := FALSE;\n    DebounceElapsed : LTIME := LTIME#0ns;\nEND_VAR\nVAR_TEMP\n    CycleInterval : LTIME;\n    RequiredDebounce : LTIME;\nEND_VAR",
+      "implementation": "#CycleInterval := TIME_TO_LTIME(#CycleTime);\n#RequiredDebounce := TIME_TO_LTIME(#DebounceTime);\n\nIF (NOT #VISCOSITY_OK) OR (#DebounceTime <= T#0ms) THEN\n    #ViscosityValid := FALSE;\n    #DebounceElapsed := LTIME#0ns;\nELSIF NOT #PASTE_E_STOP_NC THEN\n    IF NOT #ViscosityValid THEN\n        #DebounceElapsed := LTIME#0ns;\n    END_IF;\nELSIF NOT #ViscosityValid THEN\n    IF #CycleTime > T#0ms THEN\n        #DebounceElapsed := #DebounceElapsed + #CycleInterval;\n        IF #DebounceElapsed >= #RequiredDebounce THEN\n            #DebounceElapsed := #RequiredDebounce;\n            #ViscosityValid := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #VISCOSITY_OK AND #ViscosityValid;\n\nIF #VFD_RUN AND (#CycleTime > T#0ms) THEN\n    #PUMP_RUNTIME_ACC := #PUMP_RUNTIME_ACC + #CycleInterval;\nEND_IF;\n\n#PUMP_MAINT_DUE := #PUMP_RUNTIME_ACC >= LTIME#500h;"
+    }
+  ],
+  "duts": []
+}

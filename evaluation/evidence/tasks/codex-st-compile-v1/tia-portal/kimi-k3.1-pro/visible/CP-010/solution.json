@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    ProtectionActive : BOOL;\n    HeatingScanCount : DINT;\n    CoolingScanCount : DINT;\nEND_VAR\nVAR_TEMP\n    PreviousHeaterOutput : BOOL;\n    TripNow : BOOL;\nEND_VAR",
+      "implementation": "#PreviousHeaterOutput := #HeaterOutput;\n\n#TripNow := (NOT #ProtectionActive) AND #PreviousHeaterOutput AND (#HeatingScanCount >= 500);\n#OverheatProtection := #TripNow OR (#ProtectionActive AND (#CoolingScanCount < 300));\n\nIF #ProtectionActive AND (#CoolingScanCount < 300) THEN\n    #CoolingScanCount := #CoolingScanCount + 1;\nELSIF #TripNow THEN\n    #CoolingScanCount := 1;\nELSE\n    #CoolingScanCount := 0;\nEND_IF;\n\nIF #OverheatProtection OR (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0) THEN\n    #HeaterOutput := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #HeaterOutput := TRUE;\nELSIF #TemperatureSensorInput > #SetTemperature THEN\n    #HeaterOutput := FALSE;\nELSE\n    #HeaterOutput := #PreviousHeaterOutput;\nEND_IF;\n\nIF #HeaterOutput AND #PreviousHeaterOutput THEN\n    #HeatingScanCount := #HeatingScanCount + 1;\nELSIF #HeaterOutput THEN\n    #HeatingScanCount := 1;\nELSE\n    #HeatingScanCount := 0;\nEND_IF;\n\n#ProtectionActive := #OverheatProtection;\n#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks: 500 completed heating scans arm the trip on the next scan, and 300 cooling scans include the trip scan. Sensor faults force the heater off without stopping an active cooling period. No external libraries or timers are required."
+}

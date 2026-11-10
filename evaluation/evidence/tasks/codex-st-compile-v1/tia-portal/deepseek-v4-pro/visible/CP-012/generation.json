@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-012",
+  "status": "compiled",
+  "elapsed_seconds": 1434.962,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 12563,
+          "cached_input_tokens": 7168,
+          "output_tokens": 25485
+        },
+        "process": {
+          "elapsed_seconds": 332.26
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "5f0fcb405c567a4940c369be2797e540aab0b85c0bf885c7f2aeaf02dee964ca"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "5f0fcb405c567a4940c369be2797e540aab0b85c0bf885c7f2aeaf02dee964ca",
+        "warning_count": 3,
+        "error_count": 13,
+        "elapsed_seconds": 48.1552131
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 14624,
+          "cached_input_tokens": 7168,
+          "output_tokens": 12979
+        },
+        "process": {
+          "elapsed_seconds": 165.269
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "a7225fc5e4ece00634bcbe2507ae03102f619a65c304cde0dafc3e8f2209bf41"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "a7225fc5e4ece00634bcbe2507ae03102f619a65c304cde0dafc3e8f2209bf41",
+        "warning_count": 3,
+        "error_count": 27,
+        "elapsed_seconds": 41.6261471
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 15229,
+          "cached_input_tokens": 7168,
+          "output_tokens": 58278
+        },
+        "process": {
+          "elapsed_seconds": 782.659
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "06a506209fd657b4dc8354f1c5ea81503caa7df23a84aa73f3fcf48bc682949e"
+      },
+      "compile": {
+        "status": "pass",
+        "solution_sha256": "06a506209fd657b4dc8354f1c5ea81503caa7df23a84aa73f3fcf48bc682949e",
+        "warning_count": 5,
+        "error_count": 0,
+        "elapsed_seconds": 64.141294
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Office_HVAC_Multi_mode_Energy_Saving_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    OCCUPANCY_DETECTED : Bool;\n    ENERGY_SAVING_MODE : Bool;\n    HVAC_MODE_SELECTOR : Int;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : Bool;\n    TEMP_SETPOINT_ADJUST : Int;\nEND_VAR\nVAR\n    QualifyingTicks : DInt;\nEND_VAR",
+      "implementation": "IF #OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3) THEN\n    IF #QualifyingTicks < 3000 THEN\n        #QualifyingTicks := #QualifyingTicks + 1;\n    END_IF;\n    IF #QualifyingTicks >= 3000 THEN\n        #SUPPLY_FAN_RUN := TRUE;\n    ELSE\n        #SUPPLY_FAN_RUN := FALSE;\n    END_IF;\nELSE\n    #QualifyingTicks := 0;\n    #SUPPLY_FAN_RUN := FALSE;\nEND_IF;\n\nCASE #HVAC_MODE_SELECTOR OF\n    0:\n        IF #OCCUPANCY_DETECTED THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSIF #ENERGY_SAVING_MODE THEN\n            #TEMP_SETPOINT_ADJUST := 3;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 2;\n        END_IF;\n    1:\n        IF #OCCUPANCY_DETECTED THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF #OCCUPANCY_DETECTED THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    3:\n        #TEMP_SETPOINT_ADJUST := 4;\nELSE\n    #TEMP_SETPOINT_ADJUST := 0;\nEND_CASE;\n\nIF #TEMP_SETPOINT_ADJUST > 4 THEN\n    #TEMP_SETPOINT_ADJUST := 4;\nELSIF #TEMP_SETPOINT_ADJUST < -4 THEN\n    #TEMP_SETPOINT_ADJUST := -4;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The 30-second delay uses 3000 consecutive qualifying 10 ms invocations. Losing occupancy or selecting Night mode immediately disables the fan and clears the retained tick counter. Fresh-instance defaults initialize persistent state and outputs to zero/FALSE; every invocation updates both outputs from the current inputs. No unsupported features are required."
+}

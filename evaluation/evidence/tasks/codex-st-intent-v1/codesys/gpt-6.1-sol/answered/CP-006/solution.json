@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "Entry-point name is derived from the task title. Timing uses exact 10 ms intervals: the first eligible call starts at zero, and call 501 completes 5 seconds. Per clarification Q1, the counter saturates at 65535, replacing the plan's provisional rollover.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    localPhase : USINT := USINT#0;\n    localElapsedTicks : UINT := UINT#0;\n    localPreviousRun : BOOL := FALSE;\nEND_VAR",
+      "implementation": "localPreviousRun := BLOWER_RUN;\n\nIF (NOT DO_LOW) OR (NOT AERATION_E_STOP_NC) THEN\n    localPhase := USINT#0;\n    localElapsedTicks := UINT#0;\nELSE\n    CASE localPhase OF\n        USINT#0:\n            (* Start timing at zero on the first eligible call. *)\n            localPhase := USINT#1;\n            localElapsedTicks := UINT#0;\n\n        USINT#1:\n            IF localElapsedTicks < UINT#500 THEN\n                localElapsedTicks := localElapsedTicks + UINT#1;\n            END_IF;\n            IF localElapsedTicks >= UINT#500 THEN\n                localPhase := USINT#2;\n            END_IF;\n\n        USINT#2:\n            (* Hold the completed delay while both inputs remain TRUE. *)\n            localElapsedTicks := UINT#500;\n    END_CASE;\nEND_IF;\n\nBLOWER_RUN := (localPhase = USINT#2);\n\nIF BLOWER_RUN AND (NOT localPreviousRun) THEN\n    IF AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

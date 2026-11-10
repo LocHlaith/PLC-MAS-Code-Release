@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\nVERSION : '1.0'\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    lastOwner : INT := 4;\n    prevOwner : INT := 0;\n    prevRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    index : INT;\n    candidate : INT;\n    found : BOOL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Owner := 0;\n    #lastOwner := 4;\nELSIF NOT #Enable THEN\n    #Owner := 0;\n    IF #prevOwner > 0 THEN\n        #lastOwner := #prevOwner;\n    END_IF;\nELSIF #prevOwner > 0 THEN\n    IF #Request[#prevOwner] AND NOT (#Release AND NOT #prevRelease) THEN\n        #Owner := INT_TO_USINT(#prevOwner);\n    ELSE\n        #Owner := 0;\n    END_IF;\n    #lastOwner := #prevOwner;\nELSE\n    #Owner := 0;\n    #found := FALSE;\n    FOR #index := 0 TO 3 DO\n        #candidate := ((#lastOwner + #index) MOD 4) + 1;\n        IF NOT #found AND #Request[#candidate] THEN\n            #Owner := INT_TO_USINT(#candidate);\n            #lastOwner := #candidate;\n            #found := TRUE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR #index := 1 TO 4 DO\n    #Grant[#index] := (#Owner = INT_TO_USINT(#index));\nEND_FOR;\n\n#prevOwner := USINT_TO_INT(#Owner);\n#prevRelease := #Release;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Implemented as a single S7-1500 SCL FUNCTION_BLOCK using native integer conversions and a MOD-based cyclic owner search starting after the stored last owner. Reset restores the rotation to station 1 and the Release edge history is updated on every scan."
+}

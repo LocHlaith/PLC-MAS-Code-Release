@@ -1,0 +1,50 @@
+{
+  "id": "CP-006",
+  "collection": "course_public",
+  "prompt": "# Aeration Blower Delayed Start\n\n- **Difficulty:** Easy (easy)\n\n## Requirements\n\nControl a wastewater-treatment aeration blower with a low-dissolved-oxygen demand, a 5-second start delay, emergency-stop priority and start-cycle counting.\n\n1. Start delay timing when both DO_LOW and AERATION_E_STOP_NC are TRUE. Allow BLOWER_RUN to become TRUE only after these conditions have remained satisfied for 5 seconds.\n2. If DO_LOW becomes FALSE or an emergency stop occurs, immediately disable BLOWER_RUN and reset the start timer, whether timing is incomplete or complete. A new demand must wait the full 5 seconds again.\n3. Increment AERATION_BLOWER_CYCLE_COUNT once on each FALSE-to-TRUE transition of BLOWER_RUN. Do not count repeatedly during continuous operation.\n4. At power-up, initialize the blower to OFF and the start count to zero. The start delay gates a BOOL enable; no continuous speed ramp is required.\n\n## Interface Definition\n\n| Direction | Variable/Field | Data Type | Description |\n| --- | --- | --- | --- |\n| Input | `DO_LOW` | `BOOL` | Dissolved oxygen is below its threshold and aeration is needed. |\n| Input | `AERATION_E_STOP_NC` | `BOOL` | TRUE means the emergency stop is inactive; FALSE means it is active. |\n| Output | `BLOWER_RUN` | `BOOL` | Blower motor-contactor run command. |\n| Output | `AERATION_BLOWER_CYCLE_COUNT` | `UINT` | Count of actual blower starts. |",
+  "prompt_sha256": "13f0b0d0641b89cf69545c45db1d8ac9bf6bc9b9cc589ce57eb4004afe15c07d",
+  "entry_point": null,
+  "interface": null,
+  "evaluation_prompt_sha256": "b049fccafe529633e11aea9e70589396ca5077e241b095679336dd0ff5e277bc",
+  "formal_specification": {
+    "version": "2.0",
+    "semantics": "predicate-ltl-scan-v1",
+    "conventions": "Evaluation convention: 10ms scans; current qualifying invocation contributes 10ms. UINT start count saturates at 65535.",
+    "properties": [
+      {
+        "id": "P00",
+        "name": "Initialization",
+        "formula": "initial",
+        "predicate": "initial",
+        "definition": "b0=0; pre(BLOWER_RUN)=FALSE; pre(AERATION_BLOWER_CYCLE_COUNT)=0.",
+        "covers": "Initialization"
+      },
+      {
+        "id": "P01",
+        "name": "Demand timer",
+        "formula": "G(p01)",
+        "predicate": "p01",
+        "definition": "b=min(500,b0+1) if DO_LOW AND AERATION_E_STOP_NC else 0.",
+        "covers": "R1,R2"
+      },
+      {
+        "id": "P02",
+        "name": "Run output",
+        "formula": "G(p02)",
+        "predicate": "p02",
+        "definition": "BLOWER_RUN <-> b=500.",
+        "covers": "R1,R2,R4"
+      },
+      {
+        "id": "P03",
+        "name": "Start count",
+        "formula": "G(p03)",
+        "predicate": "p03",
+        "definition": "AERATION_BLOWER_CYCLE_COUNT=min(65535,pre(AERATION_BLOWER_CYCLE_COUNT)+1) if BLOWER_RUN AND NOT pre(BLOWER_RUN) else pre(AERATION_BLOWER_CYCLE_COUNT).",
+        "covers": "R3"
+      }
+    ],
+    "contract": "initial & G(p01) & G(p02) & G(p03)",
+    "semantics_sha256": "4876579f0dd79f8c84ac6f7328f6e0be69818f481eaf64da04447204c0410d27"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "reviewed_source_sha256": "a6ab588f683e7fdc09e02ccbe776203245ed31adac106a6dd4d20732e4ef58a8",
+  "evaluation_prompt_sha256": "cb4f1b931f12c92d353f3872d2ce7590d61db7c05a27be02e5709584ac08de9a",
+  "proof_sha256": "d1cfe4b71f311f954767679eb9a3e0a7f90dfc441adba2227f96a5cab290644f",
+  "lemmas": [
+    {
+      "file": "configuration-segments-and-value-bit.scl",
+      "sha256": "2bae66ac67fbcd51461636581eca20e9dd355d4e6f9dcb66afcbc932ef6d4078",
+      "timeout": 30,
+      "solver": "sat-induction",
+      "max_k": 100,
+      "sat_timeout_seconds": 60
+    }
+  ],
+  "termination_argument": "Loop-free source; segment and tick bounds prove exact finite active completion."
+}

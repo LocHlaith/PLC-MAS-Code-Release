@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    crcRegister : WORD;\n    activeBytes : INT;\n    byteIndex : INT;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "IF #Length > USINT#32 THEN\n    #Error := TRUE;\n    #Checksum := W#16#0000;\nELSE\n    #Error := FALSE;\n    #crcRegister := W#16#FFFF;\n    #activeBytes := USINT_TO_INT(#Length);\n\n    IF #activeBytes > 0 THEN\n        FOR #byteIndex := 0 TO (#activeBytes - 1) DO\n            #crcRegister := #crcRegister XOR SHL(IN := BYTE_TO_WORD(#Data[#byteIndex]), N := 8);\n\n            FOR #bitIndex := 0 TO 7 DO\n                IF (#crcRegister AND W#16#8000) <> W#16#0000 THEN\n                    #crcRegister := SHL(IN := #crcRegister, N := 1) XOR W#16#1021;\n                ELSE\n                    #crcRegister := SHL(IN := #crcRegister, N := 1);\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    #Checksum := #crcRegister;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

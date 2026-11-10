@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\nVERSION : '0.1'\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    c : LREAL;\nEND_VAR",
+      "implementation": "#c := #Target;\nIF #c < LREAL#0.0 THEN\n    #c := LREAL#0.0;\nELSIF #c > LREAL#100.0 THEN\n    #c := LREAL#100.0;\nEND_IF;\n\nIF (#UpPerSecond > LREAL#0.0) AND (#UpPerSecond <= LREAL#10000.0) AND (#DownPerSecond > LREAL#0.0) AND (#DownPerSecond <= LREAL#10000.0) THEN\n    #Error := FALSE;\nELSE\n    #Error := TRUE;\nEND_IF;\n\nIF #Reset THEN\n    #OutputValue := LREAL#0.0;\nELSIF #Error OR (NOT #Enable) THEN\n    #OutputValue := #OutputValue;\nELSE\n    IF #c >= #OutputValue THEN\n        #OutputValue := #OutputValue + LREAL#0.01 * #UpPerSecond;\n        IF #OutputValue > #c THEN\n            #OutputValue := #c;\n        END_IF;\n    ELSE\n        #OutputValue := #OutputValue - LREAL#0.01 * #DownPerSecond;\n        IF #OutputValue < #c THEN\n            #OutputValue := #c;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "S7-1500 SCL FUNCTION_BLOCK; the 10 ms scan period is realized through the hard-coded 0.01 s factor. OutputValue is a persistent FB output initialized to zero in a fresh instance, satisfying pre(OutputValue)=0. No OSCAT/LGF/system functions or unsupported features are used."
+}

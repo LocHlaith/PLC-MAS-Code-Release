@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "notes": "No task ID was supplied; the entry name is derived from the task title. Timing uses CycleTime, including the current qualifying invocation. Runtime saturates at LTIME_MAX.",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    debounceElapsedMs : DINT := DINT#0;\n    runtimeNanoseconds : LINT := LINT#0;\nEND_VAR\nVAR_TEMP\n    debounceTargetMs : DINT;\n    cycleIntervalMs : DINT;\n    cycleIntervalNs : LINT;\nEND_VAR",
+      "implementation": "#debounceTargetMs := TIME_TO_DINT(#DebounceTime);\n#cycleIntervalMs := TIME_TO_DINT(#CycleTime);\n\nIF NOT #VISCOSITY_OK OR NOT #PASTE_E_STOP_NC THEN\n    #debounceElapsedMs := DINT#0;\nELSIF #debounceElapsedMs >= #debounceTargetMs THEN\n    #debounceElapsedMs := #debounceTargetMs;\nELSIF #cycleIntervalMs >= (#debounceTargetMs - #debounceElapsedMs) THEN\n    #debounceElapsedMs := #debounceTargetMs;\nELSE\n    #debounceElapsedMs := #debounceElapsedMs + #cycleIntervalMs;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #VISCOSITY_OK AND (#debounceElapsedMs >= #debounceTargetMs);\n\nIF #VFD_RUN THEN\n    #cycleIntervalNs := DINT_TO_LINT(#cycleIntervalMs) * LINT#1000000;\n    IF #runtimeNanoseconds > (LINT#9223372036854775807 - #cycleIntervalNs) THEN\n        #runtimeNanoseconds := LINT#9223372036854775807;\n    ELSE\n        #runtimeNanoseconds := #runtimeNanoseconds + #cycleIntervalNs;\n    END_IF;\nEND_IF;\n\n#PUMP_RUNTIME_ACC := LINT_TO_LTIME(#runtimeNanoseconds);\n#PUMP_MAINT_DUE := #runtimeNanoseconds >= LINT#1800000000000000;"
+    }
+  ],
+  "duts": []
+}

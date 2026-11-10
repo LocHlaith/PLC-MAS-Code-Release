@@ -1,0 +1,25 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "reviewed_source_sha256": "cdf5e2538cf1e5b3e8e8dc8b934d178308a25681455d77190473a4ecc3f66e94",
+  "evaluation_prompt_sha256": "9a98a37a2aa933568992123701e389b54eb9b4b69b1f6a2ec14b3889d259b3e1",
+  "proof_sha256": "e50736fbc3d2fa78a7922e6e72cce3887b9b7747eac76b8763c806acc555ed57",
+  "lemmas": [
+    {
+      "file": "width-validation.scl",
+      "sha256": "b9b1bf85b764bc78ed0542e7563e34583d384d1db1758f8f7b0ef3ad0ccdf95c",
+      "timeout": 30
+    },
+    {
+      "file": "parallel-prefix-bit.scl",
+      "sha256": "546efe5d837789bb276febd3e703931b940bacba7bb74dd81ae0c0378eac6273",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free source; exact 16-bit prefix-XOR identity and in-range conversions."
+}

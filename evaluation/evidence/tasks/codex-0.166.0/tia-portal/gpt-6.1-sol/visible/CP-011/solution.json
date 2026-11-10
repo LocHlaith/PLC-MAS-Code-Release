@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "notes": "No task ID was supplied; the entry name is derived from the task title. Button history updates every invocation, including manual operation and mode changes.",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Production_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    Phase : INT := 0;\n    Initialized : BOOL := FALSE;\n    PreviousMode : BOOL := FALSE;\n    PreviousButtonA : BOOL := FALSE;\n    PreviousButtonB : BOOL := FALSE;\n    PreviousButtonC : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ModeChanged : BOOL;\n    ButtonARising : BOOL;\n    ButtonBRising : BOOL;\n    ButtonCRising : BOOL;\nEND_VAR",
+      "implementation": "#ModeChanged := #Initialized AND (#Mode <> #PreviousMode);\n#ButtonARising := #ButtonA AND NOT #PreviousButtonA;\n#ButtonBRising := #ButtonB AND NOT #PreviousButtonB;\n#ButtonCRising := #ButtonC AND NOT #PreviousButtonC;\n\n#MotorForward := FALSE;\n#MotorReverse := FALSE;\n#CompletionLight := FALSE;\n\nIF #ModeChanged THEN\n    #Phase := 0;\nELSIF NOT #Mode THEN\n    #Phase := 0;\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\nELSE\n    // Execute at most one phase transition per invocation.\n    CASE #Phase OF\n        0:\n            IF #SensorA AND #ButtonARising THEN\n                #Phase := 1;\n            END_IF;\n        1:\n            IF #SensorB THEN\n                #Phase := 2;\n            END_IF;\n        2:\n            IF #ButtonBRising THEN\n                #Phase := 3;\n            END_IF;\n        3:\n            IF #SensorC THEN\n                #Phase := 4;\n            END_IF;\n        4:\n            IF #ButtonCRising THEN\n                #Phase := 5;\n            END_IF;\n        5:\n            IF NOT #SensorC THEN\n                #Phase := 0;\n            END_IF;\n        ELSE\n            #Phase := 0;\n    END_CASE;\n\n    #MotorForward := (#Phase = 1) OR (#Phase = 3);\n    #CompletionLight := (#Phase = 5);\nEND_IF;\n\n// Consume button edges on every invocation, regardless of operating phase.\n#PreviousButtonA := #ButtonA;\n#PreviousButtonB := #ButtonB;\n#PreviousButtonC := #ButtonC;\n#PreviousMode := #Mode;\n#Initialized := TRUE;"
+    }
+  ],
+  "duts": []
+}

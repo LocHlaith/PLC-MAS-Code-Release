@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Actual : DWORD;\n      Expected : DWORD;\n      Mask : DWORD;\n   END_VAR\n   VAR_OUTPUT\n      Match : BOOL;\n      MismatchCount : USINT;\n   END_VAR\n   VAR_TEMP\n      Difference : DWORD;\n      BitIndex : INT;\n   END_VAR",
+      "implementation": "#Difference := (#Actual XOR #Expected) AND #Mask;\n#MismatchCount := USINT#0;\n\nFOR #BitIndex := 0 TO 31 DO\n   IF (#Difference AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n      #MismatchCount := #MismatchCount + USINT#1;\n   END_IF;\n   #Difference := SHR(IN := #Difference, N := 1);\nEND_FOR;\n\n#Match := (#MismatchCount = USINT#0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless masked XOR comparison with a 32-step population count. No external libraries or retained history are used. A zero mask produces Match = TRUE and MismatchCount = 0."
+}

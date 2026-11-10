@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4_Parsing_with_Format_and_Range_Checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localTextLength : INT;\n    localIndex : INT;\n    localCharacter : BYTE;\n    localSeparatorCount : INT;\n    localOctet : UDINT;\n    localAddress : DWORD;\n    localHasDigit : BOOL;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalTextLength := Standard.LEN(ipText);\nlocalSeparatorCount := INT#0;\nlocalOctet := UDINT#0;\nlocalAddress := DWORD#0;\nlocalHasDigit := FALSE;\nlocalValid := localTextLength > INT#0;\n\nFOR localIndex := INT#0 TO localTextLength - INT#1 DO\n    localCharacter := ipText[localIndex];\n\n    IF (localCharacter >= BYTE#48) AND (localCharacter <= BYTE#57) THEN\n        localOctet := localOctet * UDINT#10\n                      + (BYTE_TO_UDINT(localCharacter) - UDINT#48);\n        IF localOctet > UDINT#255 THEN\n            localValid := FALSE;\n            EXIT;\n        END_IF;\n        localHasDigit := TRUE;\n\n    ELSIF localCharacter = BYTE#46 THEN\n        IF (NOT localHasDigit) OR (localSeparatorCount >= INT#3) THEN\n            localValid := FALSE;\n            EXIT;\n        END_IF;\n        localAddress := SHL(localAddress, 8) OR UDINT_TO_DWORD(localOctet);\n        localSeparatorCount := localSeparatorCount + INT#1;\n        localOctet := UDINT#0;\n        localHasDigit := FALSE;\n\n    ELSE\n        localValid := FALSE;\n        EXIT;\n    END_IF;\nEND_FOR;\n\nIF localValid AND localHasDigit AND (localSeparatorCount = INT#3) THEN\n    localAddress := SHL(localAddress, 8) OR UDINT_TO_DWORD(localOctet);\n    ipValue := DWORD_TO_UDINT(localAddress);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

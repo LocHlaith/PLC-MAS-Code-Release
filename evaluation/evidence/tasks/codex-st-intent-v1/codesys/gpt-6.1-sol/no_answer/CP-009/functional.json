@@ -1,0 +1,133 @@
+{
+  "task_id": "CP-009",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "5c62bdd8f6871f1cb973c075dc1eeee561dcd63888abb55271a86ff7d54bc4e1",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 8
+    }
+  ],
+  "assertions": 115,
+  "passed_assertions": 108,
+  "failed_assertions": [
+    {
+      "expected": "0",
+      "actual": "'6.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T04",
+      "expression": "subject4.average"
+    },
+    {
+      "expected": "0",
+      "actual": "'6.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T05",
+      "expression": "subject5.average"
+    },
+    {
+      "expected": "0",
+      "actual": "'6.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T06",
+      "expression": "subject6.average"
+    },
+    {
+      "expected": "10",
+      "actual": "'9.5'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T07",
+      "expression": "subject7.average"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T07",
+      "expression": "subject7.windowSizeReached"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "subject10.error"
+    },
+    {
+      "expected": "0",
+      "actual": "'33280'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "subject10.status"
+    }
+  ]
+}

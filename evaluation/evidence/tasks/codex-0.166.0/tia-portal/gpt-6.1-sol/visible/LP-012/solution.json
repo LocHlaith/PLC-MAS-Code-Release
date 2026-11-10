@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "Stateless parser with range checks before decimal accumulation.",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Text : STRING[16];\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    TextLength : INT;\n    FirstDigit : INT;\n    Index : INT;\n    Negative : BOOL;\n    Code : BYTE;\n    Digit : DINT;\n    Magnitude : DINT;\n    Limit : DINT;\nEND_VAR",
+      "implementation": "#Value := INT#0;\n#Error := TRUE;\n#TextLength := LEN(#Text);\n#FirstDigit := INT#1;\n#Negative := FALSE;\n#Magnitude := DINT#0;\n#Limit := DINT#32767;\n\nIF #TextLength = INT#0 THEN\n    RETURN;\nEND_IF;\n\nIF #Text[1] = CHAR#'-' THEN\n    #Negative := TRUE;\n    #Limit := DINT#32768;\n    #FirstDigit := INT#2;\nELSIF #Text[1] = CHAR#'+' THEN\n    #FirstDigit := INT#2;\nEND_IF;\n\nIF #FirstDigit > #TextLength THEN\n    RETURN;\nEND_IF;\n\nFOR #Index := #FirstDigit TO #TextLength DO\n    #Code := CHAR_TO_BYTE(#Text[#Index]);\n    IF (#Code < BYTE#16#30) OR (#Code > BYTE#16#39) THEN\n        RETURN;\n    END_IF;\n\n    #Digit := BYTE_TO_DINT(#Code) - DINT#48;\n\n    // Check the next accumulation before multiplying or adding.\n    IF #Magnitude > ((#Limit - #Digit) / DINT#10) THEN\n        RETURN;\n    END_IF;\n\n    #Magnitude := (#Magnitude * DINT#10) + #Digit;\nEND_FOR;\n\nIF #Negative THEN\n    #Magnitude := -#Magnitude;\nEND_IF;\n\n#Value := DINT_TO_INT(#Magnitude);\n#Error := FALSE;"
+    }
+  ],
+  "duts": []
+}

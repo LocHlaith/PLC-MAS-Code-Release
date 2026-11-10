@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Release history is sampled every invocation. Withdrawing an owner leaves that invocation unallocated; allocation can resume on the next enabled invocation.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := 0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    lastOwner : USINT := 0;\n    previousRelease : BOOL := FALSE;\n    releaseRising : BOOL;\n    searchOffset : INT;\n    candidateIndex : INT;\n    stationIndex : INT;\nEND_VAR",
+      "implementation": "releaseRising := Release AND NOT previousRelease;\npreviousRelease := Release;\n\nIF Reset THEN\n    Owner := 0;\n    lastOwner := 0;\nELSIF NOT Enable THEN\n    Owner := 0;\nELSIF Owner <> 0 THEN\n    (* This branch cannot allocate again during the withdrawal scan. *)\n    IF (NOT Request[USINT_TO_INT(Owner)]) OR releaseRising THEN\n        Owner := 0;\n    END_IF;\nELSE\n    FOR searchOffset := 1 TO 4 DO\n        candidateIndex := ((USINT_TO_INT(lastOwner) + searchOffset - 1) MOD 4) + 1;\n        IF Request[candidateIndex] THEN\n            Owner := INT_TO_USINT(candidateIndex);\n            lastOwner := Owner;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR stationIndex := 1 TO 4 DO\n    Grant[stationIndex] := (Owner = INT_TO_USINT(stationIndex));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

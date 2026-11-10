@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "notes": "Uses the requested Siemens TIA Portal V21 SCL dialect. Reset is assumed level-sensitive and dominant over capture. Tick history updates every invocation, including during Reset and after completion, so a held HIGH Tick does not capture on reset release. Acquisition follows the supplied 10 ms invocation semantics without timers.",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT := USINT#0;\n    Finished : BOOL := FALSE;\nEND_VAR\nVAR\n    previousTick : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    captureEdge : BOOL;\n    elementIndex : DINT;\n    frameOffset : DINT;\nEND_VAR",
+      "implementation": "#captureEdge := #Tick AND NOT #previousTick;\n#previousTick := #Tick;\n\nIF #Reset THEN\n    FOR #elementIndex := 1 TO 20 DO\n        #Data[#elementIndex] := FALSE;\n    END_FOR;\n    #Frames := USINT#0;\nELSIF #captureEdge AND (#Frames < USINT#4) THEN\n    #frameOffset := USINT_TO_DINT(#Frames) * DINT#5;\n    FOR #elementIndex := 1 TO 5 DO\n        #Data[#frameOffset + #elementIndex] := #Signals[#elementIndex];\n    END_FOR;\n    #Frames := #Frames + USINT#1;\nEND_IF;\n\n#Finished := (#Frames = USINT#4);"
+    }
+  ],
+  "duts": []
+}

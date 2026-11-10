@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_production_line_control",
+  "notes": "Entry name is derived from the task title because no task ID was supplied. Completion buttons are level-sensitive. Automatic progress is retained during manual operation; completion clears when SensorC becomes FALSE. Simultaneous manual direction requests stop both motor outputs. All logic advances per invocation without timers.",
+  "pous": [
+    {
+      "name": "FB_automated_production_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_automated_production_line_control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    sequenceStep : INT := 0;\nEND_VAR",
+      "implementation": "#MotorReverse := FALSE;\n\nIF #Mode THEN\n    CASE #sequenceStep OF\n        0:\n            // Wait for processing completion at workstation A.\n            IF #SensorA AND #ButtonA THEN\n                #sequenceStep := 10;\n            END_IF;\n\n        10:\n            // Transfer from A to B; arrival stops the motor this scan.\n            IF #SensorB THEN\n                #sequenceStep := 20;\n            END_IF;\n\n        20:\n            // Remain stopped until processing at B is complete.\n            IF #SensorB AND #ButtonB THEN\n                #sequenceStep := 30;\n            END_IF;\n\n        30:\n            // Transfer from B to C; arrival stops the motor this scan.\n            IF #SensorC THEN\n                #sequenceStep := 40;\n            END_IF;\n\n        40:\n            // Wait for processing completion at workstation C.\n            IF #SensorC AND #ButtonC THEN\n                #sequenceStep := 50;\n            END_IF;\n\n        50:\n            // Keep completion indicated until the product is removed.\n            IF NOT #SensorC THEN\n                #sequenceStep := 0;\n            END_IF;\n\n        ELSE\n            #sequenceStep := 0;\n    END_CASE;\n\n    #MotorForward := ((#sequenceStep = 10) AND NOT #SensorB)\n                     OR ((#sequenceStep = 30) AND NOT #SensorC);\nELSE\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\n\n    // Product removal clears completion even during manual operation.\n    IF (#sequenceStep = 50) AND NOT #SensorC THEN\n        #sequenceStep := 0;\n    END_IF;\nEND_IF;\n\n#CompletionLight := (#sequenceStep = 50) AND #SensorC;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "notes": "Rising-edge acceptance is implemented with the #LastSample helper variable. Reset takes priority, clears both extrema to 0.0 and Valid to FALSE, and re-synchronizes #LastSample to the current Sample level so a level present during or after reset is not mistaken for a fresh notification. No unsupported features are used.",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\nVERSION : '1.0'\nVAR_INPUT\n  Sample : Bool;\n  Value : LReal;\n  Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n  Minimum : LReal;\n  Maximum : LReal;\n  Valid : Bool;\nEND_VAR\nVAR\n  LastSample : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Minimum := 0.0;\n    #Maximum := 0.0;\n    #Valid := FALSE;\nELSIF #Sample AND NOT #LastSample THEN\n    IF NOT #Valid THEN\n        #Minimum := #Value;\n        #Maximum := #Value;\n        #Valid := TRUE;\n    ELSE\n        IF #Value < #Minimum THEN\n            #Minimum := #Value;\n        END_IF;\n        IF #Value > #Maximum THEN\n            #Maximum := #Value;\n        END_IF;\n    END_IF;\nEND_IF;\n#LastSample := #Sample;"
+    }
+  ],
+  "duts": []
+}

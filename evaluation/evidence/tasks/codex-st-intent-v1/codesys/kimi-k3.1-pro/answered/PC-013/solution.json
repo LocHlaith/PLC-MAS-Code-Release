@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localOwner : USINT := USINT#0;\n    localLastOwner : USINT := USINT#0;\n    localPreviousRelease : BOOL := FALSE;\n    localReleaseRising : BOOL;\n    localIndex : INT;\n    localCandidate : INT;\nEND_VAR",
+      "implementation": "localReleaseRising := Release AND (NOT localPreviousRelease);\nlocalPreviousRelease := Release;\n\nIF Reset THEN\n    localOwner := USINT#0;\n    localLastOwner := USINT#0;\nELSIF NOT Enable THEN\n    localOwner := USINT#0;\nELSIF localOwner <> USINT#0 THEN\n    IF (NOT Request[TO_INT(localOwner)]) OR localReleaseRising THEN\n        localOwner := USINT#0;\n    END_IF;\nELSE\n    FOR localIndex := 1 TO 4 DO\n        localCandidate := TO_INT(localLastOwner) + localIndex;\n        IF localCandidate > 4 THEN\n            localCandidate := localCandidate - 4;\n        END_IF;\n        IF (localOwner = USINT#0) AND Request[localCandidate] THEN\n            localOwner := TO_USINT(localCandidate);\n            localLastOwner := localOwner;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nOwner := localOwner;\nFOR localIndex := 1 TO 4 DO\n    Grant[localIndex] := FALSE;\nEND_FOR;\nIF localOwner <> USINT#0 THEN\n    Grant[TO_INT(localOwner)] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Release history is updated every invocation, so edges observed while reset, disabled, or unallocated are consumed without queuing. Reset, disable, and owner-termination calls emit an unallocated result without a same-call replacement."
+}

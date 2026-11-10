@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LReal;\n    Maximum : LReal;\n    Valid : Bool;\nEND_VAR\nVAR\n    LastSample : Bool;\n    HasValue : Bool;\n    MinVal : LReal;\n    MaxVal : LReal;\nEND_VAR",
+      "implementation": "IF #Reset = TRUE THEN\n    #MinVal := 0.0;\n    #MaxVal := 0.0;\n    #HasValue := FALSE;\nELSIF (#Sample = TRUE) AND (#LastSample = FALSE) THEN\n    IF #HasValue = FALSE THEN\n        #MinVal := #Value;\n        #MaxVal := #Value;\n        #HasValue := TRUE;\n    ELSE\n        IF #Value < #MinVal THEN\n            #MinVal := #Value;\n        END_IF;\n        IF #Value > #MaxVal THEN\n            #MaxVal := #Value;\n        END_IF;\n    END_IF;\nEND_IF;\n#LastSample := #Sample;\n#Minimum := #MinVal;\n#Maximum := #MaxVal;\n#Valid := #HasValue;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Implements a rising-edge gated extrema recorder with reset-priority clearing, so an empty record reports zero extrema and a held Sample is not re-recorded after Reset."
+}

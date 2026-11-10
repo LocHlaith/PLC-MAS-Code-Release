@@ -1,0 +1,104 @@
+FUNCTION_BLOCK "FB_LP_010"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    Start : Bool;
+    Pause : Bool;
+    Reset : Bool;
+    Points : Array[0..3] of LReal;
+    DurationTicks : Array[1..3] of UInt;
+END_VAR
+
+VAR_OUTPUT
+    Value : LReal;
+    Busy : Bool;
+    Done : Bool;
+    Error : Bool;
+END_VAR
+
+VAR
+    prevStart : Bool := FALSE;
+    Segment : Int := 1;
+    Tick : UInt := 0;
+    accPoints : Array[0..3] of LReal;
+    accDur : Array[1..3] of UInt;
+END_VAR
+
+VAR_TEMP
+    startRise : Bool;
+    validCfg : Bool;
+    uTick : UInt;
+END_VAR
+BEGIN
+#startRise := #Start AND NOT #prevStart;
+
+IF #Reset THEN
+    #Value := LREAL#0.0;
+    #Busy := FALSE;
+    #Done := FALSE;
+    #Error := FALSE;
+    #Segment := 1;
+    #Tick := 0;
+    #accPoints[0] := LREAL#0.0;
+    #accPoints[1] := LREAL#0.0;
+    #accPoints[2] := LREAL#0.0;
+    #accPoints[3] := LREAL#0.0;
+    #accDur[1] := 0;
+    #accDur[2] := 0;
+    #accDur[3] := 0;
+ELSE
+    #validCfg := (#Points[0] >= LREAL#-1000.0) AND (#Points[0] <= LREAL#1000.0);
+    #validCfg := #validCfg AND (#Points[1] >= LREAL#-1000.0) AND (#Points[1] <= LREAL#1000.0);
+    #validCfg := #validCfg AND (#Points[2] >= LREAL#-1000.0) AND (#Points[2] <= LREAL#1000.0);
+    #validCfg := #validCfg AND (#Points[3] >= LREAL#-1000.0) AND (#Points[3] <= LREAL#1000.0);
+    #validCfg := #validCfg AND (#DurationTicks[1] >= 1) AND (#DurationTicks[1] <= 60000);
+    #validCfg := #validCfg AND (#DurationTicks[2] >= 1) AND (#DurationTicks[2] <= 60000);
+    #validCfg := #validCfg AND (#DurationTicks[3] >= 1) AND (#DurationTicks[3] <= 60000);
+
+    IF (NOT #Busy) AND #startRise THEN
+        IF #validCfg THEN
+            #accPoints[0] := #Points[0];
+            #accPoints[1] := #Points[1];
+            #accPoints[2] := #Points[2];
+            #accPoints[3] := #Points[3];
+            #accDur[1] := #DurationTicks[1];
+            #accDur[2] := #DurationTicks[2];
+            #accDur[3] := #DurationTicks[3];
+            #Segment := 1;
+            #Tick := 0;
+            #Value := #Points[0];
+            #Busy := TRUE;
+            #Done := FALSE;
+            #Error := FALSE;
+        ELSE
+            #Busy := FALSE;
+            #Done := FALSE;
+            #Error := TRUE;
+        END_IF;
+    ELSIF #Busy AND (NOT #Pause) THEN
+        #uTick := #Tick + 1;
+        IF #uTick < #accDur[#Segment] THEN
+            #Value := #accPoints[#Segment - 1] + ((#accPoints[#Segment] - #accPoints[#Segment - 1]) * UINT_TO_LREAL(#uTick)) / UINT_TO_LREAL(#accDur[#Segment]);
+            #Tick := #uTick;
+            #Busy := TRUE;
+            #Done := FALSE;
+            #Error := FALSE;
+        ELSE
+            #Value := #accPoints[#Segment];
+            #Error := FALSE;
+            IF #Segment < 3 THEN
+                #Segment := #Segment + 1;
+                #Tick := 0;
+                #Busy := TRUE;
+                #Done := FALSE;
+            ELSE
+                #Tick := #uTick;
+                #Busy := FALSE;
+                #Done := TRUE;
+            END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+
+#prevStart := #Start;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Production_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Mode : Bool;\n    ForwardButton : Bool;\n    ReverseButton : Bool;\n    SensorA : Bool;\n    SensorB : Bool;\n    SensorC : Bool;\n    ButtonA : Bool;\n    ButtonB : Bool;\n    ButtonC : Bool;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : Bool;\n    MotorReverse : Bool;\n    CompletionLight : Bool;\nEND_VAR\nVAR\n    q : Int := 0;\n    prevMode : Bool := FALSE;\n    prevButtonA : Bool := FALSE;\n    prevButtonB : Bool := FALSE;\n    prevButtonC : Bool := FALSE;\n    firstScan : Bool := TRUE;\nEND_VAR\nVAR_TEMP\n    changedMode : Bool;\n    riseA : Bool;\n    riseB : Bool;\n    riseC : Bool;\nEND_VAR",
+      "implementation": "#changedMode := (NOT #firstScan) AND (#Mode <> #prevMode);\n#riseA := #ButtonA AND (NOT #prevButtonA);\n#riseB := #ButtonB AND (NOT #prevButtonB);\n#riseC := #ButtonC AND (NOT #prevButtonC);\n\nIF #changedMode THEN\n    #q := 0;\n    #MotorForward := FALSE;\n    #MotorReverse := FALSE;\n    #CompletionLight := FALSE;\nELSIF #Mode THEN\n    IF #q = 0 THEN\n        IF #SensorA AND #riseA THEN\n            #q := 1;\n        END_IF;\n    ELSIF #q = 1 THEN\n        IF #SensorB THEN\n            #q := 2;\n        END_IF;\n    ELSIF #q = 2 THEN\n        IF #riseB THEN\n            #q := 3;\n        END_IF;\n    ELSIF #q = 3 THEN\n        IF #SensorC THEN\n            #q := 4;\n        END_IF;\n    ELSIF #q = 4 THEN\n        IF #riseC THEN\n            #q := 5;\n        END_IF;\n    ELSIF #q = 5 THEN\n        IF NOT #SensorC THEN\n            #q := 0;\n        END_IF;\n    END_IF;\n    #MotorForward := (#q = 1) OR (#q = 3);\n    #MotorReverse := FALSE;\n    #CompletionLight := (#q = 5);\nELSE\n    #q := 0;\n    #MotorForward := #ForwardButton AND (NOT #ReverseButton);\n    #MotorReverse := #ReverseButton AND (NOT #ForwardButton);\n    #CompletionLight := FALSE;\nEND_IF;\n\n#prevMode := #Mode;\n#prevButtonA := #ButtonA;\n#prevButtonB := #ButtonB;\n#prevButtonC := #ButtonC;\n#firstScan := FALSE;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. No task ID was supplied, so the entry point uses the descriptive name FB_Automated_Production_Line_Control."
+}

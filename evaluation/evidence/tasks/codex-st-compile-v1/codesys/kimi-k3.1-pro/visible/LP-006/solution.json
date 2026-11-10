@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    localHistory : ARRAY[1..5] OF LREAL;\n    localSorted : ARRAY[1..5] OF LREAL;\n    localPreviousSample : BOOL;\n    localIndex : INT;\n    localInner : INT;\n    localActiveCount : INT;\n    localTemporary : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Count := USINT#0;\n    Median := LREAL#0.0;\n    FOR localIndex := 1 TO 5 DO\n        localHistory[localIndex] := LREAL#0.0;\n    END_FOR;\nELSE\n    IF Sample AND NOT localPreviousSample THEN\n        IF Count < USINT#5 THEN\n            Count := Count + USINT#1;\n            localActiveCount := USINT_TO_INT(Count);\n            localHistory[localActiveCount] := Value;\n        ELSE\n            FOR localIndex := 1 TO 4 DO\n                localHistory[localIndex] := localHistory[localIndex + 1];\n            END_FOR;\n            localHistory[5] := Value;\n            localActiveCount := 5;\n        END_IF;\n\n        FOR localIndex := 1 TO localActiveCount DO\n            localSorted[localIndex] := localHistory[localIndex];\n        END_FOR;\n\n        IF localActiveCount > 1 THEN\n            FOR localIndex := 1 TO localActiveCount - 1 DO\n                FOR localInner := localIndex + 1 TO localActiveCount DO\n                    IF localSorted[localIndex] > localSorted[localInner] THEN\n                        localTemporary := localSorted[localIndex];\n                        localSorted[localIndex] := localSorted[localInner];\n                        localSorted[localInner] := localTemporary;\n                    END_IF;\n                END_FOR;\n            END_FOR;\n        END_IF;\n\n        CASE Count OF\n            USINT#1:\n                Median := localSorted[1];\n            USINT#2:\n                Median := (localSorted[1] + localSorted[2]) / LREAL#2.0;\n            USINT#3:\n                Median := localSorted[2];\n            USINT#4:\n                Median := (localSorted[2] + localSorted[3]) / LREAL#2.0;\n            USINT#5:\n                Median := localSorted[3];\n        END_CASE;\n    END_IF;\nEND_IF;\n\nlocalPreviousSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

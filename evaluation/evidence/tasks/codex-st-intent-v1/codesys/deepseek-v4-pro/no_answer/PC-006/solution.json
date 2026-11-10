@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    offLeftMs : DINT := 100;\n    offRightMs : DINT := 100;\nEND_VAR",
+      "implementation": "IF RunLeft THEN\n    offLeftMs := 0;\nELSIF offLeftMs < 100 THEN\n    offLeftMs := offLeftMs + 10;\nEND_IF;\n\nIF RunRight THEN\n    offRightMs := 0;\nELSIF offRightMs < 100 THEN\n    offRightMs := offRightMs + 10;\nEND_IF;\n\nConflict := Left AND Right;\n\nIF (NOT Permit) OR Conflict THEN\n    RunLeft := FALSE;\n    RunRight := FALSE;\nELSE\n    RunLeft := Left AND (offRightMs >= 100);\n    RunRight := Right AND (offLeftMs >= 100);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

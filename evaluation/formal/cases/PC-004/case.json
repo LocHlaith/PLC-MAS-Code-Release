@@ -1,0 +1,22 @@
+{
+  "task_id": "PC-004",
+  "entry_point": "FB_PC_004",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/PC-004/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "eaa566a599155abfa7261550aaf3f52697211bcb341e90f6f1600ddae46b0010",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect."
+  ],
+  "reference_sha256": "f51070baf47fee90f86eab859404cbfa5054369727bce2affb47d34afc631afb",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

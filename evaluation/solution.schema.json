@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entry_point", "pous", "duts", "notes"],
+  "properties": {
+    "entry_point": {"type": "string"},
+    "notes": {"type": "string"},
+    "pous": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind", "declaration", "implementation"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"type": "string", "enum": ["function_block", "function", "program"]},
+          "declaration": {"type": "string"},
+          "implementation": {"type": "string"}
+        }
+      }
+    },
+    "duts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "declaration"],
+        "properties": {"name": {"type": "string"}, "declaration": {"type": "string"}}
+      }
+    }
+  }
+}

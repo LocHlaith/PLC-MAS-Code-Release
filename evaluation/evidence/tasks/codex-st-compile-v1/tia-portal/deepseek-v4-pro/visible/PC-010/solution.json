@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\nVAR\n    previousPump : Bool;\n    elapsedTicks : Int := 100;\nEND_VAR\nVAR_TEMP\n    runRequest : Bool;\n    periodThreshold : Int;\n    elapsed : Int;\nEND_VAR",
+      "implementation": "#runRequest := #Demand OR #Manual;\nIF #previousPump THEN\n    #periodThreshold := 200;\nELSE\n    #periodThreshold := 100;\nEND_IF;\nIF #elapsedTicks < #periodThreshold THEN\n    #elapsed := #elapsedTicks + 1;\nELSE\n    #elapsed := #periodThreshold;\nEND_IF;\nIF NOT #Permit THEN\n    #Pump := FALSE;\nELSIF #previousPump THEN\n    #Pump := #runRequest OR (#elapsed < #periodThreshold);\nELSE\n    #Pump := #runRequest AND (#elapsed >= #periodThreshold);\nEND_IF;\nIF #Pump AND NOT #previousPump THEN\n    IF #Starts < 65535 THEN\n        #Starts := #Starts + 1;\n    END_IF;\nEND_IF;\nIF #Pump <> #previousPump THEN\n    #elapsedTicks := 0;\nELSE\n    #elapsedTicks := #elapsed;\nEND_IF;\n#previousPump := #Pump;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a TIA Portal V21 SCL function block for the S7-1500 CPU 1511-1 PN V2.9. Elapsed time uses exact 10 ms ticks: 200 ticks for the minimum running period and 100 ticks for the minimum stopped period. Initial stopped elapsed time is 100 ticks, so a permitted request is honored on the first invocation. Permit loss forces Pump FALSE immediately, and stopped elapsed time continues to accumulate while permission is absent. Starts saturates at 65535. No libraries, hardware addresses, or external files are used, and no public interface changes were made."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_004\nVAR_INPUT\n\tSample : BOOL;\n\tLatencyMs : DINT;\n\tNodeOK : BOOL;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tErrorCount : UINT;\n\tMinLatencyMs : DINT;\n\tMaxLatencyMs : DINT;\n\tHaveValid : BOOL;\nEND_VAR\nVAR\n\tprevSample : BOOL;\n\tlocalOk : BOOL;\n\tlocalRising : BOOL;\nEND_VAR",
+      "implementation": "localOk := NodeOK AND (LatencyMs >= 1) AND (LatencyMs <= 60000);\nlocalRising := Sample AND NOT prevSample;\n\nIF Reset THEN\n    ErrorCount := 0;\n    MinLatencyMs := 0;\n    MaxLatencyMs := 0;\n    HaveValid := FALSE;\nELSIF localRising THEN\n    IF localOk THEN\n        IF HaveValid THEN\n            IF LatencyMs < MinLatencyMs THEN\n                MinLatencyMs := LatencyMs;\n            END_IF;\n            IF LatencyMs > MaxLatencyMs THEN\n                MaxLatencyMs := LatencyMs;\n            END_IF;\n        ELSE\n            MinLatencyMs := LatencyMs;\n            MaxLatencyMs := LatencyMs;\n            HaveValid := TRUE;\n        END_IF;\n    ELSE\n        IF ErrorCount < UINT#65535 THEN\n            ErrorCount := ErrorCount + 1;\n        END_IF;\n    END_IF;\nEND_IF;\n\nprevSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

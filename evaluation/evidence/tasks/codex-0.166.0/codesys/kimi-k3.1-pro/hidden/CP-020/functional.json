@@ -1,0 +1,113 @@
+{
+  "task_id": "CP-020",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "0ee51a863ed5948cbc1bd391e690fb32ca664572cd3d8e054b5ec28e4ac056ad",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 40
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 14
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 11
+    }
+  ],
+  "assertions": 164,
+  "passed_assertions": 159,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 22,
+      "case_id": "T02",
+      "expression": "subject2.kick"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 30,
+      "case_id": "T02",
+      "expression": "subject2.kick"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T03",
+      "expression": "subject3.kick"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T04",
+      "expression": "subject4.kick"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T10",
+      "expression": "subject10.kick"
+    }
+  ]
+}

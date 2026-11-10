@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Aeration_Blower_Delayed_Start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := 0;\nEND_VAR\nVAR\n    StartDelay : TON;\n    PreviousBlowerRun : BOOL := FALSE;\nEND_VAR",
+      "implementation": "StartDelay(\n    IN := DO_LOW AND AERATION_E_STOP_NC,\n    PT := T#5S\n);\n\nBLOWER_RUN := StartDelay.Q AND DO_LOW AND AERATION_E_STOP_NC;\n\nIF BLOWER_RUN AND NOT PreviousBlowerRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF;\n\nPreviousBlowerRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the Standard library TON. Loss of demand or an active emergency stop immediately disables the blower and resets the timer. The cycle count increments only on a FALSE-to-TRUE transition of BLOWER_RUN."
+}

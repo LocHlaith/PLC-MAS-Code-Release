@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Recipe_Management_System",
+  "pous": [
+    {
+      "name": "FB_Recipe_Management_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Recipe_Management_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      addRecipe : Bool;\n      deleteRecipe : Bool;\n      modifyRecipe : Bool;\n      queryRecipe : Bool;\n      recipeIn : \"ST_Recipe\";\n   END_VAR\n\n   VAR_OUTPUT\n      recipeAdded : Bool;\n      recipeDeleted : Bool;\n      recipeModified : Bool;\n      recipeQueryResult : \"ST_Recipe\";\n      error : Bool;\n      status : Word;\n   END_VAR\n\n   VAR_IN_OUT\n      recipe : Array[1..10] of \"ST_Recipe\";\n   END_VAR\n\n   VAR\n      previousAddRecipe : Bool;\n      previousDeleteRecipe : Bool;\n      previousModifyRecipe : Bool;\n      previousQueryRecipe : Bool;\n   END_VAR\n\n   VAR_TEMP\n      operationCode : Int;\n      matchIndex : Int;\n      emptyIndex : Int;\n      scanIndex : Int;\n   END_VAR",
+      "implementation": "#operationCode := 0;\nIF #queryRecipe AND NOT #previousQueryRecipe THEN\n   #operationCode := 1;\nELSIF #addRecipe AND NOT #previousAddRecipe THEN\n   #operationCode := 2;\nELSIF #deleteRecipe AND NOT #previousDeleteRecipe THEN\n   #operationCode := 3;\nELSIF #modifyRecipe AND NOT #previousModifyRecipe THEN\n   #operationCode := 4;\nEND_IF;\n\n#previousQueryRecipe := #queryRecipe;\n#previousAddRecipe := #addRecipe;\n#previousDeleteRecipe := #deleteRecipe;\n#previousModifyRecipe := #modifyRecipe;\n\n#status := WORD#16#0000;\n#matchIndex := 0;\n#emptyIndex := 0;\n\nFOR #scanIndex := 1 TO 10 DO\n   IF (#emptyIndex = 0) AND (#recipe[#scanIndex].recipeID = 0) THEN\n      #emptyIndex := #scanIndex;\n   END_IF;\n   IF (#matchIndex = 0) AND (#recipeIn.recipeID <> 0) AND (#recipe[#scanIndex].recipeID = #recipeIn.recipeID) THEN\n      #matchIndex := #scanIndex;\n   END_IF;\nEND_FOR;\n\nCASE #operationCode OF\n   1:\n      IF #matchIndex <> 0 THEN\n         #recipeQueryResult := #recipe[#matchIndex];\n      ELSE\n         #status := WORD#16#8001;\n      END_IF;\n   2:\n      IF (#recipeIn.recipeID = 0) OR (#matchIndex <> 0) THEN\n         #status := WORD#16#8002;\n      ELSIF #emptyIndex = 0 THEN\n         #status := WORD#16#8003;\n      ELSE\n         #recipe[#emptyIndex] := #recipeIn;\n      END_IF;\n   3:\n      IF #matchIndex = 0 THEN\n         #status := WORD#16#8004;\n      ELSE\n         #recipe[#matchIndex].recipeID := 0;\n      END_IF;\n   4:\n      IF #matchIndex = 0 THEN\n         #status := WORD#16#8005;\n      ELSE\n         #recipe[#matchIndex] := #recipeIn;\n      END_IF;\nEND_CASE;\n\n#recipeAdded := (#operationCode = 2) AND (#status = WORD#16#0000);\n#recipeDeleted := (#operationCode = 3) AND (#status = WORD#16#0000);\n#recipeModified := (#operationCode = 4) AND (#status = WORD#16#0000);\n#error := #status <> WORD#16#0000;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE \"ST_Recipe\"\nVERSION : 0.1\n   STRUCT\n      recipeID : Int;\n      ingredientType : Int;\n      ingredientRatio : Real;\n      productionTemperature : Real;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Implements rising-edge request handling with query, add, delete, modify priority. All request histories update every invocation. The caller-owned database is changed only by successful add, delete, or modify operations; deletion clears only recipeID. No unsupported features are required."
+}

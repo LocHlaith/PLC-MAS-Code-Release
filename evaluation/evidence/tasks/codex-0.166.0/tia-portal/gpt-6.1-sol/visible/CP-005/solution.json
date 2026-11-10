@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "notes": "No task ID was supplied, so the block name derives from the title. Uses synthetic 10 ms ticks; monitoring begins on invocation 501. DebounceTime must be positive as specified.",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Weld_Gap_Alarm_and_Startup_Inhibition\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL := FALSE;\n    Weld_Soft_Start_Active : BOOL := TRUE;\nEND_VAR\nVAR\n    StartupAge : TIME := T#0ms;\n    DebounceElapsed : TIME := T#0ms;\nEND_VAR",
+      "implementation": "// Inhibition uses the age at invocation entry.\n#Weld_Soft_Start_Active := (#StartupAge < T#5s);\n\n// Power-up age advances even while the emergency stop is active.\nIF #StartupAge < T#5s THEN\n    #StartupAge := #StartupAge + T#10ms;\nEND_IF;\n\nIF #Weld_Soft_Start_Active OR (NOT #Weld_E_Stop_NC) OR (NOT #Gap_Exceeded) THEN\n    #DebounceElapsed := T#0ms;\n    #Operator_Alert := FALSE;\nELSE\n    // Saturate before adding to avoid TIME overflow.\n    IF #DebounceElapsed >= #DebounceTime THEN\n        #DebounceElapsed := #DebounceTime;\n    ELSIF (#DebounceTime - #DebounceElapsed) <= T#10ms THEN\n        #DebounceElapsed := #DebounceTime;\n    ELSE\n        #DebounceElapsed := #DebounceElapsed + T#10ms;\n    END_IF;\n\n    #Operator_Alert := (#DebounceElapsed >= #DebounceTime);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

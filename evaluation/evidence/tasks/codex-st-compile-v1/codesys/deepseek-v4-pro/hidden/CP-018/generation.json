@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 485.063,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 10948,
+          "cached_input_tokens": 7168,
+          "output_tokens": 11086
+        },
+        "process": {
+          "elapsed_seconds": 161.672
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "b1a8680e3b4ce0673aaeb2cebf55fa3934c7f716a30bbe7c2fd5cd1097b52248"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "b1a8680e3b4ce0673aaeb2cebf55fa3934c7f716a30bbe7c2fd5cd1097b52248",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.455
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 12072,
+          "cached_input_tokens": 7168,
+          "output_tokens": 6126
+        },
+        "process": {
+          "elapsed_seconds": 89.281
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "43fc8f0b56a9c0b9ec2c756772f55d4e4d347c007e414adc7367ab9fac2193aa"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "43fc8f0b56a9c0b9ec2c756772f55d4e4d347c007e414adc7367ab9fac2193aa",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.499
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 12067,
+          "cached_input_tokens": 7168,
+          "output_tokens": 8853
+        },
+        "process": {
+          "elapsed_seconds": 128.75
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "f56fcd52830b8674f878aeaf919b40b8aefb042f4a4145e53e1ceb9d341af05e"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "f56fcd52830b8674f878aeaf919b40b8aefb042f4a4145e53e1ceb9d341af05e",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.563
+      }
+    }
+  ]
+}

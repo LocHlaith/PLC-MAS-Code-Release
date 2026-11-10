@@ -1,0 +1,62 @@
+FUNCTION "FV_Order64" : INT
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    left : LREAL;
+    right : LREAL;
+    negateRight : BOOL;
+END_VAR
+VAR_TEMP
+    a : LREAL;
+    aw AT a : LWORD;
+    b : LREAL;
+    bw AT b : LWORD;
+    am : LWORD;
+    bm : LWORD;
+    an : BOOL;
+    bn : BOOL;
+END_VAR
+BEGIN
+// Compare finite IEEE encodings without floating-point comparisons.
+#a := #left; #b := #right;
+IF #negateRight THEN #bw := #bw XOR LWORD#16#8000000000000000; END_IF;
+#am := #aw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#bm := #bw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#an := (#aw AND LWORD#16#8000000000000000) <> LWORD#0;
+#bn := (#bw AND LWORD#16#8000000000000000) <> LWORD#0;
+IF (#am = LWORD#0 AND #bm = LWORD#0) OR (#aw = #bw) THEN
+    #FV_Order64 := 0;
+ELSIF #an <> #bn THEN
+    IF #an THEN #FV_Order64 := -1; ELSE #FV_Order64 := 1; END_IF;
+ELSIF (#an AND (#am > #bm)) OR (NOT #an AND (#am < #bm)) THEN
+    #FV_Order64 := -1;
+ELSE
+    #FV_Order64 := 1;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_LP_003"
+VERSION : '1.0'
+VAR_INPUT
+    Command : LREAL;
+    Band : LREAL;
+END_VAR
+VAR_OUTPUT
+    Correction : LREAL;
+    Error : BOOL;
+END_VAR
+BEGIN
+IF "FV_Order64"(left := #Band, right := LREAL#0.0, negateRight := FALSE) < 0 THEN
+    #Error := TRUE;
+    #Correction := 0.0;
+ELSE
+    #Error := FALSE;
+    IF "FV_Order64"(left := #Command, right := #Band, negateRight := FALSE) > 0 THEN
+        #Correction := #Command - #Band;
+    ELSIF "FV_Order64"(left := #Command, right := #Band, negateRight := TRUE) < 0 THEN
+        #Correction := #Command + #Band;
+    ELSE
+        #Correction := 0.0;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

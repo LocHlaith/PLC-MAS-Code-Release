@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_AnalogBatchProcessing",
+  "notes": "No task ID was supplied, so the entry point is FB_AnalogBatchProcessing. Linear scaling uses LREAL weighted sums to avoid intermediate overflow and reduce cancellation error.",
+  "pous": [
+    {
+      "name": "FB_AnalogBatchProcessing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AnalogBatchProcessing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    ordinal : DINT;\n    analogLower : DINT;\n    channelLower : DINT;\n    analogIndex : DINT;\n    channelIndex : DINT;\n    rawValue : LREAL;\n    lowerValue : LREAL;\n    upperValue : LREAL;\n    resultValue : LREAL;\nEND_VAR",
+      "implementation": "IF count > 0 THEN\n    analogLower := LOWER_BOUND(analogValues, 1);\n    channelLower := LOWER_BOUND(channels, 1);\n\n    FOR ordinal := 0 TO count - 1 DO\n        analogIndex := analogLower + ordinal;\n        channelIndex := channelLower + ordinal;\n\n        IF channels[channelIndex].enable THEN\n            IF (channels[channelIndex].measuringMode < 0) OR\n               (channels[channelIndex].measuringMode > 2) THEN\n                channels[channelIndex].retVal := WORD#16#8001;\n            ELSIF channels[channelIndex].hiLIM <= channels[channelIndex].loLIM THEN\n                channels[channelIndex].retVal := WORD#16#8002;\n            ELSE\n                rawValue := INT_TO_LREAL(analogValues[analogIndex]);\n\n                CASE channels[channelIndex].measuringMode OF\n                    0:\n                        lowerValue := REAL_TO_LREAL(channels[channelIndex].loLIM);\n                        upperValue := REAL_TO_LREAL(channels[channelIndex].hiLIM);\n\n                        IF channels[channelIndex].bipolar THEN\n                            resultValue :=\n                                ((LREAL#27648.0 - rawValue) * lowerValue +\n                                 (rawValue + LREAL#27648.0) * upperValue) /\n                                LREAL#55296.0;\n                        ELSE\n                            resultValue :=\n                                ((LREAL#27648.0 - rawValue) * lowerValue +\n                                 rawValue * upperValue) /\n                                LREAL#27648.0;\n                        END_IF;\n\n                    1:\n                        resultValue := rawValue / LREAL#10.0;\n\n                    2:\n                        resultValue := rawValue / LREAL#100.0;\n                END_CASE;\n\n                channels[channelIndex].outputValue := LREAL_TO_REAL(resultValue);\n                channels[channelIndex].retVal := WORD#0;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

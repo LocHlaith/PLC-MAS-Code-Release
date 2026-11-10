@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_008\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR\n    localCrc : WORD;\n    localLength : DINT;\n    localByteIndex : DINT;\n    localBitIndex : DINT;\n    localMostSignificantBit : BOOL;\nEND_VAR",
+      "implementation": "IF Length > USINT#32 THEN\n    Checksum := WORD#0;\n    Error := TRUE;\nELSE\n    localCrc := WORD#16#FFFF;\n    localLength := USINT_TO_DINT(Length);\n    localByteIndex := DINT#0;\n\n    WHILE localByteIndex < localLength DO\n        localCrc := localCrc XOR SHL(BYTE_TO_WORD(Data[localByteIndex]), 8);\n\n        FOR localBitIndex := 0 TO 7 DO\n            localMostSignificantBit := (localCrc AND WORD#16#8000) <> WORD#0;\n            localCrc := SHL(localCrc, 1);\n            IF localMostSignificantBit THEN\n                localCrc := localCrc XOR WORD#16#1021;\n            END_IF;\n        END_FOR;\n\n        localByteIndex := localByteIndex + DINT#1;\n    END_WHILE;\n\n    Checksum := localCrc;\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

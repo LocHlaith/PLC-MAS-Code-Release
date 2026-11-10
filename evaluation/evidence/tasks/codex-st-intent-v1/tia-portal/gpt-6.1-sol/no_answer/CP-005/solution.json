@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "notes": "No task ID was supplied; the entry name is derived from the title. Uses synthetic 10 ms scans, with the first call at elapsed time zero. Assumptions: startup timing continues during emergency stop; emergency stop clears all gap qualification, including completed qualification; DebounceTime applies live without resetting accumulated qualification. Monitoring begins on the 5000 ms call. Nonpositive DebounceTime inhibits the alarm and is outside the specified input domain.",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Weld_Gap_Alarm_and_Startup_Inhibition\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    FirstCallCompleted : BOOL := FALSE;\n    StartupElapsedMs : DINT := DINT#0;\n    GapElapsedMs : LINT := LINT#0;\nEND_VAR\nVAR_TEMP\n    SampledGap : BOOL;\n    SampledStopInactive : BOOL;\n    SampledDebounceMs : LINT;\nEND_VAR",
+      "implementation": "#SampledGap := #Gap_Exceeded;\n#SampledStopInactive := #Weld_E_Stop_NC;\n#SampledDebounceMs := DINT_TO_LINT(TIME_TO_DINT(#DebounceTime));\n\nIF NOT #FirstCallCompleted THEN\n    #FirstCallCompleted := TRUE;\n    #StartupElapsedMs := DINT#0;\n    #GapElapsedMs := LINT#0;\nELSIF #StartupElapsedMs < DINT#5000 THEN\n    #StartupElapsedMs := #StartupElapsedMs + DINT#10;\nEND_IF;\n\n#Weld_Soft_Start_Active := (#StartupElapsedMs < DINT#5000);\n#Operator_Alert := FALSE;\n\nIF NOT #SampledStopInactive THEN\n    #GapElapsedMs := LINT#0;\nELSIF #Weld_Soft_Start_Active THEN\n    #GapElapsedMs := LINT#0;\nELSIF NOT #SampledGap THEN\n    #GapElapsedMs := LINT#0;\nELSE\n    IF #GapElapsedMs < LINT#2147483647 THEN\n        #GapElapsedMs := #GapElapsedMs + LINT#10;\n        IF #GapElapsedMs > LINT#2147483647 THEN\n            #GapElapsedMs := LINT#2147483647;\n        END_IF;\n    END_IF;\n    #Operator_Alert := (#SampledDebounceMs > LINT#0) AND (#GapElapsedMs >= #SampledDebounceMs);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

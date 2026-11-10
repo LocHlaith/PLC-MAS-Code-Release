@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    remainingGray : WORD;\n    decodedWord : WORD;\n    activeWidth : INT;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#remainingGray := #Gray;\n#activeWidth := USINT_TO_INT(#Width);\n#Position := UINT#0;\n#Error := TRUE;\n\nIF (#activeWidth >= 1) AND (#activeWidth <= 16) THEN\n    #decodedWord := W#16#0000;\n    FOR #bitIndex := 1 TO #activeWidth DO\n        #decodedWord := #decodedWord XOR #remainingGray;\n        #remainingGray := SHR(IN := #remainingGray, N := 1);\n    END_FOR;\n\n    IF #remainingGray = W#16#0000 THEN\n        #Position := WORD_TO_UINT(#decodedWord);\n        #Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

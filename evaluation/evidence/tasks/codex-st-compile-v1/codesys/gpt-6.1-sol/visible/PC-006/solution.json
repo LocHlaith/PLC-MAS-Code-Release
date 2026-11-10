@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "The opposite direction becomes eligible ten invocations after a contactor command turns off. The release interval continues to elapse while Permit is FALSE.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR CONSTANT\n    localReleaseTicks : INT := INT#10;\nEND_VAR\nVAR\n    localLeftOffTicks : INT := localReleaseTicks;\n    localRightOffTicks : INT := localReleaseTicks;\nEND_VAR",
+      "implementation": "(* Use the previous invocation's commands to update both off-time counters. *)\nIF RunLeft THEN\n    localLeftOffTicks := INT#0;\nELSIF localLeftOffTicks < localReleaseTicks THEN\n    localLeftOffTicks := localLeftOffTicks + INT#1;\nEND_IF;\n\nIF RunRight THEN\n    localRightOffTicks := INT#0;\nELSIF localRightOffTicks < localReleaseTicks THEN\n    localRightOffTicks := localRightOffTicks + INT#1;\nEND_IF;\n\nConflict := Left AND Right;\nRunLeft := Permit AND Left AND NOT Right AND (localRightOffTicks >= localReleaseTicks);\nRunRight := Permit AND Right AND NOT Left AND (localLeftOffTicks >= localReleaseTicks);"
+    }
+  ],
+  "duts": []
+}

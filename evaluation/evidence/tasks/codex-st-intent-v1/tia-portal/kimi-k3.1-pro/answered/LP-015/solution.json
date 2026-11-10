@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : 0.1\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    PackedValue : UINT;\n    Thousands : UINT;\n    Hundreds : UINT;\n    Tens : UINT;\n    Units : UINT;\nEND_VAR",
+      "implementation": "#PackedValue := WORD_TO_UINT(#Packed);\n#Thousands := #PackedValue / UINT#4096;\n#Hundreds := (#PackedValue / UINT#256) MOD UINT#16;\n#Tens := (#PackedValue / UINT#16) MOD UINT#16;\n#Units := #PackedValue MOD UINT#16;\n\nIF (#Thousands > UINT#9) OR (#Hundreds > UINT#9) OR (#Tens > UINT#9) OR (#Units > UINT#9) THEN\n    #BatchNumber := UINT#0;\n    #Error := TRUE;\nELSE\n    #BatchNumber := (#Thousands * UINT#1000) + (#Hundreds * UINT#100) + (#Tens * UINT#10) + #Units;\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses Siemens TIA Portal V21 SCL as required by the platform instruction because no clarification was available for the original CODESYS dialect conflict. The block is stateless apart from its interface outputs, validates all four nibbles on every invocation, and requires no external libraries or system functions."
+}

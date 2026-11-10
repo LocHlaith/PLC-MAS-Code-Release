@@ -1,0 +1,79 @@
+{
+  "task_id": "CP-009",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "11a198a447ef7f82b49cd75da4883bcbc26ce3230e6b7a6d0127f7275a7c0f2c",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 8
+    }
+  ],
+  "assertions": 115,
+  "passed_assertions": 114,
+  "failed_assertions": [
+    {
+      "expected": {
+        "value": "0.33333333333333331",
+        "kind": "LREAL",
+        "erratum": "E002"
+      },
+      "actual": "'0'",
+      "tolerance": 1e-06,
+      "executed": true,
+      "numeric_erratum": "E002",
+      "passed": false,
+      "tick": 8,
+      "actual_encoding": "LWORD",
+      "case_id": "T07",
+      "expression": "subject7.average"
+    }
+  ]
+}

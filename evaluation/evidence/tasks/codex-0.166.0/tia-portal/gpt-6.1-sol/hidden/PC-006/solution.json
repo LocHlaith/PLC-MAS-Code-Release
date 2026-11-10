@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Release timing uses ten synthetic 10 ms intervals. Initial zero holdoffs make either direction immediately available.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool := FALSE;\n    RunRight : Bool := FALSE;\n    Conflict : Bool := FALSE;\nEND_VAR\nVAR\n    LeftReleaseTicks : UInt := UINT#0;\n    RightReleaseTicks : UInt := UINT#0;\nEND_VAR",
+      "implementation": "// Read the preceding invocation's commands before assigning new commands.\n// A command that falls this invocation starts with all ten ticks remaining.\nIF #RunLeft THEN\n    #LeftReleaseTicks := UINT#10;\nELSIF #LeftReleaseTicks > UINT#0 THEN\n    #LeftReleaseTicks := #LeftReleaseTicks - UINT#1;\nEND_IF;\n\nIF #RunRight THEN\n    #RightReleaseTicks := UINT#10;\nELSIF #RightReleaseTicks > UINT#0 THEN\n    #RightReleaseTicks := #RightReleaseTicks - UINT#1;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\n#RunLeft := #Permit AND #Left AND NOT #Right\n    AND (#RightReleaseTicks = UINT#0);\n#RunRight := #Permit AND #Right AND NOT #Left\n    AND (#LeftReleaseTicks = UINT#0);"
+    }
+  ],
+  "duts": []
+}

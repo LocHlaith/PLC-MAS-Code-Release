@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Median : LReal;\n    Count : USInt;\nEND_VAR\nVAR\n    History : Array[0..4] of LReal;\n    Length : Int;\n    WriteIndex : Int;\n    SamplePrevious : Bool;\nEND_VAR\nVAR_TEMP\n    Sorted : Array[0..4] of LReal;\n    WorkCount : Int;\n    SortIndex : Int;\n    ShiftIndex : Int;\n    InsertValue : LReal;\n    RisingEdge : Bool;\nEND_VAR",
+      "implementation": "#RisingEdge := #Sample AND NOT #SamplePrevious;\n#SamplePrevious := #Sample;\n\nIF #Reset THEN\n    FOR #SortIndex := 0 TO 4 DO\n        #History[#SortIndex] := 0.0;\n    END_FOR;\n    #Length := 0;\n    #WriteIndex := 0;\n    #Count := 0;\n    #Median := 0.0;\nELSE\n    IF #RisingEdge THEN\n        #History[#WriteIndex] := #Value;\n        IF #Length < 5 THEN\n            #Length := #Length + 1;\n        END_IF;\n        #WriteIndex := #WriteIndex + 1;\n        IF #WriteIndex >= 5 THEN\n            #WriteIndex := 0;\n        END_IF;\n    END_IF;\n\n    #WorkCount := #Length;\n    #Count := INT_TO_USINT(#Length);\n\n    IF #WorkCount = 0 THEN\n        #Median := 0.0;\n    ELSE\n        #Sorted[0] := #History[0];\n        IF #WorkCount > 1 THEN\n            FOR #SortIndex := 1 TO #WorkCount - 1 DO\n                #InsertValue := #History[#SortIndex];\n                #ShiftIndex := #SortIndex - 1;\n                WHILE #ShiftIndex >= 0 DO\n                    IF #Sorted[#ShiftIndex] > #InsertValue THEN\n                        #Sorted[#ShiftIndex + 1] := #Sorted[#ShiftIndex];\n                        #ShiftIndex := #ShiftIndex - 1;\n                    ELSE\n                        EXIT;\n                    END_IF;\n                END_WHILE;\n                #Sorted[#ShiftIndex + 1] := #InsertValue;\n            END_FOR;\n        END_IF;\n\n        IF (#WorkCount MOD 2) = 1 THEN\n            #Median := #Sorted[#WorkCount / 2];\n        ELSE\n            #Median := (#Sorted[(#WorkCount / 2) - 1] + #Sorted[#WorkCount / 2]) / 2.0;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a five-element chronological ring and sorts a temporary copy for median calculation. Reset has priority over a coincident rising edge, and sample edge history is updated on every invocation. Integer division now uses the Siemens SCL '/' operator."
+}

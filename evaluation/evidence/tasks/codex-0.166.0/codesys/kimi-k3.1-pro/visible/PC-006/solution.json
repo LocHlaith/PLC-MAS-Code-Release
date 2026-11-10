@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    LeftOffTicks : USINT := 10;\n    RightOffTicks : USINT := 10;\nEND_VAR",
+      "implementation": "IF RunLeft THEN\n    LeftOffTicks := 0;\nELSIF LeftOffTicks < 10 THEN\n    LeftOffTicks := LeftOffTicks + 1;\nEND_IF;\n\nIF RunRight THEN\n    RightOffTicks := 0;\nELSIF RightOffTicks < 10 THEN\n    RightOffTicks := RightOffTicks + 1;\nEND_IF;\n\nConflict := Left AND Right;\n\nRunLeft := Permit AND Left AND NOT Right AND (RightOffTicks >= 10);\nRunRight := Permit AND Right AND NOT Left AND (LeftOffTicks >= 10);"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks. Off-time counters saturate at 10 ticks, continue advancing while Permit is FALSE, and are updated from the previous contactor commands before determining the current outputs. Initial counter values of 10 allow either direction to start immediately when requested and permitted."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n\tAdvance : BOOL;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tGreen : BOOL;\n\tRed : BOOL;\n\tYellow : BOOL;\n\tPattern : USINT;\nEND_VAR\nVAR\n\tprevAdvance : BOOL;\nEND_VAR\n",
+      "implementation": "IF Reset THEN\n    Pattern := 0;\nELSIF Advance AND NOT prevAdvance THEN\n    Pattern := (Pattern + 1) MOD 5;\nEND_IF;\nprevAdvance := Advance;\nGreen := (Pattern = 1) OR (Pattern = 4);\nRed := (Pattern = 2) OR (Pattern = 4);\nYellow := (Pattern = 3) OR (Pattern = 4);\n"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_SlabThicknessAlarmAndFaultHistory",
+  "notes": "The entry point uses the task title because the supplied task omits its ID. The block refreshes the public history array from its private records on every invocation, overwriting any edits to the published copy.",
+  "pous": [
+    {
+      "name": "FB_SlabThicknessAlarmAndFaultHistory",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_SlabThicknessAlarmAndFaultHistory\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL := FALSE;\n    Slab_Fault_Counter : UINT := UINT#0;\n    Slab_Runtime_Accumulator : LTIME := LTIME#0ns;\n    Slab_Fault_History : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\nEND_VAR\nVAR\n    localValidFault : BOOL;\n    localPreviousValidFault : BOOL := FALSE;\n    localHoldRemaining : TIME := TIME#0ms;\n    localHistory : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\n    localHistoryIndex : DINT;\n    localCycleNanoseconds : ULINT;\n    localRuntimeNanoseconds : ULINT := ULINT#0;\nEND_VAR\nVAR CONSTANT\n    localRuntimeMaxNanoseconds : ULINT := ULINT#9223372036854775807;\nEND_VAR",
+      "implementation": "localValidFault := THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT;\n\nIF NOT THICKNESS_SIGNAL_VALID THEN\n    localHoldRemaining := TIME#0ms;\nELSIF localValidFault AND NOT localPreviousValidFault THEN\n    localHoldRemaining := TIME#500ms;\n\n    IF Slab_Fault_Counter < UINT#65535 THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + UINT#1;\n    END_IF;\n\n    FOR localHistoryIndex := 4 TO 1 BY -1 DO\n        localHistory[localHistoryIndex] := localHistory[localHistoryIndex - 1];\n    END_FOR;\n    localHistory[0] := FaultTimestamp;\nELSIF CycleTime >= localHoldRemaining THEN\n    localHoldRemaining := TIME#0ms;\nELSE\n    localHoldRemaining := localHoldRemaining - CycleTime;\nEND_IF;\n\nTHICKNESS_ALARM := localValidFault OR (localHoldRemaining > TIME#0ms);\nlocalPreviousValidFault := localValidFault;\nSlab_Fault_History := localHistory;\n\nIF CUTTING_RUN AND THICKNESS_SIGNAL_VALID AND NOT THICKNESS_FAULT THEN\n    localCycleNanoseconds := UDINT_TO_ULINT(TIME_TO_UDINT(CycleTime)) * ULINT#1000000;\n    IF localCycleNanoseconds > (localRuntimeMaxNanoseconds - localRuntimeNanoseconds) THEN\n        localRuntimeNanoseconds := localRuntimeMaxNanoseconds;\n    ELSE\n        localRuntimeNanoseconds := localRuntimeNanoseconds + localCycleNanoseconds;\n    END_IF;\n    Slab_Runtime_Accumulator := ULINT_TO_LTIME(localRuntimeNanoseconds);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

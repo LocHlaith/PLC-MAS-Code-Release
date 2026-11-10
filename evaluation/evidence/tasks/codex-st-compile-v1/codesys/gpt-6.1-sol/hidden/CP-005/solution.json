@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "notes": "The entry point is derived from the task title. The first call is at startup time zero, and the five-second inhibition runs through an emergency stop. Each eligible TRUE gap sample contributes 10 ms toward debounce.",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_weld_gap_alarm_and_startup_inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localStartupElapsedMs : UDINT := UDINT#0;\n    localGapElapsedMs : UDINT := UDINT#0;\nEND_VAR\nVAR CONSTANT\n    localCycleMs : UDINT := UDINT#10;\n    localStartupDurationMs : UDINT := UDINT#5000;\n    localMaxTimeMs : UDINT := UDINT#4294967295;\nEND_VAR",
+      "implementation": "(* Evaluate inhibition at the current tick before advancing the startup clock. *)\nWeld_Soft_Start_Active := localStartupElapsedMs < localStartupDurationMs;\nIF Weld_Soft_Start_Active THEN\n    localStartupElapsedMs := localStartupElapsedMs + localCycleMs;\nEND_IF;\n\nIF NOT Weld_E_Stop_NC OR Weld_Soft_Start_Active OR NOT Gap_Exceeded THEN\n    localGapElapsedMs := UDINT#0;\n    Operator_Alert := FALSE;\nELSE\n    (* Saturate at the largest TIME preset to prevent elapsed time from wrapping. *)\n    IF localGapElapsedMs <= (localMaxTimeMs - localCycleMs) THEN\n        localGapElapsedMs := localGapElapsedMs + localCycleMs;\n    ELSE\n        localGapElapsedMs := localMaxTimeMs;\n    END_IF;\n    Operator_Alert := localGapElapsedMs >= TIME_TO_UDINT(DebounceTime);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

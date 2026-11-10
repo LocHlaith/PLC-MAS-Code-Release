@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    localPattern : USINT;\n    localPrevAdvance : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localPattern := 0;\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    Pattern := 0;\nELSIF Advance AND NOT localPrevAdvance THEN\n    IF localPattern >= 4 THEN\n        localPattern := 0;\n    ELSE\n        localPattern := localPattern + 1;\n    END_IF;\n    CASE localPattern OF\n        0:\n            Green := FALSE;\n            Red := FALSE;\n            Yellow := FALSE;\n        1:\n            Green := TRUE;\n            Red := FALSE;\n            Yellow := FALSE;\n        2:\n            Green := FALSE;\n            Red := TRUE;\n            Yellow := FALSE;\n        3:\n            Green := FALSE;\n            Red := FALSE;\n            Yellow := TRUE;\n        4:\n            Green := TRUE;\n            Red := TRUE;\n            Yellow := TRUE;\n    END_CASE;\n    Pattern := localPattern;\nEND_IF;\nlocalPrevAdvance := Advance;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

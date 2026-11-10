@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    Initialized : BOOL;\n    RunTicks : UINT;\n    StoppedTicks : UINT;\nEND_VAR\nVAR_TEMP\n    Request : BOOL;\nEND_VAR",
+      "implementation": "#Request := #Demand OR #Manual;\n\nIF NOT #Initialized THEN\n    #Initialized := TRUE;\n    #Pump := FALSE;\n    #RunTicks := UINT#0;\n    #StoppedTicks := UINT#100;\nEND_IF;\n\nIF NOT #Permit THEN\n    IF #Pump THEN\n        #Pump := FALSE;\n        #RunTicks := UINT#0;\n        #StoppedTicks := UINT#0;\n    ELSIF #StoppedTicks < UINT#100 THEN\n        #StoppedTicks := #StoppedTicks + UINT#1;\n    END_IF;\nELSE\n    IF #Pump THEN\n        IF #RunTicks < UINT#200 THEN\n            #RunTicks := #RunTicks + UINT#1;\n        END_IF;\n\n        IF (#RunTicks >= UINT#200) AND NOT #Request THEN\n            #Pump := FALSE;\n            #RunTicks := UINT#0;\n            #StoppedTicks := UINT#0;\n        END_IF;\n    ELSE\n        IF #StoppedTicks < UINT#100 THEN\n            #StoppedTicks := #StoppedTicks + UINT#1;\n        END_IF;\n\n        IF #Request AND (#StoppedTicks >= UINT#100) THEN\n            #Pump := TRUE;\n            #RunTicks := UINT#0;\n\n            IF #Starts < UINT#65535 THEN\n                #Starts := #Starts + UINT#1;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms scan ticks: 200 ticks for minimum running time and 100 ticks for minimum stopped time. First-call initialization makes the stopped pump immediately ready to start. Stopped time advances while permission is absent, Permit loss overrides minimum running time, and Starts saturates at 65535. No external libraries or unsupported features are used."
+}

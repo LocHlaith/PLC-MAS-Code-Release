@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "Uses the explicitly requested TIA SCL target. Button history advances on every 10 ms invocation, including during reset and unavailability, so held presses are not replayed.",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    RequestLatched : BOOL := FALSE;\n    PreviousButton : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ButtonRising : BOOL;\nEND_VAR",
+      "implementation": "#ButtonRising := #Button AND NOT #PreviousButton;\n#PreviousButton := #Button;\n\nIF #Reset OR NOT #Available THEN\n    #RequestLatched := FALSE;\nELSIF #ButtonRising THEN\n    #RequestLatched := NOT #RequestLatched;\nEND_IF;\n\n#Requested := #RequestLatched;"
+    }
+  ],
+  "duts": []
+}

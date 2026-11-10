@@ -1,0 +1,123 @@
+{
+  "task_id": "CP-009",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "002726c4d262e1063ce3181cdf6f1113154eb5681544efd24be04157fe79092d",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 8
+    }
+  ],
+  "assertions": 115,
+  "passed_assertions": 112,
+  "failed_assertions": [
+    {
+      "case_id": "T07",
+      "tick": 7,
+      "expression": "#subject7.average",
+      "expected": {
+        "erratum": "E002",
+        "kind": "LREAL",
+        "value": "9007199254740992"
+      },
+      "tolerance": 1e-06,
+      "numeric_erratum": "E002",
+      "actual_encoding": "LWORD",
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0076",
+      "actual_type": "LWORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[76]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[76]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#4340_0000_0000_0004"
+    },
+    {
+      "case_id": "T07",
+      "tick": 8,
+      "expression": "#subject7.average",
+      "expected": {
+        "erratum": "E002",
+        "kind": "LREAL",
+        "value": "0.33333333333333331"
+      },
+      "tolerance": 1e-06,
+      "numeric_erratum": "E002",
+      "actual_encoding": "LWORD",
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0080",
+      "actual_type": "LWORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[80]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[80]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#0000_0000_0000_0000"
+    },
+    {
+      "case_id": "T07",
+      "tick": 11,
+      "expression": "#subject7.average",
+      "expected": {
+        "erratum": "E002",
+        "kind": "LREAL",
+        "value": "1.7976931348623157e+308"
+      },
+      "tolerance": 1e-06,
+      "numeric_erratum": "E002",
+      "actual_encoding": "LWORD",
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0092",
+      "actual_type": "LWORD",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[92]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[92]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#7FF0_0000_0000_0000"
+    }
+  ]
+}

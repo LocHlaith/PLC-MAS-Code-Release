@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localBinary : WORD;\n    localUnused : WORD;\nEND_VAR",
+      "implementation": "Position := 0;\nError := TRUE;\n\nIF (Width >= USINT#1) AND (Width <= USINT#16) THEN\n    localUnused := WORD#0;\n    IF Width < USINT#16 THEN\n        localUnused := SHR(Gray, Width);\n    END_IF;\n\n    IF localUnused = WORD#0 THEN\n        localBinary := Gray;\n        localBinary := localBinary XOR SHR(localBinary, 1);\n        localBinary := localBinary XOR SHR(localBinary, 2);\n        localBinary := localBinary XOR SHR(localBinary, 4);\n        localBinary := localBinary XOR SHR(localBinary, 8);\n        Position := WORD_TO_UINT(localBinary);\n        Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The active field is interpreted as the low-order Width bits, with higher bits treated as unused. Width 16 uses the entire WORD."
+}

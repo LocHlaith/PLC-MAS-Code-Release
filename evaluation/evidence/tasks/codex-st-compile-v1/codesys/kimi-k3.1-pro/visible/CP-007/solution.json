@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    enabled : BOOL := FALSE;\n    previousStart : BOOL := FALSE;\n    localStartEdge : BOOL;\n    localIndex : DINT;\n    localCompareIndex : DINT;\n    localRank : INT;\nEND_VAR",
+      "implementation": "localStartEdge := start AND NOT previousStart;\npreviousStart := start;\n\nIF stop THEN\n    enabled := FALSE;\nELSIF localStartEdge THEN\n    enabled := TRUE;\nEND_IF;\n\nIF NOT mode THEN\n    FOR localIndex := 1 TO 5 DO\n        pumpGroup[localIndex].RunComd := enabled AND pumpGroup[localIndex].selection;\n    END_FOR;\nELSE\n    FOR localIndex := 1 TO 5 DO\n        localRank := 1;\n        FOR localCompareIndex := 1 TO 5 DO\n            IF (pumpGroup[localCompareIndex].priority > pumpGroup[localIndex].priority)\n                OR ((pumpGroup[localCompareIndex].priority = pumpGroup[localIndex].priority)\n                    AND (localCompareIndex < localIndex)) THEN\n                localRank := localRank + 1;\n            END_IF;\n        END_FOR;\n        pumpGroup[localIndex].RunComd := enabled AND (localRank <= 3);\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": ""
+}

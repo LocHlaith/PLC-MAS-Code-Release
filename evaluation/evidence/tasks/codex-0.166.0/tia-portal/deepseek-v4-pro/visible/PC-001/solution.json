@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_001\"\nVERSION : 0.1\nVAR_INPUT\n    ContactOK : Array[1..3] of Bool;\n    Request : Bool;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : Array[1..3] of Bool;\n    Permit : Bool;\n    RunCommand : Bool;\n    FirstOpen : USInt;\nEND_VAR",
+      "implementation": "#ActiveStop[1] := NOT #ContactOK[1];\n#ActiveStop[2] := NOT #ContactOK[2];\n#ActiveStop[3] := NOT #ContactOK[3];\n#Permit := #ContactOK[1] AND #ContactOK[2] AND #ContactOK[3];\n#RunCommand := #Request AND #Permit;\n#FirstOpen := 0;\nIF NOT #ContactOK[1] THEN\n    #FirstOpen := 1;\nELSIF NOT #ContactOK[2] THEN\n    #FirstOpen := 2;\nELSIF NOT #ContactOK[3] THEN\n    #FirstOpen := 3;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Combinational normally-closed contact permissive panel. No persistent state, timers, edges, or library/system functions are required. Each 10 ms invocation samples the inputs and updates all outputs directly."
+}

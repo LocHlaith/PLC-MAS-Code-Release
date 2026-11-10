@@ -1,0 +1,119 @@
+{
+  "task_id": "CP-020",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "d55bbfeeffd42e644993f692767983f3f9fe2d9321a7cc0a329a60f1b19f511d",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 40
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 11
+    }
+  ],
+  "assertions": 164,
+  "passed_assertions": 160,
+  "failed_assertions": [
+    {
+      "case_id": "T02",
+      "tick": 25,
+      "expression": "#subject2.MotorForward",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0045",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[45]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[45]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 27,
+      "expression": "#subject2.MotorForward",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0048",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[48]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[48]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 29,
+      "expression": "#subject2.kick",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0051",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[51]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[51]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 30,
+      "expression": "#subject2.kick",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0052",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[52]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[52]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

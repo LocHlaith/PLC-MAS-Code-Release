@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AERATION_BLOWER_DELAYED_START",
+  "notes": "No explicit task ID or entry-point name was supplied, so the POU was named FB_AERATION_BLOWER_DELAYED_START from the task title slug. The UINT start counter saturates at 65535 as specified in the clarification. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_AERATION_BLOWER_DELAYED_START",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AERATION_BLOWER_DELAYED_START\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    localDoLow : BOOL;\n    localEstopOk : BOOL;\n    localTimerMs : UDINT := 0;\n    localPriorRun : BOOL := FALSE;\nEND_VAR",
+      "implementation": "localDoLow := DO_LOW;\nlocalEstopOk := AERATION_E_STOP_NC;\n\nIF (NOT localDoLow) OR (NOT localEstopOk) THEN\n    BLOWER_RUN := FALSE;\n    localTimerMs := 0;\nELSE\n    IF localTimerMs < 5000 THEN\n        localTimerMs := localTimerMs + 10;\n    END_IF;\n\n    IF localTimerMs >= 5000 THEN\n        BLOWER_RUN := TRUE;\n    ELSE\n        BLOWER_RUN := FALSE;\n    END_IF;\nEND_IF;\n\nIF BLOWER_RUN AND (NOT localPriorRun) THEN\n    IF AERATION_BLOWER_CYCLE_COUNT < 65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\n    END_IF;\nEND_IF;\n\nlocalPriorRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": []
+}

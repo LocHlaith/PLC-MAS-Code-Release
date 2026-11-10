@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n  ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n  ipValue : UDINT;\nEND_VAR\nVAR\n  localIndex : INT;\n  localLength : INT;\n  localChar : BYTE;\n  localDigit : UDINT;\n  localSegmentValue : UDINT;\n  localSegmentDigits : INT;\n  localSegmentCount : INT;\n  localResult : UDINT;\n  localValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := 0;\nlocalResult := 0;\nlocalValid := TRUE;\nlocalSegmentValue := 0;\nlocalSegmentDigits := 0;\nlocalSegmentCount := 0;\nlocalLength := Standard.LEN(ipText);\n\nFOR localIndex := 0 TO localLength - 1 DO\n  localChar := ipText[localIndex];\n  IF (localChar >= BYTE#48) AND (localChar <= BYTE#57) THEN\n    localSegmentDigits := localSegmentDigits + 1;\n    IF localSegmentDigits > 3 THEN\n      localValid := FALSE;\n    ELSE\n      localDigit := BYTE_TO_UDINT(localChar) - 48;\n      localSegmentValue := localSegmentValue * 10 + localDigit;\n      IF localSegmentValue > 255 THEN\n        localValid := FALSE;\n      END_IF;\n    END_IF;\n  ELSIF localChar = BYTE#46 THEN\n    IF (localSegmentDigits = 0) OR (localSegmentCount >= 3) THEN\n      localValid := FALSE;\n    ELSE\n      IF localValid THEN\n        localResult := localResult * 256 + localSegmentValue;\n      END_IF;\n      localSegmentCount := localSegmentCount + 1;\n    END_IF;\n    localSegmentValue := 0;\n    localSegmentDigits := 0;\n  ELSE\n    localValid := FALSE;\n  END_IF;\nEND_FOR;\n\nIF (localSegmentDigits = 0) OR (localSegmentCount <> 3) THEN\n  localValid := FALSE;\nEND_IF;\n\nIF localValid THEN\n  ipValue := localResult * 256 + localSegmentValue;\nELSE\n  ipValue := 0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was specified in the supplied context, so the function block is named from the task-title slug (FB_ipv4_parsing_with_format_and_range_checks). The block is stateless: it samples ipText once per call and recomputes ipValue from that call alone, returning 0 for any malformed, nondigit, wrong-segment-count, empty-segment, or out-of-range input. Leading zeros are treated as decimal. No platform incompatibilities were identified."
+}

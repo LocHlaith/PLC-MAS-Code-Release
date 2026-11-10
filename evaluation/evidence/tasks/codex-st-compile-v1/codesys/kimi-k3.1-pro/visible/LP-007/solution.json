@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localClampedTarget : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= LREAL#0.0)\n    OR (UpPerSecond > LREAL#10000.0)\n    OR (DownPerSecond <= LREAL#0.0)\n    OR (DownPerSecond > LREAL#10000.0);\n\nIF Reset THEN\n    OutputValue := LREAL#0.0;\nELSIF Enable AND NOT Error THEN\n    localClampedTarget := Target;\n    IF localClampedTarget < LREAL#0.0 THEN\n        localClampedTarget := LREAL#0.0;\n    ELSIF localClampedTarget > LREAL#100.0 THEN\n        localClampedTarget := LREAL#100.0;\n    END_IF;\n\n    IF localClampedTarget >= OutputValue THEN\n        OutputValue := OutputValue + LREAL#0.01 * UpPerSecond;\n        IF OutputValue > localClampedTarget THEN\n            OutputValue := localClampedTarget;\n        END_IF;\n    ELSE\n        OutputValue := OutputValue - LREAL#0.01 * DownPerSecond;\n        IF OutputValue < localClampedTarget THEN\n            OutputValue := localClampedTarget;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the specified fixed 10 ms invocation period. Reset has priority; disabled operation and invalid rates hold the previous output. No platform incompatibilities identified."
+}

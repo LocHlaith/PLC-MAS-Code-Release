@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Timing is tick-based on the documented 10 ms invocation period (100 ticks = 1 s). Uses the IEC 61131-3 integer division operator '/'. No other platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    Ticks : UDINT;\n    Step : UDINT;\n    PrevAutomatic : BOOL;\n    PrevModeCode : USINT;\n    NewSelection : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    Error := FALSE;\n    Ticks := 0;\n    Step := 0;\n    PrevAutomatic := Automatic;\n    PrevModeCode := ModeCode;\nELSE\n    NewSelection := (Automatic <> PrevAutomatic) OR ((NOT Automatic) AND (ModeCode <> PrevModeCode));\n\n    IF NewSelection THEN\n        Ticks := 0;\n        Step := 0;\n    END_IF;\n\n    Error := (NOT Automatic) AND (ModeCode > 3);\n\n    IF Error THEN\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\n    ELSIF Automatic THEN\n        Step := (Ticks / 100) MOD 3;\n        Green := (Step = 0);\n        Red := (Step = 1);\n        Yellow := (Step = 2);\n    ELSE\n        CASE ModeCode OF\n            0:\n                Green := FALSE;\n                Red := FALSE;\n                Yellow := FALSE;\n            1:\n                Green := TRUE;\n                Red := (Ticks MOD 200) >= 100;\n                Yellow := FALSE;\n            2:\n                Green := FALSE;\n                Red := TRUE;\n                Yellow := (Ticks MOD 100) >= 50;\n            3:\n                Green := (Ticks MOD 100) >= 50;\n                Red := FALSE;\n                Yellow := TRUE;\n        END_CASE;\n    END_IF;\n\n    Ticks := Ticks + 1;\n    PrevAutomatic := Automatic;\n    PrevModeCode := ModeCode;\nEND_IF"
+    }
+  ],
+  "duts": []
+}

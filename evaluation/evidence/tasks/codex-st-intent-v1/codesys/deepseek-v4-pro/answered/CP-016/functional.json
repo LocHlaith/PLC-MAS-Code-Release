@@ -1,0 +1,353 @@
+{
+  "task_id": "CP-016",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "697d2e69d4f4e2eeac8ce4534df7c64502c4ee01bad1771c2d44f1e27b18b3af",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 14
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 14
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 22
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 34
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 18
+    }
+  ],
+  "assertions": 146,
+  "passed_assertions": 117,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T01",
+      "expression": "subject1.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T01",
+      "expression": "subject1.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T01",
+      "expression": "subject1.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T02",
+      "expression": "subject2.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T02",
+      "expression": "subject2.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T04",
+      "expression": "subject4.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T05",
+      "expression": "subject5.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T06",
+      "expression": "subject6.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T06",
+      "expression": "subject6.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 7,
+      "case_id": "T06",
+      "expression": "subject6.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T07",
+      "expression": "subject7.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 7,
+      "case_id": "T07",
+      "expression": "subject7.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T08",
+      "expression": "subject8.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T08",
+      "expression": "subject8.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 7,
+      "case_id": "T08",
+      "expression": "subject8.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 10,
+      "case_id": "T08",
+      "expression": "subject8.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 13,
+      "case_id": "T08",
+      "expression": "subject8.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T09",
+      "expression": "subject9.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 7,
+      "case_id": "T09",
+      "expression": "subject9.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 10,
+      "case_id": "T09",
+      "expression": "subject9.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 13,
+      "case_id": "T09",
+      "expression": "subject9.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 16,
+      "case_id": "T09",
+      "expression": "subject9.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 19,
+      "case_id": "T09",
+      "expression": "subject9.conveyorLeft"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 22,
+      "case_id": "T09",
+      "expression": "subject9.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T10",
+      "expression": "subject10.conveyorRight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 10,
+      "case_id": "T10",
+      "expression": "subject10.conveyorRight"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 468.203,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 12744,
+          "cached_input_tokens": 7168,
+          "output_tokens": 10008
+        },
+        "process": {
+          "elapsed_seconds": 144.375
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "a26399267642c60ae119023887cea72cea55c2fb3c9510da5d01285273e94805"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "a26399267642c60ae119023887cea72cea55c2fb3c9510da5d01285273e94805",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 5.783
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 13937,
+          "cached_input_tokens": 7168,
+          "output_tokens": 10916
+        },
+        "process": {
+          "elapsed_seconds": 143.765
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "8643dce8b5354420ea11067cae6f6e6146c457711396cb0d944f730c31bcc69e"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "8643dce8b5354420ea11067cae6f6e6146c457711396cb0d944f730c31bcc69e",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.338
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 14055,
+          "cached_input_tokens": 7168,
+          "output_tokens": 3558
+        },
+        "process": {
+          "elapsed_seconds": 58.812
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "b8a75251640827f1a8aef059332a5b6d363c12d9aaf9c3e2f9b23788938dab1a"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "b8a75251640827f1a8aef059332a5b6d363c12d9aaf9c3e2f9b23788938dab1a",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.315
+      }
+    }
+  ]
+}

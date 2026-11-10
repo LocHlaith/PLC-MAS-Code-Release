@@ -1,0 +1,83 @@
+{
+  "task_id": "CP-015",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "0a355e4cded34a1b76e14a92acb70986338edf6f8ac20dd04334cf767d377ab6",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 20
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 25
+    }
+  ],
+  "assertions": 250,
+  "passed_assertions": 248,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T02",
+      "expression": "subject2.valveCRun"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T02",
+      "expression": "subject2.mixMotorRun"
+    }
+  ]
+}

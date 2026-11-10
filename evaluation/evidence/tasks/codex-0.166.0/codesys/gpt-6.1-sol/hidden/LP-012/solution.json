@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    inputText : STRING(16);\n    fieldLength : INT;\n    firstDigit : INT;\n    i : INT;\n    currentByte : BYTE;\n    digit : DINT;\n    magnitude : DINT;\n    magnitudeLimit : DINT;\n    isNegative : BOOL;\n    isValid : BOOL;\nEND_VAR",
+      "implementation": "inputText := Text;\nValue := 0;\nError := TRUE;\n\nfieldLength := LEN(inputText);\nfirstDigit := 1;\nisNegative := FALSE;\nmagnitude := DINT#0;\nisValid := fieldLength > 0;\n\nIF fieldLength > 0 THEN\n    currentByte := inputText[1];\n    IF currentByte = BYTE#16#2D THEN\n        isNegative := TRUE;\n        firstDigit := 2;\n    ELSIF currentByte = BYTE#16#2B THEN\n        firstDigit := 2;\n    END_IF;\nEND_IF;\n\nIF isNegative THEN\n    magnitudeLimit := DINT#32768;\nELSE\n    magnitudeLimit := DINT#32767;\nEND_IF;\n\nIF firstDigit > fieldLength THEN\n    isValid := FALSE;\nEND_IF;\n\nIF isValid THEN\n    FOR i := firstDigit TO fieldLength DO\n        currentByte := inputText[i];\n        IF (currentByte < BYTE#16#30) OR (currentByte > BYTE#16#39) THEN\n            isValid := FALSE;\n            EXIT;\n        END_IF;\n\n        digit := BYTE_TO_DINT(currentByte) - DINT#48;\n        (* Check before multiplication and addition to prevent overflow. *)\n        IF magnitude > ((magnitudeLimit - digit) / DINT#10) THEN\n            isValid := FALSE;\n            EXIT;\n        END_IF;\n        magnitude := magnitude * DINT#10 + digit;\n    END_FOR;\nEND_IF;\n\nIF isValid THEN\n    IF isNegative THEN\n        Value := DINT_TO_INT(-magnitude);\n    ELSE\n        Value := DINT_TO_INT(magnitude);\n    END_IF;\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

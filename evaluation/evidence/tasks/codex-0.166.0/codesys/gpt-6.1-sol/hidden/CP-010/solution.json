@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Uses exact 10 ms calls and the supplied analog temperature value. Heater is off at equality. The strict greater-than-5-second limit trips at 5.01 s; protection clears after 3 s.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    SensorFault : BOOL;\n    HeatingElapsed : TIME := T#0ms;\n    CoolingElapsed : TIME := T#0ms;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nSensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\n(* Advance elapsed time using the state held during the preceding interval. *)\nIF OverheatProtection THEN\n    HeatingElapsed := T#0ms;\n    CoolingElapsed := CoolingElapsed + T#10ms;\n    IF CoolingElapsed >= T#3s THEN\n        OverheatProtection := FALSE;\n        CoolingElapsed := T#0ms;\n    END_IF;\nELSE\n    CoolingElapsed := T#0ms;\n    IF HeaterOutput THEN\n        HeatingElapsed := HeatingElapsed + T#10ms;\n        IF HeatingElapsed > T#5s THEN\n            OverheatProtection := TRUE;\n            HeatingElapsed := T#0ms;\n        END_IF;\n    ELSE\n        HeatingElapsed := T#0ms;\n    END_IF;\nEND_IF;\n\nHeaterOutput := (NOT SensorFault)\n                AND (NOT OverheatProtection)\n                AND (TemperatureSensorInput < SetTemperature);\n\n(* Every interruption resets the continuous-heating duration. *)\nIF NOT HeaterOutput THEN\n    HeatingElapsed := T#0ms;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

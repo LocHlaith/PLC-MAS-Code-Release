@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    BinaryValue : WORD;\n    ShiftedGray : WORD;\n    ActiveMask : WORD;\nEND_VAR",
+      "implementation": "Position := UINT#0;\nError := FALSE;\n\nIF (Width = 0) OR (Width > 16) THEN\n    Error := TRUE;\nELSE\n    ActiveMask := WORD#16#FFFF;\n    IF Width < 16 THEN\n        ActiveMask := SHR(WORD#16#FFFF, 16 - Width);\n    END_IF;\n\n    IF (Gray AND NOT ActiveMask) <> WORD#0 THEN\n        Error := TRUE;\n    ELSE\n        BinaryValue := Gray;\n        ShiftedGray := SHR(Gray, 1);\n        WHILE ShiftedGray <> WORD#0 DO\n            BinaryValue := BinaryValue XOR ShiftedGray;\n            ShiftedGray := SHR(ShiftedGray, 1);\n        END_WHILE;\n        Position := WORD_TO_UINT(BinaryValue);\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

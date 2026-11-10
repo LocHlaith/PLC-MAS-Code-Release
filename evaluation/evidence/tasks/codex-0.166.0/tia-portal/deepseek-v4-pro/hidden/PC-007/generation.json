@@ -1,0 +1,76 @@
+{
+  "task_id": "PC-007",
+  "status": "compiled",
+  "elapsed_seconds": 402.07,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 9654,
+          "cached_input_tokens": 7168,
+          "output_tokens": 10439
+        },
+        "process": {
+          "elapsed_seconds": 172.382
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "db82080aa760989169e7ec4d9468757c523433749f24e6163e1a1b7787446b6e"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "db82080aa760989169e7ec4d9468757c523433749f24e6163e1a1b7787446b6e",
+        "warning_count": 3,
+        "error_count": 1,
+        "elapsed_seconds": 29.3360159
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 11103,
+          "cached_input_tokens": 7168,
+          "output_tokens": 2135
+        },
+        "process": {
+          "elapsed_seconds": 43.105
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "04c258a8a8e8194146c70039f5186bd9743132e3a1b11547f527ef5357f96abb"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "04c258a8a8e8194146c70039f5186bd9743132e3a1b11547f527ef5357f96abb",
+        "warning_count": 3,
+        "error_count": 2,
+        "elapsed_seconds": 25.5980045
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 11149,
+          "cached_input_tokens": 7168,
+          "output_tokens": 6337
+        },
+        "process": {
+          "elapsed_seconds": 101.065
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "856999dd028bd5d5229d93ded5cf6c53bacf378a1722acfacca3ed380c84c448"
+      },
+      "compile": {
+        "status": "pass",
+        "solution_sha256": "856999dd028bd5d5229d93ded5cf6c53bacf378a1722acfacca3ed380c84c448",
+        "warning_count": 0,
+        "error_count": 0,
+        "elapsed_seconds": 30.042569399999998
+      }
+    }
+  ]
+}

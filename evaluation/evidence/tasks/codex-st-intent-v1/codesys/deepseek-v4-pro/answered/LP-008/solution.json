@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_008\nVAR_INPUT\n\tData : ARRAY[0..31] OF BYTE;\n\tLength : USINT;\nEND_VAR\nVAR_OUTPUT\n\tChecksum : WORD;\n\tError : BOOL;\nEND_VAR\nVAR\n\tlocalIndex : DINT;\n\tlocalBit : DINT;\n\tlocalReg : WORD;\nEND_VAR",
+      "implementation": "IF Length > 32 THEN\n\tError := TRUE;\n\tChecksum := 16#0000;\nELSE\n\tError := FALSE;\n\tlocalReg := 16#FFFF;\n\tFOR localIndex := 0 TO USINT_TO_DINT(Length) - 1 DO\n\t\tlocalReg := localReg XOR SHL(BYTE_TO_WORD(Data[localIndex]), 8);\n\t\tFOR localBit := 0 TO 7 DO\n\t\t\tIF (localReg AND 16#8000) <> 0 THEN\n\t\t\t\tlocalReg := SHL(localReg, 1) XOR 16#1021;\n\t\t\tELSE\n\t\t\t\tlocalReg := SHL(localReg, 1);\n\t\t\tEND_IF;\n\t\tEND_FOR;\n\tEND_FOR;\n\tChecksum := localReg;\nEND_IF"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "notes": "TemperatureSensorInput supplies the analog module reading in engineering units. Timing uses exact 10 ms scan counts: protection trips before the 501st consecutive on-command and holds for 300 off-scans, including the trip scan. Cooling continues during sensor faults. Equality preserves the previous heater output.",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL := 0.0;\n    SetTempDisplay : REAL := 0.0;\n    HeaterStatus : BOOL := FALSE;\n    OverheatProtection : BOOL := FALSE;\n    HeaterOutput : BOOL := FALSE;\nEND_VAR\nVAR\n    OnScanCount : UINT := UINT#0;\n    CoolingScanCount : UINT := UINT#0;\nEND_VAR\nVAR_TEMP\n    PreviousHeaterOutput : BOOL;\n    PreviousProtection : BOOL;\n    Trip : BOOL;\nEND_VAR",
+      "implementation": "#PreviousHeaterOutput := #HeaterOutput;\n#PreviousProtection := #OverheatProtection;\n\n#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n// Evaluate protection using state from the preceding invocation.\n#Trip := (NOT #PreviousProtection)\n    AND #PreviousHeaterOutput\n    AND (#OnScanCount >= UINT#500);\n\n#OverheatProtection := #Trip\n    OR (#PreviousProtection AND (#CoolingScanCount < UINT#300));\n\nIF #PreviousProtection AND (#CoolingScanCount < UINT#300) THEN\n    #CoolingScanCount := #CoolingScanCount + UINT#1;\nELSIF #Trip THEN\n    #CoolingScanCount := UINT#1;\nELSE\n    #CoolingScanCount := UINT#0;\nEND_IF;\n\n// Protection and invalid sensor values immediately force the heater off.\nIF #OverheatProtection\n    OR (#TemperatureSensorInput < 0.0)\n    OR (#TemperatureSensorInput > 100.0) THEN\n    #HeaterOutput := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #HeaterOutput := TRUE;\nELSIF #TemperatureSensorInput > #SetTemperature THEN\n    #HeaterOutput := FALSE;\nELSE\n    #HeaterOutput := #PreviousHeaterOutput;\nEND_IF;\n\n// Each consecutive on-command contributes one 10 ms interval.\nIF #HeaterOutput THEN\n    IF #PreviousHeaterOutput THEN\n        #OnScanCount := #OnScanCount + UINT#1;\n    ELSE\n        #OnScanCount := UINT#1;\n    END_IF;\nELSE\n    #OnScanCount := UINT#0;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

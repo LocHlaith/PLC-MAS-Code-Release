@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : 0.1\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    crc : WORD;\n    byteIndex : INT;\n    bitIndex : INT;\n    byteCount : INT;\n    tempWord : WORD;\nEND_VAR",
+      "implementation": "#Error := #Length > 32;\nIF #Error THEN\n    #Checksum := 16#0000;\nELSE\n    #crc := 16#FFFF;\n    #byteCount := USINT_TO_INT(#Length);\n    FOR #byteIndex := 0 TO (#byteCount - 1) DO\n        #tempWord := BYTE_TO_WORD(#Data[#byteIndex]);\n        #crc := #crc XOR SHL(IN := #tempWord, N := 8);\n        FOR #bitIndex := 0 TO 7 DO\n            IF (#crc AND 16#8000) = 16#8000 THEN\n                #crc := SHL(IN := #crc, N := 1) XOR 16#1021;\n            ELSE\n                #crc := SHL(IN := #crc, N := 1);\n            END_IF;\n        END_FOR;\n    END_FOR;\n    #Checksum := #crc;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. CRC-16 is computed inline with the requested polynomial 16#1021, initial register 16#FFFF, MSB-first processing and no reflection or final XOR; SHL on WORD provides the 16-bit wrap. An empty payload returns 16#FFFF, and Length > 32 sets Error and returns zero."
+}

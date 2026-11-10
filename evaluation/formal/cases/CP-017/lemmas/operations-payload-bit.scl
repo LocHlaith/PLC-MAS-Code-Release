@@ -1,0 +1,153 @@
+TYPE ST_Recipe STRUCT
+ingredientRatio: BOOL;
+END_STRUCT END_TYPE
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+edgeQuery : BOOL; edgeAdd : BOOL; edgeDelete : BOOL; edgeModify : BOOL;
+matchIndex : USINT; emptyIndex : USINT; idZero : BOOL;
+entry : ARRAY[1..10] OF ST_Recipe;
+recipeIn : ST_Recipe;
+oldQuery : ST_Recipe;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL; recipeAdded : BOOL; recipeDeleted : BOOL; recipeModified : BOOL; recipeQueryResult : ST_Recipe; error : BOOL; status : WORD; recipe : ARRAY[1..10] OF ST_Recipe;
+END_VAR
+VAR_TEMP
+matchFound:BOOL; emptyFound:BOOL; op:INT; es:WORD; expect:BOOL;
+expect_1_ingredientRatio:BOOL;
+expect_2_ingredientRatio:BOOL;
+expect_3_ingredientRatio:BOOL;
+expect_4_ingredientRatio:BOOL;
+expect_5_ingredientRatio:BOOL;
+expect_6_ingredientRatio:BOOL;
+expect_7_ingredientRatio:BOOL;
+expect_8_ingredientRatio:BOOL;
+expect_9_ingredientRatio:BOOL;
+expect_10_ingredientRatio:BOOL;
+expectedQuery_ingredientRatio:BOOL;
+END_VAR
+BEGIN
+#recipeAdded := FALSE; #recipeDeleted := FALSE; #recipeModified := FALSE; #error := FALSE; #status := 0;
+#matchFound := #matchIndex <> 0; #emptyFound := #emptyIndex <> 0;
+#recipe[1].ingredientRatio := #entry[1].ingredientRatio;
+#recipe[2].ingredientRatio := #entry[2].ingredientRatio;
+#recipe[3].ingredientRatio := #entry[3].ingredientRatio;
+#recipe[4].ingredientRatio := #entry[4].ingredientRatio;
+#recipe[5].ingredientRatio := #entry[5].ingredientRatio;
+#recipe[6].ingredientRatio := #entry[6].ingredientRatio;
+#recipe[7].ingredientRatio := #entry[7].ingredientRatio;
+#recipe[8].ingredientRatio := #entry[8].ingredientRatio;
+#recipe[9].ingredientRatio := #entry[9].ingredientRatio;
+#recipe[10].ingredientRatio := #entry[10].ingredientRatio;
+#recipeQueryResult.ingredientRatio := #oldQuery.ingredientRatio;
+IF #edgeQuery THEN
+    IF #matchFound THEN
+        
+        
+        IF #matchIndex = 1 THEN #recipeQueryResult.ingredientRatio := #recipe[1].ingredientRatio; END_IF;
+IF #matchIndex = 2 THEN #recipeQueryResult.ingredientRatio := #recipe[2].ingredientRatio; END_IF;
+IF #matchIndex = 3 THEN #recipeQueryResult.ingredientRatio := #recipe[3].ingredientRatio; END_IF;
+IF #matchIndex = 4 THEN #recipeQueryResult.ingredientRatio := #recipe[4].ingredientRatio; END_IF;
+IF #matchIndex = 5 THEN #recipeQueryResult.ingredientRatio := #recipe[5].ingredientRatio; END_IF;
+IF #matchIndex = 6 THEN #recipeQueryResult.ingredientRatio := #recipe[6].ingredientRatio; END_IF;
+IF #matchIndex = 7 THEN #recipeQueryResult.ingredientRatio := #recipe[7].ingredientRatio; END_IF;
+IF #matchIndex = 8 THEN #recipeQueryResult.ingredientRatio := #recipe[8].ingredientRatio; END_IF;
+IF #matchIndex = 9 THEN #recipeQueryResult.ingredientRatio := #recipe[9].ingredientRatio; END_IF;
+IF #matchIndex = 10 THEN #recipeQueryResult.ingredientRatio := #recipe[10].ingredientRatio; END_IF;
+        
+        #status := 0;
+    ELSE
+        #status := 16#8001;
+        #error := TRUE;
+    END_IF;
+ELSIF #edgeAdd THEN
+    IF #idZero OR #matchFound THEN
+        #status := 16#8002;
+        #error := TRUE;
+    ELSIF NOT #emptyFound THEN
+        #status := 16#8003;
+        #error := TRUE;
+    ELSE
+        
+        
+        IF #emptyIndex = 1 THEN #recipe[1].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 2 THEN #recipe[2].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 3 THEN #recipe[3].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 4 THEN #recipe[4].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 5 THEN #recipe[5].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 6 THEN #recipe[6].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 7 THEN #recipe[7].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 8 THEN #recipe[8].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 9 THEN #recipe[9].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #emptyIndex = 10 THEN #recipe[10].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+        
+        #recipeAdded := TRUE;
+        #status := 0;
+    END_IF;
+ELSIF #edgeDelete THEN
+    IF NOT #matchFound THEN
+        #status := 16#8004;
+        #error := TRUE;
+    ELSE
+        
+        #recipeDeleted := TRUE;
+        #status := 0;
+    END_IF;
+ELSIF #edgeModify THEN
+    IF NOT #matchFound THEN
+        #status := 16#8005;
+        #error := TRUE;
+    ELSE
+        
+        
+        IF #matchIndex = 1 THEN #recipe[1].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 2 THEN #recipe[2].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 3 THEN #recipe[3].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 4 THEN #recipe[4].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 5 THEN #recipe[5].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 6 THEN #recipe[6].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 7 THEN #recipe[7].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 8 THEN #recipe[8].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 9 THEN #recipe[9].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+IF #matchIndex = 10 THEN #recipe[10].ingredientRatio := #recipeIn.ingredientRatio; END_IF;
+        
+        #recipeModified := TRUE;
+        #status := 0;
+    END_IF;
+END_IF;
+
+#op := 0; IF #edgeQuery THEN #op := 1; ELSIF #edgeAdd THEN #op := 2; ELSIF #edgeDelete THEN #op := 3; ELSIF #edgeModify THEN #op := 4; END_IF;
+#es := WORD#0; IF #op = 1 AND #matchIndex = 0 THEN #es := WORD#16#8001; ELSIF #op = 2 AND (#idZero OR #matchIndex <> 0) THEN #es := WORD#16#8002; ELSIF #op = 2 AND #emptyIndex = 0 THEN #es := WORD#16#8003; ELSIF #op = 3 AND #matchIndex = 0 THEN #es := WORD#16#8004; ELSIF #op = 4 AND #matchIndex = 0 THEN #es := WORD#16#8005; END_IF;
+#expect := #entry[1].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 1) OR (#op = 4 AND #matchIndex = 1) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_1_ingredientRatio := #expect;
+#expect := #entry[2].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 2) OR (#op = 4 AND #matchIndex = 2) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_2_ingredientRatio := #expect;
+#expect := #entry[3].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 3) OR (#op = 4 AND #matchIndex = 3) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_3_ingredientRatio := #expect;
+#expect := #entry[4].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 4) OR (#op = 4 AND #matchIndex = 4) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_4_ingredientRatio := #expect;
+#expect := #entry[5].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 5) OR (#op = 4 AND #matchIndex = 5) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_5_ingredientRatio := #expect;
+#expect := #entry[6].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 6) OR (#op = 4 AND #matchIndex = 6) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_6_ingredientRatio := #expect;
+#expect := #entry[7].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 7) OR (#op = 4 AND #matchIndex = 7) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_7_ingredientRatio := #expect;
+#expect := #entry[8].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 8) OR (#op = 4 AND #matchIndex = 8) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_8_ingredientRatio := #expect;
+#expect := #entry[9].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 9) OR (#op = 4 AND #matchIndex = 9) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_9_ingredientRatio := #expect;
+#expect := #entry[10].ingredientRatio; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 10) OR (#op = 4 AND #matchIndex = 10) THEN #expect := #recipeIn.ingredientRatio; END_IF; END_IF;
+#expect_10_ingredientRatio := #expect;
+#expectedQuery_ingredientRatio := #oldQuery.ingredientRatio;
+IF #op = 1 AND #matchIndex = 1 THEN #expectedQuery_ingredientRatio := #entry[1].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 2 THEN #expectedQuery_ingredientRatio := #entry[2].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 3 THEN #expectedQuery_ingredientRatio := #entry[3].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 4 THEN #expectedQuery_ingredientRatio := #entry[4].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 5 THEN #expectedQuery_ingredientRatio := #entry[5].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 6 THEN #expectedQuery_ingredientRatio := #entry[6].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 7 THEN #expectedQuery_ingredientRatio := #entry[7].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 8 THEN #expectedQuery_ingredientRatio := #entry[8].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 9 THEN #expectedQuery_ingredientRatio := #entry[9].ingredientRatio; END_IF;
+IF #op = 1 AND #matchIndex = 10 THEN #expectedQuery_ingredientRatio := #entry[10].ingredientRatio; END_IF;
+#fv_ok := NOT (#matchIndex >= 0 AND #matchIndex <= 10 AND #emptyIndex >= 0 AND #emptyIndex <= 10) OR ((#status = #es) AND (#error = (#es <> WORD#0)) AND (#recipeAdded = (#op = 2 AND #es = WORD#0)) AND (#recipeDeleted = (#op = 3 AND #es = WORD#0)) AND (#recipeModified = (#op = 4 AND #es = WORD#0)) AND (#recipe[1].ingredientRatio = #expect_1_ingredientRatio) AND (#recipe[2].ingredientRatio = #expect_2_ingredientRatio) AND (#recipe[3].ingredientRatio = #expect_3_ingredientRatio) AND (#recipe[4].ingredientRatio = #expect_4_ingredientRatio) AND (#recipe[5].ingredientRatio = #expect_5_ingredientRatio) AND (#recipe[6].ingredientRatio = #expect_6_ingredientRatio) AND (#recipe[7].ingredientRatio = #expect_7_ingredientRatio) AND (#recipe[8].ingredientRatio = #expect_8_ingredientRatio) AND (#recipe[9].ingredientRatio = #expect_9_ingredientRatio) AND (#recipe[10].ingredientRatio = #expect_10_ingredientRatio) AND (#recipeQueryResult.ingredientRatio = #expectedQuery_ingredientRatio));
+END_FUNCTION_BLOCK

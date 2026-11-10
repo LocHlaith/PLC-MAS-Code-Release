@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\nVERSION : 0.1\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    CurrentPattern : USINT := USINT#0;\n    PreviousAdvance : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    AdvanceSample : BOOL;\n    ResetSample : BOOL;\n    AdvanceRising : BOOL;\nEND_VAR",
+      "implementation": "#AdvanceSample := #Advance;\n#ResetSample := #Reset;\n#AdvanceRising := #AdvanceSample AND NOT #PreviousAdvance;\n#PreviousAdvance := #AdvanceSample;\n\nIF #ResetSample THEN\n    #CurrentPattern := USINT#0;\nELSIF #AdvanceRising THEN\n    CASE #CurrentPattern OF\n        USINT#0:\n            #CurrentPattern := USINT#1;\n        USINT#1:\n            #CurrentPattern := USINT#2;\n        USINT#2:\n            #CurrentPattern := USINT#3;\n        USINT#3:\n            #CurrentPattern := USINT#4;\n        USINT#4:\n            #CurrentPattern := USINT#0;\n    ELSE\n        #CurrentPattern := USINT#0;\n    END_CASE;\nEND_IF;\n\n#Pattern := #CurrentPattern;\n#Green := (#CurrentPattern = USINT#1) OR (#CurrentPattern = USINT#4);\n#Red := (#CurrentPattern = USINT#2) OR (#CurrentPattern = USINT#4);\n#Yellow := (#CurrentPattern = USINT#3) OR (#CurrentPattern = USINT#4);"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over a simultaneous Advance edge and consumes that edge, as clarified. PreviousAdvance is updated on every invocation, including Reset calls; therefore, a held Advance does not produce a delayed transition after Reset clears and must be released before another rising edge. This history behavior remains an assumption because clarification Q2 was unavailable. The CODESYS source-format wording is replaced by the configured TIA Portal V21 SCL external-source format while preserving the requested interface and behavior. No external libraries, timers, or hardware access are used."
+}

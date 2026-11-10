@@ -1,0 +1,37 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Demand : Bool;
+      Manual : Bool;
+      Permit : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_010";
+fv_first : BOOL := TRUE;
+fv_elapsed : UINT := 100;
+fv_pump : BOOL;
+fv_starts : UINT;
+fv_pre_Pump : Bool;
+fv_pre_Starts : UInt;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR ((#fv_candidate.Pump = FALSE) AND (#fv_candidate.Starts = 0));
+#fv_pre_Pump := #fv_candidate.Pump;
+#fv_pre_Starts := #fv_candidate.Starts;
+IF #fv_pre_Pump THEN IF #fv_elapsed < 200 THEN #fv_elapsed := #fv_elapsed + 1; END_IF; ELSE IF #fv_elapsed < 100 THEN #fv_elapsed := #fv_elapsed + 1; END_IF; END_IF; #fv_pump := FALSE; IF #Permit THEN IF #fv_pre_Pump THEN #fv_pump := (#Demand OR #Manual) OR #fv_elapsed < 200; ELSE #fv_pump := (#Demand OR #Manual) AND #fv_elapsed >= 100; END_IF; END_IF; #fv_starts := #fv_pre_Starts; IF #fv_pump AND NOT #fv_pre_Pump AND #fv_starts < 65535 THEN #fv_starts := #fv_starts + 1; END_IF; IF #fv_pump <> #fv_pre_Pump THEN #fv_elapsed := 0; END_IF;
+#fv_candidate.Demand := #Demand;
+#fv_candidate.Manual := #Manual;
+#fv_candidate.Permit := #Permit;
+#fv_candidate();
+#fv_p01 := #fv_candidate.Pump = #fv_pump;
+#fv_p03 := #fv_candidate.Starts = #fv_starts;
+#fv_p04 := (NOT (NOT #Permit)) OR (NOT #fv_candidate.Pump);
+#fv_ok := ((#fv_p00) AND (#fv_p01)) AND ((#fv_p03) AND (#fv_p04));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

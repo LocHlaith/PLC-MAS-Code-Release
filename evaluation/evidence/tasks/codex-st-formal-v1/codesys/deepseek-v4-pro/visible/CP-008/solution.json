@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_analog_batch_processing",
+  "pous": [
+    {
+      "name": "FB_analog_batch_processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_analog_batch_processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY [*] OF INT;\n    channels : ARRAY [*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localRaw : INT;\n    localRawDint : DINT;\n    localSpan : REAL;\n    localAnalogLower : DINT;\n    localAnalogUpper : DINT;\n    localChannelLower : DINT;\n    localChannelUpper : DINT;\n    localAnalogCount : DINT;\n    localChannelCount : DINT;\n    localProcessCount : DINT;\nEND_VAR",
+      "implementation": "localAnalogLower := LOWER_BOUND(analogValues, 1);\nlocalChannelLower := LOWER_BOUND(channels, 1);\nlocalAnalogUpper := UPPER_BOUND(analogValues, 1);\nlocalChannelUpper := UPPER_BOUND(channels, 1);\nlocalAnalogCount := localAnalogUpper - localAnalogLower + 1;\nlocalChannelCount := localChannelUpper - localChannelLower + 1;\nIF localAnalogCount < localChannelCount THEN\n    localProcessCount := localAnalogCount;\nELSE\n    localProcessCount := localChannelCount;\nEND_IF;\nIF count < localProcessCount THEN\n    localProcessCount := count;\nEND_IF;\nIF localProcessCount > 0 THEN\n    FOR localIndex := 0 TO localProcessCount - 1 BY 1 DO\n        IF channels[localChannelLower + localIndex].enable THEN\n            IF (channels[localChannelLower + localIndex].measuringMode < 0) OR (channels[localChannelLower + localIndex].measuringMode > 2) THEN\n                channels[localChannelLower + localIndex].retVal := WORD#16#8001;\n            ELSIF channels[localChannelLower + localIndex].hiLIM <= channels[localChannelLower + localIndex].loLIM THEN\n                channels[localChannelLower + localIndex].retVal := WORD#16#8002;\n            ELSE\n                channels[localChannelLower + localIndex].retVal := 0;\n                localRaw := analogValues[localAnalogLower + localIndex];\n                IF channels[localChannelLower + localIndex].measuringMode = 0 THEN\n                    localSpan := channels[localChannelLower + localIndex].hiLIM - channels[localChannelLower + localIndex].loLIM;\n                    IF channels[localChannelLower + localIndex].bipolar THEN\n                        localRawDint := INT_TO_DINT(localRaw);\n                        channels[localChannelLower + localIndex].outputValue := channels[localChannelLower + localIndex].loLIM + DINT_TO_REAL(localRawDint + DINT#27648) * localSpan / 55296.0;\n                    ELSE\n                        channels[localChannelLower + localIndex].outputValue := channels[localChannelLower + localIndex].loLIM + INT_TO_REAL(localRaw) * localSpan / 27648.0;\n                    END_IF;\n                ELSIF channels[localChannelLower + localIndex].measuringMode = 1 THEN\n                    channels[localChannelLower + localIndex].outputValue := INT_TO_REAL(localRaw) / 10.0;\n                ELSE\n                    channels[localChannelLower + localIndex].outputValue := INT_TO_REAL(localRaw) / 100.0;\n                END_IF;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": ""
+}

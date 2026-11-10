@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "notes": "No unsupported features. Uses the persistent output #Pattern as the sequence state and a VAR edge latch #PrevAdvance that is updated every invocation, including when Reset is active.",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\nVERSION : 0.1\nVAR_INPUT\n    Advance : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Pattern : USInt;\nEND_VAR\nVAR\n    PrevAdvance : Bool := FALSE;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Pattern := USINT#0;\nELSE\n    IF #Advance AND NOT #PrevAdvance THEN\n        #Pattern := (#Pattern + USINT#1) MOD USINT#5;\n    END_IF;\nEND_IF;\n\n#PrevAdvance := #Advance;\n\n#Green := (#Pattern = USINT#1) OR (#Pattern = USINT#4);\n#Red := (#Pattern = USINT#2) OR (#Pattern = USINT#4);\n#Yellow := (#Pattern = USINT#3) OR (#Pattern = USINT#4);"
+    }
+  ],
+  "duts": []
+}

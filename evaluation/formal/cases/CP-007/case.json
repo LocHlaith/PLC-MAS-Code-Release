@@ -1,0 +1,22 @@
+{
+  "task_id": "CP-007",
+  "entry_point": "FB_MultiPumpControl",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-007/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "0d3b9b436fcfe8489fdae37d5187c3c50372fc5041da9d2d959c227f24bd0a38",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Match upstream revised start-edge interpretation: latch only a fresh rising start request and consume start history unconditionally, including stopped and disabled invocations."
+  ],
+  "reference_sha256": "0e74486042984bfef8f113c530e5873e0074097c4fea687dbea43fe28b59e2a4",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

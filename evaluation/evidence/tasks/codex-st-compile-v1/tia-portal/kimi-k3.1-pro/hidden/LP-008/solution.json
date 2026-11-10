@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVERSION : 0.1\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    CrcRegister : WORD;\n    ByteIndex : INT;\n    BitIndex : INT;\nEND_VAR",
+      "implementation": "#Error := #Length > USINT#32;\n\nIF #Error THEN\n    #Checksum := WORD#16#0000;\nELSE\n    #CrcRegister := WORD#16#FFFF;\n\n    FOR #ByteIndex := 0 TO USINT_TO_INT(#Length) - 1 DO\n        #CrcRegister := #CrcRegister XOR SHL(IN := BYTE_TO_WORD(#Data[#ByteIndex]), N := 8);\n\n        FOR #BitIndex := 0 TO 7 DO\n            IF (#CrcRegister AND WORD#16#8000) <> WORD#16#0000 THEN\n                #CrcRegister := SHL(IN := #CrcRegister, N := 1) XOR WORD#16#1021;\n            ELSE\n                #CrcRegister := SHL(IN := #CrcRegister, N := 1);\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    #Checksum := #CrcRegister;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements CRC-16/CCITT-FALSE with polynomial 16#1021, initial register 16#FFFF, MSB-first processing, no reflection, and no final XOR. Empty payloads return 16#FFFF; lengths greater than 32 set Error and return zero. No unsupported features."
+}

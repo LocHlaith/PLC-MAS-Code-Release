@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Uses Siemens TIA Portal V21 SCL as requested. Demand and Manual are level requests combined by OR; withdrawn requests are not queued. Timing uses exact 10 ms invocation ticks, starting at zero on each output transition.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    runningTicks : UINT := UINT#0;\n    stoppedTicks : UINT := UINT#100;\nEND_VAR\nVAR_TEMP\n    requestNow : BOOL;\n    permitNow : BOOL;\n    nextPump : BOOL;\nEND_VAR",
+      "implementation": "#requestNow := #Demand OR #Manual;\n#permitNow := #Permit;\n\nIF #Pump THEN\n    IF #runningTicks < UINT#200 THEN\n        #runningTicks := #runningTicks + UINT#1;\n    END_IF;\nELSE\n    IF #stoppedTicks < UINT#100 THEN\n        #stoppedTicks := #stoppedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\n#nextPump := #Pump;\nIF NOT #permitNow THEN\n    #nextPump := FALSE;\nELSIF NOT #Pump THEN\n    IF #requestNow AND (#stoppedTicks >= UINT#100) THEN\n        #nextPump := TRUE;\n    END_IF;\nELSIF (#runningTicks >= UINT#200) AND (NOT #requestNow) THEN\n    #nextPump := FALSE;\nEND_IF;\n\nIF #nextPump <> #Pump THEN\n    IF #nextPump THEN\n        #runningTicks := UINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    ELSE\n        #stoppedTicks := UINT#0;\n    END_IF;\nEND_IF;\n\n#Pump := #nextPump;"
+    }
+  ],
+  "duts": []
+}

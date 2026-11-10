@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Dual_Word_Edge_Detection\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := DWORD#0;\n    localMask : DWORD;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "risingBits := value AND NOT previousValue;\nfallingBits := previousValue AND NOT value;\n\nhasChanged := value <> previousValue;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\n\nnoOfRisingBits := USINT#0;\nnoOfFallingBits := USINT#0;\nlocalMask := DWORD#16#00000001;\n\nFOR localIndex := 0 TO 31 DO\n    IF (risingBits AND localMask) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + USINT#1;\n    END_IF;\n    IF (fallingBits AND localMask) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + USINT#1;\n    END_IF;\n    localMask := SHL(localMask, 1);\nEND_FOR;\n\npreviousValue := value;"
+    }
+  ],
+  "duts": [],
+  "notes": "No known platform incompatibilities."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Weld_Gap_Alarm\"\nVERSION : 0.1\nVAR_INPUT\n    Gap_Exceeded : Bool;\n    Weld_E_Stop_NC : Bool;\n    DebounceTime : Time;\nEND_VAR\n\nVAR_OUTPUT\n    Operator_Alert : Bool;\n    Weld_Soft_Start_Active : Bool;\nEND_VAR\n\nVAR\n    InitTimer : Time;\n    GapDebounceTimer : Time;\nEND_VAR",
+      "implementation": "#Weld_Soft_Start_Active := #InitTimer < T#5s;\nIF NOT #Weld_E_Stop_NC THEN\n    #Operator_Alert := FALSE;\n    #GapDebounceTimer := T#0ms;\nELSIF #InitTimer < T#5s THEN\n    #Operator_Alert := FALSE;\n    #GapDebounceTimer := T#0ms;\nELSE\n    IF #Gap_Exceeded THEN\n        #GapDebounceTimer := #GapDebounceTimer + T#10ms;\n        #Operator_Alert := #GapDebounceTimer >= #DebounceTime;\n    ELSE\n        #Operator_Alert := FALSE;\n        #GapDebounceTimer := T#0ms;\n    END_IF;\nEND_IF;\n#InitTimer := #InitTimer + T#10ms;"
+    }
+  ],
+  "duts": [],
+  "notes": "No task ID was supplied, so the block is named FB_Weld_Gap_Alarm. Timing assumes the shared 10 ms scan. The 5 s power-up window is measured from the first call and advances every scan; Weld_Soft_Start_Active reports only this window. While Weld_E_Stop_NC is FALSE, Operator_Alert is forced FALSE and any incomplete debounce timing is cleared."
+}

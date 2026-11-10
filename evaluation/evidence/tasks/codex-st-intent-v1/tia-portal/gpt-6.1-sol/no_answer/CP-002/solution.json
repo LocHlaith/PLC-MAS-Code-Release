@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "History starts at zero. Outputs describe the current sampled transition and are recomputed on every 10 ms invocation.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL := FALSE;\n    hasRisingEdges : BOOL := FALSE;\n    risingBits : DWORD := DWORD#16#00000000;\n    noOfRisingBits : USINT := USINT#0;\n    hasFallingEdges : BOOL := FALSE;\n    fallingBits : DWORD := DWORD#16#00000000;\n    noOfFallingBits : USINT := USINT#0;\nEND_VAR\nVAR\n    previousValue : DWORD := DWORD#16#00000000;\nEND_VAR\nVAR_TEMP\n    currentSample : DWORD;\n    risingWork : DWORD;\n    fallingWork : DWORD;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#currentSample := #value;\n\n#hasChanged := (#currentSample <> #previousValue);\n#risingBits := #currentSample AND (NOT #previousValue);\n#fallingBits := #previousValue AND (NOT #currentSample);\n#hasRisingEdges := (#risingBits <> DWORD#16#00000000);\n#hasFallingEdges := (#fallingBits <> DWORD#16#00000000);\n\n#noOfRisingBits := USINT#0;\n#noOfFallingBits := USINT#0;\n#risingWork := #risingBits;\n#fallingWork := #fallingBits;\n\nFOR #bitIndex := INT#0 TO INT#31 DO\n    IF (#risingWork AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #noOfRisingBits := #noOfRisingBits + USINT#1;\n    END_IF;\n    IF (#fallingWork AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #noOfFallingBits := #noOfFallingBits + USINT#1;\n    END_IF;\n    #risingWork := SHR(IN := #risingWork, N := 1);\n    #fallingWork := SHR(IN := #fallingWork, N := 1);\nEND_FOR;\n\n#previousValue := #currentSample;"
+    }
+  ],
+  "duts": []
+}

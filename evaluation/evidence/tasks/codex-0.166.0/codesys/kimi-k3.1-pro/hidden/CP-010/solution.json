@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Temperature_Logic_Control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    SensorFault : BOOL;\n    HeatDemand : BOOL;\n    HeaterOnTime : TIME;\n    OverheatTime : TIME;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nSensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\nIF OverheatProtection THEN\n    OverheatTime := OverheatTime + T#10MS;\n    IF OverheatTime >= T#3S THEN\n        OverheatProtection := FALSE;\n        OverheatTime := T#0MS;\n    END_IF;\nELSE\n    OverheatTime := T#0MS;\nEND_IF;\n\nHeatDemand := (NOT SensorFault)\n    AND (NOT OverheatProtection)\n    AND (TemperatureSensorInput < SetTemperature);\n\nIF HeaterOutput AND HeatDemand THEN\n    HeaterOnTime := HeaterOnTime + T#10MS;\nELSE\n    HeaterOnTime := T#0MS;\nEND_IF;\n\nIF HeatDemand AND (HeaterOnTime >= T#5S) THEN\n    OverheatProtection := TRUE;\n    OverheatTime := T#0MS;\n    HeatDemand := FALSE;\nEND_IF;\n\nHeaterOutput := HeatDemand;\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the specified 10 ms invocation interval for deterministic timing. Continuous heater operation trips overheating protection at 5 s, and protection clears after a 3 s heater-off interval. Sensor faults force the heater off while allowing an active cooldown to complete. The heater is off when the temperature equals or exceeds the setpoint. No platform incompatibilities identified."
+}

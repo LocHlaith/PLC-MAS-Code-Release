@@ -1,0 +1,9 @@
+{
+  "plcverif": "E:/tool/PLCverif/cli-20261102",
+  "java": "E:/tool/Java/jdk-25.0.5.0.3/bin/java.exe",
+  "nusmv": "E:/tool/NuSMV/NuSMV-2.7.0-win64/bin/NuSMV.exe",
+  "nuxmv": "E:/tool/nuXmv/nuXmv-2.1.0-win64/bin/nuXmv.exe",
+  "compiler": "Tia1500",
+  "backend_timeout_seconds": 30,
+  "process_timeout_seconds": 55
+}

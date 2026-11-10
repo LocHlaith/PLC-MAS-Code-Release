@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_JamPumpDebouncingAndRuntimeMaintenance",
+  "notes": "The entry-point name uses the task title because the task ID is unspecified.",
+  "pous": [
+    {
+      "name": "FB_JamPumpDebouncingAndRuntimeMaintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_JamPumpDebouncingAndRuntimeMaintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    localCycleMs : ULINT;\n    localDebounceLimitMs : ULINT;\n    localDebounceElapsedMs : ULINT := ULINT#0;\n    localNextRuntimeNs : ULINT;\nEND_VAR\nVAR CONSTANT\n    localRuntimeLimitNs : ULINT := ULINT#16#7FFFFFFFFFFFFFFF;\nEND_VAR",
+      "implementation": "localCycleMs := UDINT_TO_ULINT(TIME_TO_UDINT(CycleTime));\nlocalDebounceLimitMs := UDINT_TO_ULINT(TIME_TO_UDINT(DebounceTime));\n\nIF PASTE_E_STOP_NC AND VISCOSITY_OK THEN\n    localDebounceElapsedMs := MIN(localDebounceLimitMs, localDebounceElapsedMs + localCycleMs);\n    VFD_RUN := localDebounceElapsedMs >= localDebounceLimitMs;\nELSE\n    localDebounceElapsedMs := ULINT#0;\n    VFD_RUN := FALSE;\nEND_IF;\n\nIF VFD_RUN THEN\n    (* The capped runtime plus one TIME interval fits in ULINT. *)\n    localNextRuntimeNs := LTIME_TO_ULINT(PUMP_RUNTIME_ACC) + (localCycleMs * ULINT#1000000);\n    PUMP_RUNTIME_ACC := ULINT_TO_LTIME(MIN(localRuntimeLimitNs, localNextRuntimeNs));\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LTIME#500h;"
+    }
+  ],
+  "duts": []
+}

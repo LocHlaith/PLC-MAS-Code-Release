@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localTarget : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= 0.0) OR (UpPerSecond > 10000.0) OR (DownPerSecond <= 0.0) OR (DownPerSecond > 10000.0);\n\nIF Reset THEN\n    OutputValue := 0.0;\nELSIF Enable AND NOT Error THEN\n    localTarget := Target;\n    IF localTarget < 0.0 THEN\n        localTarget := 0.0;\n    ELSIF localTarget > 100.0 THEN\n        localTarget := 100.0;\n    END_IF;\n\n    IF OutputValue < localTarget THEN\n        OutputValue := OutputValue + (UpPerSecond * 0.01);\n        IF OutputValue > localTarget THEN\n            OutputValue := localTarget;\n        END_IF;\n    ELSIF OutputValue > localTarget THEN\n        OutputValue := OutputValue - (DownPerSecond * 0.01);\n        IF OutputValue < localTarget THEN\n            OutputValue := localTarget;\n        END_IF;\n    END_IF;\n\n    IF OutputValue < 0.0 THEN\n        OutputValue := 0.0;\n    ELSIF OutputValue > 100.0 THEN\n        OutputValue := 100.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the fixed 10 ms invocation interval. Reset has priority over ramping; disabling the block or detecting an invalid rate otherwise preserves OutputValue. Target is clamped to 0..100 before slew limiting, and Error is evaluated on every invocation."
+}

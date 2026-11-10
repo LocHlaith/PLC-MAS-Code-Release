@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Implements per-bit rising/falling edge detection from a DWORD sample. previousValue starts at 0 per the formal pre(value)=0, so the first invocation compares the first sample against zero. Bit counts use an explicit 32-step popcount loop with only IEC operators; no project-defined types or helpers are required. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := 0;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "risingBits := value AND NOT previousValue;\nfallingBits := previousValue AND NOT value;\nnoOfRisingBits := USINT#0;\nnoOfFallingBits := USINT#0;\nFOR localIndex := 0 TO 31 BY 1 DO\n    IF (risingBits AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + USINT#1;\n    END_IF;\n    IF (fallingBits AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + USINT#1;\n    END_IF;\nEND_FOR;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\nhasChanged := value <> previousValue;\npreviousValue := value;"
+    }
+  ],
+  "duts": []
+}

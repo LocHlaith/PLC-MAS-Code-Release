@@ -1,0 +1,78 @@
+FUNCTION_BLOCK "FB_PC_014"
+VERSION : '0.1'
+VAR_INPUT
+    Automatic : Bool;
+    ModeCode : USInt;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+    Green : Bool;
+    Red : Bool;
+    Yellow : Bool;
+    Error : Bool;
+END_VAR
+VAR
+    prevAutomatic : Bool;
+    prevModeCode : USInt;
+    phase : Int;
+    validHistory : Bool;
+END_VAR
+BEGIN
+#Green := FALSE;
+#Red := FALSE;
+#Yellow := FALSE;
+#Error := FALSE;
+
+IF #Reset THEN
+    #phase := 0;
+    #validHistory := FALSE;
+ELSIF (NOT #Automatic) AND (#ModeCode > 3) THEN
+    #Error := TRUE;
+    #phase := 0;
+    #validHistory := FALSE;
+ELSE
+    #Error := FALSE;
+
+    IF (NOT #validHistory)
+       OR (#Automatic <> #prevAutomatic)
+       OR ((NOT #Automatic) AND (#ModeCode <> #prevModeCode)) THEN
+        #phase := 0;
+    ELSE
+        IF #Automatic THEN
+            #phase := (#phase + 1) MOD 300;
+        ELSIF #ModeCode = 1 THEN
+            #phase := (#phase + 1) MOD 200;
+        ELSIF (#ModeCode = 2) OR (#ModeCode = 3) THEN
+            #phase := (#phase + 1) MOD 100;
+        ELSE
+            #phase := 0;
+        END_IF;
+    END_IF;
+
+    #validHistory := TRUE;
+
+    IF #Automatic THEN
+        IF #phase < 100 THEN
+            #Green := TRUE;
+        ELSIF #phase < 200 THEN
+            #Red := TRUE;
+        ELSE
+            #Yellow := TRUE;
+        END_IF;
+    ELSE
+        IF #ModeCode = 1 THEN
+            #Green := TRUE;
+            #Red := (#phase >= 100);
+        ELSIF #ModeCode = 2 THEN
+            #Red := TRUE;
+            #Yellow := (#phase >= 50);
+        ELSIF #ModeCode = 3 THEN
+            #Yellow := TRUE;
+            #Green := (#phase >= 50);
+        END_IF;
+    END_IF;
+END_IF;
+
+#prevAutomatic := #Automatic;
+#prevModeCode := #ModeCode;
+END_FUNCTION_BLOCK

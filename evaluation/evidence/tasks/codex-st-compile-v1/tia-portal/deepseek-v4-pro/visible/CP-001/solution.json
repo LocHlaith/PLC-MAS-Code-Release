@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_FillingLine",
+  "pous": [
+    {
+      "name": "FB_FillingLine",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_FillingLine\"\nVERSION : 0.1\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    q : INT := 0;\n    prevCleaningConfirm : BOOL := FALSE;\n    prevFillingConfirm : BOOL := FALSE;\n    prevCappingConfirm : BOOL := FALSE;\n    prevPackingConfirm : BOOL := FALSE;\n    prevFinishedConfirm : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    riseCleaning : BOOL;\n    riseFilling : BOOL;\n    riseCapping : BOOL;\n    risePacking : BOOL;\n    riseFinished : BOOL;\nEND_VAR",
+      "implementation": "#riseCleaning := #cleaningConfirmButton AND NOT #prevCleaningConfirm;\n#riseFilling := #fillingConfirmButton AND NOT #prevFillingConfirm;\n#riseCapping := #cappingConfirmButton AND NOT #prevCappingConfirm;\n#risePacking := #packingConfirmButton AND NOT #prevPackingConfirm;\n#riseFinished := #finishedButton AND NOT #prevFinishedConfirm;\n\nIF #q = 0 AND #bottleSensor THEN\n    #q := 1;\nELSIF #q = 1 AND #riseCleaning THEN\n    #q := 2;\nELSIF #q = 2 AND #riseFilling THEN\n    #q := 3;\nELSIF #q = 3 AND #riseCapping THEN\n    #q := 4;\nELSIF #q = 4 AND #risePacking THEN\n    #q := 5;\nELSIF #q = 5 AND #riseFinished THEN\n    #q := 0;\nEND_IF;\n\n#Pump_Motor := (#q = 1);\n#Filling_Valve := (#q = 2);\n#Capping_Machine := (#q = 3);\n#Packing_Machine := (#q = 4);\n#Completion_Light := (#q = 5);\n\n#prevCleaningConfirm := #cleaningConfirmButton;\n#prevFillingConfirm := #fillingConfirmButton;\n#prevCappingConfirm := #cappingConfirmButton;\n#prevPackingConfirm := #packingConfirmButton;\n#prevFinishedConfirm := #finishedButton;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a six-state machine (0 idle, 1 clean, 2 fill, 3 cap, 4 pack, 5 complete). Confirmation buttons are handled as per-call rising edges computed from persistent previous-sample storage; edges in the wrong phase are consumed without advancing state. A held bottleSensor starts the next cycle on the call after finishedButton resets completion. All outputs are driven exclusively from the current state, guaranteeing at most one actuator is active. No library dependencies and no unsupported features."
+}

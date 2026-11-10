@@ -1,0 +1,21 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "d734831c2659e1fcbbfca0bf80a980da5eaec4ef5476b847006b75f60202cc13",
+  "evaluation_prompt_sha256": "aa1c03b96940d994a7e2cd35e853ec5a130de4a47781aa8850fe35f5937fee25",
+  "proof_sha256": "fc2412284f0dec98cc895f1e249f60d1b1bc834b146aa7ae0b489ecd78aa34e8",
+  "lemmas": [
+    {
+      "file": "all-alarm-control.scl",
+      "sha256": "1f573c2c8e278164e3b77148180e7cf511ecd6af09cc61fecdc5fee8655547b1",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Complete control/copy induction and full-domain IEEE arithmetic bounds; all source/helper loops have explicit finite ranks."
+}

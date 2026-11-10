@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Text : String[16];\nEND_VAR\nVAR_OUTPUT\n    Value : Int;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    Snapshot : String[16];\n    TextLength : Int;\n    Position : Int;\n    CharacterCode : Int;\n    Digit : Int;\n    LastDigitLimit : Int;\n    Negative : Bool;\n    Valid : Bool;\n    Magnitude : DInt;\nEND_VAR",
+      "implementation": "#Snapshot := #Text;\n#Value := 0;\n#Error := TRUE;\n#Negative := FALSE;\n#Valid := TRUE;\n#Magnitude := 0;\n#Position := 1;\n#LastDigitLimit := 7;\n#TextLength := LEN(#Snapshot);\n\nIF #TextLength = 0 THEN\n    #Valid := FALSE;\nELSE\n    #CharacterCode := BYTE_TO_INT(CHAR_TO_BYTE(#Snapshot[1]));\n    IF (#CharacterCode = 43) OR (#CharacterCode = 45) THEN\n        #Negative := (#CharacterCode = 45);\n        IF #Negative THEN\n            #LastDigitLimit := 8;\n        END_IF;\n        #Position := 2;\n    END_IF;\n\n    IF #Position > #TextLength THEN\n        #Valid := FALSE;\n    ELSE\n        WHILE (#Position <= #TextLength) AND #Valid DO\n            #CharacterCode := BYTE_TO_INT(CHAR_TO_BYTE(#Snapshot[#Position]));\n            IF (#CharacterCode < 48) OR (#CharacterCode > 57) THEN\n                #Valid := FALSE;\n            ELSE\n                #Digit := #CharacterCode - 48;\n                IF (#Magnitude > 3276) OR ((#Magnitude = 3276) AND (#Digit > #LastDigitLimit)) THEN\n                    #Valid := FALSE;\n                ELSE\n                    #Magnitude := (#Magnitude * 10) + INT_TO_DINT(#Digit);\n                END_IF;\n            END_IF;\n            #Position := #Position + 1;\n        END_WHILE;\n    END_IF;\nEND_IF;\n\nIF #Valid THEN\n    IF #Negative THEN\n        #Magnitude := -#Magnitude;\n    END_IF;\n    #Value := DINT_TO_INT(#Magnitude);\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in TIA Portal V21 SCL as directed by the invocation environment; String[16] preserves the requested STRING(16) capacity. Parsing uses only native string and conversion operations, with no external libraries or retained parser state. Outputs are recomputed on every invocation, and sign-specific range guards run before accumulation to prevent arithmetic wraparound."
+}

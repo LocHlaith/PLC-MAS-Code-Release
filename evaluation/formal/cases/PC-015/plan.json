@@ -1,0 +1,21 @@
+{
+  "kind": "source-induction",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07"
+  ],
+  "harness_sha256": "e8b724015d77537d97c714eb5c90502442e62ca2f99c22b98008b8422c757060",
+  "reviewed_source_sha256": "2f28bb8d6077b0550d19d3d309667cf66386a3b8a07feb7bf3b2ab55ecec4c15",
+  "evaluation_prompt_sha256": "2b3cc5e920a561c2067091ac3251ba5631692ce5013e6c0778985970baf48f0a",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free. elapsed increments only before a timeout transition, stays <=100, and resets on each newly started operation.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "628eca3daedb2dc796ac985127ac52bb785621491f630f22608cfe1d7b8026e8"
+}

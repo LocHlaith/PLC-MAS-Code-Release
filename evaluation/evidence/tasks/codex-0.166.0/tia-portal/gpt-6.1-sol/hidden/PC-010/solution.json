@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Uses exact 10 ms scan counters. A fresh instance is stopped and immediately ready to start. No external dependencies.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    OnTicks : UINT := UINT#0;\n    OffTicks : UINT := UINT#100;\nEND_VAR\nVAR_TEMP\n    Request : BOOL;\nEND_VAR",
+      "implementation": "#Request := #Demand OR #Manual;\n\nIF #Pump THEN\n    // Advance elapsed running time only on calls after the start.\n    IF #OnTicks < UINT#200 THEN\n        #OnTicks := #OnTicks + UINT#1;\n    END_IF;\n\n    IF (NOT #Permit) OR ((#OnTicks >= UINT#200) AND (NOT #Request)) THEN\n        #Pump := FALSE;\n        #OnTicks := UINT#0;\n        #OffTicks := UINT#0;\n    END_IF;\nELSE\n    // Stopped time advances regardless of permission.\n    IF #OffTicks < UINT#100 THEN\n        #OffTicks := #OffTicks + UINT#1;\n    END_IF;\n\n    IF #Permit AND #Request AND (#OffTicks >= UINT#100) THEN\n        #Pump := TRUE;\n        #OnTicks := UINT#0;\n        #OffTicks := UINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

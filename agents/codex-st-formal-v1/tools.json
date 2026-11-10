@@ -1,0 +1,8 @@
+{
+  "plcverif": "third_party/plcverif/cli",
+  "java": "third_party/plcverif/java/jdk-25.0.2/bin/java.exe",
+  "nusmv": "third_party/plcverif/NuSMV-2.7.0-win64/bin/NuSMV.exe",
+  "compiler": "Tia1500",
+  "backend_timeout_seconds": 30,
+  "process_timeout_seconds": 65
+}

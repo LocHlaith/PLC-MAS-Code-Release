@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_multi_pump_switching_control",
+  "pous": [
+    {
+      "name": "FB_multi_pump_switching_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_multi_pump_switching_control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    mode : Bool;\n    start : Bool;\n    stop : Bool;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : Array[1..5] of \"ST_Pump\";\nEND_VAR\nVAR\n    prevStart : Bool;\n    runActive : Bool;\nEND_VAR\nVAR_TEMP\n    startEdge : Bool;\n    selected : Array[1..5] of Bool;\n    i : Int;\n    slot : Int;\n    bestIdx : Int;\nEND_VAR",
+      "implementation": "#startEdge := #start AND NOT #prevStart;\n\nIF #stop THEN\n    #runActive := FALSE;\nELSIF #startEdge THEN\n    #runActive := TRUE;\nEND_IF;\n\nFOR #i := 1 TO 5 DO\n    #selected[#i] := FALSE;\nEND_FOR;\n\nIF #mode THEN\n    FOR #slot := 1 TO 3 DO\n        #bestIdx := 0;\n        FOR #i := 1 TO 5 DO\n            IF NOT #selected[#i] THEN\n                IF #bestIdx = 0 THEN\n                    #bestIdx := #i;\n                ELSIF #pumpGroup[#i].priority > #pumpGroup[#bestIdx].priority THEN\n                    #bestIdx := #i;\n                END_IF;\n            END_IF;\n        END_FOR;\n        IF #bestIdx <> 0 THEN\n            #selected[#bestIdx] := TRUE;\n        END_IF;\n    END_FOR;\nELSE\n    FOR #i := 1 TO 5 DO\n        #selected[#i] := #pumpGroup[#i].selection;\n    END_FOR;\nEND_IF;\n\nFOR #i := 1 TO 5 DO\n    #pumpGroup[#i].RunComd := #runActive AND #selected[#i];\nEND_FOR;\n\n#prevStart := #start;\n"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : Int;\n    selection : Bool;\n    RunComd : Bool;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "No task ID or block name was supplied, so the block is named per the fallback rule using the normalized task title. Per the answered Q1 clause, start is a rising-edge request while stop is a level-dominant signal: a held start does not repeat, and a TRUE stop level clears the run-active latch (winning over a simultaneous start edge). Mode changes preserve the run-active latch and re-select the pump set immediately; automatic tie-breaking keeps the lower array index. priority and selection are read-only; only RunComd is written. No timer or elapsed-time state is used because none is required."
+}

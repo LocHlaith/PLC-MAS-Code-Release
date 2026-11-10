@@ -1,0 +1,21 @@
+{
+  "task_id": "CP-001",
+  "entry_point": "FB_Filling_Line_Control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-001/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "585a40072dafa225000c69df681be484f60dbe449ca518f347896426bf26e9c3",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Consume all five confirmation inputs every call and advance only on a fresh edge owned by the current phase, as required by the revised upstream acknowledgment convention."
+  ],
+  "reference_sha256": "6ec49a8ffd26e880e16a61edcf850102414c36a368ce7547413b87252fc6d2fc",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

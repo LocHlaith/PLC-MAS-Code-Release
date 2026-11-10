@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4_Parsing_with_Format_and_Range_Checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localPosition : INT;\n    localLength : INT;\n    localSegmentIndex : INT;\n    localSegmentDigits : INT;\n    localSegmentValue : UDINT;\n    localDigit : UDINT;\n    localAccumulator : UDINT;\n    localValid : BOOL;\n    localCharacter : STRING(1);\n    localCharacterCode : BYTE;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalPosition := 0;\nlocalLength := 0;\nlocalSegmentIndex := 1;\nlocalSegmentDigits := 0;\nlocalSegmentValue := UDINT#0;\nlocalDigit := UDINT#0;\nlocalAccumulator := UDINT#0;\nlocalValid := TRUE;\nlocalCharacter := '';\nlocalCharacterCode := BYTE#0;\n\nlocalLength := Standard.LEN(ipText);\n\nFOR localPosition := 1 TO localLength DO\n    localCharacter := Standard.MID(ipText, 1, localPosition);\n    localCharacterCode := localCharacter[0];\n\n    IF localCharacterCode = BYTE#46 THEN\n        IF localValid AND (localSegmentDigits > 0) AND (localSegmentIndex <= 3) THEN\n            localAccumulator := localAccumulator * UDINT#256 + localSegmentValue;\n            localSegmentIndex := localSegmentIndex + 1;\n            localSegmentValue := UDINT#0;\n            localSegmentDigits := 0;\n        ELSE\n            localValid := FALSE;\n        END_IF;\n    ELSIF (localCharacterCode >= BYTE#48) AND (localCharacterCode <= BYTE#57) THEN\n        IF localValid THEN\n            localDigit := BYTE_TO_UDINT(localCharacterCode) - UDINT#48;\n            IF (localSegmentValue > UDINT#25) OR\n               ((localSegmentValue = UDINT#25) AND (localDigit > UDINT#5)) THEN\n                localValid := FALSE;\n            ELSE\n                localSegmentValue := localSegmentValue * UDINT#10 + localDigit;\n                localSegmentDigits := localSegmentDigits + 1;\n            END_IF;\n        END_IF;\n    ELSE\n        localValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF localValid AND (localSegmentDigits > 0) AND (localSegmentIndex = 4) THEN\n    localAccumulator := localAccumulator * UDINT#256 + localSegmentValue;\n    ipValue := localAccumulator;\nELSE\n    ipValue := UDINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Each invocation parses the supplied text independently. Leading zeros are accepted because the contract limits segment values rather than digit counts. No custom data types or external libraries are required."
+}

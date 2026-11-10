@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    localViscosityOk : BOOL;\n    localEStopNc : BOOL;\n    localDebounceTime : TIME;\n    localCycleTime : TIME;\n    localDebounceAccum : LTIME;\n    localDebounceValid : BOOL;\nEND_VAR",
+      "implementation": "localViscosityOk := VISCOSITY_OK;\nlocalEStopNc := PASTE_E_STOP_NC;\nlocalDebounceTime := DebounceTime;\nlocalCycleTime := CycleTime;\n\nIF localViscosityOk THEN\n    localDebounceAccum := localDebounceAccum + TIME_TO_LTIME(localCycleTime);\nELSE\n    localDebounceAccum := LTIME#0s;\nEND_IF;\n\nIF NOT localEStopNc AND (localDebounceAccum < TIME_TO_LTIME(localDebounceTime)) THEN\n    localDebounceAccum := LTIME#0s;\nEND_IF;\n\nlocalDebounceValid := localViscosityOk AND (localDebounceAccum >= TIME_TO_LTIME(localDebounceTime));\n\nVFD_RUN := localEStopNc AND localDebounceValid;\n\nIF VFD_RUN THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + TIME_TO_LTIME(localCycleTime);\nEND_IF;\n\nIF PUMP_RUNTIME_ACC >= TIME_TO_LTIME(T#500h) THEN\n    PUMP_MAINT_DUE := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was specified, so the function block is named FB_jam_pump_debouncing_and_runtime_maintenance from the task title slug. Power-up states rely on CODESYS default zero initialization for BOOL and LTIME storage. The viscosity condition becomes valid when the continuously accumulated TRUE time reaches DebounceTime (inclusive), and emergency stop clears only incomplete debounce timing. PUMP_MAINT_DUE is latched TRUE at or beyond 500 hours and never influences VFD_RUN. TIME_TO_LTIME and LTIME#0s are used from the Standard library/IEC built-ins."
+}

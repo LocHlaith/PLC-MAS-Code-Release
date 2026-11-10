@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localUnit : UINT;\n    localTen : UINT;\n    localHundred : UINT;\n    localThousand : UINT;\nEND_VAR",
+      "implementation": "localUnit := WORD_TO_UINT(Packed AND WORD#16#000F);\nlocalTen := WORD_TO_UINT(SHR(Packed, 4) AND WORD#16#000F);\nlocalHundred := WORD_TO_UINT(SHR(Packed, 8) AND WORD#16#000F);\nlocalThousand := WORD_TO_UINT(SHR(Packed, 12) AND WORD#16#000F);\n\nIF (localUnit <= 9) AND (localTen <= 9) AND (localHundred <= 9) AND (localThousand <= 9) THEN\n    BatchNumber := localUnit + localTen * UINT#10 + localHundred * UINT#100 + localThousand * UINT#1000;\n    Error := FALSE;\nELSE\n    BatchNumber := 0;\n    Error := TRUE;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Each call decodes the current Packed value from its four nibbles (unit at bits 0..3 through thousands at bits 12..15) with no retained state."
+}

@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "Start latches operation until stop; stop takes precedence. Mode, selections and priorities are reevaluated each 10 ms call. Equal priorities favor the lower array index.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR\n    runEnabled : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    j : INT;\n    higherPriorityCount : INT;\nEND_VAR",
+      "implementation": "IF #stop THEN\n    #runEnabled := FALSE;\nELSIF #start THEN\n    #runEnabled := TRUE;\nEND_IF;\n\nFOR #i := 1 TO 5 DO\n    IF NOT #runEnabled THEN\n        #pumpGroup[#i].RunComd := FALSE;\n    ELSIF #mode THEN\n        #higherPriorityCount := 0;\n        FOR #j := 1 TO 5 DO\n            IF (#pumpGroup[#j].priority > #pumpGroup[#i].priority)\n                OR ((#pumpGroup[#j].priority = #pumpGroup[#i].priority) AND (#j < #i)) THEN\n                #higherPriorityCount := #higherPriorityCount + 1;\n            END_IF;\n        END_FOR;\n        #pumpGroup[#i].RunComd := (#higherPriorityCount < 3);\n    ELSE\n        #pumpGroup[#i].RunComd := #pumpGroup[#i].selection;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ]
+}

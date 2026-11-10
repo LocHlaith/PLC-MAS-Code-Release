@@ -1,0 +1,23 @@
+{
+  "task_id": "LP-001",
+  "entry_point": "FB_LP_001",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-001/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "c3fde27aaae62f7ae2940e417f60a1ddcfd53e2ea47502f698b7ff3ae155a39d",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect.",
+    "Count the fixed 32 bit positions explicitly, preserving the population-count invariant while removing overloaded shifts and runtime loop control."
+  ],
+  "reference_sha256": "7cf25f2739f4834e1702f84ea096ecd85c37d23dac6dd99b1a423c5669e765a6",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

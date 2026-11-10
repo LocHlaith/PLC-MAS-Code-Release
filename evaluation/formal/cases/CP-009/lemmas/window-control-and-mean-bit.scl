@@ -1,0 +1,121 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION_BLOCK "FB_Calculate_Moving_Average"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+  cyclicExecution : Bool;
+  trigger : Bool;
+  value : Bool;
+  windowSize : Int;
+  reset : Bool;
+    fv_mean_bit : BOOL;
+END_VAR
+VAR_OUTPUT
+  average : Bool;
+  windowSizeReached : Bool;
+  error : Bool;
+  status : Word;
+END_VAR
+VAR
+  history : Array[0..99] of Bool;
+  count : Int;
+  fill : Int;
+  lastTrigger : Bool;
+  lastWindowSize : Int;
+END_VAR
+VAR_TEMP
+  i : Int;
+END_VAR
+BEGIN
+IF #reset THEN
+    #count := 0;
+    #fill := 0;
+    #lastWindowSize := 0;
+    #average := FALSE;
+    #windowSizeReached := FALSE;
+    #error := FALSE;
+    #status := W#16#0000;
+ELSIF (#windowSize < 1) OR (#windowSize > 100) THEN
+    #count := 0;
+    #fill := 0;
+    #lastWindowSize := 0;
+    #average := FALSE;
+    #windowSizeReached := FALSE;
+    #error := TRUE;
+    #status := W#16#8200;
+ELSE
+    IF #lastWindowSize <> #windowSize THEN
+        #count := 0;
+        #fill := 0;
+    END_IF;
+
+    IF #cyclicExecution OR (#trigger AND NOT #lastTrigger) THEN
+        IF #count < #windowSize THEN
+            #count := #count + 1;
+            #fill := #fill + 1;
+        END_IF;
+    END_IF;
+    #average := FALSE;
+    IF #count > 0 THEN #average := #fv_mean_bit; END_IF;
+
+    #windowSizeReached := (#count >= #windowSize);
+    #error := FALSE;
+    #status := W#16#0000;
+    #lastWindowSize := #windowSize;
+END_IF;
+
+#lastTrigger := #trigger;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+cyclicExecution : Bool;
+  trigger : Bool;
+  value : Bool;
+  windowSize : Int;
+  reset : Bool;
+    fv_mean_bit : BOOL;
+END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR
+    subject : "FB_Calculate_Moving_Average";
+    first : BOOL := TRUE;
+    previousTrigger : BOOL;
+    previousWindow : INT;
+    count : INT;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+    valid : BOOL;
+    expectedAverage : BOOL;
+    expectedError : BOOL;
+    expectedStatus : WORD;
+    full : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.average AND NOT #subject.windowSizeReached AND NOT #subject.error AND #subject.status = WORD#0 AND #subject.count = 0 AND #subject.fill = 0 AND #subject.lastWindowSize = 0 AND NOT #subject.lastTrigger);
+#valid := #windowSize >= 1 AND #windowSize <= 100;
+#expectedAverage := FALSE; #expectedError := FALSE; #expectedStatus := WORD#0; #full := FALSE;
+IF #reset OR NOT #valid THEN
+    #count := 0; #previousWindow := 0;
+    IF NOT #reset THEN #expectedError := TRUE; #expectedStatus := WORD#16#8200; END_IF;
+ELSE
+    IF #previousWindow <> #windowSize THEN #count := 0; END_IF;
+    #previousWindow := #windowSize;
+    IF #cyclicExecution OR (#trigger AND NOT #previousTrigger) THEN
+        #count := #count + 1;
+        IF #count > #windowSize THEN #count := #windowSize; END_IF;
+    END_IF;
+    IF #count > 0 THEN #expectedAverage := #fv_mean_bit; END_IF;
+    #full := #count = #windowSize;
+END_IF;
+#subject.cyclicExecution := #cyclicExecution;
+#subject.trigger := #trigger;
+#subject.value := #value;
+#subject.windowSize := #windowSize;
+#subject.reset := #reset;
+#subject.fv_mean_bit := #fv_mean_bit;
+#subject();
+#fv_ok := #initialized AND #subject.average = #expectedAverage AND #subject.error = #expectedError AND #subject.status = #expectedStatus AND #subject.windowSizeReached = #full AND #subject.count = #count AND #subject.fill = #count AND #subject.lastWindowSize = #previousWindow AND #subject.lastTrigger = #trigger AND #count >= 0 AND #count <= 100;
+#previousTrigger := #trigger; #first := FALSE;
+END_FUNCTION_BLOCK

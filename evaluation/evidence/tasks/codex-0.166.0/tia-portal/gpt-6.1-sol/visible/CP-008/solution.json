@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "notes": "No task ID was supplied; the entry name is derived from the task title. Scaling uses LREAL intermediates before final REAL conversion.",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Analog_Batch_Processing\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF \"ST_AnalogChannel\";\nEND_VAR\nVAR_TEMP\n    analogLowerBound : DINT;\n    channelLowerBound : DINT;\n    ordinal : DINT;\n    analogIndex : DINT;\n    channelIndex : DINT;\n    mode : INT;\n    rawValue : LREAL;\n    lowerLimit : LREAL;\n    upperLimit : LREAL;\n    scaledValue : LREAL;\nEND_VAR",
+      "implementation": "IF #count > 0 THEN\n    #analogLowerBound := LOWER_BOUND(ARR := #analogValues, DIM := 1);\n    #channelLowerBound := LOWER_BOUND(ARR := #channels, DIM := 1);\n\n    FOR #ordinal := 0 TO (#count - 1) DO\n        #analogIndex := #analogLowerBound + #ordinal;\n        #channelIndex := #channelLowerBound + #ordinal;\n\n        IF #channels[#channelIndex].enable THEN\n            #mode := #channels[#channelIndex].measuringMode;\n\n            IF (#mode < 0) OR (#mode > 2) THEN\n                #channels[#channelIndex].retVal := W#16#8001;\n            ELSIF #channels[#channelIndex].hiLIM <= #channels[#channelIndex].loLIM THEN\n                #channels[#channelIndex].retVal := W#16#8002;\n            ELSE\n                #rawValue := INT_TO_LREAL(#analogValues[#analogIndex]);\n\n                CASE #mode OF\n                    0:\n                        #lowerLimit := REAL_TO_LREAL(#channels[#channelIndex].loLIM);\n                        #upperLimit := REAL_TO_LREAL(#channels[#channelIndex].hiLIM);\n\n                        // Weighted endpoints avoid cancellation and intermediate REAL overflow.\n                        IF #channels[#channelIndex].bipolar THEN\n                            #scaledValue := ((LREAL#27648.0 - #rawValue) * #lowerLimit\n                                + (#rawValue + LREAL#27648.0) * #upperLimit)\n                                / LREAL#55296.0;\n                        ELSE\n                            #scaledValue := ((LREAL#27648.0 - #rawValue) * #lowerLimit\n                                + #rawValue * #upperLimit)\n                                / LREAL#27648.0;\n                        END_IF;\n                    1:\n                        #scaledValue := #rawValue / LREAL#10.0;\n                    2:\n                        #scaledValue := #rawValue / LREAL#100.0;\n                END_CASE;\n\n                #channels[#channelIndex].outputValue := LREAL_TO_REAL(#scaledValue);\n                #channels[#channelIndex].retVal := W#16#0000;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE \"ST_AnalogChannel\"\nVERSION : 0.1\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ]
+}

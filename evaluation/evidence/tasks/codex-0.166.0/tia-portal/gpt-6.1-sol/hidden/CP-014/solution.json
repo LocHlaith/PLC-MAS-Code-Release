@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "Block name derived from the task title because no task ID was supplied. Leading zeros are accepted. Parsing is recomputed on every invocation.",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing_with_Format_and_Range_Checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ipText : STRING[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR_TEMP\n    textLength : INT;\n    charIndex : INT;\n    currentChar : CHAR;\n    segmentValue : UINT;\n    dotCount : INT;\n    segmentHasDigit : BOOL;\n    addressValue : UDINT;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(#ipText);\n#segmentValue := UINT#0;\n#dotCount := 0;\n#segmentHasDigit := FALSE;\n#addressValue := UDINT#0;\n\nFOR #charIndex := 1 TO #textLength DO\n    #currentChar := #ipText[#charIndex];\n\n    IF (#currentChar >= '0') AND (#currentChar <= '9') THEN\n        #segmentValue := (#segmentValue * UINT#10)\n            + (BYTE_TO_UINT(CHAR_TO_BYTE(#currentChar)) - UINT#48);\n\n        IF #segmentValue > UINT#255 THEN\n            RETURN;\n        END_IF;\n\n        #segmentHasDigit := TRUE;\n\n    ELSIF #currentChar = '.' THEN\n        IF (NOT #segmentHasDigit) OR (#dotCount >= 3) THEN\n            RETURN;\n        END_IF;\n\n        #addressValue := (#addressValue * UDINT#256)\n            + UINT_TO_UDINT(#segmentValue);\n        #dotCount := #dotCount + 1;\n        #segmentValue := UINT#0;\n        #segmentHasDigit := FALSE;\n\n    ELSE\n        RETURN;\n    END_IF;\nEND_FOR;\n\nIF (#dotCount = 3) AND #segmentHasDigit THEN\n    #ipValue := (#addressValue * UDINT#256)\n        + UINT_TO_UDINT(#segmentValue);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

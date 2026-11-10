@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localPreviousFlow : LREAL;\n    localHistoryValid : BOOL;\n    localCandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := LREAL#0.0;\n    Error := FALSE;\n    localPreviousFlow := LREAL#0.0;\n    localHistoryValid := FALSE;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    localPreviousFlow := LREAL#0.0;\n    localHistoryValid := FALSE;\nELSIF (Flow < LREAL#0.0) OR (Flow > LREAL#1000.0) THEN\n    Error := TRUE;\n    localPreviousFlow := LREAL#0.0;\n    localHistoryValid := FALSE;\nELSIF NOT localHistoryValid THEN\n    Error := FALSE;\n    localPreviousFlow := Flow;\n    localHistoryValid := TRUE;\nELSE\n    localCandidateVolume := Volume + LREAL#0.005 * (localPreviousFlow + Flow);\n    IF localCandidateVolume > LREAL#1.0E9 THEN\n        Error := TRUE;\n        localPreviousFlow := LREAL#0.0;\n        localHistoryValid := FALSE;\n    ELSE\n        Volume := localCandidateVolume;\n        Error := FALSE;\n        localPreviousFlow := Flow;\n        localHistoryValid := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the fixed 10 ms invocation interval, giving a trapezoidal interval contribution of 0.005 * (previous accepted Flow + current Flow) litres."
+}

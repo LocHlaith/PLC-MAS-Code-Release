@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "notes": "Implements a latched six-state sequence: idle, cleaning, filling, capping, packing, and completion. Active-high confirmations advance only their corresponding state. Outputs reflect the new state in the same invocation, and the completion light remains on until finishedButton is pressed. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Filling_Line_Control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    localState : INT;\nEND_VAR",
+      "implementation": "CASE localState OF\n    0:\n        IF bottleSensor THEN\n            localState := 1;\n        END_IF;\n    1:\n        IF cleaningConfirmButton THEN\n            localState := 2;\n        END_IF;\n    2:\n        IF fillingConfirmButton THEN\n            localState := 3;\n        END_IF;\n    3:\n        IF cappingConfirmButton THEN\n            localState := 4;\n        END_IF;\n    4:\n        IF packingConfirmButton THEN\n            localState := 5;\n        END_IF;\n    5:\n        IF finishedButton THEN\n            localState := 0;\n        END_IF;\nELSE\n    localState := 0;\nEND_CASE;\n\nPump_Motor := (localState = 1);\nFilling_Valve := (localState = 2);\nCapping_Machine := (localState = 3);\nPacking_Machine := (localState = 4);\nCompletion_Light := (localState = 5);"
+    }
+  ],
+  "duts": []
+}

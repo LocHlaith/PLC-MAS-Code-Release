@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localLimit : DINT;\n    localValue : INT;\nEND_VAR",
+      "implementation": "IF Count > 16 THEN\n    Error := TRUE;\n    Bins[0] := 0;\n    Bins[1] := 0;\n    Bins[2] := 0;\n    Bins[3] := 0;\n    Outside := 0;\nELSE\n    Error := FALSE;\n    Bins[0] := 0;\n    Bins[1] := 0;\n    Bins[2] := 0;\n    Bins[3] := 0;\n    Outside := 0;\n    localLimit := TO_DINT(Count) - 1;\n    FOR localIndex := 0 TO localLimit DO\n        localValue := Values[localIndex];\n        IF localValue < 0 OR localValue > 40 THEN\n            Outside := Outside + 1;\n        ELSIF localValue <= 9 THEN\n            Bins[0] := Bins[0] + 1;\n        ELSIF localValue <= 19 THEN\n            Bins[1] := Bins[1] + 1;\n        ELSIF localValue <= 29 THEN\n            Bins[2] := Bins[2] + 1;\n        ELSE\n            Bins[3] := Bins[3] + 1;\n        END_IF;\n    END_FOR;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Invalid Count (>16) is evaluated before the scan and clears all counts. Count=0 produces localLimit = -1, so the FOR loop executes zero iterations, yielding an all-zero summary with Error FALSE."
+}

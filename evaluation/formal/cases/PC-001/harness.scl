@@ -1,0 +1,29 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+ContactOK : ARRAY[1..3] OF BOOL;
+    Request : BOOL;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_001";
+fv_first : BOOL := TRUE;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (TRUE);
+#fv_candidate.ContactOK[1] := #ContactOK[1];
+#fv_candidate.ContactOK[2] := #ContactOK[2];
+#fv_candidate.ContactOK[3] := #ContactOK[3];
+#fv_candidate.Request := #Request;
+#fv_candidate();
+#fv_p01 := ((#fv_candidate.ActiveStop[1] = NOT #ContactOK[1])) AND ((#fv_candidate.ActiveStop[2] = NOT #ContactOK[2]) AND (#fv_candidate.ActiveStop[3] = NOT #ContactOK[3]));
+#fv_p02 := (#fv_candidate.Permit = (((#ContactOK[1])) AND ((#ContactOK[2]) AND (#ContactOK[3])))) AND (#fv_candidate.RunCommand = (#Request AND #fv_candidate.Permit));
+#fv_p03 := (((NOT ((NOT #ContactOK[1]))) OR (#fv_candidate.FirstOpen = 1)) AND ((NOT ((#ContactOK[1]) AND (NOT #ContactOK[2]))) OR (#fv_candidate.FirstOpen = 2))) AND (((NOT (((#ContactOK[1])) AND ((#ContactOK[2]) AND (NOT #ContactOK[3])))) OR (#fv_candidate.FirstOpen = 3)) AND ((NOT (((#ContactOK[1])) AND ((#ContactOK[2]) AND (#ContactOK[3])))) OR (#fv_candidate.FirstOpen = 0)));
+#fv_ok := ((#fv_p00) AND (#fv_p01)) AND ((#fv_p02) AND (#fv_p03));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4Parser",
+  "notes": "No task ID was supplied; the entry point is FB_IPv4Parser.",
+  "pous": [
+    {
+      "name": "FB_IPv4Parser",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4Parser\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localTextLength : INT;\n    localIndex : INT;\n    localCharacter : BYTE;\n    localDigitCount : INT;\n    localSegmentCount : INT;\n    localSegmentValue : UDINT;\n    localAddress : UDINT;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalTextLength := Standard.LEN(ipText);\nlocalDigitCount := 0;\nlocalSegmentCount := 1;\nlocalSegmentValue := UDINT#0;\nlocalAddress := UDINT#0;\nlocalValid := (localTextLength >= 7) AND (localTextLength <= 15);\n\nIF localValid THEN\n    FOR localIndex := 0 TO localTextLength - 1 DO\n        localCharacter := ipText[localIndex];\n\n        IF (localCharacter >= BYTE#48) AND (localCharacter <= BYTE#57) THEN\n            IF localDigitCount >= 3 THEN\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n\n            localDigitCount := localDigitCount + 1;\n            localSegmentValue := localSegmentValue * UDINT#10 + (BYTE_TO_UDINT(localCharacter) - UDINT#48);\n\n            IF localSegmentValue > UDINT#255 THEN\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n        ELSIF localCharacter = BYTE#46 THEN\n            IF (localDigitCount = 0) OR (localSegmentCount >= 4) THEN\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n\n            localAddress := localAddress * UDINT#256 + localSegmentValue;\n            localSegmentCount := localSegmentCount + 1;\n            localSegmentValue := UDINT#0;\n            localDigitCount := 0;\n        ELSE\n            localValid := FALSE;\n            EXIT;\n        END_IF;\n    END_FOR;\n\n    IF localValid AND (localSegmentCount = 4) AND (localDigitCount > 0) THEN\n        ipValue := localAddress * UDINT#256 + localSegmentValue;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

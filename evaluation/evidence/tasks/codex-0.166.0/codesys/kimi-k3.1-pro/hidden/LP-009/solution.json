@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    PreviousFlow : LREAL;\n    HasPrevious : BOOL;\n    TrialVolume : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := 0.0;\n    PreviousFlow := 0.0;\n    HasPrevious := FALSE;\n    Error := FALSE;\nELSIF NOT Enable THEN\n    PreviousFlow := 0.0;\n    HasPrevious := FALSE;\n    Error := FALSE;\nELSIF (Flow < 0.0) OR (Flow > 1000.0) THEN\n    PreviousFlow := 0.0;\n    HasPrevious := FALSE;\n    Error := TRUE;\nELSIF NOT HasPrevious THEN\n    PreviousFlow := Flow;\n    HasPrevious := TRUE;\n    Error := FALSE;\nELSE\n    TrialVolume := Volume + ((PreviousFlow + Flow) * 0.005);\n    IF TrialVolume > 1.0E9 THEN\n        PreviousFlow := 0.0;\n        HasPrevious := FALSE;\n        Error := TRUE;\n    ELSE\n        Volume := TrialVolume;\n        PreviousFlow := Flow;\n        HasPrevious := TRUE;\n        Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses trapezoidal integration over the fixed 0.01 s invocation interval. Reset has highest priority. Disabled, rejected, and overflowing samples clear integration continuity while preserving Volume. No platform incompatibilities identified."
+}

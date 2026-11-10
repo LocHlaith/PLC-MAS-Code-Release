@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AERATION_BLOWER_DELAYED_START",
+  "pous": [
+    {
+      "name": "FB_AERATION_BLOWER_DELAYED_START",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AERATION_BLOWER_DELAYED_START\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := 0;\nEND_VAR\nVAR\n    localQualificationTicks : UINT := 0;\n    localPreviousRun : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF localPreviousRun THEN\n        localQualificationTicks := 500;\n        BLOWER_RUN := TRUE;\n    ELSE\n        IF localQualificationTicks < 500 THEN\n            localQualificationTicks := localQualificationTicks + 1;\n        END_IF;\n\n        IF localQualificationTicks >= 500 THEN\n            BLOWER_RUN := TRUE;\n        ELSE\n            BLOWER_RUN := FALSE;\n        END_IF;\n    END_IF;\nELSE\n    localQualificationTicks := 0;\n    BLOWER_RUN := FALSE;\nEND_IF;\n\nIF BLOWER_RUN AND NOT localPreviousRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF;\n\nlocalPreviousRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "The 5-second delay is implemented as 500 consecutive qualifying 10 ms invocations, including the first qualifying invocation. Demand loss or an active emergency stop takes priority, immediately disables the blower, resets qualification timing, and preserves the cycle count. Requalification is level-based and does not require a new DO_LOW edge. Cycle-count overflow uses native UINT arithmetic because no saturation policy is specified. The POU name follows the requested fallback naming rule because no entry-point name was supplied."
+}

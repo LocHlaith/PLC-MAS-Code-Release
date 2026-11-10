@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_004\nVAR_INPUT\n    Sample : BOOL;\n    LatencyMs : DINT;\n    NodeOK : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UINT := UINT#0;\n    MinLatencyMs : DINT := DINT#0;\n    MaxLatencyMs : DINT := DINT#0;\n    HaveValid : BOOL := FALSE;\nEND_VAR\nVAR\n    previousSample : BOOL := FALSE;\n    localSample : BOOL;\n    localLatencyMs : DINT;\n    localNodeOK : BOOL;\n    localReset : BOOL;\n    localRisingEdge : BOOL;\nEND_VAR",
+      "implementation": "localSample := Sample;\nlocalLatencyMs := LatencyMs;\nlocalNodeOK := NodeOK;\nlocalReset := Reset;\n\nlocalRisingEdge := localSample AND NOT previousSample;\npreviousSample := localSample;\n\nIF localReset THEN\n    ErrorCount := UINT#0;\n    MinLatencyMs := DINT#0;\n    MaxLatencyMs := DINT#0;\n    HaveValid := FALSE;\nELSIF localRisingEdge THEN\n    IF localNodeOK AND (localLatencyMs >= DINT#1) AND (localLatencyMs <= DINT#60000) THEN\n        IF NOT HaveValid THEN\n            MinLatencyMs := localLatencyMs;\n            MaxLatencyMs := localLatencyMs;\n            HaveValid := TRUE;\n        ELSE\n            IF localLatencyMs < MinLatencyMs THEN\n                MinLatencyMs := localLatencyMs;\n            END_IF;\n            IF localLatencyMs > MaxLatencyMs THEN\n                MaxLatencyMs := localLatencyMs;\n            END_IF;\n        END_IF;\n    ELSE\n        IF ErrorCount < UINT#65535 THEN\n            ErrorCount := ErrorCount + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No clarification was available for simultaneous Reset and Sample rising edge. Reset is therefore dominant: it clears all statistics and discards the coincident observation. Sample history still updates during Reset, so holding Sample TRUE does not trigger another observation when Reset is released."
+}

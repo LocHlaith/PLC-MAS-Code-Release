@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LReal;\n    X : Array[0..4] of LReal;\n    Y : Array[0..4] of LReal;\nEND_VAR\nVAR_OUTPUT\n    Value : LReal;\n    Clamped : Bool;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    Index : Int;\n    Valid : Bool;\nEND_VAR",
+      "implementation": "#Value := 0.0;\n#Clamped := FALSE;\n#Error := FALSE;\n#Valid := TRUE;\n\nFOR #Index := 0 TO 4 DO\n    IF (#X[#Index] < -1.0E6) OR (#X[#Index] > 1.0E6)\n        OR (#Y[#Index] < -1.0E6) OR (#Y[#Index] > 1.0E6) THEN\n        #Valid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR #Index := 0 TO 3 DO\n    IF (#X[#Index + 1] - #X[#Index]) < 0.001 THEN\n        #Valid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF NOT #Valid THEN\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\nIF #InputValue < #X[0] THEN\n    #Value := #Y[0];\n    #Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nIF #InputValue > #X[4] THEN\n    #Value := #Y[4];\n    #Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nFOR #Index := 0 TO 3 DO\n    IF (#InputValue >= #X[#Index]) AND (#InputValue <= #X[#Index + 1]) THEN\n        #Value := #Y[#Index]\n            + (#Y[#Index + 1] - #Y[#Index])\n            * (#InputValue - #X[#Index])\n            / (#X[#Index + 1] - #X[#Index]);\n        RETURN;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless implementation with table bounds and minimum-spacing validation, endpoint clamping, and piecewise linear interpolation. No helper objects or unsupported features are required."
+}

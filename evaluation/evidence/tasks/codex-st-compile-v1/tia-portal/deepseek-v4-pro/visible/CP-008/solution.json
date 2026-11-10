@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Analog_Batch_Processing\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF \"ST_AnalogChannel\";\nEND_VAR\nVAR_TEMP\n    aLower : DINT;\n    aUpper : DINT;\n    cLower : DINT;\n    cUpper : DINT;\n    aLen : DINT;\n    cLen : DINT;\n    avail : DINT;\n    processCount : DINT;\n    k : DINT;\n    chIdx : DINT;\n    anIdx : DINT;\n    rawValue : INT;\n    rawReal : REAL;\n    hi : REAL;\n    lo : REAL;\n    measMode : INT;\n    bipolar : BOOL;\n    status : WORD;\nEND_VAR",
+      "implementation": "#aLower := LOWER_BOUND(ARR := #analogValues, DIM := 1);\n#aUpper := UPPER_BOUND(ARR := #analogValues, DIM := 1);\n#cLower := LOWER_BOUND(ARR := #channels, DIM := 1);\n#cUpper := UPPER_BOUND(ARR := #channels, DIM := 1);\n#aLen := #aUpper - #aLower + 1;\n#cLen := #cUpper - #cLower + 1;\n#avail := #aLen;\nIF #cLen < #avail THEN\n    #avail := #cLen;\nEND_IF;\n#processCount := #count;\nIF #processCount < 0 THEN\n    #processCount := 0;\nEND_IF;\nIF #processCount > #avail THEN\n    #processCount := #avail;\nEND_IF;\nIF #processCount > 0 THEN\n    FOR #k := 0 TO #processCount - 1 DO\n        #chIdx := #cLower + #k;\n        #anIdx := #aLower + #k;\n        IF #channels[#chIdx].enable THEN\n            #measMode := #channels[#chIdx].measuringMode;\n            #bipolar := #channels[#chIdx].bipolar;\n            #hi := #channels[#chIdx].hiLIM;\n            #lo := #channels[#chIdx].loLIM;\n            #rawValue := #analogValues[#anIdx];\n            #status := WORD#16#0000;\n            IF (#measMode <> 0) AND (#measMode <> 1) AND (#measMode <> 2) THEN\n                #status := WORD#16#8001;\n            ELSIF #hi <= #lo THEN\n                #status := WORD#16#8002;\n            END_IF;\n            #channels[#chIdx].retVal := #status;\n            IF #status = WORD#16#0000 THEN\n                #rawReal := INT_TO_REAL(#rawValue);\n                IF #measMode = 0 THEN\n                    IF #bipolar THEN\n                        #channels[#chIdx].outputValue := #lo + ((#rawReal + 27648.0) * (#hi - #lo)) / 55296.0;\n                    ELSE\n                        #channels[#chIdx].outputValue := #lo + (#rawReal * (#hi - #lo)) / 27648.0;\n                    END_IF;\n                ELSIF #measMode = 1 THEN\n                    #channels[#chIdx].outputValue := #rawReal / 10.0;\n                ELSE\n                    #channels[#chIdx].outputValue := #rawReal / 100.0;\n                END_IF;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE \"ST_AnalogChannel\"\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "No unsupported features required. ARRAY[*] bounds are read with LOWER_BOUND/UPPER_BOUND, configuration fields and analogValues are never written, and only retVal/outputValue are updated for selected enabled channels."
+}

@@ -1,0 +1,23 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    ch : CHAR;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+    accepted : BOOL;
+    digit : INT;
+    code : INT;
+END_VAR
+BEGIN
+#accepted := (#ch >= '0') AND (#ch <= '9');
+#digit := 0;
+IF #accepted THEN
+    #digit := BYTE_TO_INT(CHAR_TO_BYTE(#ch)) - 48;
+END_IF;
+#code := BYTE_TO_INT(CHAR_TO_BYTE(#ch));
+#fv_ok := (#accepted = (#code >= 48 AND #code <= 57)) AND
+    (NOT #accepted OR #digit = #code - 48) AND
+    ((#ch = '.') = (#code = 46));
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    localRunTicks : UDINT := UDINT#0;\n    localStoppedTicks : UDINT := UDINT#100;\n    localRequest : BOOL;\n    localPermit : BOOL;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\nlocalPermit := Permit;\n\nIF Pump THEN\n    IF localRunTicks < UDINT#200 THEN\n        localRunTicks := localRunTicks + UDINT#1;\n    END_IF;\n\n    IF NOT localPermit THEN\n        Pump := FALSE;\n        localStoppedTicks := UDINT#0;\n    ELSIF (localRunTicks >= UDINT#200) AND (NOT localRequest) THEN\n        Pump := FALSE;\n        localStoppedTicks := UDINT#0;\n    END_IF;\nELSE\n    IF localStoppedTicks < UDINT#100 THEN\n        localStoppedTicks := localStoppedTicks + UDINT#1;\n    END_IF;\n\n    IF localPermit AND localRequest AND (localStoppedTicks >= UDINT#100) THEN\n        Pump := TRUE;\n        localRunTicks := UDINT#0;\n        IF Starts < UINT#65535 THEN\n            Starts := Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks: 200 ticks for the minimum running period and 100 ticks for the minimum stopped period. Each output transition initializes the corresponding elapsed interval to zero. The initial stopped tick count is 100 so a fresh instance is ready to start immediately. Stopped time accumulates regardless of Permit, Starts saturates at 65535, and at most one output transition occurs per invocation. No platform incompatibilities identified."
+}

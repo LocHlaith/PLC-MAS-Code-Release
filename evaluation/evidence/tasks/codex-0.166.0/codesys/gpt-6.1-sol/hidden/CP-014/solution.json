@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4_Parsing_with_Format_and_Range_Checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    textLength : INT;\n    characterIndex : INT;\n    characterCode : BYTE;\n    segmentValue : UDINT;\n    accumulatedValue : UDINT;\n    completedSegments : INT;\n    hasDigit : BOOL;\n    isValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\ntextLength := LEN(ipText);\nsegmentValue := UDINT#0;\naccumulatedValue := UDINT#0;\ncompletedSegments := 0;\nhasDigit := FALSE;\nisValid := textLength > 0;\n\nFOR characterIndex := 1 TO textLength DO\n    characterCode := ipText[characterIndex];\n\n    IF (characterCode >= BYTE#48) AND (characterCode <= BYTE#57) THEN\n        segmentValue := segmentValue * UDINT#10\n            + (BYTE_TO_UDINT(characterCode) - UDINT#48);\n        hasDigit := TRUE;\n\n        (* Reject immediately so subsequent digits cannot overflow. *)\n        IF segmentValue > UDINT#255 THEN\n            isValid := FALSE;\n            EXIT;\n        END_IF;\n\n    ELSIF characterCode = BYTE#46 THEN\n        IF (NOT hasDigit) OR (completedSegments >= 3) THEN\n            isValid := FALSE;\n            EXIT;\n        END_IF;\n\n        accumulatedValue := accumulatedValue * UDINT#256 + segmentValue;\n        completedSegments := completedSegments + 1;\n        segmentValue := UDINT#0;\n        hasDigit := FALSE;\n\n    ELSE\n        isValid := FALSE;\n        EXIT;\n    END_IF;\nEND_FOR;\n\nIF isValid AND hasDigit AND (completedSegments = 3) THEN\n    ipValue := accumulatedValue * UDINT#256 + segmentValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

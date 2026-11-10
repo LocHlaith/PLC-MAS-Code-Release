@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "notes": "The original CODESYS source packaging is adapted to the requested Siemens TIA Portal V21 SCL target. Each invocation recomputes Value completely without modifying Bytes or introducing delays.",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Bytes : ARRAY[0..3] OF BYTE;\n    LittleEndian : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Value : DWORD;\nEND_VAR\nVAR_TEMP\n    sampledByte0 : DWORD;\n    sampledByte1 : DWORD;\n    sampledByte2 : DWORD;\n    sampledByte3 : DWORD;\n    sampledLittleEndian : BOOL;\nEND_VAR",
+      "implementation": "#sampledByte0 := BYTE_TO_DWORD(#Bytes[0]);\n#sampledByte1 := BYTE_TO_DWORD(#Bytes[1]);\n#sampledByte2 := BYTE_TO_DWORD(#Bytes[2]);\n#sampledByte3 := BYTE_TO_DWORD(#Bytes[3]);\n#sampledLittleEndian := #LittleEndian;\n\nIF #sampledLittleEndian THEN\n    #Value := #sampledByte0\n        OR SHL(IN := #sampledByte1, N := 8)\n        OR SHL(IN := #sampledByte2, N := 16)\n        OR SHL(IN := #sampledByte3, N := 24);\nELSE\n    #Value := SHL(IN := #sampledByte0, N := 24)\n        OR SHL(IN := #sampledByte1, N := 16)\n        OR SHL(IN := #sampledByte2, N := 8)\n        OR #sampledByte3;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

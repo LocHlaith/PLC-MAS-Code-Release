@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_filling_line_control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    state : INT;\n    previousCleaningConfirmButton : BOOL;\n    previousFillingConfirmButton : BOOL;\n    previousCappingConfirmButton : BOOL;\n    previousPackingConfirmButton : BOOL;\n    previousFinishedButton : BOOL;\nEND_VAR",
+      "implementation": "CASE state OF\n    0:\n        IF bottleSensor THEN\n            state := 1;\n        END_IF;\n\n    1:\n        IF cleaningConfirmButton AND NOT previousCleaningConfirmButton THEN\n            state := 2;\n        END_IF;\n\n    2:\n        IF fillingConfirmButton AND NOT previousFillingConfirmButton THEN\n            state := 3;\n        END_IF;\n\n    3:\n        IF cappingConfirmButton AND NOT previousCappingConfirmButton THEN\n            state := 4;\n        END_IF;\n\n    4:\n        IF packingConfirmButton AND NOT previousPackingConfirmButton THEN\n            state := 5;\n        END_IF;\n\n    5:\n        IF finishedButton AND NOT previousFinishedButton THEN\n            state := 0;\n        END_IF;\n\nELSE\n    state := 0;\nEND_CASE;\n\npreviousCleaningConfirmButton := cleaningConfirmButton;\npreviousFillingConfirmButton := fillingConfirmButton;\npreviousCappingConfirmButton := cappingConfirmButton;\npreviousPackingConfirmButton := packingConfirmButton;\npreviousFinishedButton := finishedButton;\n\nPump_Motor := FALSE;\nFilling_Valve := FALSE;\nCapping_Machine := FALSE;\nPacking_Machine := FALSE;\nCompletion_Light := FALSE;\n\nCASE state OF\n    1:\n        Pump_Motor := TRUE;\n\n    2:\n        Filling_Valve := TRUE;\n\n    3:\n        Capping_Machine := TRUE;\n\n    4:\n        Packing_Machine := TRUE;\n\n    5:\n        Completion_Light := TRUE;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the sequence as idle, cleaning, filling, capping, packing, and completion states. A detected bottle starts cleaning while idle. Operator confirmation and finished buttons use rising-edge detection to prevent a held button from advancing multiple stages. Only the active stage output is energized, and Completion_Light remains on until finishedButton is pressed. No platform incompatibilities identified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_production_line_control",
+  "pous": [
+    {
+      "name": "FB_automated_production_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_production_line_control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    q : INT := 0;\n    ScanCount : INT := 0;\n    ModePrev : BOOL;\n    ButtonAPrev : BOOL;\n    ButtonBPrev : BOOL;\n    ButtonCPrev : BOOL;\n    ChangedMode : BOOL;\n    FirstScan : BOOL;\n    RiseA : BOOL;\n    RiseB : BOOL;\n    RiseC : BOOL;\n    qNew : INT;\nEND_VAR",
+      "implementation": "FirstScan := (ScanCount = 0);\n\nChangedMode := FALSE;\nIF NOT FirstScan THEN\n    ChangedMode := Mode <> ModePrev;\nEND_IF;\n\nRiseA := ButtonA AND NOT ButtonAPrev;\nRiseB := ButtonB AND NOT ButtonBPrev;\nRiseC := ButtonC AND NOT ButtonCPrev;\n\nIF ChangedMode THEN\n    q := 0;\n    MotorForward := FALSE;\n    MotorReverse := FALSE;\n    CompletionLight := FALSE;\nELSIF NOT Mode THEN\n    q := 0;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n    CompletionLight := FALSE;\nELSE\n    qNew := q;\n    CASE q OF\n        0: IF SensorA AND RiseA THEN qNew := 1; END_IF\n        1: IF SensorB THEN qNew := 2; END_IF\n        2: IF RiseB THEN qNew := 3; END_IF\n        3: IF SensorC THEN qNew := 4; END_IF\n        4: IF RiseC THEN qNew := 5; END_IF\n        5: IF NOT SensorC THEN qNew := 0; END_IF\n    END_CASE;\n    q := qNew;\n    MotorForward := (q = 1) OR (q = 3);\n    MotorReverse := FALSE;\n    CompletionLight := (q = 5);\nEND_IF;\n\nModePrev := Mode;\nButtonAPrev := ButtonA;\nButtonBPrev := ButtonB;\nButtonCPrev := ButtonC;\nScanCount := ScanCount + 1;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the required interface in CODESYS V3.5 Structured Text. The first invocation is treated as normal processing rather than a mode change via a scan counter, since Boolean storage initializes to FALSE. No platform incompatibilities identified."
+}

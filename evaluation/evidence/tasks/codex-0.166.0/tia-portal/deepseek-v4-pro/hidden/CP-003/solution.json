@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AlarmHandling",
+  "pous": [
+    {
+      "name": "FB_AlarmHandling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_AlarmHandling\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL;\n    loAlarm : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR",
+      "implementation": "#error := FALSE;\n#status := 16#0000;\n\nIF #loLevel >= #hiLevel THEN\n    #error := TRUE;\n    #status := 16#8001;\n    RETURN;\nEND_IF;\n\nIF #hystWindow >= (#hiLevel - #loLevel) THEN\n    #error := TRUE;\n    #status := 16#8002;\n    RETURN;\nEND_IF;\n\nIF #Value > #hiLevel THEN\n    #hiAlarm := TRUE;\nELSIF #Value < (#hiLevel - #hystWindow) THEN\n    #hiAlarm := FALSE;\nEND_IF;\n\nIF #Value < #loLevel THEN\n    #loAlarm := TRUE;\nELSIF #Value > (#loLevel + #hystWindow) THEN\n    #loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Standard SCL hysteresis logic is used; on validation errors the block sets error/status and returns without changing the alarm outputs."
+}

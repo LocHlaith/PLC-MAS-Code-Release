@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT := 9;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    StorePrevious : BOOL;\n    RetrievePrevious : BOOL;\nEND_VAR\nVAR_TEMP\n    StoreRising : BOOL;\n    RetrieveRising : BOOL;\n    Index : INT;\nEND_VAR",
+      "implementation": "#StoreRising := #Store AND NOT #StorePrevious;\n#RetrieveRising := #Retrieve AND NOT #RetrievePrevious;\n#StorePrevious := #Store;\n#RetrievePrevious := #Retrieve;\n\n#SelectedSlot := USINT#0;\n#Status := WORD#16#0000;\n\nIF #Reset THEN\n    FOR #Index := 1 TO 9 DO\n        #Occupied[#Index] := FALSE;\n    END_FOR;\nELSE\n    IF #StoreRising AND #RetrieveRising THEN\n        #Status := WORD#16#8003;\n    ELSIF #StoreRising THEN\n        FOR #Index := 1 TO 9 DO\n            IF NOT #Occupied[#Index] THEN\n                #SelectedSlot := INT_TO_USINT(#Index);\n            END_IF;\n        END_FOR;\n        IF #SelectedSlot = USINT#0 THEN\n            #Status := WORD#16#8001;\n        ELSE\n            #Occupied[USINT_TO_INT(#SelectedSlot)] := TRUE;\n        END_IF;\n    ELSIF #RetrieveRising THEN\n        FOR #Index := 1 TO 9 DO\n            IF #Occupied[#Index] AND (#SelectedSlot = USINT#0) THEN\n                #SelectedSlot := INT_TO_USINT(#Index);\n            END_IF;\n        END_FOR;\n        IF #SelectedSlot = USINT#0 THEN\n            #Status := WORD#16#8002;\n        ELSE\n            #Occupied[USINT_TO_INT(#SelectedSlot)] := FALSE;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#Count := USINT#0;\nFOR #Index := 1 TO 9 DO\n    IF #Occupied[#Index] THEN\n        #Count := #Count + USINT#1;\n    END_IF;\nEND_FOR;\n#Free := USINT#9 - #Count;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over operations. Rising-edge history is updated on every invocation, including reset and rejected requests. Count and Free are recalculated after every invocation. No unsupported features are used."
+}

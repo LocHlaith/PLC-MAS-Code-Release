@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    CrcRegister : WORD;\n    ByteIndex : INT;\n    BitIndex : INT;\n    TopBitSet : BOOL;\nEND_VAR",
+      "implementation": "#Checksum := WORD#16#0000;\n\nIF #Length > 32 THEN\n    #Error := TRUE;\nELSE\n    #Error := FALSE;\n    #CrcRegister := WORD#16#FFFF;\n\n    IF #Length > 0 THEN\n        FOR #ByteIndex := 0 TO USINT_TO_INT(#Length) - 1 DO\n            #CrcRegister := #CrcRegister XOR SHL(IN := BYTE_TO_WORD(#Data[#ByteIndex]), N := 8);\n\n            FOR #BitIndex := 1 TO 8 DO\n                #TopBitSet := (#CrcRegister AND WORD#16#8000) <> WORD#16#0000;\n                #CrcRegister := SHL(IN := #CrcRegister, N := 1);\n\n                IF #TopBitSet THEN\n                    #CrcRegister := #CrcRegister XOR WORD#16#1021;\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    #Checksum := #CrcRegister;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a dependency-free Siemens TIA Portal V21 SCL function block for the configured S7-1500, rather than native CODESYS V3 source, as directed by the invocation platform. The CRC uses polynomial 16#1021, initial value 16#FFFF, MSB-first processing, no reflection, and no final XOR. Length zero returns 16#FFFF; Length greater than 32 returns zero with Error set. Both outputs are overwritten on every invocation, no persistent working state is used, and Data is never modified. No unsupported behavioral features remain."
+}

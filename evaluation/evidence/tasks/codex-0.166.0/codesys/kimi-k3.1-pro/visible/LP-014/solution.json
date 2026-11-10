@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    i : INT;\n    ValidTable : BOOL;\nEND_VAR",
+      "implementation": "Value := 0.0;\nClamped := FALSE;\nValidTable := TRUE;\n\nFOR i := 0 TO 3 DO\n    IF (X[i + 1] - X[i]) < 0.001 THEN\n        ValidTable := FALSE;\n    END_IF;\nEND_FOR;\n\nError := NOT ValidTable;\n\nIF NOT ValidTable THEN\n    RETURN;\nEND_IF;\n\nIF InputValue < X[0] THEN\n    Value := Y[0];\n    Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nIF InputValue > X[4] THEN\n    Value := Y[4];\n    Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nFOR i := 0 TO 3 DO\n    IF InputValue <= X[i + 1] THEN\n        Value := Y[i] + (Y[i + 1] - Y[i]) * (InputValue - X[i]) / (X[i + 1] - X[i]);\n        RETURN;\n    END_IF;\nEND_FOR;\n\nValue := Y[4];"
+    }
+  ],
+  "duts": [],
+  "notes": "The implementation is stateless and uses only IEC Structured Text constructs. Input and table coordinates are assumed finite and within the stated numeric domain; no platform incompatibilities are identified."
+}

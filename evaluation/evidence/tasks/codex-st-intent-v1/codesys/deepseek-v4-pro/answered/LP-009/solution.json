@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localBaseValid : BOOL;\n    localPreviousFlow : LREAL;\n    localSample : LREAL;\n    localInterval : LREAL;\n    localCandidate : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := LREAL#0.0;\n    Error := FALSE;\n    localBaseValid := FALSE;\n    localPreviousFlow := LREAL#0.0;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    localBaseValid := FALSE;\n    localPreviousFlow := LREAL#0.0;\nELSE\n    localSample := Flow;\n    IF (localSample < LREAL#0.0) OR (localSample > LREAL#1000.0) THEN\n        Error := TRUE;\n        localBaseValid := FALSE;\n        localPreviousFlow := LREAL#0.0;\n    ELSE\n        Error := FALSE;\n        IF localBaseValid THEN\n            localInterval := LREAL#0.5 * (localPreviousFlow + localSample) * LREAL#0.01;\n            localCandidate := Volume + localInterval;\n            IF localCandidate <= LREAL#1.0E9 THEN\n                Volume := localCandidate;\n                localPreviousFlow := localSample;\n                localBaseValid := TRUE;\n            ELSE\n                Error := TRUE;\n                localBaseValid := FALSE;\n                localPreviousFlow := LREAL#0.0;\n            END_IF;\n        ELSE\n            localPreviousFlow := localSample;\n            localBaseValid := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is evaluated first and wins over Enable, flow validation and the cap. Enable is level-sensitive and gates one Flow sample per call; a disabled call preserves Volume, clears Error and drops the integration base. The first enabled valid sample only establishes the base and adds no volume. Since the Q1 clarification was unavailable, Error is recomputed each call: a later valid enabled sample clears Error to FALSE. The volume cap uses strict greater-than, so a candidate equal to 1.0E9 is accepted; a rejected interval preserves Volume and drops the base so the next valid sample starts fresh."
+}

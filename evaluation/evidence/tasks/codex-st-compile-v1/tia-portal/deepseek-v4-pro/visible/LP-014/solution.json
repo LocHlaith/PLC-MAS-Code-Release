@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LReal;\n    X : Array[0..4] of LReal;\n    Y : Array[0..4] of LReal;\nEND_VAR\nVAR_OUTPUT\n    Value : LReal;\n    Clamped : Bool;\n    Error : Bool;\nEND_VAR",
+      "implementation": "#Error := FALSE;\nIF (#X[1] - #X[0] < LREAL#0.001) OR (#X[2] - #X[1] < LREAL#0.001) OR (#X[3] - #X[2] < LREAL#0.001) OR (#X[4] - #X[3] < LREAL#0.001) THEN\n    #Error := TRUE;\n    #Value := LREAL#0.0;\n    #Clamped := FALSE;\nELSE\n    IF #InputValue < #X[0] THEN\n        #Value := #Y[0];\n        #Clamped := TRUE;\n    ELSIF #InputValue > #X[4] THEN\n        #Value := #Y[4];\n        #Clamped := TRUE;\n    ELSIF #InputValue <= #X[1] THEN\n        #Value := #Y[0] + (#Y[1] - #Y[0]) * (#InputValue - #X[0]) / (#X[1] - #X[0]);\n        #Clamped := FALSE;\n    ELSIF #InputValue <= #X[2] THEN\n        #Value := #Y[1] + (#Y[2] - #Y[1]) * (#InputValue - #X[1]) / (#X[2] - #X[1]);\n        #Clamped := FALSE;\n    ELSIF #InputValue <= #X[3] THEN\n        #Value := #Y[2] + (#Y[3] - #Y[2]) * (#InputValue - #X[2]) / (#X[3] - #X[2]);\n        #Clamped := FALSE;\n    ELSE\n        #Value := #Y[3] + (#Y[4] - #Y[3]) * (#InputValue - #X[3]) / (#X[4] - #X[3]);\n        #Clamped := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless function block; no persistent VAR storage is required. Table validity is checked before any output is computed. No CODESYS, OSCAT, LGF, or hardware-dependent features are used."
+}

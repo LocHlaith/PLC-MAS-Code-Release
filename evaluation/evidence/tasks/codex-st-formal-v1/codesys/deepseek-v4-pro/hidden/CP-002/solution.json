@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := 0;\n    localIndex : INT;\n    localMask : DWORD;\nEND_VAR",
+      "implementation": "risingBits := (NOT previousValue) AND value;\nfallingBits := previousValue AND (NOT value);\nhasChanged := value <> previousValue;\nhasRisingEdges := risingBits <> DWORD#16#00000000;\nhasFallingEdges := fallingBits <> DWORD#16#00000000;\nnoOfRisingBits := 0;\nnoOfFallingBits := 0;\nlocalMask := DWORD#16#00000001;\nFOR localIndex := 0 TO 31 DO\n    IF (risingBits AND localMask) <> DWORD#16#00000000 THEN\n        noOfRisingBits := noOfRisingBits + 1;\n    END_IF;\n    IF (fallingBits AND localMask) <> DWORD#16#00000000 THEN\n        noOfFallingBits := noOfFallingBits + 1;\n    END_IF;\n    localMask := SHL(localMask, 1);\nEND_FOR;\npreviousValue := value;"
+    }
+  ],
+  "duts": [],
+  "notes": "First call treats previousValue as zero, so every bit that is 1 on the first call is reported as a rising edge. Outputs are recomputed each cycle and are not latched; an unchanged input returns hasChanged, both edge flags, and both masks and counts as FALSE/zero. No platform incompatibilities identified."
+}

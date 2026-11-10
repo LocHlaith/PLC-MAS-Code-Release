@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "POU name was not specified in the interface; I used the task-title slug FB_jam_pump_debouncing_and_runtime_maintenance under the default naming rule. Q1 was unanswered; I assumed an active emergency stop clears and holds incomplete debounce timing at zero while active, requiring a fresh full DebounceTime after release, while an already-valid viscosity condition is preserved so VFD_RUN restores immediately once PASTE_E_STOP_NC returns TRUE. Timing is accumulated in LTIME using TIME_TO_LTIME; no unsupported platform feature is required.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    localInitialized : BOOL;\n    localViscosityValid : BOOL;\n    localDebounceElapsed : LTIME;\n    localPreviousRun : BOOL;\n    localViscosityOk : BOOL;\n    localEStopNc : BOOL;\n    localDebounceTime : TIME;\n    localCycleTime : TIME;\n    localDebounceThreshold : LTIME;\n    localCycleAsLtime : LTIME;\nEND_VAR",
+      "implementation": "IF NOT localInitialized THEN\n    VFD_RUN := FALSE;\n    PUMP_RUNTIME_ACC := LTIME#0s;\n    PUMP_MAINT_DUE := FALSE;\n    localViscosityValid := FALSE;\n    localDebounceElapsed := LTIME#0s;\n    localPreviousRun := FALSE;\n    localInitialized := TRUE;\nEND_IF;\n\nlocalViscosityOk := VISCOSITY_OK;\nlocalEStopNc := PASTE_E_STOP_NC;\nlocalDebounceTime := DebounceTime;\nlocalCycleTime := CycleTime;\nlocalDebounceThreshold := TIME_TO_LTIME(localDebounceTime);\nlocalCycleAsLtime := TIME_TO_LTIME(localCycleTime);\n\nIF NOT localViscosityOk THEN\n    localViscosityValid := FALSE;\n    localDebounceElapsed := LTIME#0s;\nELSE\n    IF NOT localViscosityValid THEN\n        IF NOT localEStopNc THEN\n            localDebounceElapsed := LTIME#0s;\n        ELSE\n            localDebounceElapsed := localDebounceElapsed + localCycleAsLtime;\n            IF localDebounceElapsed >= localDebounceThreshold THEN\n                localViscosityValid := TRUE;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\nVFD_RUN := localEStopNc AND localViscosityValid;\n\nIF localPreviousRun THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + localCycleAsLtime;\nEND_IF;\nlocalPreviousRun := VFD_RUN;\n\nIF PUMP_RUNTIME_ACC >= LTIME#500h THEN\n    PUMP_MAINT_DUE := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

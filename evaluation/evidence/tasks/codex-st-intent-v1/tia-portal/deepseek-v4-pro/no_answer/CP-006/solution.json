@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "notes": "Implemented as a single S7-1500 SCL function block using exact 10 ms synthetic scan ticks. Fresh-instance VAR defaults provide the required power-up blower OFF state and zero start count. No CODESYS/OSCAT/LGF library calls are used; no unsupported features are required.",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Aeration_Blower_Delayed_Start\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    DO_LOW : Bool;\n    AERATION_E_STOP_NC : Bool;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : Bool;\n    AERATION_BLOWER_CYCLE_COUNT : UInt;\nEND_VAR\nVAR\n    StartDelayTimer : Time;\n    BlowerRunPrev : Bool;\nEND_VAR",
+      "implementation": "IF #DO_LOW AND #AERATION_E_STOP_NC THEN\n    IF NOT #BLOWER_RUN THEN\n        #StartDelayTimer := #StartDelayTimer + T#10MS;\n        IF #StartDelayTimer >= T#5S THEN\n            #BLOWER_RUN := TRUE;\n            #StartDelayTimer := T#5S;\n        END_IF;\n    END_IF;\nELSE\n    #BLOWER_RUN := FALSE;\n    #StartDelayTimer := T#0MS;\nEND_IF;\n\nIF #BLOWER_RUN AND NOT #BlowerRunPrev THEN\n    #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\n#BlowerRunPrev := #BLOWER_RUN;"
+    }
+  ],
+  "duts": []
+}

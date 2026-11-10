@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "Pure combinational parser recomputed every call; no persistent state is used. ipValue is cleared for invalid input, and the valid address 0.0.0.0 also yields 0. All requested names, types, directions and behavior are preserved; no unsupported features are required.",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_ipv4_parsing_with_format_and_range_checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ipText : String[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDInt;\nEND_VAR\nVAR_TEMP\n    i : Int;\n    len : Int;\n    ch : Char;\n    d : DInt;\n    val : DInt;\n    digits : Int;\n    segCount : Int;\n    ok : Bool;\n    segVal : Array[1..4] of DInt;\nEND_VAR",
+      "implementation": "#ipValue := 0;\n#len := LEN(#ipText);\n#val := 0;\n#digits := 0;\n#segCount := 0;\n#ok := TRUE;\n\nIF #len < 1 THEN\n    #ok := FALSE;\nELSE\n    FOR #i := 1 TO #len DO\n        #ch := #ipText[#i];\n        IF #ch >= '0' AND #ch <= '9' THEN\n            IF #digits >= 3 THEN\n                #ok := FALSE;\n            END_IF;\n            #d := INT_TO_DINT(CHAR_TO_INT(#ch) - 48);\n            #val := #val * DINT#10 + #d;\n            #digits := #digits + 1;\n            IF #val > DINT#255 THEN\n                #ok := FALSE;\n            END_IF;\n        ELSIF #ch = '.' THEN\n            IF #digits < 1 OR #digits > 3 THEN\n                #ok := FALSE;\n            END_IF;\n            IF #segCount < 4 THEN\n                #segVal[#segCount + 1] := #val;\n            END_IF;\n            #segCount := #segCount + 1;\n            #val := 0;\n            #digits := 0;\n        ELSE\n            #ok := FALSE;\n        END_IF;\n    END_FOR;\n\n    IF #digits < 1 OR #digits > 3 THEN\n        #ok := FALSE;\n    END_IF;\n    IF #segCount < 4 THEN\n        #segVal[#segCount + 1] := #val;\n    END_IF;\n    #segCount := #segCount + 1;\n    IF #segCount <> 4 THEN\n        #ok := FALSE;\n    END_IF;\n    IF #val > DINT#255 THEN\n        #ok := FALSE;\n    END_IF;\nEND_IF;\n\nIF NOT #ok THEN\n    #ipValue := 0;\nELSE\n    #ipValue := DINT_TO_UDINT(#segVal[1]) * UDINT#16777216\n              + DINT_TO_UDINT(#segVal[2]) * UDINT#65536\n              + DINT_TO_UDINT(#segVal[3]) * UDINT#256\n              + DINT_TO_UDINT(#segVal[4]);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

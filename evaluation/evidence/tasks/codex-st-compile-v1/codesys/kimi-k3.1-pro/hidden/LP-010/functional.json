@@ -1,0 +1,263 @@
+{
+  "task_id": "LP-010",
+  "collection": "library_primitives",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "635540381118908901f7688c01eeaa55b20cb902c3fe03acef1b0548c81a406d",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 12
+    }
+  ],
+  "assertions": 88,
+  "passed_assertions": 68,
+  "failed_assertions": [
+    {
+      "expected": "0",
+      "actual": "'5.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T02",
+      "expression": "subject2.Value"
+    },
+    {
+      "expected": "5",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T02",
+      "expression": "subject2.Value"
+    },
+    {
+      "expected": "10",
+      "actual": "'0.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T02",
+      "expression": "subject2.Value"
+    },
+    {
+      "expected": "0",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T02",
+      "expression": "subject2.Value"
+    },
+    {
+      "expected": "10",
+      "actual": "'20.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T02",
+      "expression": "subject2.Value"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T02",
+      "expression": "subject2.Busy"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T02",
+      "expression": "subject2.Done"
+    },
+    {
+      "expected": "0",
+      "actual": "'5.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "5",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "5",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "10",
+      "actual": "'0.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "0",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "10",
+      "actual": "'20.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T03",
+      "expression": "subject3.Value"
+    },
+    {
+      "expected": "0",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T08",
+      "expression": "subject8.Value"
+    },
+    {
+      "expected": "0",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T09",
+      "expression": "subject9.Value"
+    },
+    {
+      "expected": "10",
+      "actual": "'-10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T09",
+      "expression": "subject9.Value"
+    },
+    {
+      "expected": "-10",
+      "actual": "'5.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T09",
+      "expression": "subject9.Value"
+    },
+    {
+      "expected": "0",
+      "actual": "'10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T10",
+      "expression": "subject10.Value"
+    },
+    {
+      "expected": "10",
+      "actual": "'-10.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T10",
+      "expression": "subject10.Value"
+    },
+    {
+      "expected": "-10",
+      "actual": "'5.0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "subject10.Value"
+    }
+  ]
+}

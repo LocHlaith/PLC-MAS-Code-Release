@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    Thousands : WORD;\n    Hundreds : WORD;\n    Tens : WORD;\n    Units : WORD;\nEND_VAR",
+      "implementation": "Thousands := SHR(Packed, 12) AND WORD#16#000F;\nHundreds := SHR(Packed, 8) AND WORD#16#000F;\nTens := SHR(Packed, 4) AND WORD#16#000F;\nUnits := Packed AND WORD#16#000F;\n\nIF (Thousands > WORD#9) OR (Hundreds > WORD#9) OR (Tens > WORD#9) OR (Units > WORD#9) THEN\n    BatchNumber := UINT#0;\n    Error := TRUE;\nELSE\n    BatchNumber := TO_UINT(Thousands) * UINT#1000\n        + TO_UINT(Hundreds) * UINT#100\n        + TO_UINT(Tens) * UINT#10\n        + TO_UINT(Units);\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

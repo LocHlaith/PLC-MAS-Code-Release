@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    LastOwner : USINT := 4;\n    PreviousRelease : BOOL := FALSE;\n    ReleaseRising : BOOL;\n    Candidate : USINT;\n    Offset : USINT;\n    Station : USINT;\n    Found : BOOL;\nEND_VAR",
+      "implementation": "ReleaseRising := Release AND NOT PreviousRelease;\nPreviousRelease := Release;\n\nFOR Station := 1 TO 4 DO\n    Grant[Station] := FALSE;\nEND_FOR;\n\nIF Reset THEN\n    Owner := 0;\n    LastOwner := 4;\nELSIF NOT Enable THEN\n    IF Owner > 0 THEN\n        LastOwner := Owner;\n    END_IF;\n    Owner := 0;\nELSIF Owner > 0 THEN\n    LastOwner := Owner;\n    IF (NOT Request[Owner]) OR ReleaseRising THEN\n        Owner := 0;\n    END_IF;\nELSE\n    Found := FALSE;\n    FOR Offset := 1 TO 4 DO\n        IF NOT Found THEN\n            Candidate := LastOwner + Offset;\n            IF Candidate > 4 THEN\n                Candidate := Candidate - 4;\n            END_IF;\n            IF Request[Candidate] THEN\n                Owner := Candidate;\n                LastOwner := Candidate;\n                Found := TRUE;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF (Owner >= 1) AND (Owner <= 4) THEN\n    Grant[Owner] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform-specific dependencies. The one-unallocated-scan separation follows from releasing or disabling the current owner before allocation is considered on a subsequent invocation."
+}

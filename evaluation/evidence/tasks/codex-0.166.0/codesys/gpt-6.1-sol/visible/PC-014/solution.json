@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Timing uses exact 10 ms invocation counts.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    ValidHistory : BOOL := FALSE;\n    PreviousAutomatic : BOOL := FALSE;\n    PreviousModeCode : USINT := USINT#0;\n    PhaseTicks : UINT := UINT#0;\n    PeriodTicks : UINT := UINT#1;\nEND_VAR",
+      "implementation": "Green := FALSE;\nRed := FALSE;\nYellow := FALSE;\nError := FALSE;\n\nIF Reset THEN\n    ValidHistory := FALSE;\n    PhaseTicks := UINT#0;\nELSIF (NOT Automatic) AND (ModeCode > USINT#3) THEN\n    Error := TRUE;\n    ValidHistory := FALSE;\n    PhaseTicks := UINT#0;\nELSE\n    IF Automatic THEN\n        PeriodTicks := UINT#300;\n    ELSIF ModeCode = USINT#1 THEN\n        PeriodTicks := UINT#200;\n    ELSIF ModeCode = USINT#0 THEN\n        PeriodTicks := UINT#1;\n    ELSE\n        PeriodTicks := UINT#100;\n    END_IF;\n\n    IF (NOT ValidHistory)\n        OR (Automatic <> PreviousAutomatic)\n        OR ((NOT Automatic) AND (ModeCode <> PreviousModeCode)) THEN\n        PhaseTicks := UINT#0;\n    ELSE\n        PhaseTicks := (PhaseTicks + UINT#1) MOD PeriodTicks;\n    END_IF;\n    ValidHistory := TRUE;\n\n    IF Automatic THEN\n        Green := PhaseTicks < UINT#100;\n        Red := (PhaseTicks >= UINT#100) AND (PhaseTicks < UINT#200);\n        Yellow := PhaseTicks >= UINT#200;\n    ELSE\n        CASE ModeCode OF\n            USINT#1:\n                Green := TRUE;\n                Red := PhaseTicks >= UINT#100;\n            USINT#2:\n                Red := TRUE;\n                Yellow := PhaseTicks >= UINT#50;\n            USINT#3:\n                Yellow := TRUE;\n                Green := PhaseTicks >= UINT#50;\n        END_CASE;\n    END_IF;\nEND_IF;\n\nPreviousAutomatic := Automatic;\nPreviousModeCode := ModeCode;"
+    }
+  ],
+  "duts": []
+}

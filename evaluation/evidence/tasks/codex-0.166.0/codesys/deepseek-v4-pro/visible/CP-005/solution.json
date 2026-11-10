@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_and_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    InitElapsed : TIME := T#0MS;\n    GapDebounceElapsed : TIME := T#0MS;\nEND_VAR",
+      "implementation": "Weld_Soft_Start_Active := InitElapsed < T#5S;\nIF InitElapsed < T#5S THEN\n    InitElapsed := InitElapsed + T#10MS;\n    IF InitElapsed > T#5S THEN\n        InitElapsed := T#5S;\n    END_IF;\nEND_IF;\n\nIF Weld_Soft_Start_Active OR (NOT Weld_E_Stop_NC) OR (NOT Gap_Exceeded) THEN\n    GapDebounceElapsed := T#0MS;\nELSE\n    GapDebounceElapsed := GapDebounceElapsed + T#10MS;\n    IF GapDebounceElapsed > DebounceTime THEN\n        GapDebounceElapsed := DebounceTime;\n    END_IF;\nEND_IF;\n\nOperator_Alert := (NOT Weld_Soft_Start_Active) AND Weld_E_Stop_NC AND Gap_Exceeded AND (GapDebounceElapsed >= DebounceTime);"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Time intervals are advanced by the fixed 10 ms cyclic call period. The power-up inhibition clock runs independently of the emergency stop. Emergency stop priority and debounce clearing are implemented before the alert evaluation. No entry-point name was supplied, so a descriptive function block name is used."
+}

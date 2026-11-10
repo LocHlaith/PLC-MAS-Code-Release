@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_slab_thickness_alarm_and_fault_history",
+  "pous": [
+    {
+      "name": "FB_slab_thickness_alarm_and_fault_history",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_slab_thickness_alarm_and_fault_history\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL := FALSE;\n    Slab_Fault_Counter : UINT := 0;\n    Slab_Runtime_Accumulator : LTIME := LTIME#0ns;\n    Slab_Fault_History : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\nEND_VAR\nVAR\n    localFaultState : BOOL := FALSE;\n    localPrevFaultState : BOOL := FALSE;\n    localHoldActive : BOOL := FALSE;\n    localHoldAge : TIME := T#0ms;\n    localIndex : DINT := 0;\n    localRuntimeDelta : LTIME := LTIME#0ns;\nEND_VAR",
+      "implementation": "localFaultState := THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT;\n\nIF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    localHoldActive := FALSE;\n    localHoldAge := T#0ms;\nELSE\n    IF localFaultState AND NOT localPrevFaultState THEN\n        localHoldAge := T#0ms;\n    ELSIF localHoldAge < T#500ms THEN\n        localHoldAge := localHoldAge + CycleTime;\n        IF localHoldAge > T#500ms THEN\n            localHoldAge := T#500ms;\n        END_IF;\n    END_IF;\n\n    localHoldActive := localFaultState OR (localHoldActive AND (localHoldAge < T#500ms));\n    THICKNESS_ALARM := localHoldActive;\nEND_IF;\n\nIF localFaultState AND NOT localPrevFaultState THEN\n    IF Slab_Fault_Counter < UINT#65535 THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + UINT#1;\n    END_IF;\n\n    FOR localIndex := 4 TO 1 BY -1 DO\n        Slab_Fault_History[localIndex] := Slab_Fault_History[localIndex - 1];\n    END_FOR;\n\n    Slab_Fault_History[0] := FaultTimestamp;\nEND_IF;\n\nIF CUTTING_RUN AND THICKNESS_SIGNAL_VALID AND NOT THICKNESS_FAULT THEN\n    localRuntimeDelta := TIME_TO_LTIME(CycleTime);\n    IF Slab_Runtime_Accumulator <= (LTIME#106751d23h47m16s854ms775us807ns - localRuntimeDelta) THEN\n        Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + localRuntimeDelta;\n    ELSE\n        Slab_Runtime_Accumulator := LTIME#106751d23h47m16s854ms775us807ns;\n    END_IF;\nEND_IF;\n\nlocalPrevFaultState := localFaultState;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

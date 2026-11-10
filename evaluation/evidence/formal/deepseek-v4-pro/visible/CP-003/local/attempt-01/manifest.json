@@ -1,0 +1,25 @@
+{
+  "task_id": "CP-003",
+  "original_candidate": "C:\\Users\\39843\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Local\\PLC-MAS\\formal-work\\2ce53b00dc2b4a35a4e1709efb488597\\proposal-03\\native\\candidate.scl",
+  "candidate_sha256": "675254fb67d4f33af3f9803985db26f1231b8ca68440648ca0c66ddd945cbe94",
+  "question_sha256": "ccb1513ab827f1d243e41c19bba03685566884e82c44631fb7e7e89e155e1ec5",
+  "evaluation_prompt_sha256": "aa1c03b96940d994a7e2cd35e853ec5a130de4a47781aa8850fe35f5937fee25",
+  "specification_version": "2.0",
+  "contract_set": "current",
+  "required_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "entry_point": "FB_alarm_handling",
+  "bindings": {},
+  "inputs": {
+    "candidate.scl": "675254fb67d4f33af3f9803985db26f1231b8ca68440648ca0c66ddd945cbe94",
+    "plan.json": "580e25b01c9e95662a4e27457c1636e932a12ded3cef3782cbc84798dd6e7bef",
+    "proof.md": "3ecaadbdb8f658c5109fdd33193b0b5f8b81deab9736cd24a58e015d1c23c2d0",
+    "task.json": "2def8ff7f29cf4a286899ec7496b64aecd2a6d5350928f9aa2d8724a0ea9161a",
+    "lemmas/L00_alarm_abstract.scl": "202a9763b4bb3ce58843fb5514280a3690c43c7a092f346dd67954e93d66aecc"
+  }
+}

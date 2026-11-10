@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Analog_Batch_Processing\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      count : DINT;\n   END_VAR\n   VAR_IN_OUT\n      analogValues : ARRAY[*] OF INT;\n      channels : ARRAY[*] OF \"ST_AnalogChannel\";\n   END_VAR\n   VAR_TEMP\n      analogLowerBound : DINT;\n      channelLowerBound : DINT;\n      channelOffset : DINT;\n      analogIndex : DINT;\n      channelIndex : DINT;\n      rawValue : INT;\n   END_VAR",
+      "implementation": "#analogLowerBound := LOWER_BOUND(ARR := #analogValues, DIM := 1);\n#channelLowerBound := LOWER_BOUND(ARR := #channels, DIM := 1);\n\nIF #count > 0 THEN\n   FOR #channelOffset := 0 TO #count - 1 DO\n      #analogIndex := #analogLowerBound + #channelOffset;\n      #channelIndex := #channelLowerBound + #channelOffset;\n\n      #channels[#channelIndex].retVal := WORD#16#0000;\n\n      IF #channels[#channelIndex].enable THEN\n         IF (#channels[#channelIndex].measuringMode <> 0)\n            AND (#channels[#channelIndex].measuringMode <> 1)\n            AND (#channels[#channelIndex].measuringMode <> 2) THEN\n            #channels[#channelIndex].retVal := WORD#16#8001;\n         ELSIF #channels[#channelIndex].hiLIM <= #channels[#channelIndex].loLIM THEN\n            #channels[#channelIndex].retVal := WORD#16#8002;\n         ELSE\n            #rawValue := #analogValues[#analogIndex];\n\n            CASE #channels[#channelIndex].measuringMode OF\n               0:\n                  IF #channels[#channelIndex].bipolar THEN\n                     #channels[#channelIndex].outputValue :=\n                        #channels[#channelIndex].loLIM\n                        + (((INT_TO_REAL(#rawValue) + 27648.0) / 55296.0)\n                        * (#channels[#channelIndex].hiLIM - #channels[#channelIndex].loLIM));\n                  ELSE\n                     #channels[#channelIndex].outputValue :=\n                        #channels[#channelIndex].loLIM\n                        + ((INT_TO_REAL(#rawValue) / 27648.0)\n                        * (#channels[#channelIndex].hiLIM - #channels[#channelIndex].loLIM));\n                  END_IF;\n               1:\n                  #channels[#channelIndex].outputValue := INT_TO_REAL(#rawValue) / 10.0;\n               2:\n                  #channels[#channelIndex].outputValue := INT_TO_REAL(#rawValue) / 100.0;\n            END_CASE;\n         END_IF;\n      END_IF;\n   END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE \"ST_AnalogChannel\"\nVERSION : 0.1\n   STRUCT\n      enable : BOOL;\n      hiLIM : REAL;\n      loLIM : REAL;\n      bipolar : BOOL;\n      measuringMode : INT;\n      retVal : WORD;\n      outputValue : REAL;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Disabled channels receive retVal 16#0000 without conversion. outputValue is retained for disabled channels and whenever conversion is skipped because of an error. Invalid measuringMode takes precedence over invalid limits; the stated hiLIM/loLIM validation is applied to every enabled channel with a valid measuringMode. No unsupported features are required."
+}

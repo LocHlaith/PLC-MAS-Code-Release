@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "notes": "Uses TIA Portal V21 SCL as explicitly requested, overriding the benchmark's CODESYS dialect. Each invocation completes the calculation without external libraries or Siemens system functions.",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    crcRegister : WORD;\n    byteIndex : DINT;\n    bitIndex : DINT;\n    lastByteIndex : DINT;\n    alignedByteValue : DINT;\n    shiftedValue : DINT;\n    highBitSet : BOOL;\nEND_VAR",
+      "implementation": "IF #Length > USINT#32 THEN\n    #Checksum := WORD#16#0000;\n    #Error := TRUE;\nELSE\n    #Error := FALSE;\n    #crcRegister := WORD#16#FFFF;\n\n    IF #Length > USINT#0 THEN\n        #lastByteIndex := USINT_TO_DINT(#Length) - DINT#1;\n        FOR #byteIndex := DINT#0 TO #lastByteIndex DO\n            #alignedByteValue := BYTE_TO_DINT(#Data[#byteIndex]) * DINT#256;\n            #crcRegister := #crcRegister XOR DINT_TO_WORD(#alignedByteValue);\n\n            FOR #bitIndex := DINT#0 TO DINT#7 DO\n                #highBitSet := (#crcRegister AND WORD#16#8000) <> WORD#16#0000;\n                #shiftedValue := WORD_TO_DINT(#crcRegister AND WORD#16#7FFF) * DINT#2;\n                #crcRegister := DINT_TO_WORD(#shiftedValue);\n                IF #highBitSet THEN\n                    #crcRegister := #crcRegister XOR WORD#16#1021;\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    #Checksum := #crcRegister;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\" { S7_Optimized_Access := 'FALSE' }\nVERSION : 1.0\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    _delta : LREAL;\nEND_VAR\nVAR\n    _total : LREAL;\n    _prevFlow : LREAL;\n    _hasPrev : BOOL;\nEND_VAR",
+      "implementation": "#Error := FALSE;\nIF #Reset THEN\n    #Volume := 0.0;\n    #_total := 0.0;\n    #_prevFlow := 0.0;\n    #_hasPrev := FALSE;\nELSIF #Enable THEN\n    IF (#Flow < 0.0) OR (#Flow > 1000.0) THEN\n        #Error := TRUE;\n        #_hasPrev := FALSE;\n    ELSIF #_hasPrev THEN\n        #_delta := (#_prevFlow + #Flow) * 0.005;\n        IF (#_total + #_delta) > 1000000000.0 THEN\n            #Error := TRUE;\n            #_prevFlow := #Flow;\n        ELSE\n            #_total := #_total + #_delta;\n            #_prevFlow := #Flow;\n        END_IF;\n    ELSE\n        #_hasPrev := TRUE;\n        #_prevFlow := #Flow;\n    END_IF;\nELSE\n    #Error := FALSE;\n    #_hasPrev := FALSE;\nEND_IF;\n#Volume := #_total;"
+    }
+  ],
+  "duts": [],
+  "notes": "Trapezoidal integration uses the fixed 10 ms scan (0.005 s half-interval). Disabled acquisition and out-of-range samples break continuity and are not stored. An interval that would exceed 1.0E9 L reports Error, preserves the total, and re-anchors the baseline at the current accepted sample so later valid samples can resume integration. Reset clears the total, baseline, and Error."
+}

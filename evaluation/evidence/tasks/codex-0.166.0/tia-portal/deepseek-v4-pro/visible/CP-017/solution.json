@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Recipe_Management_System",
+  "pous": [
+    {
+      "name": "FB_Recipe_Management_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Recipe_Management_System\"\nVERSION : 0.1\nVAR_INPUT\n    addRecipe : Bool;\n    deleteRecipe : Bool;\n    modifyRecipe : Bool;\n    queryRecipe : Bool;\n    recipeIn : \"ST_Recipe\";\nEND_VAR\nVAR_OUTPUT\n    recipeAdded : Bool;\n    recipeDeleted : Bool;\n    recipeModified : Bool;\n    recipeQueryResult : \"ST_Recipe\";\n    error : Bool;\n    status : Word;\nEND_VAR\nVAR_IN_OUT\n    recipe : Array[1..10] of \"ST_Recipe\";\nEND_VAR\nVAR\n    queryPrev : Bool;\n    addPrev : Bool;\n    deletePrev : Bool;\n    modifyPrev : Bool;\nEND_VAR\nVAR_TEMP\n    qRise : Bool;\n    aRise : Bool;\n    dRise : Bool;\n    mRise : Bool;\n    i : Int;\n    matchIdx : Int;\n    emptyIdx : Int;\n    found : Bool;\n    emptyFound : Bool;\nEND_VAR",
+      "implementation": "#qRise := #queryRecipe AND NOT #queryPrev;\n#aRise := #addRecipe AND NOT #addPrev;\n#dRise := #deleteRecipe AND NOT #deletePrev;\n#mRise := #modifyRecipe AND NOT #modifyPrev;\n\n#recipeAdded := FALSE;\n#recipeDeleted := FALSE;\n#recipeModified := FALSE;\n#error := FALSE;\n#status := 16#0000;\n\n#found := FALSE;\n#emptyFound := FALSE;\n#matchIdx := 0;\n#emptyIdx := 0;\n\nFOR #i := 1 TO 10 DO\n    IF (#recipe[#i].recipeID <> 0) AND (#recipe[#i].recipeID = #recipeIn.recipeID) THEN\n        #matchIdx := #i;\n        #found := TRUE;\n    END_IF;\nEND_FOR;\n\nFOR #i := 1 TO 10 DO\n    IF (#recipe[#i].recipeID = 0) AND NOT #emptyFound THEN\n        #emptyIdx := #i;\n        #emptyFound := TRUE;\n    END_IF;\nEND_FOR;\n\nIF #qRise THEN\n    IF #found THEN\n        #recipeQueryResult := #recipe[#matchIdx];\n    ELSE\n        #status := 16#8001;\n    END_IF;\nELSIF #aRise THEN\n    IF (#recipeIn.recipeID = 0) OR #found THEN\n        #status := 16#8002;\n    ELSIF NOT #emptyFound THEN\n        #status := 16#8003;\n    ELSE\n        #recipe[#emptyIdx] := #recipeIn;\n        #recipeAdded := TRUE;\n    END_IF;\nELSIF #dRise THEN\n    IF NOT #found THEN\n        #status := 16#8004;\n    ELSE\n        #recipe[#matchIdx].recipeID := 0;\n        #recipeDeleted := TRUE;\n    END_IF;\nELSIF #mRise THEN\n    IF NOT #found THEN\n        #status := 16#8005;\n    ELSE\n        #recipe[#matchIdx] := #recipeIn;\n        #recipeModified := TRUE;\n    END_IF;\nEND_IF;\n\n#error := (#status <> 16#0000);\n\n#queryPrev := #queryRecipe;\n#addPrev := #addRecipe;\n#deletePrev := #deleteRecipe;\n#modifyPrev := #modifyRecipe;\n"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE \"ST_Recipe\"\nVERSION : 0.1\nSTRUCT\n    recipeID : Int;\n    ingredientType : Int;\n    ingredientRatio : Real;\n    productionTemperature : Real;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Implemented as a FUNCTION_BLOCK. Rising-edge request detection uses static edge memories; priority is query > add > delete > modify and all request edges are consumed each scan. Matching and empty-slot searches are performed against the entry (caller-supplied) recipe database before any update. Status codes use WORD values 16#8001 through 16#8005, and recipeQueryResult holds except on a successful query. No unsupported features were required."
+}

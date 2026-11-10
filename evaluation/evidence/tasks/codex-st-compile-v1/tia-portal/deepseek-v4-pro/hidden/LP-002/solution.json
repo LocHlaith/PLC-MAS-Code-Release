@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\nVERSION : 0.1\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    bitMask : WORD;\n    activeMask : WORD;\n    unusedMask : WORD;\n    value : WORD;\n    decoded : WORD;\n    i : USINT;\nEND_VAR",
+      "implementation": "IF (#Width < USINT#1) OR (#Width > USINT#16) THEN\n    #Position := UINT#0;\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#activeMask := WORD#16#0000;\n#bitMask := WORD#16#0001;\nFOR #i := USINT#1 TO #Width DO\n    #activeMask := #activeMask OR #bitMask;\n    #bitMask := SHL(IN := #bitMask, N := UINT#1);\nEND_FOR;\n#unusedMask := #activeMask XOR WORD#16#FFFF;\n\nIF (#Gray AND #unusedMask) <> WORD#16#0000 THEN\n    #Position := UINT#0;\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#value := #Gray AND #activeMask;\n#decoded := #value;\n#decoded := #decoded XOR SHR(IN := #decoded, N := UINT#1);\n#decoded := #decoded XOR SHR(IN := #decoded, N := UINT#2);\n#decoded := #decoded XOR SHR(IN := #decoded, N := UINT#4);\n#decoded := #decoded XOR SHR(IN := #decoded, N := UINT#8);\n#Position := WORD_TO_UINT(#decoded);\n#Error := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Decodes a 1..16 bit reflected-binary Gray WORD using parallel Gray-to-binary XOR with shifts 1, 2, 4 and 8; widths outside 1..16 or any set bit above the active width force Position to 0 and Error to TRUE."
+}

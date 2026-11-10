@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\nVERSION : '1.0'\nVAR_INPUT\n    Bytes : Array[0..3] of Byte;\n    LittleEndian : Bool;\nEND_VAR\nVAR_OUTPUT\n    Value : DWord;\nEND_VAR",
+      "implementation": "IF #LittleEndian THEN\n    #Value := BYTE_TO_DWORD(#Bytes[0]) OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 8) OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 16) OR SHL(IN := BYTE_TO_DWORD(#Bytes[3]), N := 24);\nELSE\n    #Value := SHL(IN := BYTE_TO_DWORD(#Bytes[0]), N := 24) OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 16) OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 8) OR BYTE_TO_DWORD(#Bytes[3]);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Pure combinational function block: each 10 ms invocation widens the four BYTE inputs to DWORD, places them in the lane selected by LittleEndian (byte 0 least significant when TRUE, most significant when FALSE), combines them with bitwise OR, and writes the complete unsigned register to Value. No retained state is used, so the first call and every later call recompute Value from the current inputs. Uses standard Siemens SCL BYTE_TO_DWORD and SHL instructions; no libraries or system functions are required."
+}

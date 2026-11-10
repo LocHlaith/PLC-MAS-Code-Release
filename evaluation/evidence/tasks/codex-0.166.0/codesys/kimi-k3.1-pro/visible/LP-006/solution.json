@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    History : ARRAY[0..4] OF LREAL;\n    Sorted : ARRAY[0..4] OF LREAL;\n    PrevSample : BOOL;\n    RisingEdge : BOOL;\n    ActiveCount : INT;\n    I : INT;\n    J : INT;\n    Temp : LREAL;\nEND_VAR",
+      "implementation": "RisingEdge := Sample AND NOT PrevSample;\nPrevSample := Sample;\n\nIF Reset THEN\n    ActiveCount := 0;\n    Count := 0;\n    Median := LREAL#0.0;\n    FOR I := 0 TO 4 DO\n        History[I] := LREAL#0.0;\n        Sorted[I] := LREAL#0.0;\n    END_FOR;\nELSE\n    IF RisingEdge THEN\n        IF ActiveCount < 5 THEN\n            History[ActiveCount] := Value;\n            ActiveCount := ActiveCount + 1;\n        ELSE\n            FOR I := 0 TO 3 DO\n                History[I] := History[I + 1];\n            END_FOR;\n            History[4] := Value;\n        END_IF;\n    END_IF;\n\n    Count := TO_USINT(ActiveCount);\n\n    FOR I := 0 TO 4 DO\n        Sorted[I] := History[I];\n    END_FOR;\n\n    FOR I := 1 TO 4 DO\n        IF I < ActiveCount THEN\n            Temp := Sorted[I];\n            J := I;\n            WHILE J > 0 DO\n                IF Sorted[J - 1] > Temp THEN\n                    Sorted[J] := Sorted[J - 1];\n                    J := J - 1;\n                ELSE\n                    EXIT;\n                END_IF;\n            END_WHILE;\n            Sorted[J] := Temp;\n        END_IF;\n    END_FOR;\n\n    CASE ActiveCount OF\n        0:\n            Median := LREAL#0.0;\n        1:\n            Median := Sorted[0];\n        2:\n            Median := (Sorted[0] + Sorted[1]) * LREAL#0.5;\n        3:\n            Median := Sorted[1];\n        4:\n            Median := (Sorted[1] + Sorted[2]) * LREAL#0.5;\n        5:\n            Median := Sorted[2];\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

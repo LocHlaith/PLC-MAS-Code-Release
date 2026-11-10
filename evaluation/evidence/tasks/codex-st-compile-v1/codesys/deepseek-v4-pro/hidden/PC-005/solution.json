@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    localLastTick : BOOL;\n    localRising : BOOL;\nEND_VAR",
+      "implementation": "localRising := Tick AND NOT localLastTick;\n\nIF Reset THEN\n    Frames := 0;\n    Finished := FALSE;\n    Data[1] := FALSE;\n    Data[2] := FALSE;\n    Data[3] := FALSE;\n    Data[4] := FALSE;\n    Data[5] := FALSE;\n    Data[6] := FALSE;\n    Data[7] := FALSE;\n    Data[8] := FALSE;\n    Data[9] := FALSE;\n    Data[10] := FALSE;\n    Data[11] := FALSE;\n    Data[12] := FALSE;\n    Data[13] := FALSE;\n    Data[14] := FALSE;\n    Data[15] := FALSE;\n    Data[16] := FALSE;\n    Data[17] := FALSE;\n    Data[18] := FALSE;\n    Data[19] := FALSE;\n    Data[20] := FALSE;\nELSE\n    IF localRising AND (Frames < 4) THEN\n        Frames := Frames + 1;\n        CASE Frames OF\n            1:\n                Data[1] := Signals[1];\n                Data[2] := Signals[2];\n                Data[3] := Signals[3];\n                Data[4] := Signals[4];\n                Data[5] := Signals[5];\n            2:\n                Data[6] := Signals[1];\n                Data[7] := Signals[2];\n                Data[8] := Signals[3];\n                Data[9] := Signals[4];\n                Data[10] := Signals[5];\n            3:\n                Data[11] := Signals[1];\n                Data[12] := Signals[2];\n                Data[13] := Signals[3];\n                Data[14] := Signals[4];\n                Data[15] := Signals[5];\n            4:\n                Data[16] := Signals[1];\n                Data[17] := Signals[2];\n                Data[18] := Signals[3];\n                Data[19] := Signals[4];\n                Data[20] := Signals[5];\n        END_CASE;\n        IF Frames = 4 THEN\n            Finished := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nlocalLastTick := Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements FB_PC_005 per the supplied interface. Rising-edge detection uses a retained localLastTick initialized FALSE. Reset clears all 20 Data elements and resets Frames/Finished. Frame capture writes channels in order into consecutive Data positions (frames 1-4 map to Data indices 1-5, 6-10, 11-15, 16-20). After four frames, Finished is latched TRUE and further rising edges are ignored until Reset. No platform incompatibilities identified."
+}

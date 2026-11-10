@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Uses a fixed 10 ms step per invocation. Reset takes priority; rate validation runs on every invocation.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    clampedTarget : LREAL;\nEND_VAR",
+      "implementation": "#Error := NOT ((#UpPerSecond > LREAL#0.0) AND (#UpPerSecond <= LREAL#10000.0) AND (#DownPerSecond > LREAL#0.0) AND (#DownPerSecond <= LREAL#10000.0));\n\nIF #Reset THEN\n    #OutputValue := LREAL#0.0;\nELSIF #Enable AND NOT #Error THEN\n    IF #Target < LREAL#0.0 THEN\n        #clampedTarget := LREAL#0.0;\n    ELSIF #Target > LREAL#100.0 THEN\n        #clampedTarget := LREAL#100.0;\n    ELSE\n        #clampedTarget := #Target;\n    END_IF;\n\n    IF #clampedTarget >= #OutputValue THEN\n        #OutputValue := #OutputValue + LREAL#0.01 * #UpPerSecond;\n        IF #OutputValue > #clampedTarget THEN\n            #OutputValue := #clampedTarget;\n        END_IF;\n    ELSE\n        #OutputValue := #OutputValue - LREAL#0.01 * #DownPerSecond;\n        IF #OutputValue < #clampedTarget THEN\n            #OutputValue := #clampedTarget;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

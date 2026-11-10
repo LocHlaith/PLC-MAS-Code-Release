@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Analog_Batch_Processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    channelOffset : DINT;\n    analogIndex : DINT;\n    channelIndex : DINT;\n    rawValue : REAL;\nEND_VAR",
+      "implementation": "FOR channelOffset := 0 TO count - 1 DO\n    analogIndex := LOWER_BOUND(analogValues, 1) + channelOffset;\n    channelIndex := LOWER_BOUND(channels, 1) + channelOffset;\n\n    IF channels[channelIndex].enable THEN\n        channels[channelIndex].retVal := WORD#16#0000;\n\n        IF (channels[channelIndex].measuringMode <> 0)\n            AND (channels[channelIndex].measuringMode <> 1)\n            AND (channels[channelIndex].measuringMode <> 2) THEN\n            channels[channelIndex].retVal := WORD#16#8001;\n        ELSIF channels[channelIndex].hiLIM <= channels[channelIndex].loLIM THEN\n            channels[channelIndex].retVal := WORD#16#8002;\n        ELSE\n            rawValue := INT_TO_REAL(analogValues[analogIndex]);\n\n            CASE channels[channelIndex].measuringMode OF\n                0:\n                    IF channels[channelIndex].bipolar THEN\n                        channels[channelIndex].outputValue :=\n                            channels[channelIndex].loLIM\n                            + ((rawValue + 27648.0) / 55296.0)\n                            * (channels[channelIndex].hiLIM - channels[channelIndex].loLIM);\n                    ELSE\n                        channels[channelIndex].outputValue :=\n                            channels[channelIndex].loLIM\n                            + (rawValue / 27648.0)\n                            * (channels[channelIndex].hiLIM - channels[channelIndex].loLIM);\n                    END_IF;\n                1:\n                    channels[channelIndex].outputValue := rawValue / 10.0;\n                2:\n                    channels[channelIndex].outputValue := rawValue / 100.0;\n            END_CASE;\n        END_IF;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "No known platform incompatibilities. Arrays are matched by ordinal position from their respective lower bounds. Disabled channels and channels outside count are not modified. Invalid modes take precedence over invalid limits; skipped conversions leave outputValue unchanged."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : INT;\n    localSegment : INT;\n    localDelta : LREAL;\nEND_VAR",
+      "implementation": "Value := LREAL#0.0;\nClamped := FALSE;\nError := FALSE;\n\nFOR localIndex := 0 TO 3 DO\n    IF (X[localIndex + 1] - X[localIndex]) < LREAL#0.001 THEN\n        Error := TRUE;\n    END_IF;\nEND_FOR;\n\nIF Error THEN\n    Value := LREAL#0.0;\n    Clamped := FALSE;\nELSE\n    IF InputValue < X[0] THEN\n        Value := Y[0];\n        Clamped := TRUE;\n    ELSIF InputValue > X[4] THEN\n        Value := Y[4];\n        Clamped := TRUE;\n    ELSE\n        Clamped := FALSE;\n        IF InputValue < X[1] THEN\n            localSegment := 0;\n        ELSIF InputValue < X[2] THEN\n            localSegment := 1;\n        ELSIF InputValue < X[3] THEN\n            localSegment := 2;\n        ELSE\n            localSegment := 3;\n        END_IF;\n        localDelta := (InputValue - X[localSegment]) / (X[localSegment + 1] - X[localSegment]);\n        Value := Y[localSegment] + localDelta * (Y[localSegment + 1] - Y[localSegment]);\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The block uses only standard Structured Text constructs, LREAL arithmetic, and array indexing supported by the CODESYS V3.5 template."
+}

@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 587.594,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 14881,
+          "cached_input_tokens": 8960,
+          "output_tokens": 7077
+        },
+        "process": {
+          "elapsed_seconds": 184.156
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "1fa1aea0bfec699356c10191a11262ab1f0a636410741e3758a997d976b44ec0"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "1fa1aea0bfec699356c10191a11262ab1f0a636410741e3758a997d976b44ec0",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.509
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 15685,
+          "cached_input_tokens": 8960,
+          "output_tokens": 2832
+        },
+        "process": {
+          "elapsed_seconds": 76.703
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "3e8f7e0869d5556256df853dd9235118356326d969775662241921c7d58827ff"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "3e8f7e0869d5556256df853dd9235118356326d969775662241921c7d58827ff",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 19.046
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 15705,
+          "cached_input_tokens": 0,
+          "output_tokens": 3162
+        },
+        "process": {
+          "elapsed_seconds": 85.844
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "2af727510ec24f100e54b0b8e321bb6bd3403ff71d2417ece6ea202d22a700d6"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "2af727510ec24f100e54b0b8e321bb6bd3403ff71d2417ece6ea202d22a700d6",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.861
+      }
+    }
+  ]
+}

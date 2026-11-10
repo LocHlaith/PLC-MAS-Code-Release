@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\nVERSION : 1.0\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeaterRunTicks : DINT;\n    OverheatReleaseTicks : DINT;\nEND_VAR\nVAR_TEMP\n    SensorFault : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n#SensorFault := (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0);\n\nIF #SensorFault THEN\n    #HeaterOutput := FALSE;\n    #HeaterRunTicks := 0;\nEND_IF;\n\nIF #OverheatProtection THEN\n    #HeaterOutput := FALSE;\n    #HeaterRunTicks := 0;\n    IF #OverheatReleaseTicks < 300 THEN\n        #OverheatReleaseTicks := #OverheatReleaseTicks + 1;\n    END_IF;\n    IF #OverheatReleaseTicks >= 300 THEN\n        #OverheatProtection := FALSE;\n        #OverheatReleaseTicks := 0;\n    END_IF;\nEND_IF;\n\nIF (NOT #SensorFault) AND (NOT #OverheatProtection) THEN\n    IF #HeaterOutput THEN\n        IF #HeaterRunTicks < 500 THEN\n            #HeaterRunTicks := #HeaterRunTicks + 1;\n        END_IF;\n    ELSE\n        #HeaterRunTicks := 0;\n    END_IF;\n\n    IF #TemperatureSensorInput < #SetTemperature THEN\n        IF NOT #HeaterOutput THEN\n            #HeaterRunTicks := 0;\n        END_IF;\n        #HeaterOutput := TRUE;\n    ELSIF #TemperatureSensorInput > #SetTemperature THEN\n        #HeaterOutput := FALSE;\n        #HeaterRunTicks := 0;\n    END_IF;\n\n    IF #HeaterOutput AND (#HeaterRunTicks >= 500) THEN\n        #OverheatProtection := TRUE;\n        #OverheatReleaseTicks := 0;\n        #HeaterOutput := FALSE;\n        #HeaterRunTicks := 0;\n    END_IF;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms synthetic scan ticks: 500 ticks for continuous heater operation and 300 ticks for overheating-protection release. Protection clears automatically after the 3 s interval, after which normal temperature control resumes. At exact setpoint equality, the heater retains its previous state. Sensor faults force the heater off and reset its continuous-run timer; an active overheating cooldown continues during a sensor fault. No unsupported features are required."
+}

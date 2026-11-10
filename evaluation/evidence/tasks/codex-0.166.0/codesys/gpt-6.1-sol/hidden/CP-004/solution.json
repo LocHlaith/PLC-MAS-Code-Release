@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "Debouncing and runtime use CycleTime. Emergency-stop release requires fresh viscosity qualification.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    ViscosityElapsed : LTIME := LTIME#0ns;\n    RequiredDuration : LTIME;\n    InvocationDuration : LTIME;\nEND_VAR",
+      "implementation": "InvocationDuration := TIME_TO_LTIME(CycleTime);\nRequiredDuration := TIME_TO_LTIME(DebounceTime);\n\nIF (NOT PASTE_E_STOP_NC) OR (NOT VISCOSITY_OK)\n    OR (DebounceTime <= T#0ms) OR (CycleTime <= T#0ms) THEN\n    VFD_RUN := FALSE;\n    ViscosityElapsed := LTIME#0ns;\nELSE\n    (* Each qualifying invocation contributes its supplied interval. *)\n    IF ViscosityElapsed < RequiredDuration THEN\n        ViscosityElapsed := ViscosityElapsed + InvocationDuration;\n        IF ViscosityElapsed > RequiredDuration THEN\n            ViscosityElapsed := RequiredDuration;\n        END_IF;\n    END_IF;\n    VFD_RUN := ViscosityElapsed >= RequiredDuration;\nEND_IF;\n\nIF VFD_RUN THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + InvocationDuration;\nEND_IF;\n\n(* Maintenance status is informational and never inhibits operation. *)\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LTIME#500h;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Text : STRING[16];\n   END_VAR\n   VAR_OUTPUT\n      Value : INT;\n      Error : BOOL;\n   END_VAR\n   VAR_TEMP\n      length : INT;\n      index : INT;\n      startIndex : INT;\n      digit : INT;\n      accumulator : DINT;\n      limit : DINT;\n      negative : BOOL;\n      valid : BOOL;\n   END_VAR",
+      "implementation": "#length := LEN(IN := #Text);\n#startIndex := 1;\n#negative := FALSE;\n#valid := TRUE;\n#accumulator := DINT#0;\n#limit := DINT#32767;\n#Value := INT#0;\n#Error := TRUE;\n\nIF #length = 0 THEN\n   #valid := FALSE;\nELSE\n   IF #Text[1] = '+' THEN\n      #startIndex := 2;\n   ELSIF #Text[1] = '-' THEN\n      #startIndex := 2;\n      #negative := TRUE;\n      #limit := DINT#32768;\n   END_IF;\n\n   IF #startIndex > #length THEN\n      #valid := FALSE;\n   END_IF;\n\n   IF #valid THEN\n      FOR #index := #startIndex TO #length DO\n         IF (#Text[#index] < '0') OR (#Text[#index] > '9') THEN\n            #valid := FALSE;\n         ELSE\n            #digit := CHAR_TO_INT(#Text[#index]) - CHAR_TO_INT('0');\n            IF #valid THEN\n               IF (#accumulator * DINT#10 + INT_TO_DINT(#digit)) > #limit THEN\n                  #valid := FALSE;\n               ELSE\n                  #accumulator := #accumulator * DINT#10 + INT_TO_DINT(#digit);\n               END_IF;\n            END_IF;\n         END_IF;\n      END_FOR;\n   END_IF;\nEND_IF;\n\nIF #valid THEN\n   IF #negative THEN\n      #Value := DINT_TO_INT(-#accumulator);\n   ELSE\n      #Value := DINT_TO_INT(#accumulator);\n   END_IF;\n   #Error := FALSE;\nELSE\n   #Value := INT#0;\n   #Error := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless strict parser. Empty and sign-only fields, whitespace, non-decimal characters, and out-of-range values are rejected. Bounded DINT accumulation stops before overflow, while leading zeros remain accepted."
+}

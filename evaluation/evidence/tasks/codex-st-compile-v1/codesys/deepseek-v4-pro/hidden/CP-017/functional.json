@@ -1,0 +1,93 @@
+{
+  "task_id": "CP-017",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "3ea70ad11a1e17d201620ff089ef149eb2a63d42d4bb6c8fbab2efd61b00e0da",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 28
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 6
+    }
+  ],
+  "assertions": 108,
+  "passed_assertions": 105,
+  "failed_assertions": [
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.error"
+    },
+    {
+      "expected": "32770",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.status"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.recipeAdded"
+    }
+  ]
+}

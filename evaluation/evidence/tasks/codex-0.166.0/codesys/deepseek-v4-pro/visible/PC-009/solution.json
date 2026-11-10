@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n\tLowLevel : BOOL;\n\tLeak : BOOL;\n\tAcknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tValve : BOOL;\n\tAlarm : BOOL;\n\tCause : USINT;\nEND_VAR\nVAR\n\tb : UINT := 0;\n\tt : UDINT := 0;\n\tprevAlarm : BOOL := FALSE;\n\tprevValve : BOOL := FALSE;\n\tprevAck : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF Leak THEN\n\tValve := FALSE;\n\tAlarm := TRUE;\n\tCause := 1;\n\tb := 0;\n\tt := 0;\nELSIF prevAlarm THEN\n\tIF (Acknowledge AND NOT prevAck) AND NOT LowLevel THEN\n\t\tValve := FALSE;\n\t\tAlarm := FALSE;\n\t\tCause := 0;\n\t\tb := 0;\n\t\tt := 0;\n\tELSE\n\t\tValve := FALSE;\n\t\tAlarm := TRUE;\n\t\tb := 0;\n\t\tt := 0;\n\t\t(* Cause keeps its previous value *)\n\tEND_IF\nELSIF NOT LowLevel THEN\n\tValve := FALSE;\n\tAlarm := FALSE;\n\tCause := 0;\n\tb := 0;\n\tt := 0;\nELSIF NOT prevValve THEN\n\tIF b < 20 THEN\n\t\tb := b + 1;\n\tEND_IF\n\tValve := (b = 20);\n\tt := 0;\n\tAlarm := FALSE;\n\tCause := 0;\nELSE\n\tt := t + 1;\n\tValve := (t < 3000);\n\tAlarm := (t >= 3000);\n\tIF t >= 3000 THEN\n\t\tCause := 2;\n\tELSE\n\t\tCause := 0;\n\tEND_IF\nEND_IF\n\nprevAlarm := Alarm;\nprevValve := Valve;\nprevAck := Acknowledge;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

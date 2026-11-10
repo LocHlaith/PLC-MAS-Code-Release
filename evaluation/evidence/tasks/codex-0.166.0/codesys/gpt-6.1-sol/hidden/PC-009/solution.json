@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "Timing uses the specified 10 ms invocation interval. The refill clock starts at zero when the valve opens.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := USINT#0;\nEND_VAR\nVAR\n    AckPrevious : BOOL := FALSE;\n    AckRising : BOOL := FALSE;\n    LowSampleCount : UINT := UINT#0;\n    RefillTickCount : UINT := UINT#0;\nEND_VAR",
+      "implementation": "AckRising := Acknowledge AND NOT AckPrevious;\nAckPrevious := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := USINT#1;\n    LowSampleCount := UINT#0;\n    RefillTickCount := UINT#0;\n\nELSIF Alarm THEN\n    Valve := FALSE;\n    LowSampleCount := UINT#0;\n    RefillTickCount := UINT#0;\n\n    IF AckRising AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := USINT#0;\n    END_IF;\n\nELSE\n    Cause := USINT#0;\n\n    IF NOT LowLevel THEN\n        Valve := FALSE;\n        LowSampleCount := UINT#0;\n        RefillTickCount := UINT#0;\n\n    ELSIF Valve THEN\n        (* Opening occurred on an earlier call: advance by one 10 ms tick. *)\n        RefillTickCount := RefillTickCount + UINT#1;\n\n        IF RefillTickCount >= UINT#3000 THEN\n            Valve := FALSE;\n            Alarm := TRUE;\n            Cause := USINT#2;\n            LowSampleCount := UINT#0;\n            RefillTickCount := UINT#0;\n        END_IF;\n\n    ELSE\n        RefillTickCount := UINT#0;\n\n        IF LowSampleCount < UINT#20 THEN\n            LowSampleCount := LowSampleCount + UINT#1;\n        END_IF;\n\n        IF LowSampleCount >= UINT#20 THEN\n            Valve := TRUE;\n            LowSampleCount := UINT#0;\n            (* The refill clock remains zero on the opening call. *)\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

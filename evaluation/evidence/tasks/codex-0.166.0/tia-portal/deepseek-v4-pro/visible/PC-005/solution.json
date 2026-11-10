@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "notes": "Implements the predicate-ltl-scan contract with exact 10 ms synthetic scan semantics. Reset clears Data, Frames, and Finished but does not reset the Tick edge history, matching the shared history axiom that applies on every invocation including reset.",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\nVERSION : '0.1'\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\n\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\n\nVAR\n    lastTick : BOOL := FALSE;\n    frameCount : INT := 0;\nEND_VAR\n\nVAR_TEMP\n    i : INT;\n    dest : INT;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #i := 1 TO 20 DO\n        #Data[#i] := FALSE;\n    END_FOR;\n    #frameCount := 0;\n    #Frames := INT_TO_USINT(#frameCount);\n    #Finished := FALSE;\nELSIF #Tick AND NOT #lastTick AND #frameCount < 4 THEN\n    #dest := #frameCount * 5;\n    FOR #i := 1 TO 5 DO\n        #Data[#dest + #i] := #Signals[#i];\n    END_FOR;\n    #frameCount := #frameCount + 1;\n    #Frames := INT_TO_USINT(#frameCount);\n    #Finished := (#frameCount = 4);\nEND_IF;\n\n#lastTick := #Tick;"
+    }
+  ],
+  "duts": []
+}

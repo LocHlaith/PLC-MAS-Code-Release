@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "Uses internal counters for the shared 10 ms scan semantics. Refill elapsed time starts at zero when Valve opens.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := 0;\nEND_VAR\nVAR\n    ackWasHigh : BOOL := FALSE;\n    lowSampleCount : UINT := 0;\n    fillElapsedTicks : UINT := 0;\nEND_VAR\nVAR_TEMP\n    ackRising : BOOL;\nEND_VAR",
+      "implementation": "#ackRising := #Acknowledge AND NOT #ackWasHigh;\n#ackWasHigh := #Acknowledge;\n\nIF #Leak THEN\n    // Leak has priority over acknowledgment and timeout.\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := USINT#1;\n    #lowSampleCount := UINT#0;\n    #fillElapsedTicks := UINT#0;\nELSIF #Alarm THEN\n    #Valve := FALSE;\n    #lowSampleCount := UINT#0;\n    #fillElapsedTicks := UINT#0;\n    IF #ackRising AND NOT #LowLevel THEN\n        #Alarm := FALSE;\n        #Cause := USINT#0;\n    END_IF;\nELSIF NOT #LowLevel THEN\n    // Withdrawal also cancels any incomplete qualification.\n    #Valve := FALSE;\n    #lowSampleCount := UINT#0;\n    #fillElapsedTicks := UINT#0;\nELSE\n    IF #Valve THEN\n        // Only calls following the opening transition advance time.\n        IF #fillElapsedTicks < UINT#3000 THEN\n            #fillElapsedTicks := #fillElapsedTicks + UINT#1;\n        END_IF;\n        IF #fillElapsedTicks >= UINT#3000 THEN\n            #Valve := FALSE;\n            #Alarm := TRUE;\n            #Cause := USINT#2;\n            #lowSampleCount := UINT#0;\n            #fillElapsedTicks := UINT#0;\n        END_IF;\n    ELSE\n        IF #lowSampleCount < UINT#20 THEN\n            #lowSampleCount := #lowSampleCount + UINT#1;\n        END_IF;\n        IF #lowSampleCount >= UINT#20 THEN\n            #Valve := TRUE;\n            #fillElapsedTicks := UINT#0;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

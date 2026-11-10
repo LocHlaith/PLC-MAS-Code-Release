@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "The entry-point name uses the task title slug as the task ID.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR CONSTANT\n    localStartDelayScans : UINT := UINT#500;\n    localMaxCycleCount : UINT := UINT#65535;\nEND_VAR\nVAR\n    localQualifiedScans : UINT := UINT#0;\n    localPreviousRun : BOOL;\nEND_VAR",
+      "implementation": "localPreviousRun := BLOWER_RUN;\n\n(* Each qualifying invocation contributes 10 ms. *)\nIF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF localQualifiedScans < localStartDelayScans THEN\n        localQualifiedScans := localQualifiedScans + UINT#1;\n    END_IF;\nELSE\n    localQualifiedScans := UINT#0;\nEND_IF;\n\nBLOWER_RUN := (localQualifiedScans = localStartDelayScans);\n\nIF BLOWER_RUN AND NOT localPreviousRun AND (AERATION_BLOWER_CYCLE_COUNT < localMaxCycleCount) THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

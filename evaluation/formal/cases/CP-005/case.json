@@ -1,0 +1,22 @@
+{
+  "task_id": "CP-005",
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-005/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "0f273fd4e9a7655eef03a67b94be33fdff37ada0a1369e470990cda595aad2c3",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Compare the remaining debounce interval before addition; preserve the complete positive TIME domain.",
+    "Initialize the power-up inhibition output TRUE before the first normal invocation."
+  ],
+  "reference_sha256": "46664c48f05414067ce9abfe73cbf88da7cec93ed18294ef8cf1db27c2e08de4",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

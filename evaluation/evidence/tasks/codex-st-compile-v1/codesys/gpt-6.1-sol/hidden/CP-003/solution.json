@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_alarm_handling",
+  "notes": "The entry point uses alarm-handling as the task ID inferred from the title. Alarm evaluation continues when status is 16#8002. If a negative window makes the trigger and clear conditions overlap, the trigger takes precedence. Threshold arithmetic uses LREAL intermediates.",
+  "pous": [
+    {
+      "name": "FB_alarm_handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_alarm_handling\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL;\n    loAlarm : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    localValue : LREAL;\n    localHiLevel : LREAL;\n    localLoLevel : LREAL;\n    localHystWindow : LREAL;\nEND_VAR",
+      "implementation": "IF loLevel >= hiLevel THEN\n    error := TRUE;\n    status := WORD#16#8001;\n    RETURN;\nEND_IF;\n\nlocalValue := REAL_TO_LREAL(Value);\nlocalHiLevel := REAL_TO_LREAL(hiLevel);\nlocalLoLevel := REAL_TO_LREAL(loLevel);\nlocalHystWindow := REAL_TO_LREAL(hystWindow);\n\nerror := localHystWindow >= (localHiLevel - localLoLevel);\nIF error THEN\n    status := WORD#16#8002;\nELSE\n    status := WORD#16#0000;\nEND_IF;\n\nIF localValue > localHiLevel THEN\n    hiAlarm := TRUE;\nELSIF localValue < (localHiLevel - localHystWindow) THEN\n    hiAlarm := FALSE;\nEND_IF;\n\nIF localValue < localLoLevel THEN\n    loAlarm := TRUE;\nELSIF localValue > (localLoLevel + localHystWindow) THEN\n    loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\nVERSION : 1.0\nVAR_INPUT\n    Bytes : ARRAY[0..3] OF BYTE;\n    LittleEndian : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Value : DWORD;\nEND_VAR\nVAR_TEMP\n    AssembledValue : UDINT;\nEND_VAR",
+      "implementation": "IF #LittleEndian THEN\n    #AssembledValue := BYTE_TO_UDINT(#Bytes[0])\n        + BYTE_TO_UDINT(#Bytes[1]) * UDINT#256\n        + BYTE_TO_UDINT(#Bytes[2]) * UDINT#65536\n        + BYTE_TO_UDINT(#Bytes[3]) * UDINT#16777216;\nELSE\n    #AssembledValue := BYTE_TO_UDINT(#Bytes[0]) * UDINT#16777216\n        + BYTE_TO_UDINT(#Bytes[1]) * UDINT#65536\n        + BYTE_TO_UDINT(#Bytes[2]) * UDINT#256\n        + BYTE_TO_UDINT(#Bytes[3]);\nEND_IF;\n#Value := UDINT_TO_DWORD(#AssembledValue);"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses unsigned 32-bit intermediate arithmetic to assemble all four bytes without overflow or external libraries."
+}

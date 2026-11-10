@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "Reset takes precedence over acquisition for that call.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localPreviousFlow : LREAL;\n    localHasPrevious : BOOL;\n    localFlowSumLimit : LREAL;\n    localFlowAllowance : LREAL;\nEND_VAR",
+      "implementation": "Error := FALSE;\n\nIF Reset THEN\n    Volume := LREAL#0.0;\n    localPreviousFlow := LREAL#0.0;\n    localHasPrevious := FALSE;\nELSIF NOT Enable THEN\n    localHasPrevious := FALSE;\nELSIF (Flow < LREAL#0.0) OR (Flow > LREAL#1000.0) THEN\n    Error := TRUE;\n    localHasPrevious := FALSE;\nELSE\n    IF localHasPrevious THEN\n        (* The endpoint sum divided by 200 gives the litres in a 10 ms trapezoid. *)\n        localFlowSumLimit := (LREAL#1000000000.0 - Volume) * LREAL#200.0;\n\n        (* Subtract the larger endpoint first so rounding cannot hide a small excess. *)\n        localFlowAllowance := localFlowSumLimit - MAX(localPreviousFlow, Flow);\n        IF MIN(localPreviousFlow, Flow) > localFlowAllowance THEN\n            Error := TRUE;\n            localHasPrevious := FALSE;\n            RETURN;\n        END_IF;\n\n        Volume := Volume + ((localPreviousFlow + Flow) / LREAL#200.0);\n    END_IF;\n\n    localPreviousFlow := Flow;\n    localHasPrevious := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

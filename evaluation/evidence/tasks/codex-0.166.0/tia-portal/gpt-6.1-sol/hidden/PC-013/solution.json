@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := 0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    LastOwner : INT := 0;\n    PreviousRelease : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ReleaseRising : BOOL;\n    Candidate : INT;\n    SearchStep : INT;\n    Station : INT;\nEND_VAR",
+      "implementation": "// Track Release edges on every invocation.\n#ReleaseRising := #Release AND NOT #PreviousRelease;\n#PreviousRelease := #Release;\n\nIF #Reset THEN\n    #Owner := 0;\n    #LastOwner := 0;\nELSIF NOT #Enable THEN\n    #Owner := 0;\nELSIF #Owner <> 0 THEN\n    // Clearing an owner leaves this invocation unallocated.\n    IF (NOT #Request[USINT_TO_INT(#Owner)]) OR #ReleaseRising THEN\n        #Owner := 0;\n    END_IF;\nELSE\n    // Search from the station following the last allocated owner.\n    #Candidate := #LastOwner;\n    FOR #SearchStep := 1 TO 4 DO\n        #Candidate := #Candidate + 1;\n        IF #Candidate > 4 THEN\n            #Candidate := 1;\n        END_IF;\n\n        IF #Request[#Candidate] THEN\n            #Owner := INT_TO_USINT(#Candidate);\n            #LastOwner := #Candidate;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR #Station := 1 TO 4 DO\n    #Grant[#Station] := (#Owner = INT_TO_USINT(#Station));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

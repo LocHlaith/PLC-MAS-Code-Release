@@ -1,0 +1,115 @@
+FUNCTION "FV_Decode32" : LREAL
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    value : REAL;
+END_VAR
+VAR_TEMP
+    stored : REAL;
+    bits AT stored : DWORD;
+    exponent : INT;
+    power : INT;
+    significand : DINT;
+    factor : LREAL;
+END_VAR
+BEGIN
+// Decode all finite binary32 values using only normal binary64 arithmetic.
+#stored := #value;
+#exponent := DWORD_TO_INT(SHR(IN := (#bits AND DWORD#16#7F800000), N := 23));
+#significand := DWORD_TO_DINT(#bits AND DWORD#16#007FFFFF);
+IF #exponent = 0 THEN
+    #power := -149;
+ELSE
+    #significand := #significand + DINT#8388608;
+    #power := #exponent - 150;
+END_IF;
+#factor := LREAL#1.0;
+WHILE #power < 0 DO
+    #factor := #factor * LREAL#0.5;
+    #power := #power + 1;
+END_WHILE;
+WHILE #power > 0 DO
+    #factor := #factor * LREAL#2.0;
+    #power := #power - 1;
+END_WHILE;
+#FV_Decode32 := DINT_TO_LREAL(#significand) * #factor;
+IF (#bits AND DWORD#16#80000000) <> DWORD#0 THEN
+    #FV_Decode32 := -#FV_Decode32;
+END_IF;
+END_FUNCTION
+
+FUNCTION "FV_CompareRealSum" : INT
+VERSION : '1.0'
+VAR_INPUT
+    x : REAL;
+    a : REAL;
+    b : REAL;
+    subtractB : BOOL;
+END_VAR
+VAR_TEMP
+    xx : LREAL;
+    aa : LREAL;
+    bb : LREAL;
+    s : LREAL;
+    z : LREAL;
+    e : LREAL;
+END_VAR
+BEGIN
+// TwoSum: s+e is the exact sum of the represented REAL operands.
+#xx := "FV_Decode32"(value := #x);
+#aa := "FV_Decode32"(value := #a);
+#bb := "FV_Decode32"(value := #b);
+IF #subtractB THEN #bb := -#bb; END_IF;
+#s := #aa + #bb;
+#z := #s - #aa;
+#e := (#aa - (#s - #z)) + (#bb - #z);
+IF #xx < #s THEN
+    #FV_CompareRealSum := -1;
+ELSIF #xx > #s THEN
+    #FV_CompareRealSum := 1;
+ELSIF #e > LREAL#0.0 THEN
+    #FV_CompareRealSum := -1;
+ELSIF #e < LREAL#0.0 THEN
+    #FV_CompareRealSum := 1;
+ELSE
+    #FV_CompareRealSum := 0;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_Alarm_Handling"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    Value : REAL;
+    hiLevel : REAL;
+    loLevel : REAL;
+    hystWindow : REAL;
+END_VAR
+VAR_OUTPUT
+    hiAlarm : BOOL;
+    loAlarm : BOOL;
+    error : BOOL;
+    status : WORD;
+END_VAR
+BEGIN
+IF "FV_Decode32"(value := #loLevel) >= "FV_Decode32"(value := #hiLevel) THEN
+    #error := TRUE;
+    #status := W#16#8001;
+ELSIF "FV_CompareRealSum"(x := #hystWindow, a := #hiLevel, b := #loLevel, subtractB := TRUE) >= 0 THEN
+    #error := TRUE;
+    #status := W#16#8002;
+ELSE
+    #error := FALSE;
+    #status := W#16#0000;
+    IF "FV_Decode32"(value := #Value) > "FV_Decode32"(value := #hiLevel) THEN
+        #hiAlarm := TRUE;
+    ELSIF "FV_CompareRealSum"(x := #Value, a := #hiLevel, b := #hystWindow, subtractB := TRUE) < 0 THEN
+        #hiAlarm := FALSE;
+    END_IF;
+    IF "FV_Decode32"(value := #Value) < "FV_Decode32"(value := #loLevel) THEN
+        #loAlarm := TRUE;
+    ELSIF "FV_CompareRealSum"(x := #Value, a := #loLevel, b := #hystWindow, subtractB := FALSE) > 0 THEN
+        #loAlarm := FALSE;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

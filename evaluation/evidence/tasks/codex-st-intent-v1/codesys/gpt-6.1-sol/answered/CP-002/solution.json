@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Initial history is zero, so set bits on the first call produce rising edges.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL := FALSE;\n    hasRisingEdges : BOOL := FALSE;\n    risingBits : DWORD := DWORD#0;\n    noOfRisingBits : USINT := USINT#0;\n    hasFallingEdges : BOOL := FALSE;\n    fallingBits : DWORD := DWORD#0;\n    noOfFallingBits : USINT := USINT#0;\nEND_VAR\nVAR\n    localPreviousValue : DWORD := DWORD#0;\n    localSampledValue : DWORD;\n    localBitIndex : INT;\n    localBitMask : DWORD;\nEND_VAR",
+      "implementation": "localSampledValue := value;\n\nrisingBits := localSampledValue AND (NOT localPreviousValue);\nfallingBits := localPreviousValue AND (NOT localSampledValue);\n\nnoOfRisingBits := USINT#0;\nnoOfFallingBits := USINT#0;\n\nFOR localBitIndex := 0 TO 31 DO\n    localBitMask := SHL(DWORD#1, localBitIndex);\n    IF (risingBits AND localBitMask) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + USINT#1;\n    END_IF;\n    IF (fallingBits AND localBitMask) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + USINT#1;\n    END_IF;\nEND_FOR;\n\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\nhasChanged := hasRisingEdges OR hasFallingEdges;\n\nlocalPreviousValue := localSampledValue;"
+    }
+  ],
+  "duts": []
+}

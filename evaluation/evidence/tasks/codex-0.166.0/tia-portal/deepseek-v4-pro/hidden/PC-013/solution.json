@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Request : Array[1..4] of Bool;\n    Release : Bool;\n    Enable : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Owner : USInt;\n    Grant : Array[1..4] of Bool;\nEND_VAR\nVAR\n    Cur : USInt;\n    Last : USInt;\n    RelPrev : Bool;\nEND_VAR\nVAR_TEMP\n    rel_edge : Bool;\n    i : Int;\n    pos : USInt;\n    found : Bool;\nEND_VAR",
+      "implementation": "#rel_edge := #Release AND NOT #RelPrev;\n#RelPrev := #Release;\n\nIF #Reset THEN\n    #Cur := 0;\n    #Last := 0;\nELSIF NOT #Enable THEN\n    IF #Cur > 0 THEN\n        #Cur := 0;\n    END_IF;\nELSE\n    IF #Cur > 0 THEN\n        IF (NOT #Request[#Cur]) OR #rel_edge THEN\n            #Cur := 0;\n        END_IF;\n    ELSE\n        #found := FALSE;\n        #pos := #Last;\n        FOR #i := 1 TO 4 DO\n            #pos := #pos + 1;\n            IF #pos > 4 THEN\n                #pos := 1;\n            END_IF;\n            IF #Request[#pos] AND (NOT #found) THEN\n                #Cur := #pos;\n                #Last := #pos;\n                #found := TRUE;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;\n\n#Owner := #Cur;\nFOR #i := 1 TO 4 DO\n    #Grant[#i] := FALSE;\nEND_FOR;\nIF #Cur > 0 THEN\n    #Grant[#Cur] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features are used. Release is sampled every call with a retained RelPrev edge memory so its rising edge is detected reliably; Reset clears the owner and the rotation pointer Last so allocation restarts at station 1. Ending a grant (request withdrawal, Release edge, or disable) outputs one unallocated scan before the next allocation, preserving the single unallocated scan between successive owners while disable keeps Last unchanged so the rotation is not restarted."
+}

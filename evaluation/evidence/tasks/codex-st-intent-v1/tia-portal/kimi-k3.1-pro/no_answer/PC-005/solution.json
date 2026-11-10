@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Tick : Bool;\n      Signals : Array[1..5] of Bool;\n      Reset : Bool;\n   END_VAR\n\n   VAR_OUTPUT\n      Data : Array[1..20] of Bool;\n      Frames : USInt;\n      Finished : Bool;\n   END_VAR\n\n   VAR\n      PreviousTick : Bool;\n   END_VAR\n\n   VAR_TEMP\n      TickSample : Bool;\n      ResetSample : Bool;\n      SignalSample : Array[1..5] of Bool;\n      TickRising : Bool;\n      ChannelIndex : Int;\n      CaptureOffset : Int;\n   END_VAR\n",
+      "implementation": "#TickSample := #Tick;\n#ResetSample := #Reset;\n\nFOR #ChannelIndex := 1 TO 5 DO\n   #SignalSample[#ChannelIndex] := #Signals[#ChannelIndex];\nEND_FOR;\n\n#TickRising := #TickSample AND NOT #PreviousTick;\n#PreviousTick := #TickSample;\n\nIF #ResetSample THEN\n   FOR #ChannelIndex := 1 TO 20 DO\n      #Data[#ChannelIndex] := FALSE;\n   END_FOR;\n   #Frames := 0;\n   #Finished := FALSE;\nELSIF (NOT #Finished) AND #TickRising AND (#Frames < 4) THEN\n   #CaptureOffset := USINT_TO_INT(#Frames) * 5;\n   FOR #ChannelIndex := 1 TO 5 DO\n      #Data[#CaptureOffset + #ChannelIndex] := #SignalSample[#ChannelIndex];\n   END_FOR;\n   #Frames := #Frames + 1;\n   IF #Frames = 4 THEN\n      #Finished := TRUE;\n   END_IF;\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is assumed to dominate a simultaneous Tick rising edge, clearing the recording without capturing. Raw Tick history is updated on every invocation, including during Reset and after completion, so a Tick held TRUE through Reset does not create another rising edge. Fresh-instance FB state relies on the specified FALSE/zero initialization. No unsupported external features are required."
+}

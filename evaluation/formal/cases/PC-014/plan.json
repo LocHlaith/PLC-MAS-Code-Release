@@ -1,0 +1,22 @@
+{
+  "kind": "source-induction",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "harness_sha256": "c3f373719145e567f356cb95565a3cb2bbea75cad46218797eb5d68ef3064333",
+  "reviewed_source_sha256": "556b18df56cf0f62a616b9bb794ebe0aa8406ba750fc103237415d7588123faa",
+  "evaluation_prompt_sha256": "a605340118522b9af70e893f7fced1f792c0e8d15c6999ac8b90c5430f80960a",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; phase<=299 and increment<=300, within its integer type.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "6726a827b87d26b6f6a0d059872ae19a4f5a6365c46cec491619cb51524209f1",
+  "algorithm": "Ic3",
+  "solver": "sat-induction",
+  "max_k": 100,
+  "sat_timeout_seconds": 60
+}

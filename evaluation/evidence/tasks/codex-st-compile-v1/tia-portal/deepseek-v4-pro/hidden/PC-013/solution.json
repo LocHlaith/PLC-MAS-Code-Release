@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "Round-robin arbiter implemented as an S7-1500 SCL function block. Release uses a FALSE-to-TRUE edge detector; disable and reset are handled explicitly. The one-scan gap between owners is produced by clearing the owner in the transition scan and only allocating from the unallocated state on a later invocation. No external libraries or unsupported features are required.",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    CurrentOwner : INT := 0;\n    NextCandidate : INT := 1;\n    ReleasePrev : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ReleaseEdge : BOOL;\n    Idx : INT;\n    Probe : INT;\n    Found : BOOL;\nEND_VAR",
+      "implementation": "#ReleaseEdge := #Release AND NOT #ReleasePrev;\n\nIF #Reset THEN\n    #CurrentOwner := 0;\n    #NextCandidate := 1;\nELSIF #CurrentOwner > 0 THEN\n    IF (NOT #Enable) OR #ReleaseEdge OR (NOT #Request[#CurrentOwner]) THEN\n        #CurrentOwner := 0;\n    END_IF;\nELSE\n    IF #Enable THEN\n        #Found := FALSE;\n        #Probe := #NextCandidate;\n        FOR #Idx := 1 TO 4 DO\n            IF #Request[#Probe] THEN\n                #CurrentOwner := #Probe;\n                #NextCandidate := #Probe + 1;\n                IF #NextCandidate > 4 THEN\n                    #NextCandidate := 1;\n                END_IF;\n                #Found := TRUE;\n            END_IF;\n            IF #Found THEN\n                EXIT;\n            END_IF;\n            #Probe := #Probe + 1;\n            IF #Probe > 4 THEN\n                #Probe := 1;\n            END_IF;\n        END_FOR;\n    END_IF;\nEND_IF;\n\n#Owner := INT_TO_USINT(#CurrentOwner);\n\nFOR #Idx := 1 TO 4 DO\n    #Grant[#Idx] := FALSE;\nEND_FOR;\n\nIF #CurrentOwner > 0 THEN\n    #Grant[#CurrentOwner] := TRUE;\nEND_IF;\n\n#ReleasePrev := #Release;"
+    }
+  ],
+  "duts": []
+}

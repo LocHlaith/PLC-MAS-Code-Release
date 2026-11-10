@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "Uses the requested Siemens TIA Portal V21 SCL target. Reset is level-sensitive and dominant. Error clears on a valid acquisition. Each integrated interval represents exactly one synthetic 10 ms period; no timers or libraries are required.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    hasPreviousAccepted : BOOL := FALSE;\n    previousAcceptedFlow : LREAL := LREAL#0.0;\nEND_VAR\nVAR_TEMP\n    sampledFlow : LREAL;\n    sampledEnable : BOOL;\n    sampledReset : BOOL;\n    intervalVolume : LREAL;\n    remainingCapacity : LREAL;\nEND_VAR",
+      "implementation": "#sampledFlow := #Flow;\n#sampledEnable := #Enable;\n#sampledReset := #Reset;\n\nIF #sampledReset THEN\n    #Volume := LREAL#0.0;\n    #Error := FALSE;\n    #hasPreviousAccepted := FALSE;\n    #previousAcceptedFlow := LREAL#0.0;\nELSIF NOT #sampledEnable THEN\n    #Error := FALSE;\n    #hasPreviousAccepted := FALSE;\n    #previousAcceptedFlow := LREAL#0.0;\nELSIF (#sampledFlow < LREAL#0.0) OR (#sampledFlow > LREAL#1000.0) THEN\n    #Error := TRUE;\n    #hasPreviousAccepted := FALSE;\n    #previousAcceptedFlow := LREAL#0.0;\nELSIF NOT #hasPreviousAccepted THEN\n    #previousAcceptedFlow := #sampledFlow;\n    #hasPreviousAccepted := TRUE;\n    #Error := FALSE;\nELSE\n    #intervalVolume := ((#previousAcceptedFlow + #sampledFlow) * LREAL#0.5) * LREAL#0.01;\n    #remainingCapacity := LREAL#1.0E+9 - #Volume;\n    IF #intervalVolume > #remainingCapacity THEN\n        #Error := TRUE;\n        #hasPreviousAccepted := FALSE;\n        #previousAcceptedFlow := LREAL#0.0;\n    ELSE\n        #Volume := #Volume + #intervalVolume;\n        #previousAcceptedFlow := #sampledFlow;\n        #hasPreviousAccepted := TRUE;\n        #Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

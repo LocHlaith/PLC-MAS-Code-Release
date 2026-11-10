@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    MismatchWord : DWORD;\n    BitMask : DWORD;\n    BitIndex : INT;\n    Count : DINT;\nEND_VAR",
+      "implementation": "#MismatchWord := (#Actual XOR #Expected) AND #Mask;\n#Count := 0;\n\nFOR #BitIndex := 0 TO 31 DO\n    #BitMask := SHL(IN := DWORD#16#00000001, N := #BitIndex);\n    IF (#MismatchWord AND #BitMask) <> DWORD#16#00000000 THEN\n        #Count := #Count + 1;\n    END_IF;\nEND_FOR;\n\n#MismatchCount := DINT_TO_USINT(#Count);\n#Match := (#Count = 0);"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented for TIA Portal V21 SCL as directed by the invocation platform; no clarification was available for the original CODESYS wording. Both outputs are recomputed from the current inputs on every 10 ms invocation without retained comparison history. A zero Mask produces MismatchCount 0 and Match TRUE. No external libraries, hardware dependencies, or Siemens system function blocks are required."
+}

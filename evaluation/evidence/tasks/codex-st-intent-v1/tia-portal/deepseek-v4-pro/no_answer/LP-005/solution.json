@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\nVERSION : '0.1'\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL;\n    Maximum : LREAL;\n    Valid : BOOL;\nEND_VAR\nVAR\n    lastSample : BOOL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Minimum := 0.0;\n    #Maximum := 0.0;\n    #Valid := FALSE;\n    #lastSample := #Sample;\nELSE\n    IF #Sample AND NOT #lastSample THEN\n        IF #Valid THEN\n            IF #Value < #Minimum THEN\n                #Minimum := #Value;\n            END_IF;\n            IF #Value > #Maximum THEN\n                #Maximum := #Value;\n            END_IF;\n        ELSE\n            #Minimum := #Value;\n            #Maximum := #Value;\n            #Valid := TRUE;\n        END_IF;\n    END_IF;\n    #lastSample := #Sample;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Sample is evaluated on a FALSE-to-TRUE rising edge. Reset clears the recorded extrema and Valid, and it refreshes the stored Sample state so a Sample notification present during reset is not recorded on a later invocation."
+}

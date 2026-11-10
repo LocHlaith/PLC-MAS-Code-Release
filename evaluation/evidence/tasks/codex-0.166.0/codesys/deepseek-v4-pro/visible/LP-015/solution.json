@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    d0 : UINT;\n    d1 : UINT;\n    d2 : UINT;\n    d3 : UINT;\nEND_VAR",
+      "implementation": "d0 := WORD_TO_UINT(Packed AND 16#000F);\nd1 := WORD_TO_UINT(SHR(Packed, 4) AND 16#000F);\nd2 := WORD_TO_UINT(SHR(Packed, 8) AND 16#000F);\nd3 := WORD_TO_UINT(SHR(Packed, 12) AND 16#000F);\n\nError := (d0 > UINT#9) OR (d1 > UINT#9) OR (d2 > UINT#9) OR (d3 > UINT#9);\n\nIF Error THEN\n    BatchNumber := 0;\nELSE\n    BatchNumber := d0 + (d1 * UINT#10) + (d2 * UINT#100) + (d3 * UINT#1000);\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only IEC 61131-3 standard operators (AND, SHR) and conversions available in CODESYS V3.5. No external libraries or hardware access. No platform incompatibilities identified."
+}

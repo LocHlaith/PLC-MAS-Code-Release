@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "notes": "No unsupported features.",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_012\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Enqueue : Bool;\n    Dispatch : Bool;\n    JobId : UInt;\n    Priority : USInt;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Count : USInt;\n    DispatchedId : UInt;\n    Status : Word;\nEND_VAR\nVAR\n    Jobs : Array[0..3] of UInt;\n    Prios : Array[0..3] of USInt;\n    QueueLen : USInt;\n    prevEnqueue : Bool;\n    prevDispatch : Bool;\nEND_VAR\nVAR_TEMP\n    enqEdge : Bool;\n    disEdge : Bool;\n    dup : Bool;\n    sel : USInt;\n    minP : USInt;\n    i : USInt;\nEND_VAR",
+      "implementation": "#Status := 0;\n#DispatchedId := 0;\n#enqEdge := #Enqueue AND NOT #prevEnqueue;\n#disEdge := #Dispatch AND NOT #prevDispatch;\n\nIF #Reset THEN\n    #QueueLen := 0;\n    #Count := 0;\nELSE\n    IF #enqEdge AND #disEdge THEN\n        #Status := 16#8003;\n    ELSIF #enqEdge THEN\n        #dup := FALSE;\n        IF #JobId = 0 THEN\n            #Status := 16#8004;\n        ELSE\n            FOR #i := 0 TO 3 DO\n                IF #i < #QueueLen AND #Jobs[#i] = #JobId THEN\n                    #dup := TRUE;\n                END_IF;\n            END_FOR;\n            IF #dup THEN\n                #Status := 16#8004;\n            ELSIF #QueueLen >= 4 THEN\n                #Status := 16#8001;\n            ELSE\n                #Jobs[#QueueLen] := #JobId;\n                #Prios[#QueueLen] := #Priority;\n                #QueueLen := #QueueLen + 1;\n            END_IF;\n        END_IF;\n    ELSIF #disEdge THEN\n        IF #QueueLen = 0 THEN\n            #Status := 16#8002;\n        ELSE\n            #sel := 0;\n            #minP := #Prios[0];\n            FOR #i := 1 TO 3 DO\n                IF #i < #QueueLen AND #Prios[#i] < #minP THEN\n                    #minP := #Prios[#i];\n                    #sel := #i;\n                END_IF;\n            END_FOR;\n            #DispatchedId := #Jobs[#sel];\n            FOR #i := #sel TO 2 DO\n                IF #i < #QueueLen - 1 THEN\n                    #Jobs[#i] := #Jobs[#i + 1];\n                    #Prios[#i] := #Prios[#i + 1];\n                END_IF;\n            END_FOR;\n            #QueueLen := #QueueLen - 1;\n        END_IF;\n    END_IF;\n    #Count := #QueueLen;\nEND_IF;\n\n#prevEnqueue := #Enqueue;\n#prevDispatch := #Dispatch;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_003\"\nVERSION : 0.1\n   VAR_INPUT\n      Command : LREAL;\n      Band : LREAL;\n   END_VAR\n   VAR_OUTPUT\n      Correction : LREAL;\n      Error : BOOL;\n   END_VAR\n",
+      "implementation": "IF #Band < 0.0 THEN\n   #Error := TRUE;\n   #Correction := 0.0;\nELSE\n   #Error := FALSE;\n   IF #Command > #Band THEN\n      #Correction := #Command - #Band;\n   ELSIF #Command < -#Band THEN\n      #Correction := #Command + #Band;\n   ELSE\n      #Correction := 0.0;\n   END_IF;\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in Siemens TIA Portal V21 SCL for the configured S7-1500 target; the original CODESYS V3 source-dialect requirement is superseded by that platform selection. A negative Band has priority, sets Error, and suppresses Correction. Valid inputs recompute both outputs every invocation with exact-edge and interior commands producing zero and no hysteresis or retained history. No compilation or behavioral test success is claimed."
+}

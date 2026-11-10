@@ -1,0 +1,83 @@
+{
+  "task_id": "LP-003",
+  "collection": "library_primitives",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "c9c9da6ada440e190f717f247fd3b8551cb5716cdbcc42668298c992e2c40caa",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 4
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 4
+    }
+  ],
+  "assertions": 42,
+  "passed_assertions": 40,
+  "failed_assertions": [
+    {
+      "expected": "1e-05",
+      "actual": "'1.00000000000655e-5'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T07",
+      "expression": "subject7.Correction"
+    },
+    {
+      "expected": "-1e-05",
+      "actual": "'-1.00000000000655e-5'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T08",
+      "expression": "subject8.Correction"
+    }
+  ]
+}

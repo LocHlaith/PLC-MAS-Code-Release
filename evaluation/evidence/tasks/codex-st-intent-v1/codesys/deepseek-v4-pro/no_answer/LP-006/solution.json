@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    lastSample : BOOL := FALSE;\n    localCount : USINT := 0;\n    window : ARRAY[0..4] OF LREAL;\n    sorted : ARRAY[0..4] OF LREAL;\n    localIndex : INT;\n    localJ : INT;\n    localKey : LREAL;\n    localN : INT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localCount := 0;\n    lastSample := Sample;\n    Median := 0.0;\n    Count := 0;\nELSE\n    IF Sample AND NOT lastSample THEN\n        IF localCount < 5 THEN\n            window[localCount] := Value;\n            localCount := localCount + 1;\n        ELSE\n            window[0] := window[1];\n            window[1] := window[2];\n            window[2] := window[3];\n            window[3] := window[4];\n            window[4] := Value;\n        END_IF;\n    END_IF;\n    lastSample := Sample;\n\n    Count := localCount;\n    IF localCount = 0 THEN\n        Median := 0.0;\n    ELSE\n        localN := USINT_TO_INT(localCount);\n        FOR localIndex := 0 TO localN - 1 DO\n            sorted[localIndex] := window[localIndex];\n        END_FOR;\n\n        IF localCount > 1 THEN\n            FOR localIndex := 1 TO localN - 1 DO\n                localKey := sorted[localIndex];\n                localJ := localIndex;\n                WHILE localJ > 0 DO\n                    IF sorted[localJ - 1] > localKey THEN\n                        sorted[localJ] := sorted[localJ - 1];\n                        localJ := localJ - 1;\n                    ELSE\n                        EXIT;\n                    END_IF;\n                END_WHILE;\n                sorted[localJ] := localKey;\n            END_FOR;\n        END_IF;\n\n        CASE localCount OF\n            1:\n                Median := sorted[0];\n            2:\n                Median := (sorted[0] + sorted[1]) / 2.0;\n            3:\n                Median := sorted[1];\n            4:\n                Median := (sorted[1] + sorted[2]) / 2.0;\n            5:\n                Median := sorted[2];\n        END_CASE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Reset takes priority over a simultaneous rising Sample edge. Even-length warm-up medians average the two middle values."
+}

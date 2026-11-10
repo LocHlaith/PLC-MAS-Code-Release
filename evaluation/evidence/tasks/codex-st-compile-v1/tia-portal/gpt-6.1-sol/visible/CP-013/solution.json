@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "Entry name derived from the task title because no task ID was supplied. The fan delay counts 3000 consecutive qualifying calls of 10 ms each.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Office_HVAC_Multi_mode_Energy_Saving_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    FanStartDelayScans : INT := 0;\nEND_VAR",
+      "implementation": "IF #OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3) THEN\n    IF #FanStartDelayScans < 3000 THEN\n        #FanStartDelayScans := #FanStartDelayScans + 1;\n    END_IF;\nELSE\n    #FanStartDelayScans := 0;\nEND_IF;\n\n#SUPPLY_FAN_RUN := (#FanStartDelayScans = 3000);\n\nIF #HVAC_MODE_SELECTOR = 3 THEN\n    #TEMP_SETPOINT_ADJUST := 4;\nELSIF #OCCUPANCY_DETECTED THEN\n    #TEMP_SETPOINT_ADJUST := 0;\nELSIF #HVAC_MODE_SELECTOR = 0 THEN\n    IF #ENERGY_SAVING_MODE THEN\n        #TEMP_SETPOINT_ADJUST := 3;\n    ELSE\n        #TEMP_SETPOINT_ADJUST := 2;\n    END_IF;\nELSIF #HVAC_MODE_SELECTOR = 1 THEN\n    #TEMP_SETPOINT_ADJUST := 1;\nELSE\n    #TEMP_SETPOINT_ADJUST := 4;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : DINT;\nEND_VAR",
+      "implementation": "FOR localIndex := DINT#0 TO DINT#3 DO\n    Bins[localIndex] := USINT#0;\nEND_FOR;\nOutside := USINT#0;\nError := Count > USINT#16;\n\nIF NOT Error THEN\n    FOR localIndex := DINT#0 TO (USINT_TO_DINT(Count) - DINT#1) DO\n        CASE Values[localIndex] OF\n            0..9:\n                Bins[0] := Bins[0] + USINT#1;\n            10..19:\n                Bins[1] := Bins[1] + USINT#1;\n            20..29:\n                Bins[2] := Bins[2] + USINT#1;\n            30..40:\n                Bins[3] := Bins[3] + USINT#1;\n        ELSE\n            Outside := Outside + USINT#1;\n        END_CASE;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

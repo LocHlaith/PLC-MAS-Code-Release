@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower",
+  "pous": [
+    {
+      "name": "FB_aeration_blower",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_aeration_blower\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    DO_LOW : Bool;\n    AERATION_E_STOP_NC : Bool;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : Bool;\n    AERATION_BLOWER_CYCLE_COUNT : UInt;\nEND_VAR\nVAR\n    DelayCounter : UInt := 0;\n    LastBlowerRun : Bool := FALSE;\nEND_VAR",
+      "implementation": "IF (#DO_LOW AND #AERATION_E_STOP_NC) THEN\n    IF #DelayCounter < 500 THEN\n        #DelayCounter := #DelayCounter + 1;\n    END_IF;\n\n    IF #DelayCounter >= 500 THEN\n        #BLOWER_RUN := TRUE;\n    ELSE\n        #BLOWER_RUN := FALSE;\n    END_IF;\nELSE\n    #BLOWER_RUN := FALSE;\n    #DelayCounter := 0;\nEND_IF;\n\nIF (#BLOWER_RUN AND NOT #LastBlowerRun) THEN\n    #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF;\n\n#LastBlowerRun := #BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a TIA Portal SCL function block. The 5 second delay is measured as 500 consecutive 10 ms scans while both DO_LOW and AERATION_E_STOP_NC are TRUE; the counter is capped at 500. If DO_LOW becomes FALSE or the emergency stop becomes active (AERATION_E_STOP_NC = FALSE), BLOWER_RUN is disabled immediately and the delay counter is reset. AERATION_BLOWER_CYCLE_COUNT increments once on each FALSE-to-TRUE transition of BLOWER_RUN. No DUTs or external library dependencies are used."
+}

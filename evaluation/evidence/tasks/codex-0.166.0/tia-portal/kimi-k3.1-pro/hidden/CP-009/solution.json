@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Calculate_Moving_Average",
+  "pous": [
+    {
+      "name": "FB_Calculate_Moving_Average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Calculate_Moving_Average\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    buffer : ARRAY[1..100] OF LREAL;\n    triggerMemory : BOOL;\n    sampleCount : INT;\n    writeIndex : INT;\n    sum : LREAL;\nEND_VAR\nVAR_TEMP\n    risingEdge : BOOL;\n    takeSample : BOOL;\n    index : INT;\n    recalculatedSum : LREAL;\nEND_VAR",
+      "implementation": "risingEdge := trigger AND NOT triggerMemory;\ntriggerMemory := trigger;\n\nIF reset THEN\n    sampleCount := 0;\n    writeIndex := 1;\n    sum := 0.0;\n    average := 0.0;\n    windowSizeReached := FALSE;\n    FOR index := 1 TO 100 DO\n        buffer[index] := 0.0;\n    END_FOR;\nEND_IF;\n\nIF (windowSize < 1) OR (windowSize > 100) THEN\n    error := TRUE;\n    status := WORD#16#8200;\nELSE\n    error := FALSE;\n    status := WORD#16#0000;\n\n    IF NOT reset THEN\n        takeSample := cyclicExecution OR (risingEdge AND NOT cyclicExecution);\n\n        IF takeSample THEN\n            IF sampleCount < windowSize THEN\n                sampleCount := sampleCount + 1;\n            END_IF;\n\n            buffer[writeIndex] := value;\n            writeIndex := writeIndex + 1;\n            IF writeIndex > windowSize THEN\n                writeIndex := 1;\n            END_IF;\n\n            recalculatedSum := 0.0;\n            FOR index := 1 TO sampleCount DO\n                recalculatedSum := recalculatedSum + buffer[index];\n            END_FOR;\n            sum := recalculatedSum;\n            average := sum / INT_TO_LREAL(sampleCount);\n            windowSizeReached := sampleCount >= windowSize;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over sampling and clears the stored samples, average, and window-reached output. Window validity is checked on every call, including during reset; an invalid window sets error and status 16#8200 without sampling. In non-cyclic mode, sampling occurs only on a rising edge of trigger. In cyclic mode, trigger edges are ignored and one sample is taken per call. The average is recalculated from the active samples after each update to avoid accumulated subtraction drift."
+}

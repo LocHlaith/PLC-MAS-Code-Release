@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Median : LReal;\n    Count : USInt;\nEND_VAR\nVAR\n    window : Array[0..4] of LReal;\n    activeCount : Int;\n    lastSample : Bool;\nEND_VAR\nVAR_TEMP\n    sorted : Array[0..4] of LReal;\n    tmpCnt : Int;\n    tmpI : Int;\n    tmpJ : Int;\n    tmpVal : LReal;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #activeCount := 0;\n    FOR #tmpI := 0 TO 4 DO\n        #window[#tmpI] := LREAL#0.0;\n    END_FOR;\n    #Median := LREAL#0.0;\n    #Count := INT_TO_USINT(#activeCount);\n    #lastSample := #Sample;\nELSE\n    IF #Sample AND NOT #lastSample THEN\n        IF #activeCount < 5 THEN\n            #window[#activeCount] := #Value;\n            #activeCount := #activeCount + 1;\n        ELSE\n            #window[0] := #window[1];\n            #window[1] := #window[2];\n            #window[2] := #window[3];\n            #window[3] := #window[4];\n            #window[4] := #Value;\n        END_IF;\n    END_IF;\n    #lastSample := #Sample;\n    #Count := INT_TO_USINT(#activeCount);\n    IF #activeCount > 0 THEN\n        #tmpCnt := #activeCount;\n        FOR #tmpI := 0 TO #tmpCnt - 1 DO\n            #sorted[#tmpI] := #window[#tmpI];\n        END_FOR;\n        FOR #tmpI := 0 TO #tmpCnt - 2 DO\n            FOR #tmpJ := #tmpI + 1 TO #tmpCnt - 1 DO\n                IF #sorted[#tmpJ] < #sorted[#tmpI] THEN\n                    #tmpVal := #sorted[#tmpI];\n                    #sorted[#tmpI] := #sorted[#tmpJ];\n                    #sorted[#tmpJ] := #tmpVal;\n                END_IF;\n            END_FOR;\n        END_FOR;\n        CASE #tmpCnt OF\n            1:\n                #Median := #sorted[0];\n            2:\n                #Median := (#sorted[0] + #sorted[1]) / LREAL#2.0;\n            3:\n                #Median := #sorted[1];\n            4:\n                #Median := (#sorted[1] + #sorted[2]) / LREAL#2.0;\n            5:\n                #Median := #sorted[2];\n        END_CASE;\n    ELSE\n        #Median := LREAL#0.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Rolling window of the latest five accepted samples, preserving acquisition order. Median of an even count is the average of the two middle values. Reset clears the window and both outputs."
+}

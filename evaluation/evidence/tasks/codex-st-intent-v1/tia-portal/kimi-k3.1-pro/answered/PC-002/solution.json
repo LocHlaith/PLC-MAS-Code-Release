@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\nVERSION : 0.1\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousButton : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    SampledButton : BOOL;\n    SampledAvailable : BOOL;\n    SampledReset : BOOL;\n    ButtonRisingEdge : BOOL;\nEND_VAR",
+      "implementation": "#SampledButton := #Button;\n#SampledAvailable := #Available;\n#SampledReset := #Reset;\n\n#ButtonRisingEdge := #SampledButton AND NOT #PreviousButton;\n#PreviousButton := #SampledButton;\n\nIF #SampledReset OR NOT #SampledAvailable THEN\n    #Requested := FALSE;\nELSIF #ButtonRisingEdge THEN\n    #Requested := NOT #Requested;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in TIA Portal V21 SCL for the configured S7-1500, as directed by the invocation environment. Reset has priority over a simultaneous Button rising edge because no clarification answer was available. Button history is refreshed on every invocation, including during Reset and unavailability, so a held Button cannot create a delayed request after Reset release or availability restoration. Initial request and edge-history states are FALSE. No unsupported features are required."
+}

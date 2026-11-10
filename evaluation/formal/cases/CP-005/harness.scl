@@ -1,0 +1,43 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+    Gap_Exceeded : BOOL;
+    Weld_E_Stop_NC : BOOL;
+    DebounceTime : TIME;
+    fv_seed_age : INT;
+    fv_seed_elapsed : TIME;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    fv_candidate : "FB_weld_gap_alarm_and_startup_inhibition";
+    fv_first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+    domain : BOOL;
+    inhibited : BOOL;
+    expected : TIME;
+    nextAge : INT;
+END_VAR
+BEGIN
+#initialized := NOT #fv_first OR (NOT #fv_candidate.Operator_Alert AND #fv_candidate.Weld_Soft_Start_Active AND #fv_candidate.AgeTicks = 0 AND #fv_candidate.AccumulatedTime = T#0MS);
+#domain := #fv_seed_age >= 0 AND #fv_seed_age <= 500 AND #fv_seed_elapsed >= T#0MS AND #DebounceTime > T#0MS;
+#fv_candidate.AgeTicks := INT_TO_DINT(#fv_seed_age);
+#fv_candidate.AccumulatedTime := #fv_seed_elapsed;
+#inhibited := #fv_seed_age < 500;
+#nextAge := #fv_seed_age;
+IF #nextAge < 500 THEN #nextAge := #nextAge + 1; END_IF;
+#expected := T#0MS;
+IF NOT #inhibited AND #Weld_E_Stop_NC AND #Gap_Exceeded THEN
+    IF #fv_seed_elapsed > T#2147483637MS THEN
+        #expected := #DebounceTime;
+    ELSE
+        #expected := #fv_seed_elapsed + T#10MS;
+        IF #expected > #DebounceTime THEN #expected := #DebounceTime; END_IF;
+    END_IF;
+END_IF;
+#fv_candidate(Gap_Exceeded := #Gap_Exceeded, Weld_E_Stop_NC := #Weld_E_Stop_NC, DebounceTime := #DebounceTime);
+#fv_ok := #initialized AND ((NOT #domain) OR (#fv_candidate.Weld_Soft_Start_Active = #inhibited AND #fv_candidate.Operator_Alert = (NOT #inhibited AND #Weld_E_Stop_NC AND #Gap_Exceeded AND #expected >= #DebounceTime) AND #fv_candidate.AccumulatedTime = #expected AND #expected >= T#0MS AND #fv_candidate.AgeTicks = INT_TO_DINT(#nextAge)));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

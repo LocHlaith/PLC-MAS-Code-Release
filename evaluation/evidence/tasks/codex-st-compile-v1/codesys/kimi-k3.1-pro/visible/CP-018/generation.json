@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 222.641,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 10799,
+          "cached_input_tokens": 5632,
+          "output_tokens": 922
+        },
+        "process": {
+          "elapsed_seconds": 34.094
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "759c439a663819e98f47e0d5a30fc6473fcbea98b6cf9caf406949a3cd316dc2"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "759c439a663819e98f47e0d5a30fc6473fcbea98b6cf9caf406949a3cd316dc2",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.476
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 11700,
+          "cached_input_tokens": 5632,
+          "output_tokens": 1492
+        },
+        "process": {
+          "elapsed_seconds": 51.11
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "05863daa261df926567bbf183659870354871469a60502cf6b92c2eeaa9c6980"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "05863daa261df926567bbf183659870354871469a60502cf6b92c2eeaa9c6980",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 6.3
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 11749,
+          "cached_input_tokens": 5632,
+          "output_tokens": 944
+        },
+        "process": {
+          "elapsed_seconds": 36.015
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "74c202b359ddd8df81a93ac529bb7bd23bc15012abbe284546cc83618b2b4b95"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "74c202b359ddd8df81a93ac529bb7bd23bc15012abbe284546cc83618b2b4b95",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 11.76
+      }
+    }
+  ]
+}

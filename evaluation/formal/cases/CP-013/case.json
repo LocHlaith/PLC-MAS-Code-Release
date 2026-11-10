@@ -1,0 +1,19 @@
+{
+  "task_id": "CP-013",
+  "entry_point": "FB_Office_HVAC_Control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-013/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "e90a6b9ba3d2061c105b53ee0c4be8cf851e44d71d20c9f3867ae28b19201fe0",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [],
+  "reference_sha256": "887ccd121f3c1a4790efef0e5d597a048fb3ab4b02df9d2cb9fabf1c1493d731",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

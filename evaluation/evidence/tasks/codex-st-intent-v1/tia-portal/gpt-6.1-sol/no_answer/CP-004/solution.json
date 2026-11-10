@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "No task ID was supplied, so the entry name derives from the task title. Assumptions where clarification was unavailable: completed qualification survives an emergency stop while VISCOSITY_OK stays TRUE; DebounceTime is live until qualification completes; each eligible sample credits CycleTime; runtime uses the newly computed VFD_RUN, including the enabling call. Durations must be positive as specified. Internal arithmetic uses exact integer nanoseconds. Runtime saturates at the maximum LTIME value on overflow.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_jam_pump_debouncing_and_runtime_maintenance\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LT#0ns;\nEND_VAR\nVAR\n    viscosityQualified : BOOL := FALSE;\n    debounceElapsedNanoseconds : LINT := LINT#0;\n    runtimeNanoseconds : LINT := LINT#0;\nEND_VAR\nVAR_TEMP\n    sampledViscosityOK : BOOL;\n    sampledStopPermissive : BOOL;\n    cycleNanoseconds : LINT;\n    debounceTargetNanoseconds : LINT;\nEND_VAR",
+      "implementation": "#sampledViscosityOK := #VISCOSITY_OK;\n#sampledStopPermissive := #PASTE_E_STOP_NC;\n#cycleNanoseconds := DINT_TO_LINT(TIME_TO_DINT(#CycleTime)) * LINT#1000000;\n#debounceTargetNanoseconds := DINT_TO_LINT(TIME_TO_DINT(#DebounceTime)) * LINT#1000000;\n\nIF NOT #sampledViscosityOK THEN\n    #viscosityQualified := FALSE;\n    #debounceElapsedNanoseconds := LINT#0;\nELSIF NOT #sampledStopPermissive THEN\n    IF NOT #viscosityQualified THEN\n        #debounceElapsedNanoseconds := LINT#0;\n    END_IF;\nELSIF NOT #viscosityQualified THEN\n    #debounceElapsedNanoseconds := #debounceElapsedNanoseconds + #cycleNanoseconds;\n    IF #debounceElapsedNanoseconds >= #debounceTargetNanoseconds THEN\n        #viscosityQualified := TRUE;\n        #debounceElapsedNanoseconds := #debounceTargetNanoseconds;\n    END_IF;\nEND_IF;\n\n#VFD_RUN := #sampledStopPermissive AND #sampledViscosityOK AND #viscosityQualified;\n\nIF #VFD_RUN THEN\n    IF #runtimeNanoseconds <= (LINT#9223372036854775807 - #cycleNanoseconds) THEN\n        #runtimeNanoseconds := #runtimeNanoseconds + #cycleNanoseconds;\n    ELSE\n        #runtimeNanoseconds := LINT#9223372036854775807;\n    END_IF;\nEND_IF;\n\n#PUMP_RUNTIME_ACC := LINT_TO_LTIME(#runtimeNanoseconds);\n#PUMP_MAINT_DUE := #runtimeNanoseconds >= LINT#1800000000000000;"
+    }
+  ],
+  "duts": []
+}

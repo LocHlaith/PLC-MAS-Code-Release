@@ -1,0 +1,19 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02"
+  ],
+  "reviewed_source_sha256": "a2b075d55545ae005e939d58d8d08427ac5e825aeebc09fb410c8e8d5bab529e",
+  "evaluation_prompt_sha256": "3081f56d40ba19fba5c19b445c0d7f1b90de0c9fb4ce552c2ed763cc1b2f5504",
+  "proof_sha256": "27fbd09a85d6682b1114b3abebf947013834e5b1603a2f35911c22ecb36e20b1",
+  "lemmas": [
+    {
+      "file": "ascii-octet-digit.scl",
+      "sha256": "d66ed17601949fdcad627b49bc682682b7f485bde14341748fb9bae0334dae31",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "At most LEN(ipText)<=254 iterations; bounded decimal and base-256 prefixes prove every operation safe."
+}

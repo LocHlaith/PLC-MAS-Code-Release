@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Analog_Batch_Processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    localOffset : DINT;\n    localAnalogIndex : DINT;\n    localChannelIndex : DINT;\n    localAnalogBase : DINT;\n    localChannelBase : DINT;\n    localRawValue : LREAL;\n    localLowLimit : LREAL;\n    localHighLimit : LREAL;\n    localSpan : LREAL;\n    localFraction : LREAL;\n    localConvertedValue : LREAL;\nEND_VAR",
+      "implementation": "IF count > DINT#0 THEN\n    localAnalogBase := LOWER_BOUND(analogValues, 1);\n    localChannelBase := LOWER_BOUND(channels, 1);\n\n    FOR localOffset := DINT#0 TO count - DINT#1 DO\n        localAnalogIndex := localAnalogBase + localOffset;\n        localChannelIndex := localChannelBase + localOffset;\n\n        IF channels[localChannelIndex].enable THEN\n            IF (channels[localChannelIndex].measuringMode <> INT#0)\n                AND (channels[localChannelIndex].measuringMode <> INT#1)\n                AND (channels[localChannelIndex].measuringMode <> INT#2) THEN\n                channels[localChannelIndex].retVal := WORD#16#8001;\n            ELSIF channels[localChannelIndex].hiLIM <= channels[localChannelIndex].loLIM THEN\n                channels[localChannelIndex].retVal := WORD#16#8002;\n            ELSE\n                localRawValue := INT_TO_LREAL(analogValues[localAnalogIndex]);\n\n                CASE channels[localChannelIndex].measuringMode OF\n                    INT#0:\n                        localLowLimit := REAL_TO_LREAL(channels[localChannelIndex].loLIM);\n                        localHighLimit := REAL_TO_LREAL(channels[localChannelIndex].hiLIM);\n                        localSpan := localHighLimit - localLowLimit;\n\n                        IF channels[localChannelIndex].bipolar THEN\n                            localFraction := (localRawValue + LREAL#27648.0) / LREAL#55296.0;\n                        ELSE\n                            localFraction := localRawValue / LREAL#27648.0;\n                        END_IF;\n\n                        localConvertedValue := localLowLimit + localFraction * localSpan;\n                    INT#1:\n                        localConvertedValue := localRawValue / LREAL#10.0;\n                    INT#2:\n                        localConvertedValue := localRawValue / LREAL#100.0;\n                END_CASE;\n\n                channels[localChannelIndex].outputValue := LREAL_TO_REAL(localConvertedValue);\n                channels[localChannelIndex].retVal := WORD#16#0000;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Assumptions where clarification was unavailable: an unsupported measuringMode takes precedence over invalid limits and returns 16#8001; hiLIM <= loLIM is checked for every enabled channel with a supported mode, including temperature modes. Disabled and unselected channels preserve both output fields, errors preserve outputValue, and successful conversions clear retVal as clarified. Raw values outside the nominal ranges are linearly extrapolated without clamping. No platform incompatibilities identified."
+}

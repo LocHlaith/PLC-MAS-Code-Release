@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Aeration_Blower_Delayed_Start\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    ElapsedQualificationTicks : UINT;\n    PreviousBlowerRun : BOOL;\nEND_VAR\nVAR_TEMP\n    Qualified : BOOL;\n    SelectedBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "#Qualified := #DO_LOW AND #AERATION_E_STOP_NC;\n#SelectedBlowerRun := FALSE;\n\nIF NOT #Qualified THEN\n    #ElapsedQualificationTicks := UINT#0;\nELSIF #PreviousBlowerRun THEN\n    #SelectedBlowerRun := TRUE;\n    #ElapsedQualificationTicks := UINT#500;\nELSE\n    IF #ElapsedQualificationTicks < UINT#500 THEN\n        #ElapsedQualificationTicks := #ElapsedQualificationTicks + UINT#1;\n    END_IF;\n    IF #ElapsedQualificationTicks >= UINT#500 THEN\n        #SelectedBlowerRun := TRUE;\n    END_IF;\nEND_IF;\n\n#BLOWER_RUN := #SelectedBlowerRun;\n\nIF #SelectedBlowerRun AND NOT #PreviousBlowerRun THEN\n    #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\n#PreviousBlowerRun := #SelectedBlowerRun;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit entry-point name was supplied, so the task-derived name FB_Aeration_Blower_Delayed_Start is used. The 5-second delay comprises 500 consecutive qualified 10 ms calls. Loss of qualification has priority, immediately disables the blower, and resets the delay while retaining the cycle count. Fresh-instance defaults provide power-up initialization to OFF and zero. No external libraries or unsupported features are required."
+}

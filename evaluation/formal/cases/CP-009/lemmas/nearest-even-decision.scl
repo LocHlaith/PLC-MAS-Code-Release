@@ -1,0 +1,22 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    units : BOOL; guard : BOOL; sticky : BOOL; odd : BOOL;
+    remainder : USINT; divisor : USINT;
+END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR_TEMP roundUp : BOOL; expected : BOOL; END_VAR
+BEGIN
+IF #units THEN
+    #roundUp := (#remainder * 2 > #divisor) OR ((#remainder * 2 = #divisor) AND #odd);
+ELSE
+    #roundUp := #guard AND (#sticky OR #odd);
+END_IF;
+#expected := FALSE;
+IF #units THEN
+    IF #remainder > #divisor - #remainder THEN #expected := TRUE;
+    ELSIF #remainder = #divisor - #remainder THEN #expected := #odd; END_IF;
+ELSE
+    IF #guard THEN IF #sticky THEN #expected := TRUE; ELSE #expected := #odd; END_IF; END_IF;
+END_IF;
+#fv_ok := (#divisor < 1 OR #divisor > 100 OR #remainder >= #divisor) OR #roundUp = #expected;
+END_FUNCTION_BLOCK

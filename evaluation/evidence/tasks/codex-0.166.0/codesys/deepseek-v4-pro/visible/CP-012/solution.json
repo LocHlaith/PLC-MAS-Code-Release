@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_SlabThicknessAlarm",
+  "notes": "No task ID was provided, so the entry point uses the descriptive name FB_SlabThicknessAlarm (non-PLC_PRG). LTIME saturation uses the exact LTIME maximum literal; TIME-to-LTIME widening uses the IEC built-in TO_LTIME. No platform incompatibilities were identified.",
+  "pous": [
+    {
+      "name": "FB_SlabThicknessAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_SlabThicknessAlarm\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL;\n    Slab_Fault_Counter : UINT;\n    Slab_Runtime_Accumulator : LTIME;\n    Slab_Fault_History : ARRAY[0..4] OF DINT;\nEND_VAR\nVAR\n    fb_fault : BOOL;\n    fb_fault_prev : BOOL;\n    fb_hold_age : TIME;\n    fb_hold_prev : BOOL;\n    fb_i : INT;\nEND_VAR\nVAR CONSTANT\n    cLTIME_MAX : LTIME := LTIME#106751d23h47m16s854ms775us807ns;\nEND_VAR",
+      "implementation": "fb_fault := THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT;\n\nIF THICKNESS_SIGNAL_VALID THEN\n    IF fb_fault AND NOT fb_fault_prev THEN\n        fb_hold_age := T#0MS;\n    ELSE\n        fb_hold_age := MIN(T#500MS, fb_hold_age + CycleTime);\n    END_IF;\n    THICKNESS_ALARM := fb_fault OR (fb_hold_prev AND (fb_hold_age < T#500MS));\nELSE\n    fb_hold_age := T#0MS;\n    THICKNESS_ALARM := FALSE;\nEND_IF;\n\nIF fb_fault AND NOT fb_fault_prev THEN\n    IF Slab_Fault_Counter < 65535 THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + 1;\n    END_IF;\n    FOR fb_i := 4 TO 1 BY -1 DO\n        Slab_Fault_History[fb_i] := Slab_Fault_History[fb_i - 1];\n    END_FOR;\n    Slab_Fault_History[0] := FaultTimestamp;\nEND_IF;\n\nIF CUTTING_RUN AND THICKNESS_SIGNAL_VALID AND NOT THICKNESS_FAULT THEN\n    IF Slab_Runtime_Accumulator <= cLTIME_MAX - TO_LTIME(CycleTime) THEN\n        Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TO_LTIME(CycleTime);\n    ELSE\n        Slab_Runtime_Accumulator := cLTIME_MAX;\n    END_IF;\nEND_IF;\n\nfb_fault_prev := fb_fault;\nfb_hold_prev := THICKNESS_ALARM;"
+    }
+  ],
+  "duts": []
+}

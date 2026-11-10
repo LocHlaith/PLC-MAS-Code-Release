@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : INT;\n    localMeasurement : INT;\nEND_VAR",
+      "implementation": "Error := FALSE;\nOutside := USINT#0;\n\nFOR localIndex := 0 TO 3 DO\n    Bins[localIndex] := USINT#0;\nEND_FOR;\n\nIF Count > USINT#16 THEN\n    Error := TRUE;\nELSIF Count > USINT#0 THEN\n    FOR localIndex := 0 TO USINT_TO_INT(Count) - 1 DO\n        localMeasurement := Values[localIndex];\n\n        IF localMeasurement < 0 THEN\n            Outside := Outside + USINT#1;\n        ELSIF localMeasurement < 10 THEN\n            Bins[0] := Bins[0] + USINT#1;\n        ELSIF localMeasurement < 20 THEN\n            Bins[1] := Bins[1] + USINT#1;\n        ELSIF localMeasurement < 30 THEN\n            Bins[2] := Bins[2] + USINT#1;\n        ELSIF localMeasurement <= 40 THEN\n            Bins[3] := Bins[3] + USINT#1;\n        ELSE\n            Outside := Outside + USINT#1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

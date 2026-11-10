@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "Uses TIA Portal V21 SCL per the explicit platform override, resolving the plan's provisional CODESYS compatibility concern. Each invocation follows the supplied 10 ms scan contract. Button history updates during reset and unavailability, so held presses are not replayed.",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    RequestLatched : BOOL := FALSE;\n    PreviousButton : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ButtonSample : BOOL;\n    AvailableSample : BOOL;\n    ResetSample : BOOL;\n    ButtonRise : BOOL;\nEND_VAR",
+      "implementation": "#ButtonSample := #Button;\n#AvailableSample := #Available;\n#ResetSample := #Reset;\n\n#ButtonRise := #ButtonSample AND (NOT #PreviousButton);\n#PreviousButton := #ButtonSample;\n\nIF #ResetSample OR (NOT #AvailableSample) THEN\n    #RequestLatched := FALSE;\nELSIF #ButtonRise THEN\n    #RequestLatched := NOT #RequestLatched;\nEND_IF;\n\n#Requested := #RequestLatched;"
+    }
+  ],
+  "duts": []
+}

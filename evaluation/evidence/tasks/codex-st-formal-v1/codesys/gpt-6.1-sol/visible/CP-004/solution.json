@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_JamPumpDebouncingAndRuntimeMaintenance",
+  "notes": "No task ID was supplied; the entry-point name is derived from the task title.",
+  "pous": [
+    {
+      "name": "FB_JamPumpDebouncingAndRuntimeMaintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_JamPumpDebouncingAndRuntimeMaintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    localDebounceElapsedNs : LINT := LINT#0;\n    localDebounceThresholdNs : LINT;\n    localCycleNs : LINT;\n    localRuntimeNs : LINT;\nEND_VAR\nVAR CONSTANT\n    localNanosecondsPerMillisecond : LINT := LINT#1000000;\n    localRuntimeMaximumNs : LINT := LINT#9223372036854775807;\n    localMaintenanceThresholdNs : LINT := LINT#1800000000000000;\nEND_VAR",
+      "implementation": "localCycleNs := UDINT_TO_LINT(TIME_TO_UDINT(CycleTime)) * localNanosecondsPerMillisecond;\nlocalDebounceThresholdNs := UDINT_TO_LINT(TIME_TO_UDINT(DebounceTime)) * localNanosecondsPerMillisecond;\n\nIF (NOT VISCOSITY_OK) OR (NOT PASTE_E_STOP_NC) THEN\n    localDebounceElapsedNs := LINT#0;\nELSIF localDebounceElapsedNs >= localDebounceThresholdNs THEN\n    localDebounceElapsedNs := localDebounceThresholdNs;\nELSIF localCycleNs >= (localDebounceThresholdNs - localDebounceElapsedNs) THEN\n    localDebounceElapsedNs := localDebounceThresholdNs;\nELSE\n    localDebounceElapsedNs := localDebounceElapsedNs + localCycleNs;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND VISCOSITY_OK AND (localDebounceElapsedNs >= localDebounceThresholdNs);\n\nlocalRuntimeNs := LTIME_TO_LINT(PUMP_RUNTIME_ACC);\nIF VFD_RUN THEN\n    IF localCycleNs >= (localRuntimeMaximumNs - localRuntimeNs) THEN\n        localRuntimeNs := localRuntimeMaximumNs;\n    ELSE\n        localRuntimeNs := localRuntimeNs + localCycleNs;\n    END_IF;\nEND_IF;\n\nPUMP_RUNTIME_ACC := LINT_TO_LTIME(localRuntimeNs);\nPUMP_MAINT_DUE := localRuntimeNs >= localMaintenanceThresholdNs;"
+    }
+  ],
+  "duts": []
+}

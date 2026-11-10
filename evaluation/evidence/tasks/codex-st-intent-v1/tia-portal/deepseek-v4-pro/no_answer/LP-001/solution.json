@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "Combinational level comparison evaluated on every 10 ms call with no retained state. (Actual XOR Expected) AND Mask isolates the differing selected bits; a FOR loop counts set bits into the USINT output MismatchCount. Match is TRUE exactly when the count is zero, so Mask = 0 reports 0 mismatches and Match TRUE. Uses only standard SCL bit operations (XOR, AND, SHL) and a FOR loop; no external libraries or system functions. Assumption: the interface requires no persistent storage, so per-call temporaries are declared in VAR_TEMP.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\nVERSION : '1.0'\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\n\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\n\nVAR_TEMP\n    localDiff : DWORD;\n    localMask : DWORD;\n    localCount : USINT;\n    localBit : INT;\nEND_VAR",
+      "implementation": "#localDiff := (#Actual XOR #Expected) AND #Mask;\n#localMask := DWORD#16#00000001;\n#localCount := USINT#0;\nFOR #localBit := 0 TO 31 DO\n    IF (#localDiff AND #localMask) <> DWORD#16#00000000 THEN\n        #localCount := #localCount + USINT#1;\n    END_IF;\n    #localMask := SHL(IN := #localMask, N := 1);\nEND_FOR;\n#MismatchCount := #localCount;\nIF #localCount = USINT#0 THEN\n    #Match := TRUE;\nELSE\n    #Match := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

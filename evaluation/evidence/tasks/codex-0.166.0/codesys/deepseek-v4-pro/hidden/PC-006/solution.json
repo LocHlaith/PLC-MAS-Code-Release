@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    LV_Left : BOOL;\n    LV_Right : BOOL;\n    LV_Permit : BOOL;\n    PrevRunLeft : BOOL := FALSE;\n    PrevRunRight : BOOL := FALSE;\n    OffLeftTicks : INT := 10;\n    OffRightTicks : INT := 10;\nEND_VAR",
+      "implementation": "(* Sample inputs once. *)\nLV_Left := Left;\nLV_Right := Right;\nLV_Permit := Permit;\n\n(* Advance opposite-direction off-duration counters from the previous cycle. *)\nIF PrevRunLeft THEN\n    OffLeftTicks := 0;\nELSIF OffLeftTicks < 10 THEN\n    OffLeftTicks := OffLeftTicks + 1;\nEND_IF;\n\nIF PrevRunRight THEN\n    OffRightTicks := 0;\nELSIF OffRightTicks < 10 THEN\n    OffRightTicks := OffRightTicks + 1;\nEND_IF;\n\n(* Explicit mutual exclusion and break-before-make interlock. *)\nConflict := LV_Left AND LV_Right;\n\nIF LV_Left AND LV_Right THEN\n    RunLeft := FALSE;\n    RunRight := FALSE;\nELSE\n    RunLeft := LV_Left AND NOT LV_Right AND LV_Permit AND (OffRightTicks >= 10);\n    RunRight := LV_Right AND NOT LV_Left AND LV_Permit AND (OffLeftTicks >= 10);\nEND_IF;\n\n(* Remember current commands for next cycle. *)\nPrevRunLeft := RunLeft;\nPrevRunRight := RunRight;"
+    }
+  ],
+  "duts": [],
+  "notes": "Assumes a 10 ms call period; the 100 ms release interval is measured as 10 saturated ticks. Off-duration counters are initialized to the ready state so a fresh instance can command either direction immediately. No platform-specific functions are used."
+}

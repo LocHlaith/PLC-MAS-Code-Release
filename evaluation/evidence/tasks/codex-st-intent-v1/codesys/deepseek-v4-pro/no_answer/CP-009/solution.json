@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    localBuffer : ARRAY[1..100] OF LREAL;\n    localCount : INT := 0;\n    localSum : LREAL := 0.0;\n    localPrevTrigger : BOOL := FALSE;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "IF (windowSize < 1) OR (windowSize > 100) THEN\n    error := TRUE;\n    status := WORD#16#8200;\nELSE\n    error := FALSE;\n    status := WORD#16#0000;\n\n    IF reset THEN\n        localCount := 0;\n        localSum := 0.0;\n        average := 0.0;\n        windowSizeReached := FALSE;\n    ELSE\n        WHILE localCount > windowSize DO\n            localSum := localSum - localBuffer[1];\n            FOR localIndex := 1 TO localCount - 1 DO\n                localBuffer[localIndex] := localBuffer[localIndex + 1];\n            END_FOR;\n            localCount := localCount - 1;\n        END_WHILE;\n\n        IF cyclicExecution OR (trigger AND NOT localPrevTrigger) THEN\n            IF localCount < windowSize THEN\n                localCount := localCount + 1;\n                localBuffer[localCount] := value;\n                localSum := localSum + value;\n            ELSE\n                localSum := localSum - localBuffer[1] + value;\n                FOR localIndex := 1 TO localCount - 1 DO\n                    localBuffer[localIndex] := localBuffer[localIndex + 1];\n                END_FOR;\n                localBuffer[localCount] := value;\n            END_IF;\n        END_IF;\n\n        IF localCount >= 1 THEN\n            average := localSum / INT_TO_LREAL(localCount);\n        ELSE\n            average := 0.0;\n        END_IF;\n\n        windowSizeReached := (localCount >= windowSize);\n    END_IF;\nEND_IF;\n\nlocalPrevTrigger := trigger;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was supplied, so the block is named FB as indicated in the task. Assumptions: reset suppresses sampling on the same call; an invalid windowSize freezes the retained average and buffered window and stops sampling while keeping trigger-edge history current; a valid windowSize change is applied immediately by trimming the oldest samples when the current count exceeds the new size. Compilation and functional success are determined by the external CODESYS harness, not asserted here."
+}

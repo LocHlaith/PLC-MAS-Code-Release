@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : INT;\n    localFraction : LREAL;\nEND_VAR",
+      "implementation": "Value := LREAL#0.0;\nClamped := FALSE;\nError := FALSE;\n\nFOR localIndex := 0 TO 4 DO\n    IF NOT ((ABS(X[localIndex]) <= LREAL#1000000.0) AND\n            (ABS(Y[localIndex]) <= LREAL#1000000.0)) THEN\n        Error := TRUE;\n        RETURN;\n    END_IF;\n\n    IF localIndex > 0 THEN\n        IF (X[localIndex] - X[localIndex - 1]) < LREAL#0.001 THEN\n            Error := TRUE;\n            RETURN;\n        END_IF;\n    END_IF;\nEND_FOR;\n\nIF InputValue <= X[0] THEN\n    Value := Y[0];\n    Clamped := InputValue < X[0];\nELSIF InputValue >= X[4] THEN\n    Value := Y[4];\n    Clamped := InputValue > X[4];\nELSE\n    FOR localIndex := 1 TO 4 DO\n        IF InputValue <= X[localIndex] THEN\n            IF InputValue = X[localIndex] THEN\n                Value := Y[localIndex];\n            ELSE\n                localFraction := (InputValue - X[localIndex - 1]) /\n                                 (X[localIndex] - X[localIndex - 1]);\n                Value := Y[localIndex - 1] +\n                         localFraction * (Y[localIndex] - Y[localIndex - 1]);\n            END_IF;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

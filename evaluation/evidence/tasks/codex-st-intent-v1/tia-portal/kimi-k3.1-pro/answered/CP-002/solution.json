@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Dual_Word_Edge_Detection\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := DWORD#16#0000_0000;\nEND_VAR\nVAR_TEMP\n    changedMask : DWORD;\n    risingScan : DWORD;\n    fallingScan : DWORD;\n    risingCount : USINT;\n    fallingCount : USINT;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#changedMask := #value XOR #previousValue;\n#risingBits := #changedMask AND #value;\n#fallingBits := #changedMask AND NOT #previousValue;\n\n#hasChanged := #changedMask <> DWORD#16#0000_0000;\n#hasRisingEdges := #risingBits <> DWORD#16#0000_0000;\n#hasFallingEdges := #fallingBits <> DWORD#16#0000_0000;\n\n#risingCount := USINT#0;\n#fallingCount := USINT#0;\n#risingScan := #risingBits;\n#fallingScan := #fallingBits;\n\nFOR #bitIndex := 0 TO 31 DO\n    IF (#risingScan AND DWORD#16#0000_0001) <> DWORD#16#0000_0000 THEN\n        #risingCount := #risingCount + USINT#1;\n    END_IF;\n    IF (#fallingScan AND DWORD#16#0000_0001) <> DWORD#16#0000_0000 THEN\n        #fallingCount := #fallingCount + USINT#1;\n    END_IF;\n    #risingScan := SHR(IN := #risingScan, N := 1);\n    #fallingScan := SHR(IN := #fallingScan, N := 1);\nEND_FOR;\n\n#noOfRisingBits := #risingCount;\n#noOfFallingBits := #fallingCount;\n#previousValue := #value;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements one adjacent-sample comparison per 10 ms invocation. A fresh instance uses an all-zero previous DWORD, so set bits in the first sample are rising edges. Outputs are recomputed each call without latching, timers, resets, external libraries, or helper blocks. Bit counts cover all 32 positions, including bit 31. No unsupported features are required; compilation and behavioral testing are owned by the external harness."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_aeration_blower_delayed_start\"\nVERSION : '0.1'\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    startTimer : TIME;\n    lastBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "IF #DO_LOW AND #AERATION_E_STOP_NC THEN\n    #startTimer := #startTimer + T#10MS;\n    IF #startTimer >= T#5S THEN\n        #BLOWER_RUN := TRUE;\n    ELSE\n        #BLOWER_RUN := FALSE;\n    END_IF;\nELSE\n    #BLOWER_RUN := FALSE;\n    #startTimer := T#0MS;\nEND_IF;\n\nIF (NOT #lastBlowerRun) AND #BLOWER_RUN THEN\n    #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\n#lastBlowerRun := #BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. The entry point was derived as FB_aeration_blower_delayed_start because no explicit entry name was supplied. The 5 second start delay is implemented with an exact 10 ms tick accumulator, enabling BLOWER_RUN after 500 consecutive qualifying samples; any loss of DO_LOW or an active emergency stop immediately clears BLOWER_RUN and resets the accumulator. The cycle count is incremented only on a FALSE-to-TRUE transition of BLOWER_RUN."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_DualWordEdgeDetection",
+  "notes": "No platform incompatibilities. The interface did not specify an entry-point name, so FB_DualWordEdgeDetection is used and reported as the entry point. A fresh instance starts with numeric storage zero, so the first call compares the sampled DWORD against DWORD#0; bits already high on that first call are reported as rising edges, matching the stated 'input history initially FALSE' rule.",
+  "pous": [
+    {
+      "name": "FB_DualWordEdgeDetection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_DualWordEdgeDetection\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    prevValue : DWORD := 0;\n    i : INT;\n    tmp : DWORD;\nEND_VAR",
+      "implementation": "risingBits := value AND NOT prevValue;\nfallingBits := prevValue AND NOT value;\n\nhasChanged := value <> prevValue;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\n\nnoOfRisingBits := 0;\ntmp := risingBits;\nFOR i := 0 TO 31 DO\n    IF (tmp AND DWORD#1) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + 1;\n    END_IF\n    tmp := SHR(tmp, 1);\nEND_FOR\n\nnoOfFallingBits := 0;\ntmp := fallingBits;\nFOR i := 0 TO 31 DO\n    IF (tmp AND DWORD#1) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + 1;\n    END_IF\n    tmp := SHR(tmp, 1);\nEND_FOR\n\nprevValue := value;"
+    }
+  ],
+  "duts": []
+}

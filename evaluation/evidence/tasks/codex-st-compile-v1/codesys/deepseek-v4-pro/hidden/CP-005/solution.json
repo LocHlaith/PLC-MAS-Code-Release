@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_weld_gap_alarm_and_startup_inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localInitTime : TIME := T#0s;\n    localDebounceTime : TIME := T#0s;\n    localInitActive : BOOL;\nEND_VAR",
+      "implementation": "localInitActive := localInitTime < T#5s;\n\nIF localInitActive THEN\n    localInitTime := localInitTime + T#10ms;\nEND_IF;\n\nWeld_Soft_Start_Active := localInitActive;\n\nIF Weld_E_Stop_NC = FALSE THEN\n    Operator_Alert := FALSE;\n    localDebounceTime := T#0s;\nELSIF localInitActive THEN\n    Operator_Alert := FALSE;\n    localDebounceTime := T#0s;\nELSE\n    IF Gap_Exceeded THEN\n        IF localDebounceTime < DebounceTime THEN\n            localDebounceTime := localDebounceTime + T#10ms;\n        END_IF;\n        Operator_Alert := localDebounceTime >= DebounceTime;\n    ELSE\n        Operator_Alert := FALSE;\n        localDebounceTime := T#0s;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

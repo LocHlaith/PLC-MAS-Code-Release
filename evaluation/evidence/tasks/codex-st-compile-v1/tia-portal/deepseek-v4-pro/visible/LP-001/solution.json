@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "Uses unsigned 32-bit XOR and AND followed by a 32-iteration SHR population count in SCL. No external libraries, system functions, hardware addresses, or network access are required.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    diff : DWORD;\n    i : INT;\nEND_VAR",
+      "implementation": "#diff := (#Actual XOR #Expected) AND #Mask;\n#MismatchCount := USINT#0;\nFOR #i := 0 TO 31 DO\n    IF (#diff AND DW#16#1) = DW#16#1 THEN\n        #MismatchCount := #MismatchCount + USINT#1;\n    END_IF;\n    #diff := SHR(IN := #diff, N := UINT#1);\nEND_FOR;\n#Match := (#MismatchCount = USINT#0);"
+    }
+  ],
+  "duts": []
+}

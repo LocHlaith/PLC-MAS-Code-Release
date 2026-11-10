@@ -1,0 +1,81 @@
+FUNCTION_BLOCK "FB_Alarm_Handling"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    invalidOrder : BOOL;
+    invalidGap : BOOL;
+    aboveHigh : BOOL;
+    belowHighReset : BOOL;
+    belowLow : BOOL;
+    aboveLowReset : BOOL;
+
+    Value : BOOL;
+    hiLevel : BOOL;
+    loLevel : BOOL;
+    hystWindow : BOOL;
+END_VAR
+VAR_OUTPUT
+    hiAlarm : BOOL;
+    loAlarm : BOOL;
+    error : BOOL;
+    status : WORD;
+END_VAR
+BEGIN
+IF #invalidOrder THEN
+    #error := TRUE;
+    #status := W#16#8001;
+ELSIF #invalidGap THEN
+    #error := TRUE;
+    #status := W#16#8002;
+ELSE
+    #error := FALSE;
+    #status := W#16#0000;
+    IF #aboveHigh THEN
+        #hiAlarm := TRUE;
+    ELSIF #belowHighReset THEN
+        #hiAlarm := FALSE;
+    END_IF;
+    IF #belowLow THEN
+        #loAlarm := TRUE;
+    ELSIF #aboveLowReset THEN
+        #loAlarm := FALSE;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    invalidOrder : BOOL; invalidGap : BOOL;
+    aboveHigh : BOOL; belowHighReset : BOOL; belowLow : BOOL; aboveLowReset : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_Alarm_Handling";
+    high : BOOL; low : BOOL;
+    first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    expectedStatus : WORD;
+    initialized : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.hiAlarm AND NOT #subject.loAlarm AND NOT #subject.error AND #subject.status = 0);
+#expectedStatus := 0;
+IF #invalidOrder THEN #expectedStatus := 16#8001;
+ELSIF #invalidGap THEN #expectedStatus := 16#8002;
+ELSE
+    IF #aboveHigh THEN #high := TRUE; ELSIF #belowHighReset THEN #high := FALSE; END_IF;
+    IF #belowLow THEN #low := TRUE; ELSIF #aboveLowReset THEN #low := FALSE; END_IF;
+END_IF;
+#subject.invalidOrder := #invalidOrder;
+#subject.invalidGap := #invalidGap;
+#subject.aboveHigh := #aboveHigh;
+#subject.belowHighReset := #belowHighReset;
+#subject.belowLow := #belowLow;
+#subject.aboveLowReset := #aboveLowReset;
+#subject();
+#fv_ok := #initialized AND #subject.status = #expectedStatus AND #subject.error = (#expectedStatus <> 0) AND #subject.hiAlarm = #high AND #subject.loAlarm = #low;
+#first := FALSE;
+END_FUNCTION_BLOCK

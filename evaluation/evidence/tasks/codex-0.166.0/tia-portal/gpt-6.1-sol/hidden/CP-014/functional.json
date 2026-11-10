@@ -1,0 +1,105 @@
+{
+  "task_id": "CP-014",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "a7e73b6f67941a3c3a417ea39e497bdfee8872200780b0200c44f39323ee6313",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 5
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 2
+    }
+  ],
+  "assertions": 23,
+  "passed_assertions": 20,
+  "failed_assertions": [
+    {
+      "case_id": "T02",
+      "tick": 4,
+      "expression": "#subject2.ipValue",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0006",
+      "actual_type": "UDINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[6]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[6]",
+      "executed": true,
+      "passed": false,
+      "actual": "1"
+    },
+    {
+      "case_id": "T02",
+      "tick": 5,
+      "expression": "#subject2.ipValue",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0007",
+      "actual_type": "UDINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[7]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[7]",
+      "executed": true,
+      "passed": false,
+      "actual": "16777217"
+    },
+    {
+      "case_id": "T10",
+      "tick": 1,
+      "expression": "#subject10.ipValue",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0022",
+      "actual_type": "UDINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[22]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[22]",
+      "executed": true,
+      "passed": false,
+      "actual": "16777217"
+    }
+  ]
+}

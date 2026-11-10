@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      mode : BOOL;\n      start : BOOL;\n      stop : BOOL;\n   END_VAR\n\n   VAR_IN_OUT\n      pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\n   END_VAR\n\n   VAR\n      enabled : BOOL := FALSE;\n      previousStart : BOOL := FALSE;\n   END_VAR\n\n   VAR_TEMP\n      startRequest : BOOL;\n      higherPriorityCount : INT;\n      pumpIndex : INT;\n      otherIndex : INT;\n   END_VAR",
+      "implementation": "#startRequest := #start AND NOT #previousStart;\n#previousStart := #start;\n\nIF #stop THEN\n   #enabled := FALSE;\nELSIF #startRequest THEN\n   #enabled := TRUE;\nEND_IF;\n\nFOR #pumpIndex := 1 TO 5 DO\n   IF NOT #enabled THEN\n      #pumpGroup[#pumpIndex].RunComd := FALSE;\n   ELSIF NOT #mode THEN\n      #pumpGroup[#pumpIndex].RunComd := #pumpGroup[#pumpIndex].selection;\n   ELSE\n      #higherPriorityCount := 0;\n\n      FOR #otherIndex := 1 TO 5 DO\n         IF (#pumpGroup[#otherIndex].priority > #pumpGroup[#pumpIndex].priority)\n            OR ((#pumpGroup[#otherIndex].priority = #pumpGroup[#pumpIndex].priority)\n               AND (#otherIndex < #pumpIndex)) THEN\n            #higherPriorityCount := #higherPriorityCount + 1;\n         END_IF;\n      END_FOR;\n\n      #pumpGroup[#pumpIndex].RunComd := #higherPriorityCount < 3;\n   END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\n   STRUCT\n      priority : INT;\n      selection : BOOL;\n      RunComd : BOOL;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Implements a rising-edge start latch with dominant level stop. Manual selections and automatic priorities are reevaluated every invocation. Automatic ranking selects exactly three pumps by descending priority, resolving ties in favor of lower array indices. Only RunComd is written; priority and selection are read-only. Start history is updated on every invocation, including stopped scans. No unsupported features are required."
+}

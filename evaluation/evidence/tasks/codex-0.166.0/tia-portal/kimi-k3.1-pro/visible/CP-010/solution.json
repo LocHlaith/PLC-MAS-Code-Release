@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    OnScanCount : DINT;\n    CoolingScanCount : DINT;\nEND_VAR\nVAR_TEMP\n    PreviousHeaterOutput : BOOL;\n    PreviousOverheatProtection : BOOL;\n    TripOverheat : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n#PreviousHeaterOutput := #HeaterOutput;\n#PreviousOverheatProtection := #OverheatProtection;\n\n#TripOverheat := (NOT #PreviousOverheatProtection)\n                 AND #PreviousHeaterOutput\n                 AND (#OnScanCount >= 500);\n\nIF #TripOverheat THEN\n    #OverheatProtection := TRUE;\n    #CoolingScanCount := 1;\nELSIF #PreviousOverheatProtection AND (#CoolingScanCount < 300) THEN\n    #OverheatProtection := TRUE;\n    #CoolingScanCount := #CoolingScanCount + 1;\nELSE\n    #OverheatProtection := FALSE;\n    #CoolingScanCount := 0;\nEND_IF;\n\nIF #OverheatProtection\n   OR (#TemperatureSensorInput < 0.0)\n   OR (#TemperatureSensorInput > 100.0) THEN\n    #HeaterOutput := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #HeaterOutput := TRUE;\nELSIF #TemperatureSensorInput > #SetTemperature THEN\n    #HeaterOutput := FALSE;\nELSE\n    #HeaterOutput := #PreviousHeaterOutput;\nEND_IF;\n\nIF #HeaterOutput AND #PreviousHeaterOutput THEN\n    #OnScanCount := #OnScanCount + 1;\nELSIF #HeaterOutput THEN\n    #OnScanCount := 1;\nELSE\n    #OnScanCount := 0;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms scan counting. The trip decision occurs before a further on-command when 500 consecutive on-scans have completed. Cooling includes the trip scan, remains active for 300 complete off-scans, and releases on the following scan. Sensor faults force the heater off without interrupting active cooling. Equality of actual and set temperature holds the previous heater state. No unsupported features are used."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    textLen : INT;\n    i : INT;\n    ch : BYTE;\n    segVal : UDINT;\n    segCount : INT;\n    digitCount : INT;\n    result : UDINT;\n    valid : BOOL;\nEND_VAR",
+      "implementation": "result := 0;\nsegVal := 0;\nsegCount := 0;\ndigitCount := 0;\nvalid := TRUE;\ntextLen := LEN(ipText);\n\nIF (textLen >= 7) AND (textLen <= 15) THEN\n    FOR i := 1 TO textLen BY 1 DO\n        ch := ipText[i];\n        IF ch = 46 THEN\n            IF digitCount = 0 THEN\n                valid := FALSE;\n                EXIT;\n            END_IF\n            result := result * 256 + segVal;\n            segCount := segCount + 1;\n            segVal := 0;\n            digitCount := 0;\n        ELSIF (ch >= 48) AND (ch <= 57) THEN\n            segVal := segVal * 10 + (ch - 48);\n            digitCount := digitCount + 1;\n            IF segVal > 255 THEN\n                valid := FALSE;\n                EXIT;\n            END_IF\n        ELSE\n            valid := FALSE;\n            EXIT;\n        END_IF\n    END_FOR\n\n    IF valid THEN\n        IF digitCount = 0 THEN\n            valid := FALSE;\n        ELSE\n            result := result * 256 + segVal;\n            IF segCount <> 3 THEN\n                valid := FALSE;\n            END_IF\n        END_IF\n    END_IF\nEND_IF\n\nIF valid THEN\n    ipValue := result;\nELSE\n    ipValue := 0;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses standard CODESYS V3.5 ST only: LEN, 1-based STRING character indexing, FOR with EXIT. Inputs longer than 15 characters are rejected per the task's stated 15-character maximum. Leading zeros are accepted when the resulting segment value is within 0..255, matching the stated nonempty-decimal-digits and range rules. No platform incompatibilities identified."
+}

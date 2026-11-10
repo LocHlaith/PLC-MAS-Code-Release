@@ -1,0 +1,63 @@
+FUNCTION_BLOCK "FB_PC_003"
+VERSION : '0.1'
+VAR_INPUT
+   Advance : Bool;
+   Reset : Bool;
+END_VAR
+
+VAR_OUTPUT
+   Green : Bool;
+   Red : Bool;
+   Yellow : Bool;
+   Pattern : USInt;
+END_VAR
+
+VAR
+   PrevAdvance : Bool := FALSE;
+END_VAR
+
+VAR_TEMP
+   Rise : Bool;
+END_VAR
+BEGIN
+#Rise := #Advance AND NOT #PrevAdvance;
+#PrevAdvance := #Advance;
+
+IF #Reset THEN
+    #Pattern := 0;
+ELSIF #Rise THEN
+    IF #Pattern = 0 THEN
+        #Pattern := 1;
+    ELSIF #Pattern = 1 THEN
+        #Pattern := 2;
+    ELSIF #Pattern = 2 THEN
+        #Pattern := 3;
+    ELSIF #Pattern = 3 THEN
+        #Pattern := 4;
+    ELSE
+        #Pattern := 0;
+    END_IF;
+END_IF;
+
+IF #Pattern = 1 THEN
+    #Green := TRUE;
+    #Red := FALSE;
+    #Yellow := FALSE;
+ELSIF #Pattern = 2 THEN
+    #Green := FALSE;
+    #Red := TRUE;
+    #Yellow := FALSE;
+ELSIF #Pattern = 3 THEN
+    #Green := FALSE;
+    #Red := FALSE;
+    #Yellow := TRUE;
+ELSIF #Pattern = 4 THEN
+    #Green := TRUE;
+    #Red := TRUE;
+    #Yellow := TRUE;
+ELSE
+    #Green := FALSE;
+    #Red := FALSE;
+    #Yellow := FALSE;
+END_IF;
+END_FUNCTION_BLOCK

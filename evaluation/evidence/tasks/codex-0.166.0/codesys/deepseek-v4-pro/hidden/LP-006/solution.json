@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Pure IEC 61131-3 Structured Text; no OSCAT/LGF/Siemens system functions, hardware addresses, network access, or external files are required. Reset takes precedence over a sample edge on the same invocation. During warm-up the median is computed over the currently accepted samples; for an even count the median is the mean of the two middle values. Renamed the local variable previously named 's' to 'sampleIn' because 's' is a reserved time-literal keyword in CODESYS.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    window : ARRAY[0..4] OF LREAL;\n    sorted : ARRAY[0..4] OF LREAL;\n    c : USINT;\n    idx : USINT;\n    prevSample : BOOL;\n    sampleIn : BOOL;\n    rising : BOOL;\n    v : LREAL;\n    i : USINT;\n    j : USINT;\n    n : USINT;\n    tmp : LREAL;\n    midIdx : USINT;\nEND_VAR",
+      "implementation": "sampleIn := Sample;\nv := Value;\nrising := sampleIn AND NOT prevSample;\n\nIF Reset THEN\n    c := 0;\n    idx := 0;\n    Median := 0.0;\n    Count := 0;\n    FOR i := 0 TO 4 DO\n        window[i] := 0.0;\n        sorted[i] := 0.0;\n    END_FOR\nELSIF rising THEN\n    window[idx] := v;\n    idx := idx + 1;\n    IF idx >= 5 THEN\n        idx := 0;\n    END_IF\n\n    IF c < 5 THEN\n        c := c + 1;\n    END_IF\n\n    n := c;\n\n    FOR i := 0 TO n - 1 DO\n        sorted[i] := window[i];\n    END_FOR\n\n    IF n > 1 THEN\n        FOR i := 0 TO n - 2 DO\n            FOR j := i + 1 TO n - 1 DO\n                IF sorted[i] > sorted[j] THEN\n                    tmp := sorted[i];\n                    sorted[i] := sorted[j];\n                    sorted[j] := tmp;\n                END_IF\n            END_FOR\n        END_FOR\n    END_IF\n\n    IF (n MOD 2) = 1 THEN\n        midIdx := n / 2;\n        Median := sorted[midIdx];\n    ELSE\n        midIdx := n / 2;\n        Median := (sorted[midIdx - 1] + sorted[midIdx]) / 2.0;\n    END_IF\n\n    Count := c;\nEND_IF\n\nprevSample := sampleIn;"
+    }
+  ],
+  "duts": []
+}

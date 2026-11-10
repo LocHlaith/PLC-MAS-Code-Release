@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_slab_thickness_alarm_and_fault_history",
+  "pous": [
+    {
+      "name": "FB_slab_thickness_alarm_and_fault_history",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_slab_thickness_alarm_and_fault_history\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL;\n    Slab_Fault_Counter : UINT;\n    Slab_Runtime_Accumulator : LTIME;\n    Slab_Fault_History : ARRAY[0..4] OF DINT;\nEND_VAR\nVAR\n    prevValidFault : BOOL := FALSE;\n    holdActive : BOOL := FALSE;\n    holdElapsed : TIME := T#0MS;\n    localIndex : INT := 0;\nEND_VAR",
+      "implementation": "IF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    holdActive := FALSE;\n    holdElapsed := T#0MS;\n    prevValidFault := FALSE;\nELSE\n    IF THICKNESS_FAULT AND NOT prevValidFault THEN\n        THICKNESS_ALARM := TRUE;\n        holdActive := TRUE;\n        holdElapsed := T#0MS;\n        Slab_Fault_Counter := Slab_Fault_Counter + UINT#1;\n        FOR localIndex := 4 TO 1 BY -1 DO\n            Slab_Fault_History[localIndex] := Slab_Fault_History[localIndex - 1];\n        END_FOR;\n        Slab_Fault_History[0] := FaultTimestamp;\n        prevValidFault := TRUE;\n    ELSIF THICKNESS_FAULT THEN\n        THICKNESS_ALARM := TRUE;\n        prevValidFault := TRUE;\n        IF holdActive THEN\n            holdElapsed := holdElapsed + CycleTime;\n            IF holdElapsed >= T#500MS THEN\n                holdActive := FALSE;\n            END_IF;\n        END_IF;\n    ELSE\n        prevValidFault := FALSE;\n        IF holdActive THEN\n            holdElapsed := holdElapsed + CycleTime;\n            IF holdElapsed >= T#500MS THEN\n                holdActive := FALSE;\n                THICKNESS_ALARM := FALSE;\n            ELSE\n                THICKNESS_ALARM := TRUE;\n            END_IF;\n        ELSE\n            THICKNESS_ALARM := FALSE;\n        END_IF;\n    END_IF;\n\n    IF CUTTING_RUN AND NOT THICKNESS_FAULT THEN\n        Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TIME_TO_LTIME(CycleTime);\n    END_IF;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

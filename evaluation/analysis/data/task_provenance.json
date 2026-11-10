@@ -1,0 +1,2595 @@
+[
+  {
+    "task_id": "CP-001",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/easy/0/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Sequence and named outputs preserved. The source does not fully specify simultaneous confirmations, held bottle detection at reset, or power-up actuator defaults.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Automated Filling Line Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-001.md",
+    "contract": "../datasets/course_public/evaluation/CP-001.md",
+    "question_sha256": "330401eb70b8aa6a2ddc5786f224d6290f71cbdb9adc3bc02b700779c18ec7a3",
+    "evaluation_sha256": "166cb59ad652bca7ef2303a8e4da96ae57d7107919a7698cf5c5f607a44cb20e"
+  },
+  {
+    "task_id": "CP-002",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/easy/1/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "DWORD outputs and counts preserved. Previous-word initialization is not specified by the source; first-call edge behavior must be frozen before scoring.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Dual-Word Edge Detection",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-002.md",
+    "contract": "../datasets/course_public/evaluation/CP-002.md",
+    "question_sha256": "d42ad0a9f7da2a652f2b15c0af1c43fd6c97b0b54bb4c87e8f8ae30c659ffb59",
+    "evaluation_sha256": "24c88a68827e7bd8ffb4c4e77673df9d78fa66823373cb79a88567fedaf3e57c"
+  },
+  {
+    "task_id": "CP-003",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/easy/2/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Strict threshold comparisons and both error codes preserved. Alarm retention on invalid parameters, initialization and negative hysteresis are not fully specified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Alarm Handling",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-003.md",
+    "contract": "../datasets/course_public/evaluation/CP-003.md",
+    "question_sha256": "ccb1513ab827f1d243e41c19bba03685566884e82c44631fb7e7e89e155e1ec5",
+    "evaluation_sha256": "aa1c03b96940d994a7e2cd35e853ec5a130de4a47781aa8850fe35f5937fee25"
+  },
+  {
+    "task_id": "CP-004",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/easy/3/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Active-low emergency contact, 500-hour maintenance threshold and invocation interval retained. Check accumulator type/range and timer alignment in the eventual platform profile.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Jam Pump Debouncing and Runtime Maintenance",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-004.md",
+    "contract": "../datasets/course_public/evaluation/CP-004.md",
+    "question_sha256": "947842e8cdfc80c0342f6777a5aaa28ee24d1f602fa16ce77fda46a72dfae6f6",
+    "evaluation_sha256": "904f5fea3a4b5178e18221f0f9499f3ef62f9c5ff609f6a586765772f4c87d02"
+  },
+  {
+    "task_id": "CP-005",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/easy/4/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          5,
+          6
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Five-second startup inhibition and emergency-stop priority retained. Whether startup time advances during an emergency stop is not explicitly stated.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Weld Gap Alarm and Startup Inhibition",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-005.md",
+    "contract": "../datasets/course_public/evaluation/CP-005.md",
+    "question_sha256": "eafd94282f7a3e2278315be53b86bd660c4c30e2bb30ca98332653c68c4daa92",
+    "evaluation_sha256": "b7e4c5d575c010edf79cb9c0a14c24697a2f514f64dcb8a659ca79be0cdf4f56"
+  },
+  {
+    "task_id": "CP-006",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/easy/5/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          6,
+          7
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Five-second continuous-demand condition and rising run-transition count retained. UINT counter overflow is unspecified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Aeration Blower Delayed Start",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-006.md",
+    "contract": "../datasets/course_public/evaluation/CP-006.md",
+    "question_sha256": "13f0b0d0641b89cf69545c45db1d8ac9bf6bc9b9cc589ce57eb4004afe15c07d",
+    "evaluation_sha256": "b049fccafe529633e11aea9e70589396ca5077e241b095679336dd0ff5e277bc"
+  },
+  {
+    "task_id": "CP-007",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/0/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "ST_Pump field definitions and higher-numeric-priority rule preserved. Equal-priority tie breaking, start/stop coincidence and mode-change behavior require a common evaluation convention.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Multi-Pump Switching Control System",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-007.md",
+    "contract": "../datasets/course_public/evaluation/CP-007.md",
+    "question_sha256": "6bc902a193fef3c5ccfe3036f0c471f4dfd4be0d8b2b474595cee64e469b6411",
+    "evaluation_sha256": "06ff2aa8da427494f1834cd8f694420751e0bb4a7716bbba3643090ef06d36e7"
+  },
+  {
+    "task_id": "CP-008",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/1/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          8,
+          9
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Open-array lower bounds, ordinal pairing and ST_AnalogChannel definitions retained. Disabled-channel output retention, successful retVal and output values after error are not fully specified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Analog Batch Processing",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-008.md",
+    "contract": "../datasets/course_public/evaluation/CP-008.md",
+    "question_sha256": "9bfdc3e3abf685ddbe311412a7079dcd04ce43d08d66ff660969e9a6fd6fd1b7",
+    "evaluation_sha256": "00cd8ff701e4ec956676e5e34e3cbd811dfe25712210200d397a6b3b347178b1"
+  },
+  {
+    "task_id": "CP-009",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/2/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          10
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Window range 1..100 and the interface rule that cyclic mode ignores trigger are retained. Warm-up divisor, live window changes and reset-versus-sampling priority are not fully specified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Calculate Moving Average",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-009.md",
+    "contract": "../datasets/course_public/evaluation/CP-009.md",
+    "question_sha256": "09761671e5966ad82946d86429101b606998087b32f18901f81da270370030ec",
+    "evaluation_sha256": "58a189fb93cf314b88b6f1c25048bf21a75f286c6ec410526167af15be25a8b0"
+  },
+  {
+    "task_id": "CP-010",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/3/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          11
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Five-second heating protection, three-second wait and sensor bounds retained. Equality with the setpoint and exact timer-boundary behavior are not fully specified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Temperature Logic Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-010.md",
+    "contract": "../datasets/course_public/evaluation/CP-010.md",
+    "question_sha256": "586a9d449c9e4bc7773927e3ba1bd730d44e588d76e37c211727759af0dc01bf",
+    "evaluation_sha256": "6b455ddbae4f9b80cf7f7d676a4f9fe3711ab3315a2dbac2d588b81a556a30f2"
+  },
+  {
+    "task_id": "CP-011",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/4/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Three-station sequence and manual direction interlock retained. Mode transfer and same-call arrival/completion handling require a shared convention.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Automated Production Line Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-011.md",
+    "contract": "../datasets/course_public/evaluation/CP-011.md",
+    "question_sha256": "cdd623dc183f2054a003e55188afb702bc9c781db7304886b4e40e1dd4e750ed",
+    "evaluation_sha256": "d41e55d3d656d33488e584f544789bbf92216d934f86d2bb2bf1fc6e9af2c106"
+  },
+  {
+    "task_id": "CP-012",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/5/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          13,
+          14
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Five-entry newest-first history, 500 ms holding and invalid-signal override retained. Counter overflow and fault-edge rearming after invalidity require a common convention.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Slab Thickness Alarm and Fault History",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-012.md",
+    "contract": "../datasets/course_public/evaluation/CP-012.md",
+    "question_sha256": "189e93441015083d926fa6c6295a3273edaadb84615dea3de26ff69fbdb84ae6",
+    "evaluation_sha256": "abedc7ecb20dde26dae80cd27cb8e12083c497314488b437a653179cc990f336"
+  },
+  {
+    "task_id": "CP-013",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/6/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          14,
+          15
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "All four modes, thirty-second delay and setpoint offsets retained. Invalid mode values are outside the stated valid-mode domain.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Office HVAC Multi-mode Energy-Saving Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-013.md",
+    "contract": "../datasets/course_public/evaluation/CP-013.md",
+    "question_sha256": "c3a763a0cd6690aee741d04e2ee4ee246a35fe261f5c3ae097d0b2a520ce2879",
+    "evaluation_sha256": "155b537d4c8399c40f001169eb9e27075fc6c69fbf2d72208c797bb8507e3551"
+  },
+  {
+    "task_id": "CP-014",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/medium/7/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          15
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Four-segment range checks and network byte order retained. Requirements do not explicitly limit digit count per segment, whereas the interface describes a valid address as at most 15 characters; long zero-padded segments need a shared convention. Invalid input and valid zero share the same output.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "IPv4 Parsing with Format and Range Checks",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-014.md",
+    "contract": "../datasets/course_public/evaluation/CP-014.md",
+    "question_sha256": "4451042e9f4e34ede127b0d53956450203ec22960da2be7ecc6e2630beecb437",
+    "evaluation_sha256": "3081f56d40ba19fba5c19b445c0d7f1b90de0c9fb4ce552c2ed763cc1b2f5504"
+  },
+  {
+    "task_id": "CP-015",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/hard/0/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          16,
+          17
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Active-low stop, level transitions and two process modes retained. Drain completion, automatic restart after interruption and mode-transfer semantics are not fully specified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Material Proportioning Process Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-015.md",
+    "contract": "../datasets/course_public/evaluation/CP-015.md",
+    "question_sha256": "904c75a42f28715c1c56b4aa45b627cc63baa8c3696f46f370474989a393f546",
+    "evaluation_sha256": "56a637a960a2ec886e876f19ab499320f42ee2786649b0c2dca1eb013eb89564"
+  },
+  {
+    "task_id": "CP-016",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/hard/1/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          17,
+          18
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Fixed eight-entry array, active length and final station 5 contract preserved. Repeated adjacent station entries, start-edge behavior and simultaneous station feedback need an evaluation convention.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Flexible Processing Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-016.md",
+    "contract": "../datasets/course_public/evaluation/CP-016.md",
+    "question_sha256": "3154fd7bea98a3217e41a0a7e160bce2401ef6bcfdb104a5b103ecbe72077dd0",
+    "evaluation_sha256": "2b3dcf412c54b07cfb0bb0777e50329566a73ba8c6d7034e77e21b989666553f"
+  },
+  {
+    "task_id": "CP-017",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/hard/2/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          18,
+          19,
+          20
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "ST_Recipe and all five status codes retained. Request-edge meaning, simultaneous CRUD priorities, zero-ID requests and success-flag duration remain unspecified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Recipe Management System",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-017.md",
+    "contract": "../datasets/course_public/evaluation/CP-017.md",
+    "question_sha256": "65288c27c2f8765763f14cfd498d0c419dd57cb3748c69dd0a845eca1f26135b",
+    "evaluation_sha256": "1783eb64a7e9aaed96064a86d902c486a00ba2878fc6071c73e31b0facf1384d"
+  },
+  {
+    "task_id": "CP-018",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/hard/3/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          20,
+          21
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Generic VARIANT buffer/item, actual capacity and reset priority retained. The concrete CODESYS generic-type representation and wrapper require platform qualification; no silent fixed-type substitution was made.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "FIFO First-In-First-Out Queue",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-018.md",
+    "contract": "../datasets/course_public/evaluation/CP-018.md",
+    "question_sha256": "318ee26c7da017df7573b7a906888058bae373e59a67f029cf1944373b86a89d",
+    "evaluation_sha256": "bc0f78d20661e913c59d7fdff57c11b5c04190c7688e7fd2e8d73885b1f87394"
+  },
+  {
+    "task_id": "CP-019",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/hard/4/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          21,
+          22,
+          23
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Four modes, active-low emergency stop and grip/release feedback retained. Conflicting manual commands, mode transfer and restart after emergency stop require an evaluation convention.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Mechanical Arm Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-019.md",
+    "contract": "../datasets/course_public/evaluation/CP-019.md",
+    "question_sha256": "03920c126891c28667c2f229aa9a1b2ddac2997f64bf52115a47455016793e90",
+    "evaluation_sha256": "9f3a121b263e975240da03089629dd20afbc0a5a23919118af26947a3a53d3d9"
+  },
+  {
+    "task_id": "CP-020",
+    "collection": "course_public",
+    "source_refs": [
+      {
+        "source_id": "course_json",
+        "json_pointer": "/hard/5/en"
+      },
+      {
+        "source_id": "course_pdf",
+        "pages": [
+          24,
+          25
+        ]
+      }
+    ],
+    "curation": {
+      "source_type": "supplied",
+      "changes": [
+        "No changes to the supplied prompt. Added only external indexing and review metadata.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material."
+      ],
+      "review": "Inclusive 100..200 acceptance range and 500..550 temperature mapping retained. Rejected-product removal, kick duration and mode-transfer behavior are not fully specified.",
+      "status": "preserved_with_review_notes",
+      "date": "2026-11-03",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded."
+    },
+    "title": "Production Control",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/course_public/tasks/CP-020.md",
+    "contract": "../datasets/course_public/evaluation/CP-020.md",
+    "question_sha256": "1bebaae09e703c27ce44f2d2b5ea4ddb28335e437348d2095fbb25c909b3822f",
+    "evaluation_sha256": "31c6ebd37ad3187ec150737f1a59aeb44a78b70cf97ac52c080319369a71fa79"
+  },
+  {
+    "task_id": "LP-001",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_BinaryMaskCompare",
+        "line": 2,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L2",
+        "record_sha256": "046242115aaeabf6699239abf718558e659dc0fcd5740a75a4d72ab5ea9a338b"
+      },
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_BitCount",
+        "line": 117,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L117",
+        "record_sha256": "9680fbd964ada6a4a32117bbe93116c3217e810df49d1c5c873ae831d4c03eac"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Combine masked comparison with a mismatch population count.",
+        "Fix the width to DWORD and expose explicit outputs instead of a vendor return convention.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked zero mask, all-bit disagreement and a mask that hides changed bits.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Masked Equipment Status Comparator",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-001.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-001.md",
+    "question_sha256": "b11a23a9849b10c2c0d2385121299ec90ecbc24f30a738f2ace06a1075f0072a",
+    "evaluation_sha256": "f47ff5727005d0b5243967caf75c1fa3f53aca3d522fbe31dc4a9835e9b26ab3"
+  },
+  {
+    "task_id": "LP-002",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_GrayToBinary",
+        "line": 107,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L107",
+        "record_sha256": "9f16ae046cca2ac62b466cf322784a0aa6de17acc543f57aa78a19efd19b5a7b"
+      },
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "GRAY_TO_BYTE",
+        "line": 403,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L403",
+        "record_sha256": "21a772852e9c0d2ab4b6b20cd8859afee3f60b34cb791a778bc57ca63a136ae6"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Unify byte and DWORD conversion into a bounded WORD interface.",
+        "Add unused-bit rejection and explicit error output.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked Width=1, Width=16, invalid widths, zero and the high unused bit.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Gray Encoder Position Decoder",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-002.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-002.md",
+    "question_sha256": "128763e8925dee59f74ba25a8e85f1338a2d0ff61e0a5270ae3641b654b7b5d4",
+    "evaluation_sha256": "9a98a37a2aa933568992123701e389b54eb9b4b69b1f6a2ec14b3889d259b3e1"
+  },
+  {
+    "task_id": "LP-003",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "DEAD_BAND",
+        "line": 298,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L298",
+        "record_sha256": "c55c0c2d87cd789315e95966cd3550ff8a90344893795a18c1f9a868dec03964"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Use LREAL and define invalid-band behavior and equality at both limits.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked symmetry, both exact boundaries and Band=0.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Signed Actuator Deadband",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-003.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-003.md",
+    "question_sha256": "2ebaf28d91e6ed57bebe098850fe3672c7e0608fe07eba17b90b00141c8eb1f5",
+    "evaluation_sha256": "403027dcf92d11a63397bf41b660aa333f0c07239568377c1c1faefbe26c7556"
+  },
+  {
+    "task_id": "LP-004",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "HYST",
+        "line": 419,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L419",
+        "record_sha256": "5be635c7943130d05f2c9df5beeb47e9998279ba6dfe455bb71067a645f6c7da"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Restrict the reversible generic source to cooling semantics.",
+        "Add reset priority and invalid configuration handling.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked strict comparisons, retained state inside the band and invalid configuration recovery.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Resettable Cooling Demand Hysteresis",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-004.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-004.md",
+    "question_sha256": "46de9b186ebe1bb120cf211df001b34cdd41c61bff3b5a83c2edfd2f108cc884",
+    "evaluation_sha256": "832641c1f656fdbf0c842e1dc686c0d93e130d77b084fec09de153e48dd709ef"
+  },
+  {
+    "task_id": "LP-005",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_StoreMinMax",
+        "line": 4,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L4",
+        "record_sha256": "8a79ea96e5f972427f17d7b738f5f82d027ce9ebafc0ec649c57cf04ee001375"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace sampling on every call with rising-edge sampling.",
+        "Define empty history explicitly without using a numeric sentinel.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked first negative sample, held triggers, simultaneous reset and trigger, and first sample after reset.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Sample-Gated Extrema Recorder",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-005.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-005.md",
+    "question_sha256": "e78965ecbe83eb730fce597437e71c5ee99753a50e759f0c4a52d3cb4d1791a5",
+    "evaluation_sha256": "f142231607e37efd31580820f306f75f78afe9b6db6ae2f0b79adf012dbf2a62"
+  },
+  {
+    "task_id": "LP-006",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "_ARRAY_MEDIAN",
+        "line": 614,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L614",
+        "record_sha256": "f8d7c6741fb14ba66bc3ea72ea03a859ddf607a631cac7b90eab1ea26a38bda9"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace an arbitrary pointer and in-place sort with a fixed rolling window.",
+        "Resolve the source size-in-bytes versus size-in-elements inconsistency by removing the size argument.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked even warm-up, duplicate values and oldest-value replacement after sorting.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Five-Sample Median Filter",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-006.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-006.md",
+    "question_sha256": "1da436d8f3b56727535d179e8456219b9dde6fc2627d4b09a9035a78db2b8798",
+    "evaluation_sha256": "d13dde8ac7b5dca1d970ac6dcde94aa2db7c1c5e63a1adbe39e617da647c9c35"
+  },
+  {
+    "task_id": "LP-007",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "SRAMP",
+        "line": 543,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L543",
+        "record_sha256": "d7f9b0dee496099637d3560d9bb35f7c2e41e2c040283a797168542aec705fd9"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Remove the second-order acceleration profile.",
+        "Use a fixed 10 ms invocation and positive rates in both directions.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked asymmetric rates, target clamping, no overshoot, invalid-rate hold and reset priority.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Asymmetric Setpoint Slew Limiter",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-007.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-007.md",
+    "question_sha256": "07161fff297354d74c672401a5387ee562c10dc82cbabb80df2eb70d9ad8fc56",
+    "evaluation_sha256": "ee3d0b68d89f62d47b50fbe6cb7735d44a8a97cc4a6d5bb7dbca19bdd08b1b0c"
+  },
+  {
+    "task_id": "LP-008",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_CalcCRC16",
+        "line": 7,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L7",
+        "record_sha256": "15e048191b57de62804cf7a0c01462fb7615aadf48812c6baed187f18a12b808"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Fix all CRC conventions instead of exposing ambiguous polynomial parameters.",
+        "Use a bounded input array and a non-mutating interface.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked empty input, maximum length, overlength and a standard check vector.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Bounded CRC-16 Frame Checksum",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-008.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-008.md",
+    "question_sha256": "1b843669d82b6ecf33997b09e7c3b51edf87698b95a625d543fe2ca535e7a3b0",
+    "evaluation_sha256": "8544994bbb7ad17a5497e00a1b187d8731ff7c2fb6387d61b8bbf1eb6d045f69"
+  },
+  {
+    "task_id": "LP-009",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_Integration",
+        "line": 75,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L75",
+        "record_sha256": "20771b56bc70501e5a76f3f6bffc77097947637a19aead1ed08b3a04bc646ebe"
+      },
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "INTEGRATE",
+        "line": 428,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L428",
+        "record_sha256": "ef12497ba39227a4e698c2c07a215436cd3fd19d125cc598ea782061ffe9054b"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Replace CPU-time queries with a fixed 10 ms sample interval.",
+        "Specify pause, restart, units and overflow behavior.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked trapezoidal arithmetic, pause gaps, invalid samples and reset versus enable.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Pause-Aware Flow Totalizer",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-009.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-009.md",
+    "question_sha256": "c7c7e037c106d34381cd063ae1680f1b6f036e242fcd4c137227c4986d493746",
+    "evaluation_sha256": "f75240c753d872740f2d932c0f68786d598842e407608c83b4b51294eb0204e7"
+  },
+  {
+    "task_id": "LP-010",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_RampCI",
+        "line": 25,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L25",
+        "record_sha256": "8d59ca24d71a4c02b25d780289a08ec0e5001c12d19060d4969594cec9d665af"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Reduce the source to three latched segments.",
+        "Remove vendor interrupt-OB types and define endpoint, pause and start-scan timing.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked one-tick segments, exact boundaries, paused start and ignored edits during a run.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Three-Segment Timed Setpoint Profile",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-010.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-010.md",
+    "question_sha256": "9290895eea9e609f1bb71d2c3703b6f5255b37d9c551c3e6f1ce0ebd92b6cbf6",
+    "evaluation_sha256": "cb4f1b931f12c92d353f3872d2ce7590d61db7c05a27be02e5709584ac08de9a"
+  },
+  {
+    "task_id": "LP-011",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_MergeBytesToDWord",
+        "line": 66,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L66",
+        "record_sha256": "097ce48c39a3906e34b6f1f5ac1ef05d94c4077a84f6af18e22095833390a37e"
+      },
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_SplitDWordToBytes",
+        "line": 126,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L126",
+        "record_sha256": "e44630f4710a622303a285a87e7bb2e58f39196ef3adc3f0abafaff027efc6e3"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Combine fixed byte assembly/splitting concepts into a selectable wire-order operation.",
+        "Avoid host-memory reinterpretation.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked zero, high bit and all-ones values independently of host byte order.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Selectable Byte-Order Register Assembly",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-011.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-011.md",
+    "question_sha256": "f6e663966767957ea46ef6084895f2dcba23fc55be7275f37f0f9d403e66426b",
+    "evaluation_sha256": "46cce9dc21088fd1d86b9a9b9b5ae972e5884e9b75168f061a9c77e54efdd1ef"
+  },
+  {
+    "task_id": "LP-012",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_StringToInt",
+        "line": 27,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L27",
+        "record_sha256": "2b8b29d4d3f80caf3e994744329e95a2c25d9e611a6e569df909719b1a1d1864"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace a broad DINT conversion with a strict, bounded INT contract.",
+        "Specify accepted grammar, leading zeros and safe overflow checking.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked both signed limits, long digit sequences, sign-only and trailing whitespace.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Strict Signed Setpoint Parser",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-012.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-012.md",
+    "question_sha256": "c3410396a1fe9d91757a3d2b4ceb31fe2f9fe0904023d8b5b2fa5141076a4501",
+    "evaluation_sha256": "39172dbb2bea838bf93b9eb64cf593de9f9c55c6071f56264b985a6c3716f5e9"
+  },
+  {
+    "task_id": "LP-013",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_Histogram_DInt",
+        "line": 32,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L32",
+        "record_sha256": "97646e682fcac7fbf0cd6bf93333aa74ad8591772e0c355cb6e938ffcb5b6cae"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace generated class widths and plotting data with fixed process bins.",
+        "Remove in-place sorting and define all boundary memberships.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked conservation of counts, the inclusive final endpoint and ignored inactive array entries.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Fixed-Bin Inspection Histogram",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-013.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-013.md",
+    "question_sha256": "a420f3a4549fabbb1203d9b72c30609b83e71637eed2a73a6cd8f37a16de367e",
+    "evaluation_sha256": "73d2245ab4b412339b5a0ce1da09421c49d3c5d18aa25e405be7472ee399ad5c"
+  },
+  {
+    "task_id": "LP-014",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_NonLinearInterpolation",
+        "line": 150,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L150",
+        "record_sha256": "464e98e5f2d9ca327156dc34dacc946cfd977d1ec64d4eecaccf02ee42c42d1c"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Add full table validation where the source explicitly omits it.",
+        "Replace linear extrapolation with endpoint clamping and remove bypass modes.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked internal knots, non-monotonic Y, invalid unused segments and minimum spacing.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Validated Calibration Curve",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-014.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-014.md",
+    "question_sha256": "17922aa14c2f1ea84bfed2572c93da60d4c48c60e64b0c7be891d8b381153fe7",
+    "evaluation_sha256": "adc98b3f1f9f4a5d752465223363ad04583a3008a5bfadcb1ca7dd1608e822cf"
+  },
+  {
+    "task_id": "LP-015",
+    "collection": "library_primitives",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "BCDC_TO_INT",
+        "line": 217,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L217",
+        "record_sha256": "bbf42a54b88cbae22c3b04e9f8ab4cedd1e07dd34b7e9b95c747632542c28b56"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Extend byte BCD to a four-digit WORD.",
+        "Define rejection of non-decimal nibbles instead of relying on conversion behavior.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked all-zero, all-nine and invalid nibbles in each position.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Validated Packed-BCD Batch Number",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/library_primitives/tasks/LP-015.md",
+    "contract": "../datasets/library_primitives/evaluation/LP-015.md",
+    "question_sha256": "e5a1c2f019b51fa5de838c1867fba4240180c02da9ed9a31e9f19bbec30d9e23",
+    "evaluation_sha256": "e380271490a2a5ca47a03d0579209f47a9b680d1a347e864c5b687627d71c474"
+  },
+  {
+    "task_id": "PC-001",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "FB_Estop_Processor",
+        "line": 5,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L5",
+        "record_sha256": "0bfb93387d69dea750a31eea98078a634cbcdb8e02d3bf903ed0e646e768e7b9"
+      },
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "LED_Control",
+        "line": 9,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L9",
+        "record_sha256": "14907b508e532aa03678d6f18647ffad6356060554f0fd7149d544938cd4a8e5"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Combine source polarity conversion and Boolean gating.",
+        "Add ordered diagnostic selection and explicit run gating.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked contact polarity, multiple open contacts and recovery without a latch.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Cell Permissive Diagnostic Panel",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-001.md",
+    "contract": "../datasets/process_control/evaluation/PC-001.md",
+    "question_sha256": "12a5287d75c76857e784ae988e2a515ad429835a089cf7fa49fe9af160587116",
+    "evaluation_sha256": "02d2d5588ecfcbc01be41412d1247137aaffee3a627c6f0776963925219e2c64"
+  },
+  {
+    "task_id": "PC-002",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "TOGGLE_OUTPUT",
+        "line": 11,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L11",
+        "record_sha256": "b2af696a149ea96461010d8204549467890bc57b3da9d44fe6c08ad28d2e518d"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Add availability gating, reset and blocked-edge consumption.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked held buttons, loss of permissive, and release/repress after recovery.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Maintenance Request Toggle",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-002.md",
+    "contract": "../datasets/process_control/evaluation/PC-002.md",
+    "question_sha256": "39dce0dcc97390f91646a28db3220498760c9917c40df071c9f3a298822d795c",
+    "evaluation_sha256": "9afc7f4025394dd28f12b6af8fb944f4a3e26cc3555905c93f6dfd26a4d7f091"
+  },
+  {
+    "task_id": "PC-003",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "FB_ColorLightControl",
+        "line": 28,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L28",
+        "record_sha256": "85dc9432bf13e7d3635e939bc73d3717608cea03e6f7452a94c21b453f6b73b4"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Add a visible pattern index, initialization and reset semantics.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked the fifth-to-zero wrap and reset consuming an advance edge.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Five-Pattern Service Stacklight",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-003.md",
+    "contract": "../datasets/process_control/evaluation/PC-003.md",
+    "question_sha256": "c0cf609d8eb992694b57b1c50eea2fc96e225ab2f784a3011622e25209cbd674",
+    "evaluation_sha256": "c27dff5d8726026761f48cdbc9b90c45caa82212127e908a6592ffb1798222ba"
+  },
+  {
+    "task_id": "PC-004",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "agents4plc_22",
+        "line": 22,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L22",
+        "record_sha256": "5ea4815f65f0c4ad94d99a100db1f54e54af031a0e64adb25508b1042abbc74f"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace per-call error counting with sample edges.",
+        "Use explicit valid-history state and saturating counters instead of negative sentinels.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked zero latency, unhealthy nodes with positive latency and saturation.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Sampled Network Latency Monitor",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-004.md",
+    "contract": "../datasets/process_control/evaluation/PC-004.md",
+    "question_sha256": "147b51168d3d54ceee24679cb8bf7e000317cd90fbc5f604f98f226065d83dfa",
+    "evaluation_sha256": "44bcd78b039e1ea5e3c29d4594f87eb2a6db5b5511770b02a684c1de6e7aa931"
+  },
+  {
+    "task_id": "PC-005",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "F_CollectInput",
+        "line": 18,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L18",
+        "record_sha256": "24d88d5bf81bc192948e36d121b38c77c4637c6fb1cd985457a9dccfea649cd6"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Extract a self-contained acquisition task from the combined program.",
+        "Replace shared IN_OUT storage with private output history and explicit frame counting.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked one-based indexing, final-frame handling and no writes after completion.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Four-Frame Input Snapshot Recorder",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-005.md",
+    "contract": "../datasets/process_control/evaluation/PC-005.md",
+    "question_sha256": "5b30e83c14193d1642e9f4b30b9ba005a4e8044283bdbf7901eb7f7b129f75aa",
+    "evaluation_sha256": "b82b61a159f58cb06d386de47cdf50f7d4f6c3afaacfa8905d5bbcf4ba6b5f24"
+  },
+  {
+    "task_id": "PC-006",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "agents4plc_23",
+        "line": 23,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L23",
+        "record_sha256": "f8bfc94a3f3db7d884071cdac7a8a0cab0f30044e93bb5a3c96efd7085140126"
+      },
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "INTERLOCK",
+        "line": 430,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L430",
+        "record_sha256": "568aea826733e16f5caf7c2891d81387e1e2c896fbbc97019bced3964891f132"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Replace independent active-low source motor commands with active-high mutually exclusive requests.",
+        "Add the dead-time rule from INTERLOCK and specify scan accounting.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked simultaneous buttons, direction reversal, canceled pending requests and initial eligibility.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Reversible Jog with Break-Before-Make",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-006.md",
+    "contract": "../datasets/process_control/evaluation/PC-006.md",
+    "question_sha256": "0dd6a440604957432d554e16288b15b946f3a21a9bc83a1c9ebc98ae952f0015",
+    "evaluation_sha256": "b51de00472cfb0ac6a970089f8955b4842b433c0b5347de5e80aba93cc4c6fab"
+  },
+  {
+    "task_id": "PC-007",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "FB_WarehouseManagement",
+        "line": 24,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L24",
+        "record_sha256": "419960964474bba4b4d4d057644520e189048a1fcdfecb7ede646329ce9c8131"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace caller-owned occupancy with initialized internal storage.",
+        "Specify request edges, conflict rejection and per-call status clearing.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked full/empty boundaries, reversed allocation/retrieval order and count conservation.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Transactional Nine-Slot Warehouse",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-007.md",
+    "contract": "../datasets/process_control/evaluation/PC-007.md",
+    "question_sha256": "1863e20b2ecc71e542b5b833f0480a06c6ec9bcd1a120479dfb874c418c9d874",
+    "evaluation_sha256": "8edb2d48e21a8c31e55b370860f31592bb4b1f696aee66723fee955f1ece58ad"
+  },
+  {
+    "task_id": "PC-008",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "ConveyorSystem",
+        "line": 44,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L44",
+        "record_sha256": "50f974b80d4a6ae9fed5845a26ca3953277ff73dc084005a576c037af1fae032"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace three item databases with bounded delivery counters.",
+        "Latch destination and add precise arrival/unload timeout and permit rules.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked in-flight edits, stale unload signals at entry, boundary arrival and reset during motion.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Latched-Destination Conveyor Sorter",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-008.md",
+    "contract": "../datasets/process_control/evaluation/PC-008.md",
+    "question_sha256": "e8c567ac7587ba533d041ca12f44000d532cae98799121defd1ae1a741e99b24",
+    "evaluation_sha256": "4d4749de9083f582af9103ee6cf43684a28115a4de101d8b2b2acf97b25d6770"
+  },
+  {
+    "task_id": "PC-009",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "TANK_LEVEL",
+        "line": 160,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L160",
+        "record_sha256": "9cc1a42f786e9f7ae5d7218410810504482bbf0bd1cec0b0b6794985a5f5495a"
+      },
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "DEBOUNCE",
+        "line": 141,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L141",
+        "record_sha256": "343be2a9a8b8a63e903ac04319591e66de5636733c1308689148f129e4bcd9f3"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Combine explicit debounce and refill timeout behavior.",
+        "Replace ESR messaging with deterministic cause codes and guarded edge acknowledgment.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked leak priority, interrupted debounce, timeout equality and safe acknowledgment conditions.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Leak-Latched Tank Refill Controller",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-009.md",
+    "contract": "../datasets/process_control/evaluation/PC-009.md",
+    "question_sha256": "9247c084c1e5198010eededef37764664d24951d744faf30bdab82a501f79e6e",
+    "evaluation_sha256": "a73cf2392cde64a34b588241de751ac03b414718ddf5305f01c0ad3fdc7cbcbe"
+  },
+  {
+    "task_id": "PC-010",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "ACTUATOR_PUMP",
+        "line": 121,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L121",
+        "record_sha256": "5c291270012b4aba94810eab09405e1b1f5a196f25396a3e02c4e54f7b6a8f49"
+      },
+      {
+        "source_id": "autoplc_agents4plc",
+        "source_name": "FB_Estop_Processor",
+        "line": 5,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl#L5",
+        "record_sha256": "0bfb93387d69dea750a31eea98078a634cbcdb8e02d3bf903ed0e646e768e7b9"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Extract anti-cycling behavior and add explicit permissive priority.",
+        "Remove implicit persistent hours, periodic exercise and vendor setup variables.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked first-call readiness, minimum dwell, manual semantics and forced-stop restart timing.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Anti-Cycling Transfer Pump",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-010.md",
+    "contract": "../datasets/process_control/evaluation/PC-010.md",
+    "question_sha256": "823d9fb5e3aae26feb169115cc0a980d910ee98954df76e721698af287aec692",
+    "evaluation_sha256": "bdca50d81f0933dd74fae3f44fafd3284b375a4b0289d257f401b8bacb22d491"
+  },
+  {
+    "task_id": "PC-011",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "TruckGarage",
+        "line": 14,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L14",
+        "record_sha256": "e2fae92a1559037a707fcf0632af846538cc6f03c1a20645209b8afbc1c162c6"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Reduce the physical capacity and use zero ID as the occupancy representation.",
+        "Add ID uniqueness, atomic request arbitration and deterministic validation priority.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked two-dimensional traversal, duplicate precedence and retrieval order across row boundaries.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Unique-ID Pallet Bay Manager",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-011.md",
+    "contract": "../datasets/process_control/evaluation/PC-011.md",
+    "question_sha256": "cd5c2d9827a0ac09956f55c6d0f106fa32d8d866ca92a487c3924f61e1a4b9e9",
+    "evaluation_sha256": "9d09c98a4a227eb607148c90c72d36b97889d2a70e1633c93e3de7113d9b1b10"
+  },
+  {
+    "task_id": "PC-012",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "StackMin",
+        "line": 1,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L1",
+        "record_sha256": "6738bbfdb9b84ef4ee50e846c6a74d0e6af6efc12ef30d5e2cf825a65ff00c65"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Turn minimum-value stack removal into stable job dispatch with explicit IDs.",
+        "Add duplicate rejection, fixed capacity and atomic conflict semantics.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked stable ties after removal, input latching, duplicate IDs and full/empty errors.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Priority Dispatch Queue with Stable Ties",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-012.md",
+    "contract": "../datasets/process_control/evaluation/PC-012.md",
+    "question_sha256": "448f8f8da812ac60ea615bb67795daf73822d466d2d54099d18a59c86483646b",
+    "evaluation_sha256": "b0d20fc3b3ecf7a3f7a47efb9ff52ac8776a18836ae99d81c6c0bb9ed37b2a68"
+  },
+  {
+    "task_id": "PC-013",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_oscat",
+        "source_name": "INTERLOCK_4",
+        "line": 688,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl#L688",
+        "record_sha256": "0c761ea0dbea9a357073415b62ca61a5e8b2e7ee3412f13100f15526161110e3"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Replace the source fixed/latest priority modes with a specified round-robin policy.",
+        "Add a release handshake and a one-scan ownership gap.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked wraparound, unrequested stations, disable history and release without an owner.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Round-Robin Shared Utility Arbiter",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-013.md",
+    "contract": "../datasets/process_control/evaluation/PC-013.md",
+    "question_sha256": "65f3b9cf71117148277958a7eb3bd345c4e43ec0c526141c70dabe1cfc6cd9d3",
+    "evaluation_sha256": "5f265a56a810609f78df1d35791d5f5689620de3fcbc2f82926ba61ecc4b6cef"
+  },
+  {
+    "task_id": "PC-014",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "LightsControl",
+        "line": 13,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L13",
+        "record_sha256": "c3cbb0c7c837a15204675beb5e4e0e7bf4b0ed3a6f94ba40c20f31465f447232"
+      },
+      {
+        "source_id": "autoplc_competition",
+        "source_name": "PulseGenerator",
+        "line": 42,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl#L42",
+        "record_sha256": "0e13debc46a62821ed9fb9ea53b811a2075b724cbec77f13714d88e2a6c23d47"
+      }
+    ],
+    "curation": {
+      "source_type": "synthesized",
+      "changes": [
+        "Resolve the source contradiction that calls a 1 s off/1 s on signal 1 Hz.",
+        "Define 0.5 Hz as 100/100 ticks and 1 Hz as 50/50 ticks, with explicit mode-entry timing.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked periods, phase resets, ignored automatic ModeCode edits and invalid manual modes.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Mode-Dependent Timed Signal Tower",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-014.md",
+    "contract": "../datasets/process_control/evaluation/PC-014.md",
+    "question_sha256": "e496bc09c4ade97a83e89d4f9d80fcf872f2a8298aa9b4ce4a91b51cf0d92027",
+    "evaluation_sha256": "a605340118522b9af70e893f7fced1f792c0e8d15c6999ac8b90c5430f80960a"
+  },
+  {
+    "task_id": "PC-015",
+    "collection": "process_control",
+    "source_refs": [
+      {
+        "source_id": "autoplc_lgf",
+        "source_name": "LGF_ActDeactDevice",
+        "line": 93,
+        "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl#L93",
+        "record_sha256": "93d9baf7c794c2440c87166ac1e8460bfa6a8d20e26ce044840e61fb3890215a"
+      }
+    ],
+    "curation": {
+      "source_type": "adapted",
+      "changes": [
+        "Replace hardware IDs, vendor APIs and nested diagnostics with an explicit command/feedback protocol.",
+        "Use latched fault recovery and bounded activation/deactivation timeouts.",
+        "Release 2.0 reviews the preferred engineering interpretation and keeps LTL, interpretation notes and acceptance cases in evaluator-only material.",
+        "Rewrite procedural requirements as an engineering task; retain design parameters and interface, and move illustrative cases out of the generation input."
+      ],
+      "review": "Checked conflicting commands, entry-scan feedback, timeout boundaries and repeated deactivation requests.",
+      "review_scope": "Model-assisted inspection of question, competing interpretations, predicate contract and test design; no independent human approval or formal proof is recorded.",
+      "status": "curated",
+      "date": "2026-11-03"
+    },
+    "title": "Remote Device Activation Handshake",
+    "property_ids": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07"
+    ],
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "question": "../datasets/process_control/tasks/PC-015.md",
+    "contract": "../datasets/process_control/evaluation/PC-015.md",
+    "question_sha256": "d32ac9508a06ddfbc6469a3358664097e744dc01d2df87d7f77035147d710c1d",
+    "evaluation_sha256": "2b3cc5e920a561c2067091ac3251ba5631692ce5013e6c0778985970baf48f0a"
+  }
+]

@@ -1,0 +1,129 @@
+TYPE "ST_Recipe"
+STRUCT
+    recipeID : Int;
+    ingredientType : Int;
+    ingredientRatio : Real;
+    productionTemperature : Real;
+END_STRUCT
+END_TYPE
+
+FUNCTION_BLOCK "FB_RecipeManagementSystem"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    addRecipe : Bool;
+    deleteRecipe : Bool;
+    modifyRecipe : Bool;
+    queryRecipe : Bool;
+    recipeIn : "ST_Recipe";
+END_VAR
+VAR_OUTPUT
+    recipeAdded : Bool;
+    recipeDeleted : Bool;
+    recipeModified : Bool;
+    recipeQueryResult : "ST_Recipe";
+    error : Bool;
+    status : Word;
+END_VAR
+VAR_IN_OUT
+    recipe : Array[1..10] of "ST_Recipe";
+END_VAR
+VAR
+    lastQuery : Bool;
+    lastAdd : Bool;
+    lastDelete : Bool;
+    lastModify : Bool;
+END_VAR
+VAR_TEMP
+    edgeQuery : Bool;
+    edgeAdd : Bool;
+    edgeDelete : Bool;
+    edgeModify : Bool;
+    matchFound : Bool;
+    emptyFound : Bool;
+    matchIndex : Int;
+    emptyIndex : Int;
+    i : Int;
+END_VAR
+BEGIN
+#edgeQuery := #queryRecipe AND NOT #lastQuery;
+#edgeAdd := #addRecipe AND NOT #lastAdd;
+#edgeDelete := #deleteRecipe AND NOT #lastDelete;
+#edgeModify := #modifyRecipe AND NOT #lastModify;
+
+#lastQuery := #queryRecipe;
+#lastAdd := #addRecipe;
+#lastDelete := #deleteRecipe;
+#lastModify := #modifyRecipe;
+
+#recipeAdded := FALSE;
+#recipeDeleted := FALSE;
+#recipeModified := FALSE;
+#error := FALSE;
+#status := 0;
+
+#matchFound := FALSE;
+#emptyFound := FALSE;
+#matchIndex := 0;
+#emptyIndex := 0;
+
+FOR #i := 1 TO 10 DO
+    IF (#recipe[#i].recipeID = #recipeIn.recipeID) AND (#recipeIn.recipeID <> 0) AND NOT #matchFound THEN
+        #matchIndex := #i;
+        #matchFound := TRUE;
+    END_IF;
+    IF (#recipe[#i].recipeID = 0) AND NOT #emptyFound THEN
+        #emptyIndex := #i;
+        #emptyFound := TRUE;
+    END_IF;
+END_FOR;
+
+IF #edgeQuery THEN
+    IF #matchFound THEN
+        #recipeQueryResult.recipeID := #recipe[#matchIndex].recipeID;
+        #recipeQueryResult.ingredientType := #recipe[#matchIndex].ingredientType;
+        #recipeQueryResult.ingredientRatio := #recipe[#matchIndex].ingredientRatio;
+        #recipeQueryResult.productionTemperature := #recipe[#matchIndex].productionTemperature;
+        #status := 0;
+    ELSE
+        #status := 16#8001;
+        #error := TRUE;
+    END_IF;
+ELSIF #edgeAdd THEN
+    IF (#recipeIn.recipeID = 0) OR #matchFound THEN
+        #status := 16#8002;
+        #error := TRUE;
+    ELSIF NOT #emptyFound THEN
+        #status := 16#8003;
+        #error := TRUE;
+    ELSE
+        #recipe[#emptyIndex].recipeID := #recipeIn.recipeID;
+        #recipe[#emptyIndex].ingredientType := #recipeIn.ingredientType;
+        #recipe[#emptyIndex].ingredientRatio := #recipeIn.ingredientRatio;
+        #recipe[#emptyIndex].productionTemperature := #recipeIn.productionTemperature;
+        #recipeAdded := TRUE;
+        #status := 0;
+    END_IF;
+ELSIF #edgeDelete THEN
+    IF NOT #matchFound THEN
+        #status := 16#8004;
+        #error := TRUE;
+    ELSE
+        #recipe[#matchIndex].recipeID := 0;
+        #recipeDeleted := TRUE;
+        #status := 0;
+    END_IF;
+ELSIF #edgeModify THEN
+    IF NOT #matchFound THEN
+        #status := 16#8005;
+        #error := TRUE;
+    ELSE
+        #recipe[#matchIndex].recipeID := #recipeIn.recipeID;
+        #recipe[#matchIndex].ingredientType := #recipeIn.ingredientType;
+        #recipe[#matchIndex].ingredientRatio := #recipeIn.ingredientRatio;
+        #recipe[#matchIndex].productionTemperature := #recipeIn.productionTemperature;
+        #recipeModified := TRUE;
+        #status := 0;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

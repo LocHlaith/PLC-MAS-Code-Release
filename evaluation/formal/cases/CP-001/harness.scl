@@ -1,0 +1,47 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+bottleSensor : Bool;
+    cleaningConfirmButton : Bool;
+    fillingConfirmButton : Bool;
+    cappingConfirmButton : Bool;
+    packingConfirmButton : Bool;
+    finishedButton : Bool;
+END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR
+    subject : "FB_Filling_Line_Control";
+    first : BOOL := TRUE;
+    phase : INT;
+    history0 : BOOL;
+    history1 : BOOL;
+    history2 : BOOL;
+    history3 : BOOL;
+    history4 : BOOL;
+END_VAR
+VAR_TEMP initialized : BOOL; END_VAR
+BEGIN
+#initialized := NOT #first OR (#subject.q = 0 AND NOT #subject.Pump_Motor AND NOT #subject.Filling_Valve AND NOT #subject.Capping_Machine AND NOT #subject.Packing_Machine AND NOT #subject.Completion_Light AND NOT #subject.wasCleaning AND NOT #subject.wasFilling AND NOT #subject.wasCapping AND NOT #subject.wasPacking AND NOT #subject.wasFinished);
+CASE #phase OF
+0: IF #bottleSensor THEN #phase := 1; END_IF;
+1: IF #cleaningConfirmButton AND NOT #history0 THEN #phase := 2; END_IF;
+2: IF #fillingConfirmButton AND NOT #history1 THEN #phase := 3; END_IF;
+3: IF #cappingConfirmButton AND NOT #history2 THEN #phase := 4; END_IF;
+4: IF #packingConfirmButton AND NOT #history3 THEN #phase := 5; END_IF;
+5: IF #finishedButton AND NOT #history4 THEN #phase := 0; END_IF;
+END_CASE;
+#subject.bottleSensor := #bottleSensor;
+#subject.cleaningConfirmButton := #cleaningConfirmButton;
+#subject.fillingConfirmButton := #fillingConfirmButton;
+#subject.cappingConfirmButton := #cappingConfirmButton;
+#subject.packingConfirmButton := #packingConfirmButton;
+#subject.finishedButton := #finishedButton;
+#subject();
+#fv_ok := #initialized AND #subject.q = #phase AND ((#subject.Pump_Motor = (#phase = 1)) AND (#subject.Filling_Valve = (#phase = 2)) AND (#subject.Capping_Machine = (#phase = 3)) AND (#subject.Packing_Machine = (#phase = 4)) AND (#subject.Completion_Light = (#phase = 5))) AND (NOT (#subject.Pump_Motor AND #subject.Filling_Valve) AND NOT (#subject.Pump_Motor AND #subject.Capping_Machine) AND NOT (#subject.Pump_Motor AND #subject.Packing_Machine) AND NOT (#subject.Pump_Motor AND #subject.Completion_Light) AND NOT (#subject.Filling_Valve AND #subject.Capping_Machine) AND NOT (#subject.Filling_Valve AND #subject.Packing_Machine) AND NOT (#subject.Filling_Valve AND #subject.Completion_Light) AND NOT (#subject.Capping_Machine AND #subject.Packing_Machine) AND NOT (#subject.Capping_Machine AND #subject.Completion_Light) AND NOT (#subject.Packing_Machine AND #subject.Completion_Light)) AND
+ #subject.wasCleaning = #cleaningConfirmButton AND #subject.wasFilling = #fillingConfirmButton AND #subject.wasCapping = #cappingConfirmButton AND #subject.wasPacking = #packingConfirmButton AND #subject.wasFinished = #finishedButton;
+#history0 := #cleaningConfirmButton;
+#history1 := #fillingConfirmButton;
+#history2 := #cappingConfirmButton;
+#history3 := #packingConfirmButton;
+#history4 := #finishedButton;
+#first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\nVERSION : '0.1'\nVAR_INPUT\n  Store : Bool;\n  Retrieve : Bool;\n  Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n  Occupied : Array[1..9] of Bool;\n  Count : USInt;\n  Free : USInt;\n  SelectedSlot : USInt;\n  Status : Word;\nEND_VAR\nVAR\n  prevStore : Bool;\n  prevRetrieve : Bool;\nEND_VAR\nVAR_TEMP\n  storeEdge : Bool;\n  retrieveEdge : Bool;\n  slotIndex : Int;\n  foundSlot : Int;\n  occupiedCount : USInt;\n  freeCount : USInt;\nEND_VAR",
+      "implementation": "#storeEdge := #Store AND NOT #prevStore;\n#retrieveEdge := #Retrieve AND NOT #prevRetrieve;\nIF #Reset THEN\n  FOR #slotIndex := 1 TO 9 DO\n    #Occupied[#slotIndex] := FALSE;\n  END_FOR;\n  #Count := 0;\n  #Free := 9;\n  #SelectedSlot := 0;\n  #Status := 0;\n  #prevStore := #Store;\n  #prevRetrieve := #Retrieve;\n  RETURN;\nEND_IF;\nIF #storeEdge AND #retrieveEdge THEN\n  #SelectedSlot := 0;\n  #Status := 16#8003;\n  #prevStore := #Store;\n  #prevRetrieve := #Retrieve;\n  RETURN;\nEND_IF;\n#foundSlot := 0;\nIF #storeEdge THEN\n  FOR #slotIndex := 9 TO 1 BY -1 DO\n    IF NOT #Occupied[#slotIndex] AND (#foundSlot = 0) THEN\n      #foundSlot := #slotIndex;\n    END_IF;\n  END_FOR;\n  IF #foundSlot = 0 THEN\n    #SelectedSlot := 0;\n    #Status := 16#8001;\n  ELSE\n    #Occupied[#foundSlot] := TRUE;\n    #SelectedSlot := INT_TO_USINT(#foundSlot);\n    #Status := 0;\n  END_IF;\nELSIF #retrieveEdge THEN\n  FOR #slotIndex := 1 TO 9 DO\n    IF #Occupied[#slotIndex] AND (#foundSlot = 0) THEN\n      #foundSlot := #slotIndex;\n    END_IF;\n  END_FOR;\n  IF #foundSlot = 0 THEN\n    #SelectedSlot := 0;\n    #Status := 16#8002;\n  ELSE\n    #Occupied[#foundSlot] := FALSE;\n    #SelectedSlot := INT_TO_USINT(#foundSlot);\n    #Status := 0;\n  END_IF;\nELSE\n  #SelectedSlot := 0;\n  #Status := 0;\nEND_IF;\n#occupiedCount := 0;\n#freeCount := 0;\nFOR #slotIndex := 1 TO 9 DO\n  IF #Occupied[#slotIndex] THEN\n    #occupiedCount := #occupiedCount + 1;\n  ELSE\n    #freeCount := #freeCount + 1;\n  END_IF;\nEND_FOR;\n#Count := #occupiedCount;\n#Free := #freeCount;\n#prevStore := #Store;\n#prevRetrieve := #Retrieve;"
+    }
+  ],
+  "duts": [],
+  "notes": "Q1 on reset priority was unanswered, so the default assumption is retained: Reset is level-sensitive and takes precedence over same-call Store/Retrieve requests and conflicts, clearing the store and reporting Status=0 and SelectedSlot=0. Free is initialized to 9 for the empty store, and after non-reset, non-conflict paths Count and Free are recomputed from the resulting Occupied array."
+}

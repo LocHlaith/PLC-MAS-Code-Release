@@ -1,0 +1,153 @@
+{
+  "task_id": "CP-017",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "bd4e0b9955acf7acacdc193e124521b472c2fe73a8dac87cfb6cc03ec4ec64ae",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 28
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 6
+    }
+  ],
+  "assertions": 108,
+  "passed_assertions": 99,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 24,
+      "case_id": "T03",
+      "expression": "subject3.recipeDeleted"
+    },
+    {
+      "expected": "7",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 24,
+      "case_id": "T03",
+      "expression": "subject3.recipeQueryResult.recipeID"
+    },
+    {
+      "expected": "7",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 24,
+      "case_id": "T03",
+      "expression": "local3_recipes[7].recipeID"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.error"
+    },
+    {
+      "expected": "32770",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.status"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.recipeAdded"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "subject10.recipeDeleted"
+    },
+    {
+      "expected": "-7",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "subject10.recipeQueryResult.recipeID"
+    },
+    {
+      "expected": "-7",
+      "actual": "'0'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 3,
+      "case_id": "T10",
+      "expression": "local10_recipes[1].recipeID"
+    }
+  ]
+}

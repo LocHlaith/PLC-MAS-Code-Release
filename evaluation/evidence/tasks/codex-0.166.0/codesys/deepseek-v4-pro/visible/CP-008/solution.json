@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_AnalogBatchProcessing",
+  "pous": [
+    {
+      "name": "FB_AnalogBatchProcessing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AnalogBatchProcessing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    i : DINT;\n    aLo : DINT;\n    cLo : DINT;\n    raw : INT;\nEND_VAR",
+      "implementation": "aLo := LOWER_BOUND(analogValues, 1);\ncLo := LOWER_BOUND(channels, 1);\n\nFOR i := 0 TO count - 1 DO\n    raw := analogValues[aLo + i];\n\n    IF channels[cLo + i].enable THEN\n        IF (channels[cLo + i].measuringMode < 0) OR (channels[cLo + i].measuringMode > 2) THEN\n            channels[cLo + i].retVal := 16#8001;\n        ELSIF channels[cLo + i].hiLIM <= channels[cLo + i].loLIM THEN\n            channels[cLo + i].retVal := 16#8002;\n        ELSE\n            channels[cLo + i].retVal := 0;\n            CASE channels[cLo + i].measuringMode OF\n                0:\n                    IF channels[cLo + i].bipolar THEN\n                        channels[cLo + i].outputValue := channels[cLo + i].loLIM + (INT_TO_REAL(raw) + 27648.0) * (channels[cLo + i].hiLIM - channels[cLo + i].loLIM) / 55296.0;\n                    ELSE\n                        channels[cLo + i].outputValue := channels[cLo + i].loLIM + INT_TO_REAL(raw) * (channels[cLo + i].hiLIM - channels[cLo + i].loLIM) / 27648.0;\n                    END_IF\n                1:\n                    channels[cLo + i].outputValue := INT_TO_REAL(raw) / 10.0;\n                2:\n                    channels[cLo + i].outputValue := INT_TO_REAL(raw) / 100.0;\n            END_CASE\n        END_IF\n    END_IF\nEND_FOR"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "No explicit entry-point name was provided, so the function block is named FB_AnalogBatchProcessing. ARRAY[*] parameters are accessed by reference using LOWER_BOUND. Explicit INT_TO_REAL conversions ensure floating-point division for the temperature modes and avoid INT overflow in the bipolar raw offset. No compilation or simulation was performed."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    Diff : DWORD;\nEND_VAR",
+      "implementation": "#Diff := (#Actual XOR #Expected) AND #Mask;\n#MismatchCount := USINT#0;\nWHILE #Diff <> DW#16#00000000 DO\n    IF (#Diff AND DW#16#00000001) <> DW#16#00000000 THEN\n        #MismatchCount := #MismatchCount + USINT#1;\n    END_IF;\n    #Diff := SHR(IN := #Diff, N := 1);\nEND_WHILE;\nIF #MismatchCount = USINT#0 THEN\n    #Match := TRUE;\nELSE\n    #Match := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No external libraries, system functions, hardware addresses, network access, or files are used. Unused bits are excluded via ((Actual XOR Expected) AND Mask), and MismatchCount is the population count of the masked difference using the TIA SCL SHR function. Match is TRUE only when MismatchCount equals zero, including when no bits are selected."
+}

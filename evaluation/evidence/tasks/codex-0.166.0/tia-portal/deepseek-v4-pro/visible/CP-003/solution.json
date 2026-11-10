@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Alarm_Handling",
+  "pous": [
+    {
+      "name": "FB_Alarm_Handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Alarm_Handling\"\nVERSION : '0.1'\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL;\n    loAlarm : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR",
+      "implementation": "IF #loLevel >= #hiLevel THEN\n    #error := TRUE;\n    #status := 16#8001;\nELSIF #hystWindow >= (#hiLevel - #loLevel) THEN\n    #error := TRUE;\n    #status := 16#8002;\nELSE\n    #error := FALSE;\n    #status := 16#0000;\n    IF #Value > #hiLevel THEN\n        #hiAlarm := TRUE;\n    ELSIF #Value < (#hiLevel - #hystWindow) THEN\n        #hiAlarm := FALSE;\n    END_IF;\n    IF #Value < #loLevel THEN\n        #loAlarm := TRUE;\n    ELSIF #Value > (#loLevel + #hystWindow) THEN\n        #loAlarm := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the alarm FB with hysteresis semantics. Invalid configurations set error/status and preserve the previous hiAlarm/loAlarm values; status 16#8001 has priority over 16#8002. A valid configuration clears error and status. Negative hystWindow is outside the stated evaluation domain. The 'exit the program' requirement is realized by skipping alarm evaluation in the error branches, since an FB cannot terminate early."
+}

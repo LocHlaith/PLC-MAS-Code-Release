@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_004\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    DemandLatched : BOOL;\nEND_VAR",
+      "implementation": "IF OnLimit <= OffLimit THEN\n    Error := TRUE;\n    DemandLatched := FALSE;\nELSIF Reset THEN\n    Error := FALSE;\n    DemandLatched := FALSE;\nELSIF Temperature > OnLimit THEN\n    Error := FALSE;\n    DemandLatched := TRUE;\nELSIF Temperature < OffLimit THEN\n    Error := FALSE;\n    DemandLatched := FALSE;\nELSE\n    Error := FALSE;\nEND_IF\n\nDemand := DemandLatched;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as a held level: while Reset is TRUE, Demand is forced FALSE on every call, so Temperature above OnLimit cannot re-set Demand until Reset drops. Error is recomputed live from the current OnLimit and OffLimit each call. Equality at either threshold holds the existing latched Demand (only strict > OnLimit sets and strict < OffLimit clears)."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_MovingAverage",
+  "pous": [
+    {
+      "name": "FB_MovingAverage",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_MovingAverage\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    history : ARRAY[0..99] OF LREAL;\n    count : INT;\n    n : INT;\n    prevTrigger : BOOL;\n    rise : BOOL;\n    sum : LREAL;\n    idx : DINT;\nEND_VAR",
+      "implementation": "rise := trigger AND NOT prevTrigger;\n\nIF reset THEN\n    count := 0;\n    n := 0;\n    average := 0.0;\n    windowSizeReached := FALSE;\n    error := FALSE;\n    status := 16#0000;\nELSIF (windowSize < 1) OR (windowSize > 100) THEN\n    count := 0;\n    n := 0;\n    average := 0.0;\n    windowSizeReached := FALSE;\n    error := TRUE;\n    status := 16#8200;\nELSE\n    IF n <> windowSize THEN\n        count := 0;\n        n := windowSize;\n    END_IF;\n\n    IF cyclicExecution OR rise THEN\n        IF count < windowSize THEN\n            history[INT_TO_DINT(count)] := value;\n            count := count + 1;\n        ELSE\n            FOR idx := 1 TO INT_TO_DINT(windowSize) - 1 DO\n                history[idx - 1] := history[idx];\n            END_FOR;\n            history[INT_TO_DINT(windowSize) - 1] := value;\n        END_IF;\n    END_IF;\n\n    sum := 0.0;\n    FOR idx := 0 TO INT_TO_DINT(count) - 1 DO\n        sum := sum + history[idx];\n    END_FOR;\n\n    IF count > 0 THEN\n        average := sum / INT_TO_LREAL(count);\n    ELSE\n        average := 0.0;\n    END_IF;\n\n    windowSizeReached := (count = windowSize);\n    error := FALSE;\n    status := 16#0000;\nEND_IF;\n\nprevTrigger := trigger;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit entry-point name or task ID was supplied, so the function block is named FB_MovingAverage. Reset takes priority and clears errors; an out-of-range window size clears history/average and sets 16#8200; a valid window-size change clears history before optional sampling on that call; the trigger edge is tracked in every state. History is a bounded LREAL buffer with LREAL summation."
+}

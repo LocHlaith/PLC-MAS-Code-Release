@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    i : INT;\n    n : INT;\n    ch : BYTE;\n    digit : INT;\n    acc : DINT;\n    accLimit : DINT;\n    neg : BOOL;\n    ok : BOOL;\nEND_VAR",
+      "implementation": "Value := 0;\nError := TRUE;\n\nn := LEN(Text);\nIF n < 1 OR n > 16 THEN\n    RETURN;\nEND_IF\n\ni := 0;\nneg := FALSE;\nch := Text[0];\nIF ch = 16#2B THEN\n    i := 1;\nELSIF ch = 16#2D THEN\n    neg := TRUE;\n    i := 1;\nEND_IF\n\nIF i >= n THEN\n    RETURN;\nEND_IF\n\nIF neg THEN\n    accLimit := 32768;\nELSE\n    accLimit := 32767;\nEND_IF\n\nacc := 0;\nok := TRUE;\n\nWHILE i < n AND ok DO\n    ch := Text[i];\n    IF ch >= 16#30 AND ch <= 16#39 THEN\n        digit := BYTE_TO_INT(ch) - 48;\n        acc := acc * 10 + digit;\n        IF acc > accLimit THEN\n            ok := FALSE;\n        END_IF\n    ELSE\n        ok := FALSE;\n    END_IF\n    i := i + 1;\nEND_WHILE\n\nIF ok THEN\n    IF neg THEN\n        Value := DINT_TO_INT(-acc);\n    ELSE\n        Value := DINT_TO_INT(acc);\n    END_IF\n    Error := FALSE;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Root cause of the compile error: the local variable 'len' collided with the built-in LEN function because CODESYS identifiers are case-insensitive. Renamed it to 'n'. STRING characters are indexed 0-based in CODESYS V3, so the parser reads Text[0..n-1] after obtaining the length with LEN. Only IEC built-ins and the Standard library are used (LEN, BYTE_TO_INT, DINT_TO_INT). The field is validated as a complete optional-sign-plus-digits string with no surrounding whitespace; magnitude accumulates in DINT with an early range check (32767 positive / 32768 negative), so 16-character entries are rejected before any arithmetic wraparound."
+}

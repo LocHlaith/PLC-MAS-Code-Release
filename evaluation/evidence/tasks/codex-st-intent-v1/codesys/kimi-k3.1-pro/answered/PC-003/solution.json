@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    localPattern : USINT := USINT#0;\n    localPreviousAdvance : BOOL := FALSE;\n    localAdvanceRising : BOOL;\nEND_VAR",
+      "implementation": "localAdvanceRising := Advance AND NOT localPreviousAdvance;\nlocalPreviousAdvance := Advance;\n\nIF Reset THEN\n    localPattern := USINT#0;\nELSIF localAdvanceRising THEN\n    IF localPattern >= USINT#4 THEN\n        localPattern := USINT#0;\n    ELSE\n        localPattern := localPattern + USINT#1;\n    END_IF;\nEND_IF;\n\nPattern := localPattern;\nGreen := (localPattern = USINT#1) OR (localPattern = USINT#4);\nRed := (localPattern = USINT#2) OR (localPattern = USINT#4);\nYellow := (localPattern = USINT#3) OR (localPattern = USINT#4);"
+    }
+  ],
+  "duts": [],
+  "notes": "No clarification answers were available. Reset is therefore level-dominant: a simultaneous Advance rising edge is discarded rather than applied or deferred. Previous-Advance history is updated on every invocation, including Reset calls, so Advance held TRUE through Reset release does not create a new edge. A fresh instance starts with pattern 0 and all lamps off. No platform incompatibilities are anticipated."
+}

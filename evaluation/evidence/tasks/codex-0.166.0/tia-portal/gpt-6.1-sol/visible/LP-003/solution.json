@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "notes": "Stateless; outputs are recomputed on each invocation.",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "#Error := (#Band < LREAL#0.0);\n\nIF #Error THEN\n    #Correction := LREAL#0.0;\nELSIF #Command > #Band THEN\n    #Correction := #Command - #Band;\nELSIF #Command < (-#Band) THEN\n    #Correction := #Command + #Band;\nELSE\n    #Correction := LREAL#0.0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

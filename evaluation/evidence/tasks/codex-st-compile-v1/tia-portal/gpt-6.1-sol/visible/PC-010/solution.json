@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Timing uses exact 10 ms invocation ticks, with elapsed time reset to zero on each pump transition. No external dependencies.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    elapsedTicks : UINT := UINT#100;\nEND_VAR\nVAR_TEMP\n    previousPump : BOOL;\n    requestActive : BOOL;\nEND_VAR",
+      "implementation": "#previousPump := #Pump;\n#requestActive := #Demand OR #Manual;\n\nIF #previousPump THEN\n    IF #elapsedTicks < UINT#200 THEN\n        #elapsedTicks := #elapsedTicks + UINT#1;\n    END_IF;\nELSE\n    IF #elapsedTicks < UINT#100 THEN\n        #elapsedTicks := #elapsedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\nIF NOT #Permit THEN\n    #Pump := FALSE;\nELSIF #previousPump THEN\n    #Pump := #requestActive OR (#elapsedTicks < UINT#200);\nELSE\n    #Pump := #requestActive AND (#elapsedTicks >= UINT#100);\nEND_IF;\n\nIF #Pump <> #previousPump THEN\n    #elapsedTicks := UINT#0;\n    IF #Pump THEN\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

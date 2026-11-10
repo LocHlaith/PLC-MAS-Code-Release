@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\n   VAR_INPUT\n      Bytes : ARRAY[0..3] OF BYTE;\n      LittleEndian : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      Value : DWORD;\n   END_VAR",
+      "implementation": "IF #LittleEndian THEN\n   #Value := BYTE_TO_DWORD(#Bytes[0]) OR\n             SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 8) OR\n             SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 16) OR\n             SHL(IN := BYTE_TO_DWORD(#Bytes[3]), N := 24);\nELSE\n   #Value := SHL(IN := BYTE_TO_DWORD(#Bytes[0]), N := 24) OR\n             SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 16) OR\n             SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 8) OR\n             BYTE_TO_DWORD(#Bytes[3]);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless byte assembly on every invocation. The input array is read only and no persistent state, helper objects, external libraries, or unsupported features are required."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localLastOwner : INT := 4;\n    localPreviousRelease : BOOL := FALSE;\n    localReleaseRising : BOOL;\n    localCandidate : INT;\n    localStation : INT;\n    localOffset : INT;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "localReleaseRising := Release AND NOT localPreviousRelease;\nlocalPreviousRelease := Release;\n\nIF Reset THEN\n    Owner := 0;\n    localLastOwner := 4;\nELSIF NOT Enable THEN\n    IF Owner > 0 THEN\n        localLastOwner := USINT_TO_INT(Owner);\n    END_IF;\n    Owner := 0;\nELSE\n    IF Owner > 0 THEN\n        localLastOwner := USINT_TO_INT(Owner);\n        IF (NOT Request[Owner]) OR localReleaseRising THEN\n            Owner := 0;\n        END_IF;\n    ELSE\n        localCandidate := 0;\n        FOR localOffset := 1 TO 4 DO\n            localStation := localLastOwner + localOffset;\n            IF localStation > 4 THEN\n                localStation := localStation - 4;\n            END_IF;\n            IF localCandidate = 0 THEN\n                IF Request[localStation] THEN\n                    localCandidate := localStation;\n                END_IF;\n            END_IF;\n        END_FOR;\n        IF localCandidate > 0 THEN\n            Owner := INT_TO_USINT(localCandidate);\n            localLastOwner := localCandidate;\n        ELSE\n            Owner := 0;\n        END_IF;\n    END_IF;\nEND_IF;\n\nFOR localIndex := 1 TO 4 DO\n    Grant[localIndex] := Owner = INT_TO_USINT(localIndex);\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

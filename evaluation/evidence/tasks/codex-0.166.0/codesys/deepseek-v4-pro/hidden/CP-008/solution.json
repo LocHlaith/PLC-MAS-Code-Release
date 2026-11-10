@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_analog_batch_processing",
+  "notes": "No platform incompatibilities identified. Variable-length ARRAY[*] bounds are resolved via LOWER_BOUND. Disabled channels are left untouched; successful conversions write retVal = 0. The hiLIM/loLIM validation is applied to measuringMode 0, where those limits are used for scaling.",
+  "pous": [
+    {
+      "name": "FB_analog_batch_processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_analog_batch_processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    idx : DINT;\n    rawLo : DINT;\n    chLo : DINT;\nEND_VAR\n",
+      "implementation": "rawLo := LOWER_BOUND(analogValues, 1);\nchLo := LOWER_BOUND(channels, 1);\nFOR idx := 0 TO count - 1 DO\n    IF channels[chLo + idx].enable THEN\n        CASE channels[chLo + idx].measuringMode OF\n            0:\n                IF channels[chLo + idx].hiLIM <= channels[chLo + idx].loLIM THEN\n                    channels[chLo + idx].retVal := 16#8002;\n                ELSE\n                    IF channels[chLo + idx].bipolar THEN\n                        channels[chLo + idx].outputValue := channels[chLo + idx].loLIM + ((INT_TO_REAL(analogValues[rawLo + idx]) + 27648.0) / 55296.0) * (channels[chLo + idx].hiLIM - channels[chLo + idx].loLIM);\n                    ELSE\n                        channels[chLo + idx].outputValue := channels[chLo + idx].loLIM + (INT_TO_REAL(analogValues[rawLo + idx]) / 27648.0) * (channels[chLo + idx].hiLIM - channels[chLo + idx].loLIM);\n                    END_IF\n                    channels[chLo + idx].retVal := 0;\n                END_IF\n            1:\n                channels[chLo + idx].outputValue := INT_TO_REAL(analogValues[rawLo + idx]) / 10.0;\n                channels[chLo + idx].retVal := 0;\n            2:\n                channels[chLo + idx].outputValue := INT_TO_REAL(analogValues[rawLo + idx]) / 100.0;\n                channels[chLo + idx].retVal := 0;\n        ELSE\n            channels[chLo + idx].retVal := 16#8001;\n        END_CASE\n    END_IF\nEND_FOR\n"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE\n"
+    }
+  ]
+}

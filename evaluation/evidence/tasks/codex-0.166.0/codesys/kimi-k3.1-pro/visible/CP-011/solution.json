@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Production_Line_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    SequenceState : INT := 0;\n    Initialized : BOOL := FALSE;\n    PreviousMode : BOOL := FALSE;\n    PreviousButtonA : BOOL := FALSE;\n    PreviousButtonB : BOOL := FALSE;\n    PreviousButtonC : BOOL := FALSE;\n    ModeChanged : BOOL;\n    RiseButtonA : BOOL;\n    RiseButtonB : BOOL;\n    RiseButtonC : BOOL;\nEND_VAR",
+      "implementation": "ModeChanged := Initialized AND (Mode <> PreviousMode);\nRiseButtonA := ButtonA AND NOT PreviousButtonA;\nRiseButtonB := ButtonB AND NOT PreviousButtonB;\nRiseButtonC := ButtonC AND NOT PreviousButtonC;\nInitialized := TRUE;\n\nIF ModeChanged THEN\n    SequenceState := 0;\n    MotorForward := FALSE;\n    MotorReverse := FALSE;\n    CompletionLight := FALSE;\nELSIF NOT Mode THEN\n    SequenceState := 0;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n    CompletionLight := FALSE;\nELSE\n    CASE SequenceState OF\n        0:\n            IF SensorA AND RiseButtonA THEN\n                SequenceState := 1;\n            END_IF;\n        1:\n            IF SensorB THEN\n                SequenceState := 2;\n            END_IF;\n        2:\n            IF RiseButtonB THEN\n                SequenceState := 3;\n            END_IF;\n        3:\n            IF SensorC THEN\n                SequenceState := 4;\n            END_IF;\n        4:\n            IF RiseButtonC THEN\n                SequenceState := 5;\n            END_IF;\n        5:\n            IF NOT SensorC THEN\n                SequenceState := 0;\n            END_IF;\n    ELSE\n        SequenceState := 0;\n    END_CASE;\n\n    MotorForward := (SequenceState = 1) OR (SequenceState = 3);\n    MotorReverse := FALSE;\n    CompletionLight := SequenceState = 5;\nEND_IF;\n\nPreviousMode := Mode;\nPreviousButtonA := ButtonA;\nPreviousButtonB := ButtonB;\nPreviousButtonC := ButtonC;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements first-scan edge history, one automatic phase transition per scan, consumed rising-edge acknowledgments, mode-change reset with one-call motor inhibition, and manual direction interlock. No platform incompatibilities identified."
+}

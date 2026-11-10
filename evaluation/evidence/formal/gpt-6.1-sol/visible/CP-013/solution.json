@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "No task ID was supplied, so the entry-point name is derived from the task title. Fan qualification uses 3000 consecutive qualifying calls at the specified 10 ms interval.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Office_HVAC_Multi_mode_Energy_Saving_Control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    localQualificationCount : INT := 0;\n    localOccupancy : BOOL;\n    localEnergySaving : BOOL;\n    localMode : INT;\nEND_VAR",
+      "implementation": "localOccupancy := OCCUPANCY_DETECTED;\nlocalEnergySaving := ENERGY_SAVING_MODE;\nlocalMode := HVAC_MODE_SELECTOR;\n\nIF localOccupancy AND (localMode <> 3) THEN\n    IF localQualificationCount < 3000 THEN\n        localQualificationCount := localQualificationCount + 1;\n    END_IF;\nELSE\n    localQualificationCount := 0;\nEND_IF;\n\nSUPPLY_FAN_RUN := (localQualificationCount = 3000);\n\nIF localMode = 3 THEN\n    TEMP_SETPOINT_ADJUST := 4;\nELSIF localOccupancy THEN\n    TEMP_SETPOINT_ADJUST := 0;\nELSE\n    CASE localMode OF\n        0:\n            IF localEnergySaving THEN\n                TEMP_SETPOINT_ADJUST := 3;\n            ELSE\n                TEMP_SETPOINT_ADJUST := 2;\n            END_IF;\n        1:\n            TEMP_SETPOINT_ADJUST := 1;\n    ELSE\n        TEMP_SETPOINT_ADJUST := 4;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

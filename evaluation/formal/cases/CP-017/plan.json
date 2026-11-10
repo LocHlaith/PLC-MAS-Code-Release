@@ -1,0 +1,32 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "reviewed_source_sha256": "7d035e4f696c5e3c7d1286f183f39297c323dc5667c160024c917c95ccd57219",
+  "evaluation_prompt_sha256": "1783eb64a7e9aaed96064a86d902c486a00ba2878fc6071c73e31b0facf1384d",
+  "proof_sha256": "330fe7d6fcc42fa00fd0f4cd8e504e35b23826275808cdf04228d78346c6cf87",
+  "lemmas": [
+    {
+      "file": "find-minimum-ctl.scl",
+      "sha256": "93ee674924be8123e0579af57583b48d4e355c6595d61b991996f57dd76a267e",
+      "timeout": 60
+    },
+    {
+      "file": "operations-id-bit.scl",
+      "sha256": "aee9f596d375cca834fc5b61fbf704611dda9a176d3d886deeb4ce78673c306f",
+      "timeout": 60
+    },
+    {
+      "file": "operations-payload-bit.scl",
+      "sha256": "39726c421ec9188dfb420944e34512c353bb814cd24f287184cd667f90c58144",
+      "timeout": 60
+    }
+  ],
+  "termination_argument": "One fixed ten-slot search and a loop-free operation phase."
+}

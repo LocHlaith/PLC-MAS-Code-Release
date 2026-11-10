@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Uses TIA Portal V21 SCL per the platform override of the original CODESYS dialect. Assumes Reset takes priority over disable and invalid-rate freezing. Error reflects both current rates on every call. Finite targets saturate to 0..100. Each advancing invocation applies one synthetic 10 ms step.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    currentDemand : LREAL := LREAL#0.0;\nEND_VAR\nVAR_TEMP\n    sampledTarget : LREAL;\n    sampledUpRate : LREAL;\n    sampledDownRate : LREAL;\n    sampledEnable : BOOL;\n    sampledReset : BOOL;\n    ratesValid : BOOL;\n    boundedTarget : LREAL;\n    remainingDistance : LREAL;\n    movementAllowance : LREAL;\nEND_VAR",
+      "implementation": "#sampledTarget := #Target;\n#sampledUpRate := #UpPerSecond;\n#sampledDownRate := #DownPerSecond;\n#sampledEnable := #Enable;\n#sampledReset := #Reset;\n\n#ratesValid := (#sampledUpRate > LREAL#0.0)\n    AND (#sampledUpRate <= LREAL#10000.0)\n    AND (#sampledDownRate > LREAL#0.0)\n    AND (#sampledDownRate <= LREAL#10000.0);\n#Error := NOT #ratesValid;\n\nIF #sampledTarget < LREAL#0.0 THEN\n    #boundedTarget := LREAL#0.0;\nELSIF #sampledTarget > LREAL#100.0 THEN\n    #boundedTarget := LREAL#100.0;\nELSE\n    #boundedTarget := #sampledTarget;\nEND_IF;\n\nIF #sampledReset THEN\n    #currentDemand := LREAL#0.0;\nELSIF #sampledEnable AND #ratesValid THEN\n    IF #boundedTarget > #currentDemand THEN\n        #remainingDistance := #boundedTarget - #currentDemand;\n        #movementAllowance := #sampledUpRate / LREAL#100.0;\n        IF #remainingDistance <= #movementAllowance THEN\n            #currentDemand := #boundedTarget;\n        ELSE\n            #currentDemand := #currentDemand + #movementAllowance;\n        END_IF;\n    ELSIF #boundedTarget < #currentDemand THEN\n        #remainingDistance := #currentDemand - #boundedTarget;\n        #movementAllowance := #sampledDownRate / LREAL#100.0;\n        IF #remainingDistance <= #movementAllowance THEN\n            #currentDemand := #boundedTarget;\n        ELSE\n            #currentDemand := #currentDemand - #movementAllowance;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#OutputValue := #currentDemand;"
+    }
+  ],
+  "duts": []
+}

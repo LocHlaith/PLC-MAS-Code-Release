@@ -1,0 +1,93 @@
+{
+  "task_id": "CP-014",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "cd831d1cde41408891a5f53144eaec6b9c37c82fd8645115bff3e44a832a13f7",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 5
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 2
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 2
+    }
+  ],
+  "assertions": 23,
+  "passed_assertions": 20,
+  "failed_assertions": [
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 4,
+      "case_id": "T02",
+      "expression": "subject2.ipValue"
+    },
+    {
+      "expected": "0",
+      "actual": "'16777217'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 5,
+      "case_id": "T02",
+      "expression": "subject2.ipValue"
+    },
+    {
+      "expected": "0",
+      "actual": "'16777217'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T10",
+      "expression": "subject10.ipValue"
+    }
+  ]
+}

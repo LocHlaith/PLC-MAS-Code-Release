@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Target : LREAL;\n      UpPerSecond : LREAL;\n      DownPerSecond : LREAL;\n      Enable : Bool;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      OutputValue : LREAL;\n      Error : Bool;\n   END_VAR\n   VAR_TEMP\n      RequestedValue : LREAL;\n      DeltaValue : LREAL;\n   END_VAR",
+      "implementation": "#Error := (#UpPerSecond <= 0.0) OR (#UpPerSecond > 10000.0) OR\n          (#DownPerSecond <= 0.0) OR (#DownPerSecond > 10000.0);\n\nIF #Reset THEN\n   #OutputValue := 0.0;\nELSIF (NOT #Error) AND #Enable THEN\n   IF #Target < 0.0 THEN\n      #RequestedValue := 0.0;\n   ELSIF #Target > 100.0 THEN\n      #RequestedValue := 100.0;\n   ELSE\n      #RequestedValue := #Target;\n   END_IF;\n\n   IF #RequestedValue >= #OutputValue THEN\n      #DeltaValue := 0.01 * #UpPerSecond;\n      #OutputValue := #OutputValue + #DeltaValue;\n      IF #OutputValue > #RequestedValue THEN\n         #OutputValue := #RequestedValue;\n      END_IF;\n   ELSE\n      #DeltaValue := 0.01 * #DownPerSecond;\n      #OutputValue := #OutputValue - #DeltaValue;\n      IF #OutputValue < #RequestedValue THEN\n         #OutputValue := #RequestedValue;\n      END_IF;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the fixed 10 ms invocation interval as 0.01 seconds per call. Reset has priority over ramping; disabled operation and invalid rates retain OutputValue. No external libraries, system functions, hardware access, or additional public parameters are used."
+}

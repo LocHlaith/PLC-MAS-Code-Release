@@ -1,0 +1,163 @@
+{
+  "task_id": "CP-019",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "fb10f230d5e915795cabd550f0ed9c87ceafce0ae955637ef1dd91dcf3019df1",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 60
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 18
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 3
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 3
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 5
+    }
+  ],
+  "assertions": 141,
+  "passed_assertions": 131,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.MoveDown"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T03",
+      "expression": "subject3.MoveUp"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T04",
+      "expression": "subject4.MoveDown"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T04",
+      "expression": "subject4.MoveUp"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.MoveLeft"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T05",
+      "expression": "subject5.MoveRight"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T06",
+      "expression": "subject6.ActivateGrip"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T06",
+      "expression": "subject6.ActivateRelease"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 1,
+      "case_id": "T07",
+      "expression": "subject7.MoveDown"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T07",
+      "expression": "subject7.MoveDown"
+    }
+  ]
+}

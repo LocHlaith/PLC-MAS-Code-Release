@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "Start latches operation; stop takes precedence. Manual selections and automatic priorities are reevaluated each call. Equal priorities favor the lower pump index.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    running : BOOL := FALSE;\n    i : INT;\n    j : INT;\n    higherCount : INT;\nEND_VAR",
+      "implementation": "(* Stop has precedence over start. *)\nIF stop THEN\n    running := FALSE;\nELSIF start THEN\n    running := TRUE;\nEND_IF;\n\nFOR i := 1 TO 5 DO\n    IF NOT running THEN\n        pumpGroup[i].RunComd := FALSE;\n    ELSIF NOT mode THEN\n        pumpGroup[i].RunComd := pumpGroup[i].selection;\n    ELSE\n        (* Count pumps that precede this pump in priority order.\n           Lower indices win ties, ensuring exactly three commands. *)\n        higherCount := 0;\n        FOR j := 1 TO 5 DO\n            IF (pumpGroup[j].priority > pumpGroup[i].priority)\n                OR ((pumpGroup[j].priority = pumpGroup[i].priority) AND (j < i)) THEN\n                higherCount := higherCount + 1;\n            END_IF;\n        END_FOR;\n        pumpGroup[i].RunComd := (higherCount < 3);\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

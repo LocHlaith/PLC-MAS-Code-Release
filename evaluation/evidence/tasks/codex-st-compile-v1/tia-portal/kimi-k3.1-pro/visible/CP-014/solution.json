@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    ipText : String[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDInt;\nEND_VAR\nVAR_TEMP\n    textLength : Int;\n    characterPosition : Int;\n    segmentIndex : Int;\n    digitCount : Int;\n    segmentValue : Int;\n    currentCharacter : Char;\n    digitValue : Int;\n    valid : Bool;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(#ipText);\n#valid := TRUE;\n#characterPosition := 1;\n\nIF (#textLength < 7) OR (#textLength > 15) THEN\n    #valid := FALSE;\nEND_IF;\n\n#segmentIndex := 1;\nWHILE (#segmentIndex <= 4) AND #valid DO\n    #digitCount := 0;\n    #segmentValue := 0;\n\n    WHILE (#characterPosition <= #textLength) AND (#digitCount < 4) DO\n        #currentCharacter := #ipText[#characterPosition];\n\n        IF #currentCharacter = '.' THEN\n            EXIT;\n        END_IF;\n\n        IF (#currentCharacter >= '0') AND (#currentCharacter <= '9') THEN\n            #digitValue := CHAR_TO_INT(#currentCharacter) - CHAR_TO_INT('0');\n            #segmentValue := (#segmentValue * 10) + #digitValue;\n            #digitCount := #digitCount + 1;\n            #characterPosition := #characterPosition + 1;\n        ELSE\n            #valid := FALSE;\n            EXIT;\n        END_IF;\n    END_WHILE;\n\n    IF #valid THEN\n        IF (#digitCount < 1) OR (#digitCount > 3) OR (#segmentValue > 255) THEN\n            #valid := FALSE;\n        ELSIF #digitCount = 4 THEN\n            #valid := FALSE;\n        ELSIF #segmentIndex < 4 THEN\n            IF (#characterPosition > #textLength) OR (#ipText[#characterPosition] <> '.') THEN\n                #valid := FALSE;\n            ELSE\n                #characterPosition := #characterPosition + 1;\n            END_IF;\n        ELSE\n            IF #characterPosition <= #textLength THEN\n                #valid := FALSE;\n            END_IF;\n        END_IF;\n    END_IF;\n\n    IF #valid THEN\n        #ipValue := (#ipValue * UDINT#256) + INT_TO_UDINT(#segmentValue);\n    END_IF;\n\n    #segmentIndex := #segmentIndex + 1;\nEND_WHILE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless 10 ms scan implementation. Validates exactly four nonempty segments of one to three ASCII digits, rejects all other characters and out-of-range values, and assembles valid addresses in network byte order. No unsupported features or external libraries are required."
+}

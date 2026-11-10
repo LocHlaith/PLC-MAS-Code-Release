@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localOwner : USINT := 0;\n    localNext : USINT := 1;\n    localPrevRelease : BOOL := FALSE;\n    localReleaseRising : BOOL;\n    localFound : USINT;\n    localCandidate : USINT;\n    localIdx : USINT;\nEND_VAR",
+      "implementation": "localReleaseRising := Release AND (NOT localPrevRelease);\nlocalPrevRelease := Release;\n\nIF Reset THEN\n    localOwner := 0;\n    localNext := 1;\nELSIF Enable THEN\n    IF localOwner > 0 THEN\n        IF localReleaseRising OR (NOT Request[localOwner]) THEN\n            IF localOwner >= 4 THEN\n                localNext := 1;\n            ELSE\n                localNext := localOwner + 1;\n            END_IF;\n            localOwner := 0;\n        END_IF;\n    ELSE\n        localFound := 0;\n        localCandidate := localNext;\n        FOR localIdx := 1 TO 4 DO\n            IF Request[localCandidate] THEN\n                localFound := localCandidate;\n                EXIT;\n            END_IF;\n            IF localCandidate >= 4 THEN\n                localCandidate := 1;\n            ELSE\n                localCandidate := localCandidate + 1;\n            END_IF;\n        END_FOR;\n        IF localFound > 0 THEN\n            localOwner := localFound;\n            IF localFound >= 4 THEN\n                localNext := 1;\n            ELSE\n                localNext := localFound + 1;\n            END_IF;\n        END_IF;\n    END_IF;\nELSE\n    IF localOwner > 0 THEN\n        IF localOwner >= 4 THEN\n            localNext := 1;\n        ELSE\n            localNext := localOwner + 1;\n        END_IF;\n        localOwner := 0;\n    END_IF;\nEND_IF;\n\nOwner := localOwner;\nFOR localIdx := 1 TO 4 DO\n    Grant[localIdx] := (localIdx = localOwner);\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

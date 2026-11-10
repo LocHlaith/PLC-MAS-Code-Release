@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_calculate_moving_average",
+  "pous": [
+    {
+      "name": "FB_calculate_moving_average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_calculate_moving_average\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    buffer : ARRAY[0..99] OF LREAL;\n    count : INT;\n    prevTrigger : BOOL;\n    prevWindowSize : INT;\n    triggerRise : BOOL;\n    localSum : LREAL;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "triggerRise := trigger AND (NOT prevTrigger);\n\nIF reset THEN\n    count := 0;\n    average := 0.0;\n    windowSizeReached := FALSE;\n    error := FALSE;\n    status := 0;\n    prevWindowSize := 0;\nELSIF (windowSize < 1) OR (windowSize > 100) THEN\n    count := 0;\n    average := 0.0;\n    windowSizeReached := FALSE;\n    error := TRUE;\n    status := WORD#16#8200;\n    prevWindowSize := 0;\nELSE\n    error := FALSE;\n    status := 0;\n\n    IF prevWindowSize <> windowSize THEN\n        count := 0;\n    END_IF;\n\n    IF cyclicExecution OR triggerRise THEN\n        IF count < windowSize THEN\n            buffer[count] := value;\n            count := count + 1;\n        ELSE\n            IF windowSize > 1 THEN\n                FOR localIndex := 0 TO windowSize - 2 DO\n                    buffer[localIndex] := buffer[localIndex + 1];\n                END_FOR;\n            END_IF;\n            buffer[windowSize - 1] := value;\n        END_IF;\n    END_IF;\n\n    IF count > 0 THEN\n        localSum := 0.0;\n        FOR localIndex := 0 TO count - 1 DO\n            localSum := localSum + buffer[localIndex];\n        END_FOR;\n        average := localSum / INT_TO_LREAL(count);\n    ELSE\n        average := 0.0;\n    END_IF;\n\n    windowSizeReached := (count = windowSize);\n    prevWindowSize := windowSize;\nEND_IF;\n\nprevTrigger := trigger;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Uses synthetic 10 ms scan counters that continue while Permit is FALSE. No external helpers are required.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    LeftOffTicks : INT := 10;\n    RightOffTicks : INT := 10;\nEND_VAR",
+      "implementation": "// Update off-time counters using the preceding invocation's commands.\nIF #RunLeft THEN\n    #LeftOffTicks := 0;\nELSIF #LeftOffTicks < 10 THEN\n    #LeftOffTicks := #LeftOffTicks + 1;\nEND_IF;\n\nIF #RunRight THEN\n    #RightOffTicks := 0;\nELSIF #RightOffTicks < 10 THEN\n    #RightOffTicks := #RightOffTicks + 1;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\n#RunLeft := #Permit AND #Left AND NOT #Right AND (#RightOffTicks >= 10);\n#RunRight := #Permit AND #Right AND NOT #Left AND (#LeftOffTicks >= 10);"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    Thousands : UINT;\n    Hundreds : UINT;\n    Tens : UINT;\n    Units : UINT;\nEND_VAR",
+      "implementation": "Thousands := SHR(Packed, 12) AND 16#000F;\nHundreds := SHR(Packed, 8) AND 16#000F;\nTens := SHR(Packed, 4) AND 16#000F;\nUnits := Packed AND 16#000F;\n\nIF (Thousands > 9) OR (Hundreds > 9) OR (Tens > 9) OR (Units > 9) THEN\n    Error := TRUE;\n    BatchNumber := 0;\nELSE\n    Error := FALSE;\n    BatchNumber := Thousands * 1000 + Hundreds * 100 + Tens * 10 + Units;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Uses only IEC built-ins (SHR, AND) and Standard library types."
+}

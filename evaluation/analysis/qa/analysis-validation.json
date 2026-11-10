@@ -1,0 +1,17 @@
+{
+  "wilson_rows": 816,
+  "maximum_wilson_error_pp": 2.842170943040401e-14,
+  "sd_formula_crosscheck": true,
+  "mcnemar_exact_rows": 96,
+  "holm_families": 10,
+  "common_assessed_membership_rows": 576,
+  "resource_calls": 2623,
+  "usage_coverage": 2622,
+  "gpt_largest_input": 32128,
+  "cached_input_contained": true,
+  "sources": {
+    "metric_statistics.csv": "5a64f8e56ee1c7a543a55e1c56a4a4f0cbd20dfb2d4ef7b16c426a2d3ccc6b58",
+    "paired_statistics.csv": "d3f81611c08ce90ac5ac6ead12d227771c9a07b44fd59861490bfffa31e44976",
+    "resource_invocations.csv": "3317cc1d6482c323cb035be54f94bf30f90b95b6a068ecf4041b813cfd8942f2"
+  }
+}

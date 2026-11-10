@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    StartDelay : TON;\n    RunEdge : R_TRIG;\nEND_VAR",
+      "implementation": "StartDelay(IN := DO_LOW AND AERATION_E_STOP_NC, PT := T#5S);\nBLOWER_RUN := StartDelay.Q;\nRunEdge(CLK := BLOWER_RUN);\nIF RunEdge.Q THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The 5-second start delay uses the standard TON function block enabled only while DO_LOW AND AERATION_E_STOP_NC are both TRUE, so either signal dropping immediately deasserts BLOWER_RUN and resets the delay. Cycle counting uses R_TRIG on BLOWER_RUN to count each FALSE-to-TRUE transition exactly once. Since no explicit task ID or entry-point name was supplied, the entry point was named FB_aeration_blower_delayed_start."
+}

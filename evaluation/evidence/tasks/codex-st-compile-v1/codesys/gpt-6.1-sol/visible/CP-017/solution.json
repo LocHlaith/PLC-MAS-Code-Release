@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Recipe_Management_System",
+  "notes": "The entry-point name uses the task title because the supplied context omits a task ID.",
+  "pous": [
+    {
+      "name": "FB_Recipe_Management_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Recipe_Management_System\nVAR_INPUT\n    addRecipe : BOOL;\n    deleteRecipe : BOOL;\n    modifyRecipe : BOOL;\n    queryRecipe : BOOL;\n    recipeIn : ST_Recipe;\nEND_VAR\nVAR_OUTPUT\n    recipeAdded : BOOL;\n    recipeDeleted : BOOL;\n    recipeModified : BOOL;\n    recipeQueryResult : ST_Recipe;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    recipe : ARRAY[1..10] OF ST_Recipe;\nEND_VAR\nVAR\n    localPreviousQuery : BOOL;\n    localPreviousAdd : BOOL;\n    localPreviousDelete : BOOL;\n    localPreviousModify : BOOL;\n    localQueryRise : BOOL;\n    localAddRise : BOOL;\n    localDeleteRise : BOOL;\n    localModifyRise : BOOL;\n    localIndex : INT;\n    localMatchIndex : INT;\n    localEmptyIndex : INT;\nEND_VAR",
+      "implementation": "localQueryRise := queryRecipe AND NOT localPreviousQuery;\nlocalAddRise := addRecipe AND NOT localPreviousAdd;\nlocalDeleteRise := deleteRecipe AND NOT localPreviousDelete;\nlocalModifyRise := modifyRecipe AND NOT localPreviousModify;\n\n(* Consume every request edge before selecting an operation. *)\nlocalPreviousQuery := queryRecipe;\nlocalPreviousAdd := addRecipe;\nlocalPreviousDelete := deleteRecipe;\nlocalPreviousModify := modifyRecipe;\n\nrecipeAdded := FALSE;\nrecipeDeleted := FALSE;\nrecipeModified := FALSE;\nstatus := WORD#0;\n\nIF localQueryRise OR localAddRise OR localDeleteRise OR localModifyRise THEN\n    localMatchIndex := 0;\n    localEmptyIndex := 0;\n    FOR localIndex := 1 TO 10 DO\n        IF recipe[localIndex].recipeID = 0 THEN\n            IF localEmptyIndex = 0 THEN\n                localEmptyIndex := localIndex;\n            END_IF;\n        ELSIF recipe[localIndex].recipeID = recipeIn.recipeID THEN\n            localMatchIndex := localIndex;\n        END_IF;\n    END_FOR;\n\n    IF localQueryRise THEN\n        IF localMatchIndex <> 0 THEN\n            recipeQueryResult := recipe[localMatchIndex];\n        ELSE\n            status := WORD#16#8001;\n        END_IF;\n    ELSIF localAddRise THEN\n        IF (recipeIn.recipeID = 0) OR (localMatchIndex <> 0) THEN\n            status := WORD#16#8002;\n        ELSIF localEmptyIndex = 0 THEN\n            status := WORD#16#8003;\n        ELSE\n            recipe[localEmptyIndex] := recipeIn;\n            recipeAdded := TRUE;\n        END_IF;\n    ELSIF localDeleteRise THEN\n        IF localMatchIndex <> 0 THEN\n            recipe[localMatchIndex].recipeID := 0;\n            recipeDeleted := TRUE;\n        ELSE\n            status := WORD#16#8004;\n        END_IF;\n    ELSIF localModifyRise THEN\n        IF localMatchIndex <> 0 THEN\n            recipe[localMatchIndex] := recipeIn;\n            recipeModified := TRUE;\n        ELSE\n            status := WORD#16#8005;\n        END_IF;\n    END_IF;\nEND_IF;\n\nerror := status <> WORD#0;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE ST_Recipe :\nSTRUCT\n    recipeID : INT;\n    ingredientType : INT;\n    ingredientRatio : REAL;\n    productionTemperature : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

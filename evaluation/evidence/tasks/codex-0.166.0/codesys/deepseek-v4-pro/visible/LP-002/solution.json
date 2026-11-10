@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n\tGray : WORD;\n\tWidth : USINT;\nEND_VAR\nVAR_OUTPUT\n\tPosition : UINT;\n\tError : BOOL;\nEND_VAR\nVAR\n\tthreshold : DWORD;\n\ttmp : WORD;\nEND_VAR",
+      "implementation": "IF (Width < 1) OR (Width > 16) THEN\n    Error := TRUE;\n    Position := 0;\nELSE\n    threshold := SHL(DWORD#1, Width);\n    IF WORD_TO_DWORD(Gray) >= threshold THEN\n        Error := TRUE;\n        Position := 0;\n    ELSE\n        Error := FALSE;\n        tmp := Gray;\n        tmp := tmp XOR SHR(tmp, 1);\n        tmp := tmp XOR SHR(tmp, 2);\n        tmp := tmp XOR SHR(tmp, 4);\n        tmp := tmp XOR SHR(tmp, 8);\n        Position := WORD_TO_UINT(tmp);\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

@@ -1,0 +1,80 @@
+FUNCTION_BLOCK "FB_LP_009"
+VERSION : '1.0'
+VAR_INPUT
+    invalidFlow : BOOL;
+    actualOverflow : BOOL;
+    integratedBit : BOOL;
+    Flow : BOOL;
+    Enable : BOOL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    Volume : BOOL;
+    Error : BOOL;
+END_VAR
+VAR
+    v0 : BOOL;
+    h0 : BOOL;
+END_VAR
+VAR_TEMP
+    inc : BOOL;
+    big : BOOL;
+    small : BOOL;
+    remainingScaled : BOOL;
+    rejectAddition : BOOL;
+    proposed : BOOL;
+END_VAR
+BEGIN
+IF #Reset THEN
+    #Volume := FALSE; #Error := FALSE; #h0 := FALSE; #v0 := FALSE;
+ELSIF NOT #Enable THEN
+    #Error := FALSE; #h0 := FALSE;
+ELSIF #invalidFlow THEN
+    #Error := TRUE; #h0 := FALSE;
+ELSIF NOT #h0 THEN
+    #Error := FALSE; #h0 := TRUE; #v0 := #Flow;
+ELSE
+    #rejectAddition := #actualOverflow;
+    IF #rejectAddition THEN
+        #Error := TRUE; #h0 := FALSE;
+    ELSE
+        #proposed := #integratedBit;
+        #Volume := #proposed;
+        #Error := FALSE; #h0 := TRUE; #v0 := #Flow;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Flow : BOOL; Enable : BOOL; Reset : BOOL;
+    invalidFlow : BOOL; actualOverflow : BOOL; integratedBit : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_LP_009";
+    previousValid : BOOL; previousBit : BOOL; totalBit : BOOL;
+    first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    error : BOOL; initialized : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.Volume AND NOT #subject.h0 AND NOT #subject.v0);
+#error := FALSE;
+IF #Reset THEN
+    #totalBit := FALSE; #previousValid := FALSE; #previousBit := FALSE;
+ELSIF NOT #Enable THEN #previousValid := FALSE;
+ELSIF #invalidFlow THEN #error := TRUE; #previousValid := FALSE;
+ELSIF NOT #previousValid THEN #previousValid := TRUE; #previousBit := #Flow;
+ELSIF #actualOverflow THEN #error := TRUE; #previousValid := FALSE;
+ELSE #totalBit := #integratedBit; #previousValid := TRUE; #previousBit := #Flow;
+END_IF;
+#subject.Flow := #Flow; #subject.Enable := #Enable; #subject.Reset := #Reset;
+#subject.invalidFlow := #invalidFlow; #subject.actualOverflow := #actualOverflow; #subject.integratedBit := #integratedBit;
+#subject();
+#fv_ok := #initialized AND #subject.Error = #error AND #subject.Volume = #totalBit AND #subject.h0 = #previousValid AND #subject.v0 = #previousBit;
+#first := FALSE;
+END_FUNCTION_BLOCK

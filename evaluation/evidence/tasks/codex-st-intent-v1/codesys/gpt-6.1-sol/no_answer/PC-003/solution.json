@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "notes": "The implementation assumes Reset holds the display off and takes priority over any Advance edge on the same call. Advance history updates during Reset, so releasing Reset with Advance held TRUE leaves the display off.",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    localSelection : USINT := USINT#0;\n    localPreviousAdvance : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localSelection := USINT#0;\nELSIF Advance AND NOT localPreviousAdvance THEN\n    IF localSelection = USINT#4 THEN\n        localSelection := USINT#0;\n    ELSE\n        localSelection := localSelection + USINT#1;\n    END_IF;\nEND_IF;\nlocalPreviousAdvance := Advance;\n\nPattern := localSelection;\nGreen := (localSelection = USINT#1) OR (localSelection = USINT#4);\nRed := (localSelection = USINT#2) OR (localSelection = USINT#4);\nYellow := (localSelection = USINT#3) OR (localSelection = USINT#4);"
+    }
+  ],
+  "duts": []
+}

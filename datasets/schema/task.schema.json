@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PLC programming task record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "collection",
+    "title",
+    "difficulty",
+    "difficulty_origin",
+    "family",
+    "tags",
+    "language",
+    "target",
+    "artifact_type",
+    "entry_point",
+    "interface",
+    "prompt",
+    "prompt_sha256",
+    "source_refs",
+    "curation",
+    "acceptance_case_count",
+    "evaluation_role",
+    "compiled",
+    "formally_verified",
+    "formal_specification",
+    "evaluation_prompt",
+    "evaluation_prompt_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(CP|LP|PC)-[0-9]{3}$"
+    },
+    "collection": {
+      "enum": [
+        "course_public",
+        "library_primitives",
+        "process_control"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "difficulty_origin": {
+      "enum": [
+        "course_source",
+        "curated_rubric"
+      ]
+    },
+    "family": {
+      "type": "string",
+      "minLength": 3
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "language": {
+      "const": "en"
+    },
+    "target": {
+      "const": "CODESYS V3 ST"
+    },
+    "artifact_type": {
+      "enum": [
+        "FUNCTION_BLOCK",
+        "as_supplied"
+      ]
+    },
+    "entry_point": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interface": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "direction",
+          "name",
+          "type",
+          "description"
+        ],
+        "properties": {
+          "direction": {
+            "enum": [
+              "input",
+              "output"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 100
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evaluation_prompt": {
+      "type": "string",
+      "minLength": 500
+    },
+    "evaluation_prompt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "formal_specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "semantics",
+        "semantics_sha256",
+        "conventions",
+        "contract",
+        "properties",
+        "test_cases",
+        "interpretation"
+      ],
+      "properties": {
+        "version": {
+          "enum": ["2.0", "2.0.1", "2.1"]
+        },
+        "semantics": {
+          "const": "predicate-ltl-scan-v1"
+        },
+        "semantics_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "conventions": {
+          "type": "string",
+          "minLength": 10
+        },
+        "contract": {
+          "type": "string",
+          "minLength": 10
+        },
+        "properties": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "formula",
+              "predicate",
+              "definition",
+              "covers"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^P[0-9]{2}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 3
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 3
+              },
+              "predicate": {
+                "type": "string",
+                "pattern": "^(initial|p[0-9]{2})$"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 10
+              },
+              "covers": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          }
+        },
+        "test_cases": {
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "procedure",
+              "expected"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^T[0-9]{2}$"
+              },
+              "procedure": {
+                "type": "string",
+                "minLength": 10
+              },
+              "expected": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          },
+          "maxItems": 10
+        },
+        "interpretation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cue",
+            "preferred",
+            "alternative",
+            "basis",
+            "residual"
+          ],
+          "properties": {
+            "cue": {
+              "type": "string",
+              "minLength": 10
+            },
+            "preferred": {
+              "type": "string",
+              "minLength": 10
+            },
+            "alternative": {
+              "type": "string",
+              "minLength": 10
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 10
+            },
+            "residual": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "record_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "json_pointer": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "curation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "changes",
+        "review",
+        "review_scope",
+        "status",
+        "date"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "supplied",
+            "adapted",
+            "synthesized"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "review": {
+          "type": "string",
+          "minLength": 20
+        },
+        "review_scope": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "curated",
+            "preserved_with_review_notes"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "acceptance_case_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evaluation_role": {
+      "const": "evaluation_task"
+    },
+    "compiled": {
+      "const": false
+    },
+    "formally_verified": {
+      "const": false
+    }
+  }
+}

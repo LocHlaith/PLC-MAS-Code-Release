@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_office_hvac_multi_mode_energy_saving_control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL;\n    TEMP_SETPOINT_ADJUST : INT;\nEND_VAR\nVAR\n    localDelayTicks : DINT := 0;\n    localFanCondition : BOOL;\n    localTempAdj : INT;\nEND_VAR",
+      "implementation": "localFanCondition := OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3);\n\nIF localFanCondition THEN\n    localDelayTicks := localDelayTicks + 1;\nELSE\n    localDelayTicks := 0;\nEND_IF;\n\nIF localFanCondition AND (localDelayTicks >= 3000) THEN\n    SUPPLY_FAN_RUN := TRUE;\nELSE\n    SUPPLY_FAN_RUN := FALSE;\nEND_IF;\n\nCASE HVAC_MODE_SELECTOR OF\n    0:\n        IF OCCUPANCY_DETECTED THEN\n            localTempAdj := 0;\n        ELSIF ENERGY_SAVING_MODE THEN\n            localTempAdj := 3;\n        ELSE\n            localTempAdj := 2;\n        END_IF;\n    1:\n        IF OCCUPANCY_DETECTED THEN\n            localTempAdj := 0;\n        ELSE\n            localTempAdj := 1;\n        END_IF;\n    2:\n        IF OCCUPANCY_DETECTED THEN\n            localTempAdj := 0;\n        ELSE\n            localTempAdj := 4;\n        END_IF;\n    3:\n        localTempAdj := 4;\n    ELSE\n        localTempAdj := 0;\nEND_CASE;\n\nIF localTempAdj > 4 THEN\n    localTempAdj := 4;\nELSIF localTempAdj < -4 THEN\n    localTempAdj := -4;\nEND_IF;\n\nTEMP_SETPOINT_ADJUST := localTempAdj;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_004\nVAR_INPUT\n    Sample : BOOL;\n    LatencyMs : DINT;\n    NodeOK : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UINT;\n    MinLatencyMs : DINT;\n    MaxLatencyMs : DINT;\n    HaveValid : BOOL;\nEND_VAR\nVAR\n    localRisingEdge : BOOL;\n    localSampleHistory : BOOL;\n    localErrorCount : UINT;\n    localMinLatencyMs : DINT;\n    localMaxLatencyMs : DINT;\n    localHaveValid : BOOL;\nEND_VAR",
+      "implementation": "localRisingEdge := Sample AND NOT localSampleHistory;\n\nIF Reset THEN\n    localErrorCount := 0;\n    localMinLatencyMs := 0;\n    localMaxLatencyMs := 0;\n    localHaveValid := FALSE;\nELSIF localRisingEdge THEN\n    IF NodeOK AND (LatencyMs >= 1) AND (LatencyMs <= 60000) THEN\n        IF localHaveValid THEN\n            IF LatencyMs < localMinLatencyMs THEN\n                localMinLatencyMs := LatencyMs;\n            END_IF;\n            IF LatencyMs > localMaxLatencyMs THEN\n                localMaxLatencyMs := LatencyMs;\n            END_IF;\n        ELSE\n            localMinLatencyMs := LatencyMs;\n            localMaxLatencyMs := LatencyMs;\n            localHaveValid := TRUE;\n        END_IF;\n    ELSE\n        IF localErrorCount < 65535 THEN\n            localErrorCount := localErrorCount + 1;\n        END_IF;\n    END_IF;\nEND_IF;\n\nlocalSampleHistory := Sample;\n\nErrorCount := localErrorCount;\nMinLatencyMs := localMinLatencyMs;\nMaxLatencyMs := localMaxLatencyMs;\nHaveValid := localHaveValid;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes precedence over a coincident Sample rising edge, so a clear in the same call as an edge discards that edge and leaves the block in the empty state; this follows the plan's provisional arbitration since the clarification answer was unavailable. The sample edge history is refreshed from Sample every call, so a Sample held TRUE after a reset call that sampled TRUE still requires a fall-then-rise to announce the next observation."
+}

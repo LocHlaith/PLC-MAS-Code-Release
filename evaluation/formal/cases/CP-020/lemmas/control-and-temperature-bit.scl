@@ -1,0 +1,201 @@
+FUNCTION_BLOCK "FB_Production_Control"
+VERSION : 0.1
+VAR_INPUT
+   Mode : Bool;
+   ForwardButton : Bool;
+   ReverseButton : Bool;
+   SensorFeed : Bool;
+   SensorWash : Bool;
+   SensorWeight : Bool;
+   SensorFiring : Bool;
+   SensorOutput : Bool;
+   washComplete : Bool;
+   weightComplete : Bool;
+   weight : Bool;
+   fv_temperature_bit : Bool;
+   firingComplete : Bool;
+END_VAR
+VAR_OUTPUT
+   MotorForward : Bool;
+   MotorReverse : Bool;
+   kick : Bool;
+   CompletionLight : Bool;
+   firingTemp : Bool;
+END_VAR
+VAR
+   q : Int;
+   tempVal : Bool;
+   lastMode : Bool;
+   firstScanDone : Bool;
+END_VAR
+VAR_TEMP
+   qPrev : Int;
+   qNext : Int;
+   tNext : Bool;
+   modeChanged : Bool;
+END_VAR
+BEGIN
+// Detect whether Mode changed since the previous scan.
+IF NOT #firstScanDone THEN
+    #modeChanged := FALSE;
+    #lastMode := #Mode;
+    #firstScanDone := TRUE;
+ELSE
+    #modeChanged := (#Mode <> #lastMode);
+    #lastMode := #Mode;
+END_IF;
+
+IF #modeChanged THEN
+    // Mode change aborts any automatic job for one call.
+    #q := 0;
+    #tempVal := FALSE;
+    #MotorForward := FALSE;
+    #MotorReverse := FALSE;
+    #kick := FALSE;
+    #CompletionLight := FALSE;
+    #firingTemp := FALSE;
+ELSIF NOT #Mode THEN
+    // Manual mode: interlocked jog buttons.
+    #q := 0;
+    #tempVal := FALSE;
+    #MotorForward := #ForwardButton AND NOT #ReverseButton;
+    #MotorReverse := #ReverseButton AND NOT #ForwardButton;
+    #kick := FALSE;
+    #CompletionLight := FALSE;
+    #firingTemp := FALSE;
+ELSE
+    // Automatic mode.
+    #qPrev := #q;
+    #qNext := #qPrev;
+
+    IF (#qPrev = 0) AND #SensorFeed THEN
+        #qNext := 1;
+    ELSIF (#qPrev = 1) AND #SensorWash THEN
+        #qNext := 2;
+    ELSIF (#qPrev = 2) AND #washComplete THEN
+        #qNext := 3;
+    ELSIF (#qPrev = 3) AND #SensorWeight THEN
+        #qNext := 4;
+    ELSIF (#qPrev = 4) AND #weightComplete THEN
+        IF #weight THEN
+            #qNext := 5;
+        ELSE
+            #qNext := 9;
+        END_IF;
+    ELSIF (#qPrev = 5) AND #SensorFiring THEN
+        #qNext := 6;
+    ELSIF (#qPrev = 6) AND #firingComplete THEN
+        #qNext := 7;
+    ELSIF (#qPrev = 7) AND #SensorOutput THEN
+        #qNext := 8;
+    ELSIF (#qPrev = 8) AND NOT #SensorOutput THEN
+        #qNext := 0;
+    ELSIF (#qPrev = 9) AND NOT #SensorWeight THEN
+        #qNext := 0;
+    END_IF;
+    #q := #qNext;
+
+    #tNext := #tempVal;
+    IF (#qPrev = 4) AND #weightComplete AND #weight THEN
+        #tNext := #fv_temperature_bit;
+    ELSIF (#qPrev = 0) AND #SensorFeed THEN
+        #tNext := FALSE;
+    END_IF;
+    #tempVal := #tNext;
+
+    #MotorForward := (#q = 1) OR (#q = 3) OR (#q = 5) OR (#q = 7);
+    #MotorReverse := FALSE;
+    #kick := (#q = 9);
+    #CompletionLight := (#q = 8);
+    #firingTemp := #tempVal;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+Mode : Bool;
+   ForwardButton : Bool;
+   ReverseButton : Bool;
+   SensorFeed : Bool;
+   SensorWash : Bool;
+   SensorWeight : Bool;
+   SensorFiring : Bool;
+   SensorOutput : Bool;
+   washComplete : Bool;
+   weightComplete : Bool;
+   weight : Bool;
+   fv_temperature_bit : Bool;
+   firingComplete : Bool;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_Production_Control";
+    first : BOOL := TRUE;
+    seen : BOOL;
+    previousMode : BOOL;
+    phase : INT;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+    changed : BOOL;
+    oldPhase : INT;
+    expectedTemperature : BOOL;
+    forward : BOOL;
+    reverse : BOOL;
+    rejected : BOOL;
+    done : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (#subject.q = 0 AND NOT #subject.tempVal AND NOT #subject.firingTemp AND NOT #subject.MotorForward AND NOT #subject.MotorReverse AND NOT #subject.kick AND NOT #subject.CompletionLight AND NOT #subject.firstScanDone);
+#changed := #seen AND (#Mode <> #previousMode);
+#oldPhase := #phase;
+#expectedTemperature := #subject.firingTemp;
+#forward := FALSE; #reverse := FALSE; #rejected := FALSE; #done := FALSE;
+IF #changed OR NOT #Mode THEN
+    #phase := 0;
+    #expectedTemperature := FALSE;
+    IF NOT #changed AND NOT #Mode THEN
+        #forward := #ForwardButton AND NOT #ReverseButton;
+        #reverse := #ReverseButton AND NOT #ForwardButton;
+    END_IF;
+ELSE
+    CASE #oldPhase OF
+    0: IF #SensorFeed THEN #phase := 1; END_IF;
+    1: IF #SensorWash THEN #phase := 2; END_IF;
+    2: IF #washComplete THEN #phase := 3; END_IF;
+    3: IF #SensorWeight THEN #phase := 4; END_IF;
+    4: IF #weightComplete THEN IF #weight THEN #phase := 5; ELSE #phase := 9; END_IF; END_IF;
+    5: IF #SensorFiring THEN #phase := 6; END_IF;
+    6: IF #firingComplete THEN #phase := 7; END_IF;
+    7: IF #SensorOutput THEN #phase := 8; END_IF;
+    8: IF NOT #SensorOutput THEN #phase := 0; END_IF;
+    9: IF NOT #SensorWeight THEN #phase := 0; END_IF;
+    END_CASE;
+    IF #oldPhase = 4 AND #weightComplete AND #weight THEN
+        #expectedTemperature := #fv_temperature_bit;
+    ELSIF #oldPhase = 0 AND #SensorFeed THEN
+        #expectedTemperature := FALSE;
+    END_IF;
+    #forward := #phase = 1 OR #phase = 3 OR #phase = 5 OR #phase = 7;
+    #rejected := #phase = 9;
+    #done := #phase = 8;
+END_IF;
+#subject.Mode := #Mode;
+#subject.ForwardButton := #ForwardButton;
+#subject.ReverseButton := #ReverseButton;
+#subject.SensorFeed := #SensorFeed;
+#subject.SensorWash := #SensorWash;
+#subject.SensorWeight := #SensorWeight;
+#subject.SensorFiring := #SensorFiring;
+#subject.SensorOutput := #SensorOutput;
+#subject.washComplete := #washComplete;
+#subject.weightComplete := #weightComplete;
+#subject.weight := #weight;
+#subject.fv_temperature_bit := #fv_temperature_bit;
+#subject.firingComplete := #firingComplete;
+#subject();
+#fv_ok := #initialized AND #subject.q = #phase AND #subject.MotorForward = #forward AND #subject.MotorReverse = #reverse AND #subject.kick = #rejected AND #subject.CompletionLight = #done AND #subject.firingTemp = #expectedTemperature AND #subject.tempVal = #expectedTemperature AND #subject.firstScanDone AND #subject.lastMode = #Mode;
+#seen := TRUE; #previousMode := #Mode; #first := FALSE;
+END_FUNCTION_BLOCK

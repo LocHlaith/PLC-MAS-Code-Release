@@ -1,0 +1,115 @@
+FUNCTION "FV_Order64" : INT
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    left : LREAL;
+    right : LREAL;
+    negateRight : BOOL;
+END_VAR
+VAR_TEMP
+    a : LREAL;
+    aw AT a : LWORD;
+    b : LREAL;
+    bw AT b : LWORD;
+    am : LWORD;
+    bm : LWORD;
+    an : BOOL;
+    bn : BOOL;
+END_VAR
+BEGIN
+// Compare finite IEEE encodings without floating-point comparisons.
+#a := #left; #b := #right;
+IF #negateRight THEN #bw := #bw XOR LWORD#16#8000000000000000; END_IF;
+#am := #aw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#bm := #bw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#an := (#aw AND LWORD#16#8000000000000000) <> LWORD#0;
+#bn := (#bw AND LWORD#16#8000000000000000) <> LWORD#0;
+IF (#am = LWORD#0 AND #bm = LWORD#0) OR (#aw = #bw) THEN
+    #FV_Order64 := 0;
+ELSIF #an <> #bn THEN
+    IF #an THEN #FV_Order64 := -1; ELSE #FV_Order64 := 1; END_IF;
+ELSIF (#an AND (#am > #bm)) OR (NOT #an AND (#am < #bm)) THEN
+    #FV_Order64 := -1;
+ELSE
+    #FV_Order64 := 1;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_LP_006"
+VAR_INPUT
+    Sample : BOOL;
+    Value : LREAL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    Median : LREAL;
+    Count : USINT;
+END_VAR
+VAR
+    SamplePrev : BOOL;
+    Window : ARRAY[0..4] OF LREAL;
+    WindowCount : INT;
+END_VAR
+VAR_TEMP
+    Rise : BOOL;
+    Sorted : ARRAY[0..4] OF LREAL;
+    Tmp : LREAL;
+    Swapped : BOOL;
+    i : INT;
+    j : INT;
+END_VAR
+BEGIN
+#Rise := #Sample AND NOT #SamplePrev;
+#SamplePrev := #Sample;
+IF #Reset THEN
+    #WindowCount := 0;
+    #Count := 0;
+    #Median := LREAL#0.0;
+    #Window[0] := LREAL#0.0;
+    #Window[1] := LREAL#0.0;
+    #Window[2] := LREAL#0.0;
+    #Window[3] := LREAL#0.0;
+    #Window[4] := LREAL#0.0;
+ELSIF #Rise THEN
+    IF #WindowCount < 5 THEN
+        #Window[#WindowCount] := #Value;
+        #WindowCount := #WindowCount + 1;
+    ELSE
+        #Window[0] := #Window[1];
+        #Window[1] := #Window[2];
+        #Window[2] := #Window[3];
+        #Window[3] := #Window[4];
+        #Window[4] := #Value;
+    END_IF;
+
+    FOR #i := 0 TO #WindowCount - 1 DO
+        #Sorted[#i] := #Window[#i];
+    END_FOR;
+    IF #WindowCount > 1 THEN
+        REPEAT
+            #Swapped := FALSE;
+            FOR #j := 0 TO #WindowCount - 2 DO
+                IF "FV_Order64"(left := #Sorted[#j], right := #Sorted[#j + 1], negateRight := FALSE) > 0 THEN
+                    #Tmp := #Sorted[#j];
+                    #Sorted[#j] := #Sorted[#j + 1];
+                    #Sorted[#j + 1] := #Tmp;
+                    #Swapped := TRUE;
+                END_IF;
+            END_FOR;
+        UNTIL NOT #Swapped
+        END_REPEAT;
+    END_IF;
+
+    IF (#WindowCount MOD 2) = 1 THEN
+        #Median := #Sorted[(#WindowCount - 1) / 2];
+    ELSE
+        #Median := (#Sorted[(#WindowCount / 2) - 1] + #Sorted[#WindowCount / 2]) / LREAL#2.0;
+        IF "FV_Order64"(left := #Median, right := #Sorted[(#WindowCount / 2) - 1], negateRight := FALSE) < 0 THEN
+            #Median := #Sorted[(#WindowCount / 2) - 1];
+        ELSIF "FV_Order64"(left := #Median, right := #Sorted[#WindowCount / 2], negateRight := FALSE) > 0 THEN
+            #Median := #Sorted[#WindowCount / 2];
+        END_IF;
+    END_IF;
+    #Count := INT_TO_USINT(#WindowCount);
+END_IF;
+END_FUNCTION_BLOCK

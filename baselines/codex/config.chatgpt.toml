@@ -1,0 +1,21 @@
+model = "gpt-6.1-sol"
+model_provider = "openai"
+model_reasoning_effort = "max"
+model_reasoning_summary = "none"
+cli_auth_credentials_store = "file"
+web_search = "disabled"
+approval_policy = "never"
+sandbox_mode = "read-only"
+project_doc_max_bytes = 0
+
+[features]
+multi_agent = false
+plugins = false
+recommended_plugins = false
+
+[windows]
+sandbox = "unelevated"
+
+[shell_environment_policy]
+inherit = "core"
+exclude = ["DEEPSEEK_API_KEY", "OPENAI_API_KEY", "CODEX_API_KEY"]

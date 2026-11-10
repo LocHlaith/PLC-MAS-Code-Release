@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    lastOwner : USINT := 4;\n    prevOwner : USINT;\n    prevRelease : BOOL;\n    firstScan : BOOL;\n    riseRelease : BOOL;\n    localIndex : USINT;\n    localStart : USINT;\n    localCandidate : USINT;\nEND_VAR",
+      "implementation": "IF NOT firstScan THEN\n    firstScan := TRUE;\n    lastOwner := 4;\nEND_IF;\n\nprevOwner := Owner;\n\nriseRelease := Release AND NOT prevRelease;\n\nIF Reset THEN\n    Owner := 0;\n    lastOwner := 4;\nELSIF NOT Enable THEN\n    IF prevOwner > 0 THEN\n        lastOwner := prevOwner;\n    END_IF;\n    Owner := 0;\nELSIF prevOwner > 0 THEN\n    lastOwner := prevOwner;\n    IF Request[prevOwner] AND NOT riseRelease THEN\n        Owner := prevOwner;\n    ELSE\n        Owner := 0;\n    END_IF;\nELSE\n    localStart := lastOwner + 1;\n    IF localStart > 4 THEN\n        localStart := 1;\n    END_IF;\n    Owner := 0;\n    FOR localIndex := 0 TO 3 DO\n        localCandidate := localStart + localIndex;\n        IF localCandidate > 4 THEN\n            localCandidate := localCandidate - 4;\n        END_IF;\n        IF Request[localCandidate] THEN\n            Owner := localCandidate;\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF Owner > 0 THEN\n        lastOwner := Owner;\n    END_IF;\nEND_IF;\n\nFOR localIndex := 1 TO 4 DO\n    Grant[localIndex] := (Owner = localIndex);\nEND_FOR;\n\nprevRelease := Release;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The implementation uses only IEC 61131-3 Structured Text and built-in operators from the Standard library, with no external helpers."
+}

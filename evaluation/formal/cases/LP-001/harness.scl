@@ -1,0 +1,66 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Actual : DWORD;
+    Expected : DWORD;
+    Mask : DWORD;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_LP_001";
+fv_first : BOOL := TRUE;
+fv_diff : DWORD;
+fv_diff_count : USINT;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (TRUE);
+#fv_diff := (#Actual XOR #Expected) AND #Mask; #fv_diff_count := 0;
+IF (#fv_diff AND DWORD#16#00000001) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000002) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000004) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000008) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000010) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000020) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000040) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000080) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000100) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000200) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000400) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00000800) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00001000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00002000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00004000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00008000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00010000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00020000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00040000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00080000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00100000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00200000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00400000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#00800000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#01000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#02000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#04000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#08000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#10000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#20000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#40000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+IF (#fv_diff AND DWORD#16#80000000) <> DWORD#0 THEN #fv_diff_count := #fv_diff_count + 1; END_IF;
+#fv_candidate.Actual := #Actual;
+#fv_candidate.Expected := #Expected;
+#fv_candidate.Mask := #Mask;
+#fv_candidate();
+#fv_p01 := #fv_candidate.MismatchCount = #fv_diff_count;
+#fv_p02 := #fv_candidate.Match = (#fv_candidate.MismatchCount = 0);
+#fv_p03 := (NOT (#Mask = DWORD#0)) OR ((#fv_candidate.Match) AND (#fv_candidate.MismatchCount = 0));
+#fv_p04 := #fv_candidate.MismatchCount <= 32;
+#fv_ok := ((#fv_p00) AND (#fv_p01)) AND (((#fv_p02)) AND ((#fv_p03) AND (#fv_p04)));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

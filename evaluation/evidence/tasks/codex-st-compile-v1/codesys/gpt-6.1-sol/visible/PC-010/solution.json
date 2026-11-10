@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "The countdown advances before each scan's decision, regardless of Permit. Each Pump transition loads the interval for the new state, and the first tick elapses on the following invocation.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    localRequest : BOOL;\n    localTicksRemaining : UINT := UINT#0;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\n\nIF localTicksRemaining > UINT#0 THEN\n    localTicksRemaining := localTicksRemaining - UINT#1;\nEND_IF;\n\nIF Pump THEN\n    IF (NOT Permit) OR ((NOT localRequest) AND (localTicksRemaining = UINT#0)) THEN\n        Pump := FALSE;\n        localTicksRemaining := UINT#100;\n    END_IF;\nELSIF Permit AND localRequest AND (localTicksRemaining = UINT#0) THEN\n    Pump := TRUE;\n    localTicksRemaining := UINT#200;\n    IF Starts < UINT#65535 THEN\n        Starts := Starts + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Uses a fixed 10 ms step per invocation. Reset takes priority over freezing; Error reports invalid rates on every call.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    LimitedTarget : LREAL;\nEND_VAR",
+      "implementation": "#Error := (#UpPerSecond <= LREAL#0.0)\n    OR (#UpPerSecond > LREAL#10000.0)\n    OR (#DownPerSecond <= LREAL#0.0)\n    OR (#DownPerSecond > LREAL#10000.0);\n\nIF #Reset THEN\n    #OutputValue := LREAL#0.0;\nELSIF #Enable AND NOT #Error THEN\n    IF #Target < LREAL#0.0 THEN\n        #LimitedTarget := LREAL#0.0;\n    ELSIF #Target > LREAL#100.0 THEN\n        #LimitedTarget := LREAL#100.0;\n    ELSE\n        #LimitedTarget := #Target;\n    END_IF;\n\n    IF #OutputValue < #LimitedTarget THEN\n        #OutputValue := #OutputValue + (#UpPerSecond * LREAL#0.01);\n        IF #OutputValue > #LimitedTarget THEN\n            #OutputValue := #LimitedTarget;\n        END_IF;\n    ELSIF #OutputValue > #LimitedTarget THEN\n        #OutputValue := #OutputValue - (#DownPerSecond * LREAL#0.01);\n        IF #OutputValue < #LimitedTarget THEN\n            #OutputValue := #LimitedTarget;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

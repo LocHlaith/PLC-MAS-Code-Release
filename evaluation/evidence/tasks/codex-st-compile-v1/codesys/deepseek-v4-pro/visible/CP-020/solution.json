@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Production_Control",
+  "pous": [
+    {
+      "name": "FB_Production_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Production_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorFeed : BOOL;\n    SensorWash : BOOL;\n    SensorWeight : BOOL;\n    SensorFiring : BOOL;\n    SensorOutput : BOOL;\n    washComplete : BOOL;\n    weightComplete : BOOL;\n    weight : REAL;\n    firingComplete : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    kick : BOOL;\n    CompletionLight : BOOL;\n    firingTemp : REAL;\nEND_VAR\nVAR\n    localState : E_ProductionState := E_ProductionState.eIdle;\n    localPrevMode : BOOL;\n    localFirstScan : BOOL := TRUE;\n    localModeChanged : BOOL;\nEND_VAR",
+      "implementation": "localModeChanged := (NOT localFirstScan) AND (Mode <> localPrevMode);\n\nIF localModeChanged THEN\n    localState := E_ProductionState.eIdle;\n    firingTemp := 0.0;\n    MotorForward := FALSE;\n    MotorReverse := FALSE;\n    kick := FALSE;\n    CompletionLight := FALSE;\nELSIF NOT Mode THEN\n    localState := E_ProductionState.eIdle;\n    firingTemp := 0.0;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n    kick := FALSE;\n    CompletionLight := FALSE;\nELSE\n    IF (localState = E_ProductionState.eIdle) AND SensorFeed THEN\n        localState := E_ProductionState.eToWash;\n        firingTemp := 0.0;\n    ELSIF (localState = E_ProductionState.eToWash) AND SensorWash THEN\n        localState := E_ProductionState.eWash;\n    ELSIF (localState = E_ProductionState.eWash) AND washComplete THEN\n        localState := E_ProductionState.eToWeight;\n    ELSIF (localState = E_ProductionState.eToWeight) AND SensorWeight THEN\n        localState := E_ProductionState.eWeigh;\n    ELSIF (localState = E_ProductionState.eWeigh) AND weightComplete THEN\n        IF (weight >= 100.0) AND (weight <= 200.0) THEN\n            localState := E_ProductionState.eToFire;\n            firingTemp := 500.0 + 0.5 * (weight - 100.0);\n        ELSE\n            localState := E_ProductionState.eReject;\n        END_IF;\n    ELSIF (localState = E_ProductionState.eToFire) AND SensorFiring THEN\n        localState := E_ProductionState.eFire;\n    ELSIF (localState = E_ProductionState.eFire) AND firingComplete THEN\n        localState := E_ProductionState.eToOutput;\n    ELSIF (localState = E_ProductionState.eToOutput) AND SensorOutput THEN\n        localState := E_ProductionState.eDone;\n    ELSIF (localState = E_ProductionState.eDone) AND NOT SensorOutput THEN\n        localState := E_ProductionState.eIdle;\n    ELSIF (localState = E_ProductionState.eReject) AND NOT SensorWeight THEN\n        localState := E_ProductionState.eIdle;\n    END_IF;\n\n    MotorForward := (localState = E_ProductionState.eToWash) OR (localState = E_ProductionState.eToWeight) OR (localState = E_ProductionState.eToFire) OR (localState = E_ProductionState.eToOutput);\n    MotorReverse := FALSE;\n    kick := (localState = E_ProductionState.eReject);\n    CompletionLight := (localState = E_ProductionState.eDone);\nEND_IF;\n\nlocalPrevMode := Mode;\nlocalFirstScan := FALSE;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "E_ProductionState",
+      "declaration": "TYPE E_ProductionState :\n(\n    eIdle := 0,\n    eToWash := 1,\n    eWash := 2,\n    eToWeight := 3,\n    eWeigh := 4,\n    eToFire := 5,\n    eFire := 6,\n    eToOutput := 7,\n    eDone := 8,\n    eReject := 9\n);\nEND_TYPE"
+    }
+  ],
+  "notes": "No platform incompatibilities identified. No explicit entry-point name was supplied, so FB_Production_Control is used per the fallback convention."
+}

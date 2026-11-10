@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ContactOK : ARRAY[1..3] OF BOOL;\n    Request : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : ARRAY[1..3] OF BOOL;\n    Permit : BOOL;\n    RunCommand : BOOL;\n    FirstOpen : USINT;\nEND_VAR",
+      "implementation": "#ActiveStop[1] := NOT #ContactOK[1];\n#ActiveStop[2] := NOT #ContactOK[2];\n#ActiveStop[3] := NOT #ContactOK[3];\n\n#Permit := NOT (#ActiveStop[1] OR #ActiveStop[2] OR #ActiveStop[3]);\n#RunCommand := #Request AND #Permit;\n\nIF #ActiveStop[1] THEN\n    #FirstOpen := USINT#1;\nELSIF #ActiveStop[2] THEN\n    #FirstOpen := USINT#2;\nELSIF #ActiveStop[3] THEN\n    #FirstOpen := USINT#3;\nELSE\n    #FirstOpen := USINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

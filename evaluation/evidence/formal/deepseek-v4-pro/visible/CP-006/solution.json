@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL;\n    AERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n    localDemand : BOOL;\n    localDemandCounter : UINT;\n    localPreviousBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "localDemand := DO_LOW AND AERATION_E_STOP_NC;\nIF localDemand THEN\n    IF localDemandCounter < UINT#500 THEN\n        localDemandCounter := localDemandCounter + UINT#1;\n    END_IF\nELSE\n    localDemandCounter := UINT#0;\nEND_IF\n\nBLOWER_RUN := (localDemandCounter = UINT#500);\n\nIF BLOWER_RUN AND NOT localPreviousBlowerRun THEN\n    IF AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF\nEND_IF\n\nlocalPreviousBlowerRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "No task ID or entry-point name was supplied, so the entry-point name FB_aeration_blower_delayed_start was derived from the task title with hyphens replaced by underscores. The public interface is unchanged. No platform incompatibilities identified."
+}

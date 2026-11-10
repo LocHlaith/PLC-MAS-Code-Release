@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Temperature_Logic_Control\"\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeaterOnTicks : DINT;\n    OverheatReleaseTicks : DINT;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\nIF #OverheatProtection THEN\n    IF #OverheatReleaseTicks < 300 THEN\n        #OverheatReleaseTicks := #OverheatReleaseTicks + 1;\n    END_IF;\n    IF #OverheatReleaseTicks >= 300 THEN\n        #OverheatProtection := FALSE;\n        #OverheatReleaseTicks := 0;\n    END_IF;\nELSIF #HeaterOutput THEN\n    #HeaterOnTicks := #HeaterOnTicks + 1;\n    IF #HeaterOnTicks > 500 THEN\n        #OverheatProtection := TRUE;\n        #HeaterOutput := FALSE;\n        #HeaterOnTicks := 0;\n        #OverheatReleaseTicks := 0;\n    END_IF;\nELSE\n    #HeaterOnTicks := 0;\nEND_IF;\n\nIF (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0) THEN\n    #HeaterOutput := FALSE;\n    #HeaterOnTicks := 0;\nELSIF #OverheatProtection THEN\n    #HeaterOutput := FALSE;\n    #HeaterOnTicks := 0;\nELSE\n    IF #TemperatureSensorInput < #SetTemperature THEN\n        #HeaterOutput := TRUE;\n    ELSIF #TemperatureSensorInput > #SetTemperature THEN\n        #HeaterOutput := FALSE;\n    END_IF;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms synthetic scan ticks. A heater-start scan is elapsed time zero; overheating trips on the first tick beyond 5 s, and protection releases after 3 s. Sensor faults and active overheating protection force the heater off. At exact temperature equality, the previous heater command is retained because neither the lower-than nor higher-than condition is satisfied."
+}

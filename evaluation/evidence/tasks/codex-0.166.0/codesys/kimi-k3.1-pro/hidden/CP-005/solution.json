@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_And_Startup_Inhibition",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_And_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_And_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    InitElapsedTicks : UDINT := 0;\n    DebounceElapsed : TIME := T#0MS;\n    InitializationComplete : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF NOT Weld_E_Stop_NC THEN\n    Operator_Alert := FALSE;\n    DebounceElapsed := T#0MS;\n    Weld_Soft_Start_Active := NOT InitializationComplete;\n    IF NOT InitializationComplete THEN\n        IF InitElapsedTicks < UDINT#500 THEN\n            InitElapsedTicks := InitElapsedTicks + UDINT#1;\n            IF InitElapsedTicks >= UDINT#500 THEN\n                InitializationComplete := TRUE;\n            END_IF;\n        END_IF;\n    END_IF;\nELSE\n    IF NOT InitializationComplete THEN\n        Operator_Alert := FALSE;\n        Weld_Soft_Start_Active := TRUE;\n        DebounceElapsed := T#0MS;\n        IF InitElapsedTicks < UDINT#500 THEN\n            InitElapsedTicks := InitElapsedTicks + UDINT#1;\n            IF InitElapsedTicks >= UDINT#500 THEN\n                InitializationComplete := TRUE;\n            END_IF;\n        END_IF;\n    ELSE\n        Weld_Soft_Start_Active := FALSE;\n        IF Gap_Exceeded AND (DebounceTime > T#0MS) THEN\n            IF Operator_Alert THEN\n                DebounceElapsed := DebounceTime;\n            ELSE\n                IF DebounceElapsed >= DebounceTime THEN\n                    DebounceElapsed := DebounceTime;\n                    Operator_Alert := TRUE;\n                ELSIF (TIME_TO_UDINT(DebounceTime) - TIME_TO_UDINT(DebounceElapsed)) <= UDINT#10 THEN\n                    DebounceElapsed := DebounceTime;\n                    Operator_Alert := TRUE;\n                ELSE\n                    DebounceElapsed := DebounceElapsed + T#10MS;\n                    Operator_Alert := FALSE;\n                END_IF;\n            END_IF;\n        ELSE\n            Operator_Alert := FALSE;\n            DebounceElapsed := T#0MS;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks. The first call is initialization elapsed time zero; initialization lasts 500 calls, ending at 5 seconds. Emergency stop immediately clears the alarm and debounce timing. A nonpositive DebounceTime inhibits the alarm without weakening the input interface. No wall-clock timer or additional library is required."
+}

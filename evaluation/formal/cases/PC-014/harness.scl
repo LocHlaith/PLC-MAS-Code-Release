@@ -1,0 +1,51 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_phase:INT; fv_seed_valid:BOOL; fv_seed_automatic:BOOL; fv_seed_mode:USINT;
+Automatic : Bool;
+    ModeCode : USInt;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_014";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_phase : INT := 0;
+fv_valid : BOOL := FALSE;
+fv_period : INT;
+fv_history_Automatic : Bool := FALSE;
+fv_history_ModeCode : USInt := 0;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((#fv_candidate.Green = FALSE) AND (#fv_candidate.Red = FALSE)) AND ((#fv_candidate.Yellow = FALSE) AND (#fv_candidate.Error = FALSE)));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.phase := #fv_seed_phase;
+#fv_phase := #fv_seed_phase;
+#fv_candidate.validHistory := #fv_seed_valid;
+#fv_valid := #fv_seed_valid;
+#fv_candidate.prevAutomatic := #fv_seed_automatic;
+#fv_history_Automatic := #fv_seed_automatic;
+#fv_candidate.prevModeCode := #fv_seed_mode;
+#fv_history_ModeCode := #fv_seed_mode;
+#fv_seed_domain := #fv_seed_phase >= 0 AND #fv_seed_phase < 300 AND ((NOT #fv_seed_valid) OR #fv_seed_automatic OR #fv_seed_mode <= 3);
+IF #Automatic THEN #fv_period := 300; ELSIF #ModeCode = 1 THEN #fv_period := 200; ELSIF #ModeCode = 0 THEN #fv_period := 1; ELSE #fv_period := 100; END_IF; IF #Reset OR ((NOT #Automatic) AND (#ModeCode > 3)) THEN #fv_phase := 0; #fv_valid := FALSE; ELSE IF NOT #fv_valid OR (#Automatic <> #fv_history_Automatic OR (NOT #Automatic AND #ModeCode <> #fv_history_ModeCode)) THEN #fv_phase := 0; ELSE #fv_phase := (#fv_phase + 1) MOD #fv_period; END_IF; #fv_valid := TRUE; END_IF;
+#fv_candidate.Automatic := #Automatic;
+#fv_candidate.ModeCode := #ModeCode;
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := ((NOT (#Reset)) OR (((#fv_candidate.Green = FALSE) AND (#fv_candidate.Red = FALSE)) AND ((#fv_candidate.Yellow = FALSE) AND (#fv_candidate.Error = FALSE)))) AND ((NOT ((NOT #Reset) AND ((NOT #Automatic) AND (#ModeCode > 3)))) OR ((((#fv_candidate.Green = FALSE)) AND ((#fv_candidate.Red = FALSE) AND (#fv_candidate.Yellow = FALSE))) AND (#fv_candidate.Error)));
+#fv_p02 := (NOT ((NOT #Reset) AND (#Automatic OR #ModeCode <= 3))) OR (NOT #fv_candidate.Error);
+#fv_p03 := (NOT ((NOT #Reset) AND (#Automatic))) OR (((#fv_candidate.Green = (#fv_phase < 100))) AND ((#fv_candidate.Red = (#fv_phase >= 100 AND #fv_phase < 200)) AND (#fv_candidate.Yellow = (#fv_phase >= 200 AND #fv_phase < 300))));
+#fv_p04 := (NOT (((NOT #Reset)) AND ((NOT #Automatic) AND (#ModeCode <= 3)))) OR (((#fv_candidate.Green = (#ModeCode = 1 OR (#ModeCode = 3 AND #fv_phase >= 50)))) AND ((#fv_candidate.Red = (#ModeCode = 2 OR (#ModeCode = 1 AND #fv_phase >= 100))) AND (#fv_candidate.Yellow = (#ModeCode = 3 OR (#ModeCode = 2 AND #fv_phase >= 50)))));
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR ((((#fv_p00) AND (#fv_p01)) AND (((#fv_p02)) AND ((#fv_p03) AND (#fv_p04)))) AND (#fv_candidate.phase = #fv_phase AND #fv_candidate.validHistory = #fv_valid AND #fv_phase >= 0 AND #fv_phase < 300 AND #fv_candidate.prevAutomatic = #Automatic AND #fv_candidate.prevModeCode = #ModeCode AND ((NOT #fv_valid) OR #Automatic OR #ModeCode <= 3))));
+#fv_history_Automatic := #Automatic;
+#fv_history_ModeCode := #ModeCode;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

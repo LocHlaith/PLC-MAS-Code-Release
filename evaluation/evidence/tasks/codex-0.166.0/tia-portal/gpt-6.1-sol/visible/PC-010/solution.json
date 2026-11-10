@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Timing uses exact 10 ms invocation ticks. The initial stopped period is already satisfied.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    ElapsedTicks : UINT := UINT#100;\nEND_VAR\nVAR_TEMP\n    WasRunning : BOOL;\n    RequestActive : BOOL;\nEND_VAR",
+      "implementation": "#WasRunning := #Pump;\n#RequestActive := #Demand OR #Manual;\n\n// Advance time in the previous output state before making this scan's decision.\nIF #WasRunning THEN\n    IF #ElapsedTicks < UINT#200 THEN\n        #ElapsedTicks := #ElapsedTicks + UINT#1;\n    END_IF;\nELSE\n    IF #ElapsedTicks < UINT#100 THEN\n        #ElapsedTicks := #ElapsedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\nIF NOT #Permit THEN\n    #Pump := FALSE;\nELSIF #WasRunning THEN\n    #Pump := #RequestActive OR (#ElapsedTicks < UINT#200);\nELSE\n    #Pump := #RequestActive AND (#ElapsedTicks >= UINT#100);\nEND_IF;\n\n// Each transition starts the new state's elapsed time at zero.\nIF #Pump <> #WasRunning THEN\n    #ElapsedTicks := UINT#0;\n    IF #Pump AND (#Starts < UINT#65535) THEN\n        #Starts := #Starts + UINT#1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

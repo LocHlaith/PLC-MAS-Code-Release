@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\nVERSION : 0.1\nVAR_INPUT\n    Target : LReal;\n    UpPerSecond : LReal;\n    DownPerSecond : LReal;\n    Enable : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LReal;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    clamped : LReal;\n    newValue : LReal;\nEND_VAR",
+      "implementation": "Error := NOT ((UpPerSecond > LREAL#0.0) AND (UpPerSecond <= LREAL#10000.0) AND (DownPerSecond > LREAL#0.0) AND (DownPerSecond <= LREAL#10000.0));\nIF Reset THEN\n    OutputValue := LREAL#0.0;\nELSIF NOT Error AND Enable THEN\n    #clamped := Target;\n    IF #clamped < LREAL#0.0 THEN\n        #clamped := LREAL#0.0;\n    ELSIF #clamped > LREAL#100.0 THEN\n        #clamped := LREAL#100.0;\n    END_IF;\n    IF #clamped >= OutputValue THEN\n        #newValue := OutputValue + (LREAL#0.01 * UpPerSecond);\n        IF #newValue > #clamped THEN\n            OutputValue := #clamped;\n        ELSE\n            OutputValue := #newValue;\n        END_IF;\n    ELSE\n        #newValue := OutputValue - (LREAL#0.01 * DownPerSecond);\n        IF #newValue < #clamped THEN\n            OutputValue := #clamped;\n        ELSE\n            OutputValue := #newValue;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the 10 ms cyclic slew limiter with 0.01 s per invocation. Error reflects invalid rates, Reset zeroes the output, disabled or invalid states hold the output, and enabled ramps approach the clamped target within 0..100 percent. No external libraries or unsupported features are used."
+}

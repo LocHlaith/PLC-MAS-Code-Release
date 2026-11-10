@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    buf : ARRAY[0..4] OF LREAL;\n    sorted : ARRAY[0..4] OF LREAL;\n    lastSample : BOOL;\n    n : INT;\n    i : INT;\n    j : INT;\n    tmp : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    n := 0;\n    Median := 0.0;\n    Count := 0;\n    FOR i := 0 TO 4 BY 1 DO\n        buf[i] := 0.0;\n    END_FOR;\n    lastSample := Sample;\nELSE\n    IF Sample AND NOT lastSample THEN\n        IF n < 5 THEN\n            buf[n] := Value;\n            n := n + 1;\n        ELSE\n            FOR i := 0 TO 3 BY 1 DO\n                buf[i] := buf[i + 1];\n            END_FOR;\n            buf[4] := Value;\n        END_IF;\n    END_IF;\n    lastSample := Sample;\n    IF n = 0 THEN\n        Median := 0.0;\n    ELSE\n        FOR i := 0 TO n - 1 BY 1 DO\n            sorted[i] := buf[i];\n        END_FOR;\n        IF n > 1 THEN\n            FOR i := 1 TO n - 1 BY 1 DO\n                tmp := sorted[i];\n                j := i - 1;\n                WHILE (j >= 0) AND (sorted[j] > tmp) DO\n                    sorted[j + 1] := sorted[j];\n                    j := j - 1;\n                END_WHILE;\n                sorted[j + 1] := tmp;\n            END_FOR;\n        END_IF;\n        IF (n MOD 2) = 1 THEN\n            Median := sorted[(n - 1) / 2];\n        ELSE\n            Median := (sorted[(n / 2) - 1] + sorted[n / 2]) / 2.0;\n        END_IF;\n    END_IF;\n    Count := INT_TO_USINT(n);\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified; uses only the Standard library and IEC built-ins. Reset takes precedence over a coincident rising edge, which is consumed and not replayed."
+}

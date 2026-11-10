@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Request : ARRAY[1..4] OF BOOL;\n      Release : BOOL;\n      Enable : BOOL;\n      Reset : BOOL;\n   END_VAR\n\n   VAR_OUTPUT\n      Owner : USINT;\n      Grant : ARRAY[1..4] OF BOOL;\n   END_VAR\n\n   VAR\n      LastOwner : USINT := 0;\n      PreviousRelease : BOOL := FALSE;\n   END_VAR\n\n   VAR_TEMP\n      ReleaseRising : BOOL;\n      OwnerAtStart : INT;\n      NextOwner : INT;\n      Station : INT;\n      Offset : INT;\n   END_VAR\n",
+      "implementation": "#ReleaseRising := #Release AND NOT #PreviousRelease;\n#OwnerAtStart := USINT_TO_INT(#Owner);\n#NextOwner := #OwnerAtStart;\n#PreviousRelease := #Release;\n\nIF #Reset THEN\n   #NextOwner := 0;\n   #LastOwner := 0;\nELSIF NOT #Enable THEN\n   #NextOwner := 0;\nELSIF #OwnerAtStart > 0 THEN\n   IF (NOT #Request[#OwnerAtStart]) OR #ReleaseRising THEN\n      #NextOwner := 0;\n   END_IF;\nELSE\n   FOR #Offset := 1 TO 4 DO\n      #Station := USINT_TO_INT(#LastOwner) + #Offset;\n      IF #Station > 4 THEN\n         #Station := #Station - 4;\n      END_IF;\n      IF (#NextOwner = 0) AND #Request[#Station] THEN\n         #NextOwner := #Station;\n      END_IF;\n   END_FOR;\n   IF #NextOwner <> 0 THEN\n      #LastOwner := INT_TO_USINT(#NextOwner);\n   END_IF;\nEND_IF;\n\n#Owner := INT_TO_USINT(#NextOwner);\nFOR #Station := 1 TO 4 DO\n   #Grant[#Station] := (#NextOwner = #Station);\nEND_FOR;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in TIA Portal V21 SCL for the configured S7-1500, as required by the experimental condition, rather than as CODESYS source. Reset is treated as dominant and suppresses allocation on every invocation where Reset is TRUE. PreviousRelease is updated on every invocation, including reset and disabled invocations, so no Release edge is queued for a later owner. Allocation uses invocation counts only; the required unallocated scan corresponds to one 10 ms invocation interval. No external libraries or unsupported features are used."
+}

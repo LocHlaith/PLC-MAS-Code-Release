@@ -1,0 +1,14 @@
+{
+  "original_candidate_sha256": "a00b3dfe369bb86a60512b09fb39d62f719676b484fcbff02731845129b9b3d5",
+  "contract_sha256": "6a09b838bc3b5474117aae37bf4ff8dbada9a5c53b92acc35b5f77f5f45a5ae4",
+  "review_complete": true,
+  "inputs": {
+    "candidate.scl": "675254fb67d4f33af3f9803985db26f1231b8ca68440648ca0c66ddd945cbe94",
+    "kit.json": "6908650db24fe2eecac6a74b2e3767e8bc7cf81411bc69449824a55daf5f2af2",
+    "attempt-01/evidence.zip": "830cb4bdbec4dc679304fd0d2016aab1e8b0a2a8ee77779439c220d336c5b8fb",
+    "attempt-01/manifest.json": "8f35f3066d4b63f5ec7db1908932cb7c60491d56142299786390969877bd1d0f",
+    "attempt-01/result.json": "4f600521bd56840108202bdefeb692f0ea39e8c51b108872f1f8f19fe572d24e",
+    "attempt-01/review.md": "338b0b94445f691dbdea562455184b1d65104de212a40336e4d92dd97ac66b47",
+    "binding.md": "f6fee87b0a89fd7a735e40b41a0838a0df3032e74fbfded5bc4d7bed7db48c6b"
+  }
+}

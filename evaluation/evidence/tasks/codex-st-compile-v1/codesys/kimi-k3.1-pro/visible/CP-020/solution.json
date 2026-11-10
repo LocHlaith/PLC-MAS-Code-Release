@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Production_Control",
+  "pous": [
+    {
+      "name": "FB_Production_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Production_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorFeed : BOOL;\n    SensorWash : BOOL;\n    SensorWeight : BOOL;\n    SensorFiring : BOOL;\n    SensorOutput : BOOL;\n    washComplete : BOOL;\n    weightComplete : BOOL;\n    weight : REAL;\n    firingComplete : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    kick : BOOL;\n    CompletionLight : BOOL;\n    firingTemp : REAL;\nEND_VAR\nVAR\n    localState : E_ProductionControlState := pcsIdle;\n    localPreviousMode : BOOL;\n    localModeHistoryValid : BOOL;\n    localModeChanged : BOOL;\nEND_VAR",
+      "implementation": "localModeChanged := localModeHistoryValid AND (Mode <> localPreviousMode);\n\nIF localModeChanged THEN\n    localState := pcsIdle;\n    MotorForward := FALSE;\n    MotorReverse := FALSE;\n    kick := FALSE;\n    CompletionLight := FALSE;\n    firingTemp := 0.0;\nELSIF NOT Mode THEN\n    localState := pcsIdle;\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n    kick := FALSE;\n    CompletionLight := FALSE;\n    firingTemp := 0.0;\nELSE\n    CASE localState OF\n        pcsIdle:\n            IF SensorFeed THEN\n                localState := pcsToWash;\n                firingTemp := 0.0;\n            END_IF;\n\n        pcsToWash:\n            IF SensorWash THEN\n                localState := pcsWash;\n            END_IF;\n\n        pcsWash:\n            IF washComplete THEN\n                localState := pcsToWeight;\n            END_IF;\n\n        pcsToWeight:\n            IF SensorWeight THEN\n                localState := pcsWeigh;\n            END_IF;\n\n        pcsWeigh:\n            IF weightComplete THEN\n                IF (weight >= 100.0) AND (weight <= 200.0) THEN\n                    firingTemp := 500.0 + (0.5 * (weight - 100.0));\n                    localState := pcsToFire;\n                ELSE\n                    localState := pcsReject;\n                END_IF;\n            END_IF;\n\n        pcsToFire:\n            IF SensorFiring THEN\n                localState := pcsFire;\n            END_IF;\n\n        pcsFire:\n            IF firingComplete THEN\n                localState := pcsToOutput;\n            END_IF;\n\n        pcsToOutput:\n            IF SensorOutput THEN\n                localState := pcsDone;\n            END_IF;\n\n        pcsDone:\n            IF NOT SensorOutput THEN\n                localState := pcsIdle;\n            END_IF;\n\n        pcsReject:\n            IF NOT SensorWeight THEN\n                localState := pcsIdle;\n            END_IF;\n    END_CASE;\n\n    MotorForward := (localState = pcsToWash) OR\n                    (localState = pcsToWeight) OR\n                    (localState = pcsToFire) OR\n                    (localState = pcsToOutput);\n    MotorReverse := FALSE;\n    kick := localState = pcsReject;\n    CompletionLight := localState = pcsDone;\nEND_IF;\n\nlocalPreviousMode := Mode;\nlocalModeHistoryValid := TRUE;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "E_ProductionControlState",
+      "declaration": "TYPE E_ProductionControlState :\n(\n    pcsIdle,\n    pcsToWash,\n    pcsWash,\n    pcsToWeight,\n    pcsWeigh,\n    pcsToFire,\n    pcsFire,\n    pcsToOutput,\n    pcsDone,\n    pcsReject\n);\nEND_TYPE"
+    }
+  ],
+  "notes": "Uses an enumerated internal phase with one transition per invocation. Mode-change detection is suppressed on the first invocation to match the specified initial input history."
+}

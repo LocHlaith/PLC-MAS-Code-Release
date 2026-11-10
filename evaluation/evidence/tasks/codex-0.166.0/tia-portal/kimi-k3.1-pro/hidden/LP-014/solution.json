@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    Index : INT;\nEND_VAR",
+      "implementation": "#Value := 0.0;\n#Clamped := FALSE;\n#Error := FALSE;\n\nFOR #Index := 0 TO 4 DO\n    IF NOT ((#X[#Index] >= -1000000.0) AND (#X[#Index] <= 1000000.0)) THEN\n        #Error := TRUE;\n    END_IF;\n    IF NOT ((#Y[#Index] >= -1000000.0) AND (#Y[#Index] <= 1000000.0)) THEN\n        #Error := TRUE;\n    END_IF;\nEND_FOR;\n\nFOR #Index := 1 TO 4 DO\n    IF (#X[#Index] - #X[#Index - 1]) < 0.001 THEN\n        #Error := TRUE;\n    END_IF;\nEND_FOR;\n\nIF #Error THEN\n    RETURN;\nEND_IF;\n\nIF #InputValue < #X[0] THEN\n    #Value := #Y[0];\n    #Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nIF #InputValue > #X[4] THEN\n    #Value := #Y[4];\n    #Clamped := TRUE;\n    RETURN;\nEND_IF;\n\nFOR #Index := 0 TO 3 DO\n    IF #InputValue <= #X[#Index + 1] THEN\n        IF #InputValue = #X[#Index] THEN\n            #Value := #Y[#Index];\n        ELSIF #InputValue = #X[#Index + 1] THEN\n            #Value := #Y[#Index + 1];\n        ELSE\n            #Value := #Y[#Index] + ((#Y[#Index + 1] - #Y[#Index]) * ((#InputValue - #X[#Index]) / (#X[#Index + 1] - #X[#Index])));\n        END_IF;\n        RETURN;\n    END_IF;\nEND_FOR;\n\n#Value := #Y[4];"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless implementation with no external libraries or system functions. Every invocation validates the complete table before interpolation or clamping. Inclusive range comparisons reject coordinates outside the permitted magnitude and non-finite coordinates under IEEE LREAL comparison semantics. Exact calibration-point inputs return their corresponding stored ordinates without arithmetic interpolation."
+}

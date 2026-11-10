@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_temperature_logic_control",
+  "pous": [
+    {
+      "name": "FB_temperature_logic_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_temperature_logic_control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localHeaterDesired : BOOL;\n    localSensorFault : BOOL;\n    localHeatTimer : TON;\n    localCooldownTimer : TON;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nlocalSensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\nIF localSensorFault THEN\n    localHeaterDesired := FALSE;\nELSE\n    localHeaterDesired := TemperatureSensorInput < SetTemperature;\nEND_IF;\n\nlocalHeatTimer(IN := HeaterOutput, PT := T#5S);\nlocalCooldownTimer(IN := OverheatProtection, PT := T#3S);\n\nIF localHeatTimer.Q THEN\n    OverheatProtection := TRUE;\nEND_IF;\n\nIF localCooldownTimer.Q THEN\n    OverheatProtection := FALSE;\nEND_IF;\n\nIF localSensorFault OR OverheatProtection THEN\n    HeaterOutput := FALSE;\nELSE\n    HeaterOutput := localHeaterDesired;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The implementation uses only the Standard library TON timer and IEC operators provided by the template."
+}

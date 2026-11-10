@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\nVERSION : '1.0'\nVAR_INPUT\n   Values : ARRAY[0..15] OF INT;\n   Count : USINT;\nEND_VAR\nVAR_OUTPUT\n   Bins : ARRAY[0..3] OF USINT;\n   Outside : USINT;\n   Error : BOOL;\nEND_VAR\nVAR_TEMP\n   i : USINT;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n#Outside := USINT#0;\n#Bins[0] := USINT#0;\n#Bins[1] := USINT#0;\n#Bins[2] := USINT#0;\n#Bins[3] := USINT#0;\nIF #Count > USINT#16 THEN\n   #Error := TRUE;\nELSE\n   #i := USINT#0;\n   WHILE #i < #Count DO\n      IF (#Values[#i] < 0) OR (#Values[#i] > 40) THEN\n         #Outside := #Outside + USINT#1;\n      ELSIF #Values[#i] < 10 THEN\n         #Bins[0] := #Bins[0] + USINT#1;\n      ELSIF #Values[#i] < 20 THEN\n         #Bins[1] := #Bins[1] + USINT#1;\n      ELSIF #Values[#i] < 30 THEN\n         #Bins[2] := #Bins[2] + USINT#1;\n      ELSE\n         #Bins[3] := #Bins[3] + USINT#1;\n      END_IF;\n      #i := #i + USINT#1;\n   END_WHILE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in Siemens SCL for TIA Portal V21 / S7-1500 per the platform requirement rather than the CODESYS dialect named in the prompt; the public interface, directions, types, array bounds, and behavior are preserved. Count validity is evaluated before scanning Values, and Error is recomputed on every call rather than latched. No external libraries or system functions are used."
+}

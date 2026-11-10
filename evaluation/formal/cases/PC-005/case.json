@@ -1,0 +1,23 @@
+{
+  "task_id": "PC-005",
+  "entry_point": "FB_PC_005",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/PC-005/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "68f8edb87f6a3359fa112963bf270bbfa0bf2809e5def290e75595a72b4d7c49",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect.",
+    "Expand the fixed twenty-cell reset and four five-signal capture destinations into literal array accesses."
+  ],
+  "reference_sha256": "8c2509861b002593a4c0cf3abc0101ed603b9a648dfe4f5ab76286f10351b688",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

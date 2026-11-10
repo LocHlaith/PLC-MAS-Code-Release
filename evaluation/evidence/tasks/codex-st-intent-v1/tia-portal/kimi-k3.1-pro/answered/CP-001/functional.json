@@ -1,0 +1,91 @@
+{
+  "task_id": "CP-001",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "c49c0b49d4331792118d7a7197166f31d95ba6390fccc8e6944cdf828713e011",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 20
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 40
+    }
+  ],
+  "assertions": 300,
+  "passed_assertions": 298,
+  "failed_assertions": [
+    {
+      "case_id": "T03",
+      "tick": 7,
+      "expression": "#subject3.Pump_Motor",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0076",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[76]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[76]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 13,
+      "expression": "#subject9.Pump_Motor",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0256",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[256]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[256]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

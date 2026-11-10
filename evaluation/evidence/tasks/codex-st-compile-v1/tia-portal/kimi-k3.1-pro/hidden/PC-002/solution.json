@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousButton : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF #Reset OR NOT #Available THEN\n    #Requested := FALSE;\nELSIF #Button AND NOT #PreviousButton THEN\n    #Requested := NOT #Requested;\nEND_IF;\n#PreviousButton := #Button;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset and loss of availability take priority over toggling. Button history updates on every invocation, so a press while unavailable is discarded and holding the button while availability returns cannot create a request. No unsupported features are required."
+}

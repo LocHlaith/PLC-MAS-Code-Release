@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_001\nVAR_INPUT\n    ContactOK : ARRAY[1..3] OF BOOL;\n    Request : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : ARRAY[1..3] OF BOOL;\n    Permit : BOOL;\n    RunCommand : BOOL;\n    FirstOpen : USINT;\nEND_VAR",
+      "implementation": "ActiveStop[1] := NOT ContactOK[1];\nActiveStop[2] := NOT ContactOK[2];\nActiveStop[3] := NOT ContactOK[3];\n\nPermit := ContactOK[1] AND ContactOK[2] AND ContactOK[3];\nRunCommand := Request AND Permit;\n\nFirstOpen := USINT#0;\nIF NOT ContactOK[1] THEN\n    FirstOpen := USINT#1;\nELSIF NOT ContactOK[2] THEN\n    FirstOpen := USINT#2;\nELSIF NOT ContactOK[3] THEN\n    FirstOpen := USINT#3;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "All outputs are recomputed from the current sampled inputs on every invocation. No retained history, restart latch, timers, or external dependencies are used."
+}

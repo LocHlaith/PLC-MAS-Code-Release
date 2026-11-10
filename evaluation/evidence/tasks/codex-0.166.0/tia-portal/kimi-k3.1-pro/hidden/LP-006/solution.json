@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Sample : Bool;\n      Value : LReal;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      Median : LReal;\n      Count : USInt;\n   END_VAR\n   VAR\n      History : Array[0..4] of LReal;\n      NextIndex : Int;\n      PreviousSample : Bool;\n   END_VAR\n   VAR_TEMP\n      Work : Array[0..4] of LReal;\n      Index : Int;\n      InnerIndex : Int;\n      ActiveCount : Int;\n      SwapValue : LReal;\n      SampleRising : Bool;\n   END_VAR",
+      "implementation": "#SampleRising := #Sample AND NOT #PreviousSample;\n#PreviousSample := #Sample;\n\nIF #Reset THEN\n   #Median := LREAL#0.0;\n   #Count := USINT#0;\n   #NextIndex := 0;\n   FOR #Index := 0 TO 4 DO\n      #History[#Index] := LREAL#0.0;\n   END_FOR;\nELSE\n   IF #SampleRising THEN\n      #History[#NextIndex] := #Value;\n      IF #NextIndex >= 4 THEN\n         #NextIndex := 0;\n      ELSE\n         #NextIndex := #NextIndex + 1;\n      END_IF;\n      IF #Count < USINT#5 THEN\n         #Count := #Count + USINT#1;\n      END_IF;\n   END_IF;\n\n   #ActiveCount := USINT_TO_INT(#Count);\n   FOR #Index := 0 TO 4 DO\n      IF #Index < #ActiveCount THEN\n         #Work[#Index] := #History[#Index];\n      ELSE\n         #Work[#Index] := LREAL#1.0E300;\n      END_IF;\n   END_FOR;\n\n   FOR #Index := 0 TO 3 DO\n      FOR #InnerIndex := 0 TO 3 - #Index DO\n         IF #Work[#InnerIndex] > #Work[#InnerIndex + 1] THEN\n            #SwapValue := #Work[#InnerIndex];\n            #Work[#InnerIndex] := #Work[#InnerIndex + 1];\n            #Work[#InnerIndex + 1] := #SwapValue;\n         END_IF;\n      END_FOR;\n   END_FOR;\n\n   CASE #Count OF\n      0:\n         #Median := LREAL#0.0;\n      1:\n         #Median := #Work[0];\n      2:\n         #Median := (#Work[0] + #Work[1]) / LREAL#2.0;\n      3:\n         #Median := #Work[1];\n      4:\n         #Median := (#Work[1] + #Work[2]) / LREAL#2.0;\n      5:\n         #Median := #Work[2];\n      ELSE\n         #Median := LREAL#0.0;\n   END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a five-entry ring buffer and sorts only a temporary copy, preserving acquisition order for replacement. Reset has priority over sampling and clears the history and outputs. Sample edge history is updated on every invocation, including during Reset. No external libraries or system blocks are required."
+}

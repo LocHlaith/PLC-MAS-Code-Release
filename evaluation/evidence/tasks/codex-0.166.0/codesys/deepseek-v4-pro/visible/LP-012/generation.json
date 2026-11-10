@@ -1,0 +1,76 @@
+{
+  "task_id": "LP-012",
+  "status": "compiled",
+  "elapsed_seconds": 336.032,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 10834,
+          "cached_input_tokens": 7168,
+          "output_tokens": 7238
+        },
+        "process": {
+          "elapsed_seconds": 57.344
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "d2d83e49ec0eaadb9d5d66464bdd0cbdc24e9c2b804ab66622c8145cef86ce06"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "d2d83e49ec0eaadb9d5d66464bdd0cbdc24e9c2b804ab66622c8145cef86ce06",
+        "warning_count": 0,
+        "error_count": 18,
+        "elapsed_seconds": 17.928
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 12342,
+          "cached_input_tokens": 7168,
+          "output_tokens": 1220
+        },
+        "process": {
+          "elapsed_seconds": 11.281
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "37b9bbaeeb9c94ce583cf5c455e9b3d3ec77d80b218bbf116ca3210cb07d6ee5"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "37b9bbaeeb9c94ce583cf5c455e9b3d3ec77d80b218bbf116ca3210cb07d6ee5",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 18.411
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 12015,
+          "cached_input_tokens": 7168,
+          "output_tokens": 22969
+        },
+        "process": {
+          "elapsed_seconds": 158.844
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "cee628864e8b609bc7bf06dd0f1673933aa6559a429bed0ea90ab5c84353af9e"
+      },
+      "compile": {
+        "status": "pass",
+        "solution_sha256": "cee628864e8b609bc7bf06dd0f1673933aa6559a429bed0ea90ab5c84353af9e",
+        "warning_count": 0,
+        "error_count": 0,
+        "elapsed_seconds": 18.735
+      }
+    }
+  ]
+}

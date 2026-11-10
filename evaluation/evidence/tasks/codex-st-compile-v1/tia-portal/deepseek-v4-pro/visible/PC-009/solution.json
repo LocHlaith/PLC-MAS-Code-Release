@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\nVERSION : 0.1\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    bCount : INT;\n    tCount : INT;\n    prevAck : BOOL;\n    prevValve : BOOL;\n    prevAlarm : BOOL;\n    prevCause : USINT;\nEND_VAR",
+      "implementation": "IF #Leak THEN\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := 1;\n    #bCount := 0;\n    #tCount := 0;\nELSIF #prevAlarm THEN\n    IF #Acknowledge AND NOT #prevAck AND NOT #LowLevel THEN\n        #Valve := FALSE;\n        #Alarm := FALSE;\n        #Cause := 0;\n    ELSE\n        #Valve := FALSE;\n        #Alarm := TRUE;\n        #Cause := #prevCause;\n    END_IF;\n    #bCount := 0;\n    #tCount := 0;\nELSIF NOT #LowLevel THEN\n    #Valve := FALSE;\n    #Alarm := FALSE;\n    #Cause := 0;\n    #bCount := 0;\n    #tCount := 0;\nELSIF NOT #prevValve THEN\n    IF #bCount < 20 THEN\n        #bCount := #bCount + 1;\n    END_IF;\n    #Valve := (#bCount = 20);\n    #Alarm := FALSE;\n    #Cause := 0;\n    #tCount := 0;\nELSE\n    #tCount := #tCount + 1;\n    #Valve := (#tCount < 3000);\n    #Alarm := (#tCount >= 3000);\n    IF #tCount >= 3000 THEN\n        #Cause := 2;\n    ELSE\n        #Cause := 0;\n    END_IF;\nEND_IF;\n#prevAck := #Acknowledge;\n#prevValve := #Valve;\n#prevAlarm := #Alarm;\n#prevCause := #Cause;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements exact 10 ms synthetic scan semantics: 20 consecutive low-level scans are required before opening the valve, and the refill timeout is 3000 scans (30 seconds). Branch priority follows the specification: leak, latched-alarm handling, no demand, debounce, then refill deadline. No external libraries or hardware dependencies are used."
+}

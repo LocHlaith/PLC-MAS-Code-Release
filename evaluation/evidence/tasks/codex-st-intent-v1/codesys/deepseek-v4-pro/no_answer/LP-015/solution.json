@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    UnitsNibble : WORD;\n    TensNibble : WORD;\n    HundredsNibble : WORD;\n    ThousandsNibble : WORD;\nEND_VAR",
+      "implementation": "UnitsNibble := Packed AND WORD#16#000F;\nTensNibble := SHR(Packed AND WORD#16#00F0, 4);\nHundredsNibble := SHR(Packed AND WORD#16#0F00, 8);\nThousandsNibble := SHR(Packed AND WORD#16#F000, 12);\n\nIF (UnitsNibble > WORD#16#0009) OR (TensNibble > WORD#16#0009) OR (HundredsNibble > WORD#16#0009) OR (ThousandsNibble > WORD#16#0009) THEN\n    Error := TRUE;\n    BatchNumber := 0;\nELSE\n    Error := FALSE;\n    BatchNumber := WORD_TO_UINT(ThousandsNibble) * 1000 + WORD_TO_UINT(HundredsNibble) * 100 + WORD_TO_UINT(TensNibble) * 10 + WORD_TO_UINT(UnitsNibble);\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "None."
+}

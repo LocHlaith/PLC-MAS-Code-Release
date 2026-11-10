@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "Uses the specified 10 ms invocation interval. The fan starts on the 3000th consecutive qualifying call. Changes among Auto, Comfort and Economy preserve timing.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Office_HVAC_Multi_mode_Energy_Saving_Control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    QualifyingScans : UINT := 0;\nEND_VAR",
+      "implementation": "(* Each qualifying call contributes 10 ms; saturate at 30 seconds. *)\nIF OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3) THEN\n    IF QualifyingScans < UINT#3000 THEN\n        QualifyingScans := QualifyingScans + UINT#1;\n    END_IF;\nELSE\n    QualifyingScans := UINT#0;\nEND_IF;\n\nSUPPLY_FAN_RUN := (QualifyingScans = UINT#3000);\n\n(* Every branch assigns an adjustment within the required bounds. *)\nIF HVAC_MODE_SELECTOR = 3 THEN\n    TEMP_SETPOINT_ADJUST := 4;\nELSIF OCCUPANCY_DETECTED THEN\n    TEMP_SETPOINT_ADJUST := 0;\nELSE\n    CASE HVAC_MODE_SELECTOR OF\n        0:\n            IF ENERGY_SAVING_MODE THEN\n                TEMP_SETPOINT_ADJUST := 3;\n            ELSE\n                TEMP_SETPOINT_ADJUST := 2;\n            END_IF;\n        1:\n            TEMP_SETPOINT_ADJUST := 1;\n        2:\n            TEMP_SETPOINT_ADJUST := 4;\n    ELSE\n        TEMP_SETPOINT_ADJUST := 4;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

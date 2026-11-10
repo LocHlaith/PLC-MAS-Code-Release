@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_005\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL;\n    Maximum : LREAL;\n    Valid : BOOL;\nEND_VAR\nVAR\n    localPreviousSample : BOOL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Minimum := LREAL#0.0;\n    Maximum := LREAL#0.0;\n    Valid := FALSE;\nELSIF Sample AND NOT localPreviousSample THEN\n    IF NOT Valid THEN\n        Minimum := Value;\n        Maximum := Value;\n        Valid := TRUE;\n    ELSE\n        IF Value < Minimum THEN\n            Minimum := Value;\n        END_IF;\n        IF Value > Maximum THEN\n            Maximum := Value;\n        END_IF;\n    END_IF;\nEND_IF;\n\nlocalPreviousSample := Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes priority over a simultaneous Sample rising edge. Sample history is updated on every call, including reset calls, so a Sample level held TRUE through reset is not accepted afterward. Fresh-instance outputs and edge history rely on the specified FALSE/zero initialization."
+}

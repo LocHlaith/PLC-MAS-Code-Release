@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "notes": "No platform incompatibilities. Reset is treated as a level-triggered clear that takes precedence over Enqueue/Dispatch in the same call. Equal priorities dispatch by earliest arrival order.",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_012\nVAR_INPUT\n    Enqueue : BOOL;\n    Dispatch : BOOL;\n    JobId : UINT;\n    Priority : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Count : USINT;\n    DispatchedId : UINT;\n    Status : WORD;\nEND_VAR\nVAR\n    Ids : ARRAY[0..3] OF UINT;\n    Prios : ARRAY[0..3] OF USINT;\n    Cnt : INT;\n    EnqPrev : BOOL;\n    DispPrev : BOOL;\n    enq_edge : BOOL;\n    disp_edge : BOOL;\n    duplicate : BOOL;\n    best : INT;\n    minp : USINT;\n    i : INT;\nEND_VAR",
+      "implementation": "enq_edge := Enqueue AND NOT EnqPrev;\ndisp_edge := Dispatch AND NOT DispPrev;\nEnqPrev := Enqueue;\nDispPrev := Dispatch;\n\nDispatchedId := 0;\nStatus := 0;\n\nIF Reset THEN\n    Cnt := 0;\nELSIF enq_edge AND disp_edge THEN\n    Status := 16#8003;\nELSIF enq_edge THEN\n    IF JobId = 0 THEN\n        Status := 16#8004;\n    ELSE\n        duplicate := FALSE;\n        FOR i := 0 TO Cnt - 1 DO\n            IF Ids[i] = JobId THEN\n                duplicate := TRUE;\n                EXIT;\n            END_IF;\n        END_FOR;\n        IF duplicate THEN\n            Status := 16#8004;\n        ELSIF Cnt >= 4 THEN\n            Status := 16#8001;\n        ELSE\n            Ids[Cnt] := JobId;\n            Prios[Cnt] := Priority;\n            Cnt := Cnt + 1;\n        END_IF;\n    END_IF;\nELSIF disp_edge THEN\n    IF Cnt = 0 THEN\n        Status := 16#8002;\n    ELSE\n        best := 0;\n        minp := Prios[0];\n        FOR i := 1 TO Cnt - 1 DO\n            IF Prios[i] < minp THEN\n                minp := Prios[i];\n                best := i;\n            END_IF;\n        END_FOR;\n        DispatchedId := Ids[best];\n        FOR i := best TO Cnt - 2 DO\n            Ids[i] := Ids[i + 1];\n            Prios[i] := Prios[i + 1];\n        END_FOR;\n        Cnt := Cnt - 1;\n    END_IF;\nEND_IF;\n\nCount := INT_TO_USINT(Cnt);"
+    }
+  ],
+  "duts": []
+}

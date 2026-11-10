@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_011\nVAR_INPUT\n    Bytes : ARRAY[0..3] OF BYTE;\n    LittleEndian : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Value : DWORD;\nEND_VAR\n",
+      "implementation": "IF LittleEndian THEN\n    Value := BYTE_TO_DWORD(Bytes[0]) OR SHL(BYTE_TO_DWORD(Bytes[1]), 8) OR SHL(BYTE_TO_DWORD(Bytes[2]), 16) OR SHL(BYTE_TO_DWORD(Bytes[3]), 24);\nELSE\n    Value := SHL(BYTE_TO_DWORD(Bytes[0]), 24) OR SHL(BYTE_TO_DWORD(Bytes[1]), 16) OR SHL(BYTE_TO_DWORD(Bytes[2]), 8) OR BYTE_TO_DWORD(Bytes[3]);\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities. The function block is stateless and assembles the byte array into a DWORD using BYTE_TO_DWORD and SHL, matching the specified little-endian and big-endian interpretations."
+}

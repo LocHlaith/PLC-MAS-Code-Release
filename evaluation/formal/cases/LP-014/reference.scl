@@ -1,0 +1,97 @@
+FUNCTION "FV_Order64" : INT
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    left : LREAL;
+    right : LREAL;
+    negateRight : BOOL;
+END_VAR
+VAR_TEMP
+    a : LREAL;
+    aw AT a : LWORD;
+    b : LREAL;
+    bw AT b : LWORD;
+    am : LWORD;
+    bm : LWORD;
+    an : BOOL;
+    bn : BOOL;
+END_VAR
+BEGIN
+// Compare finite IEEE encodings without floating-point comparisons.
+#a := #left; #b := #right;
+IF #negateRight THEN #bw := #bw XOR LWORD#16#8000000000000000; END_IF;
+#am := #aw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#bm := #bw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#an := (#aw AND LWORD#16#8000000000000000) <> LWORD#0;
+#bn := (#bw AND LWORD#16#8000000000000000) <> LWORD#0;
+IF (#am = LWORD#0 AND #bm = LWORD#0) OR (#aw = #bw) THEN
+    #FV_Order64 := 0;
+ELSIF #an <> #bn THEN
+    IF #an THEN #FV_Order64 := -1; ELSE #FV_Order64 := 1; END_IF;
+ELSIF (#an AND (#am > #bm)) OR (NOT #an AND (#am < #bm)) THEN
+    #FV_Order64 := -1;
+ELSE
+    #FV_Order64 := 1;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_LP_014"
+VERSION : 0.1
+VAR_INPUT
+    InputValue : LReal;
+    X : Array[0..4] of LReal;
+    Y : Array[0..4] of LReal;
+END_VAR
+VAR_OUTPUT
+    Value : LReal;
+    Clamped : Bool;
+    Error : Bool;
+END_VAR
+VAR_TEMP
+    i : Int;
+    gap : LReal;
+    z : LReal;
+    residual : LReal;
+    atKnot : Bool;
+END_VAR
+BEGIN
+#Clamped := FALSE;
+#Error := FALSE;
+
+FOR #i := 0 TO 3 DO
+    #gap := #X[#i + 1] - #X[#i];
+    #z := #gap - #X[#i + 1];
+    #residual := (#X[#i + 1] - (#gap - #z)) + (-#X[#i] - #z);
+    // ceil_binary64(1/1000 - binary64(0.001)) is the exact decision cut.
+    IF (#gap < LREAL#0.001) OR ((#gap = LREAL#0.001) AND (#residual < LREAL#-2.0816681711721684E-20)) THEN
+        #Error := TRUE;
+    END_IF;
+END_FOR;
+
+IF #Error THEN
+    #Value := 0.0;
+    #Clamped := FALSE;
+ELSIF "FV_Order64"(left := #InputValue, right := #X[0], negateRight := FALSE) < 0 THEN
+    #Value := #Y[0];
+    #Clamped := TRUE;
+ELSIF "FV_Order64"(left := #InputValue, right := #X[4], negateRight := FALSE) > 0 THEN
+    #Value := #Y[4];
+    #Clamped := TRUE;
+ELSE
+    #Clamped := FALSE;
+    #atKnot := FALSE;
+    FOR #i := 0 TO 4 DO
+        IF "FV_Order64"(left := #InputValue, right := #X[#i], negateRight := FALSE) = 0 THEN
+            #Value := #Y[#i];
+            #atKnot := TRUE;
+        END_IF;
+    END_FOR;
+    IF NOT #atKnot THEN
+    FOR #i := 0 TO 3 DO
+        IF ("FV_Order64"(left := #X[#i], right := #InputValue, negateRight := FALSE) <= 0) AND ("FV_Order64"(left := #InputValue, right := #X[#i + 1], negateRight := FALSE) <= 0) THEN
+            #Value := #Y[#i] + (#Y[#i + 1] - #Y[#i]) * (#InputValue - #X[#i]) / (#X[#i + 1] - #X[#i]);
+        END_IF;
+    END_FOR;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

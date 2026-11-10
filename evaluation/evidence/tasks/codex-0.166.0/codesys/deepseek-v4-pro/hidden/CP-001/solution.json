@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_filling_line_control\nVAR_INPUT\n\tbottleSensor : BOOL;\n\tcleaningConfirmButton : BOOL;\n\tfillingConfirmButton : BOOL;\n\tcappingConfirmButton : BOOL;\n\tpackingConfirmButton : BOOL;\n\tfinishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tPump_Motor : BOOL;\n\tFilling_Valve : BOOL;\n\tCapping_Machine : BOOL;\n\tPacking_Machine : BOOL;\n\tCompletion_Light : BOOL;\nEND_VAR\nVAR\n\tstep : INT := 0;\n\tprevBottleSensor : BOOL;\n\tprevCleaningConfirm : BOOL;\n\tprevFillingConfirm : BOOL;\n\tprevCappingConfirm : BOOL;\n\tprevPackingConfirm : BOOL;\n\tprevFinished : BOOL;\n\tedgeBottleSensor : BOOL;\n\tedgeCleaningConfirm : BOOL;\n\tedgeFillingConfirm : BOOL;\n\tedgeCappingConfirm : BOOL;\n\tedgePackingConfirm : BOOL;\n\tedgeFinished : BOOL;\nEND_VAR",
+      "implementation": "edgeBottleSensor := bottleSensor AND NOT prevBottleSensor;\nedgeCleaningConfirm := cleaningConfirmButton AND NOT prevCleaningConfirm;\nedgeFillingConfirm := fillingConfirmButton AND NOT prevFillingConfirm;\nedgeCappingConfirm := cappingConfirmButton AND NOT prevCappingConfirm;\nedgePackingConfirm := packingConfirmButton AND NOT prevPackingConfirm;\nedgeFinished := finishedButton AND NOT prevFinished;\n\n(* State machine: 0 = Idle, 1 = Cleaning, 2 = Filling, 3 = Capping, 4 = Packing, 5 = Complete *)\nIF step = 0 THEN\n\tIF edgeBottleSensor THEN\n\t\tstep := 1;\n\tEND_IF\nELSIF step = 1 THEN\n\tIF edgeCleaningConfirm THEN\n\t\tstep := 2;\n\tEND_IF\nELSIF step = 2 THEN\n\tIF edgeFillingConfirm THEN\n\t\tstep := 3;\n\tEND_IF\nELSIF step = 3 THEN\n\tIF edgeCappingConfirm THEN\n\t\tstep := 4;\n\tEND_IF\nELSIF step = 4 THEN\n\tIF edgePackingConfirm THEN\n\t\tstep := 5;\n\tEND_IF\nELSIF step = 5 THEN\n\tIF edgeFinished THEN\n\t\tstep := 0;\n\tEND_IF\nEND_IF\n\nPump_Motor := (step = 1);\nFilling_Valve := (step = 2);\nCapping_Machine := (step = 3);\nPacking_Machine := (step = 4);\nCompletion_Light := (step = 5);\n\nprevBottleSensor := bottleSensor;\nprevCleaningConfirm := cleaningConfirmButton;\nprevFillingConfirm := fillingConfirmButton;\nprevCappingConfirm := cappingConfirmButton;\nprevPackingConfirm := packingConfirmButton;\nprevFinished := finishedButton;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Implemented as a six-state sequential machine with rising-edge detection on the bottle sensor and each operator confirmation button; finishedButton returns the line to idle for the next bottle."
+}

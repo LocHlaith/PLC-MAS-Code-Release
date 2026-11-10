@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    prevTick : BOOL;\n    i : INT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Frames := 0;\n    Finished := FALSE;\n    FOR i := 1 TO 20 DO\n        Data[i] := FALSE;\n    END_FOR\nELSIF Tick AND NOT prevTick THEN\n    IF Frames < 4 THEN\n        Frames := Frames + 1;\n        IF Frames = 1 THEN\n            Data[1] := Signals[1];\n            Data[2] := Signals[2];\n            Data[3] := Signals[3];\n            Data[4] := Signals[4];\n            Data[5] := Signals[5];\n        ELSIF Frames = 2 THEN\n            Data[6] := Signals[1];\n            Data[7] := Signals[2];\n            Data[8] := Signals[3];\n            Data[9] := Signals[4];\n            Data[10] := Signals[5];\n        ELSIF Frames = 3 THEN\n            Data[11] := Signals[1];\n            Data[12] := Signals[2];\n            Data[13] := Signals[3];\n            Data[14] := Signals[4];\n            Data[15] := Signals[5];\n        ELSIF Frames = 4 THEN\n            Data[16] := Signals[1];\n            Data[17] := Signals[2];\n            Data[18] := Signals[3];\n            Data[19] := Signals[4];\n            Data[20] := Signals[5];\n        END_IF\n        IF Frames = 4 THEN\n            Finished := TRUE;\n        END_IF\n    END_IF\nEND_IF\nprevTick := Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only IEC 61131-3 built-ins and the Standard library; no platform-specific dependencies or incompatibilities identified."
+}

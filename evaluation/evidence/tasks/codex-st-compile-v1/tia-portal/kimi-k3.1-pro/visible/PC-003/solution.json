@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    PreviousAdvance : BOOL;\nEND_VAR\nVAR_TEMP\n    AdvanceRising : BOOL;\nEND_VAR",
+      "implementation": "#AdvanceRising := #Advance AND NOT #PreviousAdvance;\n#PreviousAdvance := #Advance;\n\nIF #Reset THEN\n    #Pattern := 0;\nELSIF #AdvanceRising THEN\n    IF #Pattern >= 4 THEN\n        #Pattern := 0;\n    ELSE\n        #Pattern := #Pattern + 1;\n    END_IF;\nEND_IF;\n\n#Green := (#Pattern = 1) OR (#Pattern = 4);\n#Red := (#Pattern = 2) OR (#Pattern = 4);\n#Yellow := (#Pattern = 3) OR (#Pattern = 4);"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over Advance. Advance history is updated on every invocation, including reset calls, and all lamp outputs decode the post-update Pattern."
+}

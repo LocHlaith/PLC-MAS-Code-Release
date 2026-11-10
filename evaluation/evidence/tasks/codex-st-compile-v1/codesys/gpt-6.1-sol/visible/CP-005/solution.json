@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "notes": "The entry-point name is derived from the supplied task title.",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_and_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL := FALSE;\n    Weld_Soft_Start_Active : BOOL := TRUE;\nEND_VAR\nVAR CONSTANT\n    localScanMs : ULINT := ULINT#10;\n    localStartupDurationMs : ULINT := ULINT#5000;\nEND_VAR\nVAR\n    localStartupAgeMs : ULINT := ULINT#0;\n    localDebounceElapsedMs : ULINT := ULINT#0;\nEND_VAR\nVAR_TEMP\n    localDebounceLimitMs : ULINT;\nEND_VAR",
+      "implementation": "Weld_Soft_Start_Active := localStartupAgeMs < localStartupDurationMs;\nlocalStartupAgeMs := MIN(localStartupAgeMs + localScanMs, localStartupDurationMs);\n\nIF Weld_Soft_Start_Active OR NOT Weld_E_Stop_NC OR NOT Gap_Exceeded THEN\n    localDebounceElapsedMs := ULINT#0;\n    Operator_Alert := FALSE;\nELSE\n    localDebounceLimitMs := UDINT_TO_ULINT(TIME_TO_UDINT(DebounceTime));\n    localDebounceElapsedMs := MIN(localDebounceElapsedMs + localScanMs, localDebounceLimitMs);\n    Operator_Alert := localDebounceElapsedMs >= localDebounceLimitMs;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

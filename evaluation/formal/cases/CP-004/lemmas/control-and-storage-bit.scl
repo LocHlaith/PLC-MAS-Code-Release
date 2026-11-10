@@ -1,0 +1,55 @@
+FUNCTION_BLOCK FV_JamControl
+VAR_INPUT
+ VISCOSITY_OK : BOOL;
+ PASTE_E_STOP_NC : BOOL;
+ fv_ready : BOOL;
+ fv_runtime_bit : BOOL;
+ fv_maintenance : BOOL;
+END_VAR
+VAR_OUTPUT
+ VFD_RUN : BOOL;
+ PUMP_MAINT_DUE : BOOL;
+ PUMP_RUNTIME_ACC : BOOL;
+END_VAR
+BEGIN
+#VFD_RUN := (#PASTE_E_STOP_NC AND #VISCOSITY_OK AND #fv_ready);
+IF #VFD_RUN THEN
+ #PUMP_RUNTIME_ACC := #fv_runtime_bit;
+END_IF;
+#PUMP_MAINT_DUE := #fv_maintenance;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+ viscosity : BOOL;
+ permissive : BOOL;
+ ready : BOOL;
+ updatedBit : BOOL;
+ maintenance : BOOL;
+END_VAR
+VAR_OUTPUT
+ fv_ok : BOOL;
+END_VAR
+VAR
+ subject : FV_JamControl;
+ first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+ initialized : BOOL;
+ expectedRun : BOOL;
+ expectedBit : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.VFD_RUN AND NOT #subject.PUMP_MAINT_DUE AND NOT #subject.PUMP_RUNTIME_ACC);
+#expectedRun := #viscosity AND #permissive AND #ready;
+#expectedBit := #subject.PUMP_RUNTIME_ACC;
+IF #expectedRun THEN #expectedBit := #updatedBit; END_IF;
+#subject.VISCOSITY_OK := #viscosity;
+#subject.PASTE_E_STOP_NC := #permissive;
+#subject.fv_ready := #ready;
+#subject.fv_runtime_bit := #updatedBit;
+#subject.fv_maintenance := #maintenance;
+#subject();
+#fv_ok := #initialized AND #subject.VFD_RUN = #expectedRun AND #subject.PUMP_RUNTIME_ACC = #expectedBit AND #subject.PUMP_MAINT_DUE = #maintenance;
+#first := FALSE;
+END_FUNCTION_BLOCK

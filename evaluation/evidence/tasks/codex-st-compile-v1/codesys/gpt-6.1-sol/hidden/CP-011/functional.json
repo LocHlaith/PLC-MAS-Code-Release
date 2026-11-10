@@ -1,0 +1,133 @@
+{
+  "task_id": "CP-011",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "9922bf71f66efe41df89654f14efd092406e05e6796242f97c1e11f02539978d",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 6
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 13
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 14
+    }
+  ],
+  "assertions": 91,
+  "passed_assertions": 84,
+  "failed_assertions": [
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 2,
+      "case_id": "T03",
+      "expression": "subject3.MotorReverse"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 12,
+      "case_id": "T08",
+      "expression": "subject8.CompletionLight"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 12,
+      "case_id": "T08",
+      "expression": "subject8.MotorReverse"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 12,
+      "case_id": "T09",
+      "expression": "subject9.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 13,
+      "case_id": "T09",
+      "expression": "subject9.MotorForward"
+    },
+    {
+      "expected": "FALSE",
+      "actual": "'TRUE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 12,
+      "case_id": "T10",
+      "expression": "subject10.CompletionLight"
+    },
+    {
+      "expected": "TRUE",
+      "actual": "'FALSE'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 16,
+      "case_id": "T10",
+      "expression": "subject10.MotorForward"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_HVAC_Control",
+  "notes": "No entry name was supplied, so the function block is named FB_HVAC_Control. The 30 s fan-start qualification uses the shared 10 ms scan semantics by accumulating T#10MS per qualifying call until T#30S is reached. The documented HVAC_MODE_SELECTOR values 0..3 produce the specified setpoint adjustments; any other value is handled defensively with a 0 degC adjustment. Outputs default to FALSE/0 in a fresh instance and are recomputed from current inputs on every call. No unsupported features are required.",
+  "pous": [
+    {
+      "name": "FB_HVAC_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_HVAC_Control\"\nVERSION : 1.0\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL;\n    TEMP_SETPOINT_ADJUST : INT;\nEND_VAR\nVAR\n    delayElapsed : TIME;\nEND_VAR\nVAR_TEMP\n    tempAdj : INT;\nEND_VAR",
+      "implementation": "IF #OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3) THEN\n    IF #delayElapsed < T#30S THEN\n        #delayElapsed := #delayElapsed + T#10MS;\n    END_IF;\nELSE\n    #delayElapsed := T#0S;\nEND_IF;\n\n#SUPPLY_FAN_RUN := #delayElapsed >= T#30S;\n\nCASE #HVAC_MODE_SELECTOR OF\n    0:\n        IF #OCCUPANCY_DETECTED THEN\n            #tempAdj := 0;\n        ELSIF #ENERGY_SAVING_MODE THEN\n            #tempAdj := 3;\n        ELSE\n            #tempAdj := 2;\n        END_IF;\n    1:\n        IF #OCCUPANCY_DETECTED THEN\n            #tempAdj := 0;\n        ELSE\n            #tempAdj := 1;\n        END_IF;\n    2:\n        IF #OCCUPANCY_DETECTED THEN\n            #tempAdj := 0;\n        ELSE\n            #tempAdj := 4;\n        END_IF;\n    3:\n        #tempAdj := 4;\n    ELSE\n        #tempAdj := 0;\nEND_CASE;\n\nIF #tempAdj > 4 THEN\n    #tempAdj := 4;\nELSIF #tempAdj < -4 THEN\n    #tempAdj := -4;\nEND_IF;\n\n#TEMP_SETPOINT_ADJUST := #tempAdj;"
+    }
+  ],
+  "duts": []
+}

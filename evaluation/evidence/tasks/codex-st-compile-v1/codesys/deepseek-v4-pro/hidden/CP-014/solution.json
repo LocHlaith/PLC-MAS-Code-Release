@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localIndex : INT;\n    localLength : INT;\n    localCh : BYTE;\n    localSegmentValue : UDINT;\n    localSegmentDigits : INT;\n    localSegmentCount : INT;\n    localAssembledValue : UDINT;\n    localDigit : UDINT;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := 0;\nlocalValid := TRUE;\nlocalSegmentValue := 0;\nlocalSegmentDigits := 0;\nlocalSegmentCount := 0;\nlocalAssembledValue := 0;\nlocalLength := LEN(ipText);\n\nIF localLength < 7 OR localLength > 15 THEN\n    localValid := FALSE;\nELSE\n    FOR localIndex := 0 TO localLength - 1 DO\n        localCh := ipText[localIndex];\n        IF (localCh >= BYTE#48) AND (localCh <= BYTE#57) THEN\n            localDigit := BYTE_TO_UDINT(localCh) - UDINT#48;\n            localSegmentValue := localSegmentValue * UDINT#10 + localDigit;\n            IF localSegmentValue > UDINT#255 THEN\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n            localSegmentDigits := localSegmentDigits + 1;\n        ELSIF localCh = BYTE#46 THEN\n            IF localSegmentDigits = 0 THEN\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n            localSegmentCount := localSegmentCount + 1;\n            IF localSegmentCount > 3 THEN\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n            localAssembledValue := SHL(localAssembledValue, 8) OR localSegmentValue;\n            localSegmentValue := 0;\n            localSegmentDigits := 0;\n        ELSE\n            localValid := FALSE;\n            EXIT;\n        END_IF;\n    END_FOR;\n\n    IF localValid THEN\n        IF localSegmentDigits = 0 THEN\n            localValid := FALSE;\n        ELSE\n            localSegmentCount := localSegmentCount + 1;\n            IF localSegmentCount <> 4 THEN\n                localValid := FALSE;\n            ELSE\n                localAssembledValue := SHL(localAssembledValue, 8) OR localSegmentValue;\n                ipValue := localAssembledValue;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

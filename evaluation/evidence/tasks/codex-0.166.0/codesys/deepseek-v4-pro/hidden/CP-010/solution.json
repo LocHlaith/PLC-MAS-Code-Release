@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_temperature_logic_control",
+  "pous": [
+    {
+      "name": "FB_temperature_logic_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_temperature_logic_control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeaterRunTime : TIME;\n    CoolDownTime : TIME;\n    OverheatActive : BOOL;\n    SensorFault : BOOL;\nEND_VAR",
+      "implementation": "SensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\nIF OverheatActive THEN\n    HeaterOutput := FALSE;\n    CoolDownTime := CoolDownTime + T#10MS;\n    IF CoolDownTime >= T#3S THEN\n        OverheatActive := FALSE;\n        CoolDownTime := T#0MS;\n    END_IF;\nELSE\n    IF SensorFault THEN\n        HeaterOutput := FALSE;\n        HeaterRunTime := T#0MS;\n    ELSIF TemperatureSensorInput < SetTemperature THEN\n        HeaterOutput := TRUE;\n        IF HeaterRunTime >= T#5S THEN\n            OverheatActive := TRUE;\n            HeaterOutput := FALSE;\n            HeaterRunTime := T#0MS;\n            CoolDownTime := T#0MS;\n        ELSE\n            HeaterRunTime := HeaterRunTime + T#10MS;\n        END_IF;\n    ELSE\n        HeaterOutput := FALSE;\n        HeaterRunTime := T#0MS;\n    END_IF;\nEND_IF;\n\nCurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nHeaterStatus := HeaterOutput;\nOverheatProtection := OverheatActive;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Overheat (5 s) and cooldown (3 s) intervals are derived from the fixed 10 ms invocation period."
+}

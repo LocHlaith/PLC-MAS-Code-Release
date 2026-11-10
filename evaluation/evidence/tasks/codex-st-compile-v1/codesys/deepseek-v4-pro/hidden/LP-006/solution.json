@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    Samples : ARRAY[0..4] OF LREAL;\n    Temp : ARRAY[0..4] OF LREAL;\n    LastSample : BOOL;\n    Rising : BOOL;\n    localI : INT;\n    localJ : INT;\n    localN : INT;\n    localTemp : LREAL;\nEND_VAR",
+      "implementation": "Rising := Sample AND NOT LastSample;\nLastSample := Sample;\n\nIF Reset THEN\n    Count := 0;\n    Median := 0.0;\n    FOR localI := 0 TO 4 DO\n        Samples[localI] := 0.0;\n    END_FOR;\nELSIF Rising THEN\n    IF Count < 5 THEN\n        Samples[Count] := Value;\n        Count := Count + 1;\n    ELSE\n        FOR localI := 0 TO 3 DO\n            Samples[localI] := Samples[localI + 1];\n        END_FOR;\n        Samples[4] := Value;\n    END_IF;\nEND_IF;\n\nlocalN := USINT_TO_INT(Count);\nIF localN = 0 THEN\n    Median := 0.0;\nELSE\n    FOR localI := 0 TO localN - 1 DO\n        Temp[localI] := Samples[localI];\n    END_FOR;\n\n    IF localN > 1 THEN\n        FOR localI := 0 TO localN - 2 DO\n            FOR localJ := localI + 1 TO localN - 1 DO\n                IF Temp[localJ] < Temp[localI] THEN\n                    localTemp := Temp[localI];\n                    Temp[localI] := Temp[localJ];\n                    Temp[localJ] := localTemp;\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    IF localN MOD 2 = 1 THEN\n        Median := Temp[(localN - 1) / 2];\n    ELSE\n        Median := (Temp[localN / 2 - 1] + Temp[localN / 2]) / 2.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Reset takes precedence over a Sample rising edge occurring in the same invocation; the rolling window is stored in chronological order."
+}

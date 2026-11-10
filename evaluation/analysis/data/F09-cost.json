@@ -1,0 +1,290 @@
+[
+  {
+    "condition_id": "codex-0.166.0/codesys/gpt-6.1-sol/hidden",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.1723356000000003,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 52,
+    "calls": 52
+  },
+  {
+    "condition_id": "codex-0.166.0/tia-portal/gpt-6.1-sol/hidden",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.7902308,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 50,
+    "calls": 50
+  },
+  {
+    "condition_id": "codex-0.166.0/codesys/gpt-6.1-sol/visible",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.0985527999999998,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 52,
+    "calls": 52
+  },
+  {
+    "condition_id": "codex-0.166.0/tia-portal/gpt-6.1-sol/visible",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.4604572,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 50,
+    "calls": 50
+  },
+  {
+    "condition_id": "codex-st-compile-v1/codesys/gpt-6.1-sol/hidden",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.660044,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 52,
+    "calls": 52
+  },
+  {
+    "condition_id": "codex-st-compile-v1/tia-portal/gpt-6.1-sol/hidden",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.8347048,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 50,
+    "calls": 50
+  },
+  {
+    "condition_id": "codex-st-compile-v1/codesys/gpt-6.1-sol/visible",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.700966,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 52,
+    "calls": 52
+  },
+  {
+    "condition_id": "codex-st-compile-v1/tia-portal/gpt-6.1-sol/visible",
+    "scenario": "standard input/output subtotal",
+    "usd": 2.554642,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 50,
+    "calls": 50
+  },
+  {
+    "condition_id": "codex-st-intent-v1/codesys/gpt-6.1-sol/no_answer",
+    "scenario": "standard input/output subtotal",
+    "usd": 10.9388836,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 98,
+    "calls": 98
+  },
+  {
+    "condition_id": "codex-st-intent-v1/tia-portal/gpt-6.1-sol/no_answer",
+    "scenario": "standard input/output subtotal",
+    "usd": 12.7403148,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 100,
+    "calls": 100
+  },
+  {
+    "condition_id": "codex-st-intent-v1/codesys/gpt-6.1-sol/answered",
+    "scenario": "standard input/output subtotal",
+    "usd": 10.6396676,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 99,
+    "calls": 99
+  },
+  {
+    "condition_id": "codex-st-intent-v1/tia-portal/gpt-6.1-sol/answered",
+    "scenario": "standard input/output subtotal",
+    "usd": 12.6775024,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 100,
+    "calls": 100
+  },
+  {
+    "condition_id": "codex-0.166.0/codesys/deepseek-v4-pro/hidden",
+    "scenario": "off-peak",
+    "usd": 1.2757594079999999,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 58,
+    "calls": 58
+  },
+  {
+    "condition_id": "codex-0.166.0/codesys/deepseek-v4-pro/hidden",
+    "scenario": "peak",
+    "usd": 2.5515188159999997,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 58,
+    "calls": 58
+  },
+  {
+    "condition_id": "codex-0.166.0/tia-portal/deepseek-v4-pro/hidden",
+    "scenario": "off-peak",
+    "usd": 1.712401592,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 57,
+    "calls": 57
+  },
+  {
+    "condition_id": "codex-0.166.0/tia-portal/deepseek-v4-pro/hidden",
+    "scenario": "peak",
+    "usd": 3.424803184,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 57,
+    "calls": 57
+  },
+  {
+    "condition_id": "codex-0.166.0/codesys/deepseek-v4-pro/visible",
+    "scenario": "off-peak",
+    "usd": 1.137242172,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 57,
+    "calls": 57
+  },
+  {
+    "condition_id": "codex-0.166.0/codesys/deepseek-v4-pro/visible",
+    "scenario": "peak",
+    "usd": 2.274484344,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 57,
+    "calls": 57
+  },
+  {
+    "condition_id": "codex-0.166.0/tia-portal/deepseek-v4-pro/visible",
+    "scenario": "off-peak",
+    "usd": 1.54402798,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 55,
+    "calls": 55
+  },
+  {
+    "condition_id": "codex-0.166.0/tia-portal/deepseek-v4-pro/visible",
+    "scenario": "peak",
+    "usd": 3.08805596,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 55,
+    "calls": 55
+  },
+  {
+    "condition_id": "codex-st-compile-v1/codesys/deepseek-v4-pro/hidden",
+    "scenario": "off-peak",
+    "usd": 0.9465129080000001,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 53,
+    "calls": 54
+  },
+  {
+    "condition_id": "codex-st-compile-v1/codesys/deepseek-v4-pro/hidden",
+    "scenario": "peak",
+    "usd": 1.8930258160000002,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 53,
+    "calls": 54
+  },
+  {
+    "condition_id": "codex-st-compile-v1/tia-portal/deepseek-v4-pro/hidden",
+    "scenario": "off-peak",
+    "usd": 1.7582104319999998,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 53,
+    "calls": 53
+  },
+  {
+    "condition_id": "codex-st-compile-v1/tia-portal/deepseek-v4-pro/hidden",
+    "scenario": "peak",
+    "usd": 3.5164208639999996,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 53,
+    "calls": 53
+  },
+  {
+    "condition_id": "codex-st-compile-v1/codesys/deepseek-v4-pro/visible",
+    "scenario": "off-peak",
+    "usd": 1.032228472,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 52,
+    "calls": 52
+  },
+  {
+    "condition_id": "codex-st-compile-v1/codesys/deepseek-v4-pro/visible",
+    "scenario": "peak",
+    "usd": 2.064456944,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 52,
+    "calls": 52
+  },
+  {
+    "condition_id": "codex-st-compile-v1/tia-portal/deepseek-v4-pro/visible",
+    "scenario": "off-peak",
+    "usd": 1.6906569239999998,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 54,
+    "calls": 54
+  },
+  {
+    "condition_id": "codex-st-compile-v1/tia-portal/deepseek-v4-pro/visible",
+    "scenario": "peak",
+    "usd": 3.3813138479999996,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 54,
+    "calls": 54
+  },
+  {
+    "condition_id": "codex-st-intent-v1/codesys/deepseek-v4-pro/no_answer",
+    "scenario": "off-peak",
+    "usd": 3.1654270120000003,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 99,
+    "calls": 99
+  },
+  {
+    "condition_id": "codex-st-intent-v1/codesys/deepseek-v4-pro/no_answer",
+    "scenario": "peak",
+    "usd": 6.330854024000001,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 99,
+    "calls": 99
+  },
+  {
+    "condition_id": "codex-st-intent-v1/tia-portal/deepseek-v4-pro/no_answer",
+    "scenario": "off-peak",
+    "usd": 3.769385708,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 104,
+    "calls": 104
+  },
+  {
+    "condition_id": "codex-st-intent-v1/tia-portal/deepseek-v4-pro/no_answer",
+    "scenario": "peak",
+    "usd": 7.538771416,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 104,
+    "calls": 104
+  },
+  {
+    "condition_id": "codex-st-intent-v1/codesys/deepseek-v4-pro/answered",
+    "scenario": "off-peak",
+    "usd": 3.2436964560000003,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 98,
+    "calls": 98
+  },
+  {
+    "condition_id": "codex-st-intent-v1/codesys/deepseek-v4-pro/answered",
+    "scenario": "peak",
+    "usd": 6.487392912000001,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 98,
+    "calls": 98
+  },
+  {
+    "condition_id": "codex-st-intent-v1/tia-portal/deepseek-v4-pro/answered",
+    "scenario": "off-peak",
+    "usd": 3.9381041039999998,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 105,
+    "calls": 105
+  },
+  {
+    "condition_id": "codex-st-intent-v1/tia-portal/deepseek-v4-pro/answered",
+    "scenario": "peak",
+    "usd": 7.8762082079999995,
+    "scope": "retained allocated input/output subtotal",
+    "usage_calls": 105,
+    "calls": 105
+  }
+]

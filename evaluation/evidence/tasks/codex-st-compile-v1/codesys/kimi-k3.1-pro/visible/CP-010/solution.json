@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "notes": "Uses exact 10 ms invocation ticks. Heating trips before another on-scan after 500 completed on-scans; cooling lasts 300 complete off-scans including the trip scan. Sensor faults force the heater off while cooling continues.",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Temperature_Logic_Control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    localOnScans : UDINT;\n    localCoolingScans : UDINT;\n    localTrip : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nlocalTrip := NOT OverheatProtection AND HeaterOutput AND (localOnScans >= UDINT#500);\n\nIF localTrip THEN\n    OverheatProtection := TRUE;\n    localCoolingScans := UDINT#1;\nELSIF OverheatProtection AND (localCoolingScans < UDINT#300) THEN\n    localCoolingScans := localCoolingScans + UDINT#1;\nELSE\n    OverheatProtection := FALSE;\n    localCoolingScans := UDINT#0;\nEND_IF;\n\nIF OverheatProtection OR (TemperatureSensorInput < REAL#0.0) OR (TemperatureSensorInput > REAL#100.0) THEN\n    HeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    HeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    HeaterOutput := FALSE;\nEND_IF;\n\nIF HeaterOutput AND (localOnScans < UDINT#4294967295) THEN\n    localOnScans := localOnScans + UDINT#1;\nELSIF NOT HeaterOutput THEN\n    localOnScans := UDINT#0;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_RecipeManagementSystem",
+  "notes": "No platform incompatibilities identified for CODESYS V3.5 SP22 Structured Text. The task did not supply an explicit task ID, so the function block was named FB_RecipeManagementSystem. Requests are handled as rising edges with priority query > add > delete > modify, and every edge is consumed each scan. Match and empty-slot detection use the database contents at entry. recipeQueryResult retains its value except on a successful query. Deletion clears only recipeID. Status codes 16#8001..16#8005 are used as specified.",
+  "pous": [
+    {
+      "name": "FB_RecipeManagementSystem",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_RecipeManagementSystem\nVAR_INPUT\n    addRecipe : BOOL;\n    deleteRecipe : BOOL;\n    modifyRecipe : BOOL;\n    queryRecipe : BOOL;\n    recipeIn : ST_Recipe;\nEND_VAR\nVAR_OUTPUT\n    recipeAdded : BOOL;\n    recipeDeleted : BOOL;\n    recipeModified : BOOL;\n    recipeQueryResult : ST_Recipe;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    recipe : ARRAY[1..10] OF ST_Recipe;\nEND_VAR\nVAR\n    addRecipePrev : BOOL;\n    deleteRecipePrev : BOOL;\n    modifyRecipePrev : BOOL;\n    queryRecipePrev : BOOL;\n    rqAdd : BOOL;\n    rqDelete : BOOL;\n    rqModify : BOOL;\n    rqQuery : BOOL;\n    matchIdx : INT;\n    emptyIdx : INT;\n    i : INT;\nEND_VAR",
+      "implementation": "recipeAdded := FALSE;\nrecipeDeleted := FALSE;\nrecipeModified := FALSE;\nerror := FALSE;\nstatus := 0;\n\nrqQuery := queryRecipe AND NOT queryRecipePrev;\nrqAdd := addRecipe AND NOT addRecipePrev;\nrqDelete := deleteRecipe AND NOT deleteRecipePrev;\nrqModify := modifyRecipe AND NOT modifyRecipePrev;\n\nmatchIdx := 0;\nemptyIdx := 0;\nFOR i := 1 TO 10 DO\n    IF recipe[i].recipeID <> 0 THEN\n        IF recipe[i].recipeID = recipeIn.recipeID THEN\n            matchIdx := i;\n        END_IF\n    ELSIF emptyIdx = 0 THEN\n        emptyIdx := i;\n    END_IF\nEND_FOR\n\nIF rqQuery THEN\n    IF matchIdx > 0 THEN\n        recipeQueryResult := recipe[matchIdx];\n    ELSE\n        error := TRUE;\n        status := 16#8001;\n    END_IF\nELSIF rqAdd THEN\n    IF (recipeIn.recipeID = 0) OR (matchIdx > 0) THEN\n        error := TRUE;\n        status := 16#8002;\n    ELSIF emptyIdx = 0 THEN\n        error := TRUE;\n        status := 16#8003;\n    ELSE\n        recipe[emptyIdx] := recipeIn;\n        recipeAdded := TRUE;\n    END_IF\nELSIF rqDelete THEN\n    IF matchIdx = 0 THEN\n        error := TRUE;\n        status := 16#8004;\n    ELSE\n        recipe[matchIdx].recipeID := 0;\n        recipeDeleted := TRUE;\n    END_IF\nELSIF rqModify THEN\n    IF matchIdx = 0 THEN\n        error := TRUE;\n        status := 16#8005;\n    ELSE\n        recipe[matchIdx] := recipeIn;\n        recipeModified := TRUE;\n    END_IF\nEND_IF\n\nqueryRecipePrev := queryRecipe;\naddRecipePrev := addRecipe;\ndeleteRecipePrev := deleteRecipe;\nmodifyRecipePrev := modifyRecipe;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE ST_Recipe :\nSTRUCT\n    recipeID : INT;\n    ingredientType : INT;\n    ingredientRatio : REAL;\n    productionTemperature : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

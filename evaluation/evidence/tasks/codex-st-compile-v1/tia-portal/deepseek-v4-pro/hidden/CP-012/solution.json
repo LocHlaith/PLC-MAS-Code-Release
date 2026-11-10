@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_SlabThicknessAlarm",
+  "notes": "No entry name was specified, so FB_SlabThicknessAlarm was chosen. Power-up initialization is performed on the first invocation via an initDone flag; plain VAR storage also starts at zero in a fresh instance. The LTIME accumulator is advanced by the TIME CycleTime using implicit TIME-to-LTIME widening. No external libraries, custom types, or additional POUs are required.",
+  "pous": [
+    {
+      "name": "FB_SlabThicknessAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_SlabThicknessAlarm\"\nVERSION : 0.1\n\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\n\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL;\n    Slab_Fault_Counter : UINT;\n    Slab_Runtime_Accumulator : LTIME;\n    Slab_Fault_History : ARRAY[0..4] OF DINT;\nEND_VAR\n\nVAR\n    initDone : BOOL;\n    lastValidFault : BOOL;\n    alarmActive : BOOL;\n    holdElapsed : TIME;\n    faultCount : UINT;\n    runtimeAcc : LTIME;\n    history : ARRAY[0..4] OF DINT;\nEND_VAR\n\nVAR_TEMP\n    idx : INT;\n    validFault : BOOL;\n    risingEdge : BOOL;\nEND_VAR",
+      "implementation": "IF NOT #initDone THEN\n    #faultCount := UINT#0;\n    #runtimeAcc := LTIME#0NS;\n    FOR #idx := 0 TO 4 DO\n        #history[#idx] := DINT#0;\n    END_FOR;\n    #alarmActive := FALSE;\n    #holdElapsed := T#0MS;\n    #lastValidFault := FALSE;\n    #initDone := TRUE;\nEND_IF;\n\n#validFault := #THICKNESS_SIGNAL_VALID AND #THICKNESS_FAULT;\n#risingEdge := #validFault AND NOT #lastValidFault;\n\nIF NOT #THICKNESS_SIGNAL_VALID THEN\n    #alarmActive := FALSE;\n    #holdElapsed := T#0MS;\nELSE\n    IF #risingEdge THEN\n        #holdElapsed := T#0MS;\n    END_IF;\n    IF #validFault THEN\n        #alarmActive := TRUE;\n    ELSIF #alarmActive AND (#holdElapsed < T#500MS) THEN\n        #alarmActive := TRUE;\n    ELSE\n        #alarmActive := FALSE;\n    END_IF;\n    IF #alarmActive AND NOT #risingEdge THEN\n        #holdElapsed := #holdElapsed + #CycleTime;\n    END_IF;\nEND_IF;\n\n#lastValidFault := #validFault;\n\nIF #risingEdge THEN\n    #faultCount := #faultCount + UINT#1;\n    FOR #idx := 4 TO 1 BY -1 DO\n        #history[#idx] := #history[#idx - 1];\n    END_FOR;\n    #history[0] := #FaultTimestamp;\nEND_IF;\n\nIF #CUTTING_RUN AND #THICKNESS_SIGNAL_VALID AND NOT #THICKNESS_FAULT THEN\n    #runtimeAcc := #runtimeAcc + #CycleTime;\nEND_IF;\n\n#THICKNESS_ALARM := #alarmActive;\n#Slab_Fault_Counter := #faultCount;\n#Slab_Runtime_Accumulator := #runtimeAcc;\n#Slab_Fault_History := #history;"
+    }
+  ],
+  "duts": []
+}

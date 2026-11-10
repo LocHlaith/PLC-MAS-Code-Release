@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "notes": "No task ID was supplied, so a title-based entry-point name is used. Timing uses the specified exact 10 ms invocation period. DebounceTime must be positive.",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_and_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL := FALSE;\n    Weld_Soft_Start_Active : BOOL := TRUE;\nEND_VAR\nVAR\n    localStartupAge : TIME := T#0ms;\n    localQualifiedGapTime : TIME := T#0ms;\n    localGapExceeded : BOOL;\n    localEStopInactive : BOOL;\n    localDebounceTime : TIME;\nEND_VAR",
+      "implementation": "localGapExceeded := Gap_Exceeded;\nlocalEStopInactive := Weld_E_Stop_NC;\nlocalDebounceTime := DebounceTime;\n\n(* Startup status uses age at invocation entry. *)\nWeld_Soft_Start_Active := localStartupAge < T#5s;\nIF localStartupAge < T#5s THEN\n    IF (T#5s - localStartupAge) <= T#10ms THEN\n        localStartupAge := T#5s;\n    ELSE\n        localStartupAge := localStartupAge + T#10ms;\n    END_IF;\nEND_IF;\n\n(* Saturate before addition to avoid TIME overflow. *)\nIF Weld_Soft_Start_Active OR (NOT localEStopInactive) OR (NOT localGapExceeded) THEN\n    localQualifiedGapTime := T#0ms;\nELSIF localQualifiedGapTime >= localDebounceTime THEN\n    localQualifiedGapTime := localDebounceTime;\nELSIF (localDebounceTime - localQualifiedGapTime) <= T#10ms THEN\n    localQualifiedGapTime := localDebounceTime;\nELSE\n    localQualifiedGapTime := localQualifiedGapTime + T#10ms;\nEND_IF;\n\nOperator_Alert := (NOT Weld_Soft_Start_Active)\n    AND localEStopInactive\n    AND localGapExceeded\n    AND (localQualifiedGapTime >= localDebounceTime);"
+    }
+  ],
+  "duts": []
+}

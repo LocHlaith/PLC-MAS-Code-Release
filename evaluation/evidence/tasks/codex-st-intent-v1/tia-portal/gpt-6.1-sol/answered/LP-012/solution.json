@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "Targets Siemens TIA Portal V21 SCL; native CODESYS V3 source compatibility is not provided. String[16] preserves the requested STRING(16) capacity. Each 10 ms invocation replaces both outputs using the current Text sample. No external libraries or timing instructions are required.",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Text : String[16];\nEND_VAR\nVAR_OUTPUT\n    Value : Int := 0;\n    Error : Bool := FALSE;\nEND_VAR\nVAR_TEMP\n    textLength : Int;\n    characterIndex : Int;\n    characterCode : Byte;\n    digitValue : DInt;\n    magnitude : DInt;\n    magnitudeLimit : DInt;\n    prefixLimit : DInt;\n    finalDigitLimit : DInt;\n    negativeSign : Bool;\n    fieldValid : Bool;\nEND_VAR",
+      "implementation": "#Value := 0;\n#Error := TRUE;\n#textLength := LEN(#Text);\n#characterIndex := 1;\n#characterCode := B#16#00;\n#digitValue := DINT#0;\n#magnitude := DINT#0;\n#magnitudeLimit := DINT#32767;\n#negativeSign := FALSE;\n#fieldValid := (#textLength > 0);\n\nIF #fieldValid THEN\n    #characterCode := CHAR_TO_BYTE(#Text[#characterIndex]);\n    IF #characterCode = B#16#2D THEN\n        #negativeSign := TRUE;\n        #magnitudeLimit := DINT#32768;\n        #characterIndex := 2;\n    ELSIF #characterCode = B#16#2B THEN\n        #characterIndex := 2;\n    END_IF;\n\n    IF #characterIndex > #textLength THEN\n        #fieldValid := FALSE;\n    END_IF;\nEND_IF;\n\n#prefixLimit := #magnitudeLimit / DINT#10;\n#finalDigitLimit := #magnitudeLimit MOD DINT#10;\n\nWHILE #fieldValid AND (#characterIndex <= #textLength) DO\n    #characterCode := CHAR_TO_BYTE(#Text[#characterIndex]);\n    IF (#characterCode < B#16#30) OR (#characterCode > B#16#39) THEN\n        #fieldValid := FALSE;\n    ELSE\n        #digitValue := BYTE_TO_DINT(#characterCode) - DINT#48;\n        IF (#magnitude > #prefixLimit) OR ((#magnitude = #prefixLimit) AND (#digitValue > #finalDigitLimit)) THEN\n            #fieldValid := FALSE;\n        ELSE\n            #magnitude := (#magnitude * DINT#10) + #digitValue;\n        END_IF;\n    END_IF;\n    #characterIndex := #characterIndex + 1;\nEND_WHILE;\n\nIF #fieldValid THEN\n    IF #negativeSign THEN\n        #magnitude := -#magnitude;\n    END_IF;\n    #Value := DINT_TO_INT(#magnitude);\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

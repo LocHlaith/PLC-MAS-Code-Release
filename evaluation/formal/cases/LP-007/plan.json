@@ -1,0 +1,22 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "reviewed_source_sha256": "4a5608573487810d1da0f58de774a8071298c69184a06174e352ec955390fc49",
+  "evaluation_prompt_sha256": "ee3d0b68d89f62d47b50fbe6cb7735d44a8a97cc4a6d5bb7dbca19bdd08b1b0c",
+  "proof_sha256": "2c2b19817bd3f8f15581768ae0a067951fd328a62c8bc7c246e6908c73fb3031",
+  "lemmas": [
+    {
+      "file": "control-and-storage-bit.scl",
+      "sha256": "858c09ffa0d9e4e57bc6cad0115bfa4952cda0d90b3c78157af8940bbfda044b",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free source/helper; exact floored rate cap and scaled TwoSum directed rounding, with all encoding adjustments finite and in range."
+}

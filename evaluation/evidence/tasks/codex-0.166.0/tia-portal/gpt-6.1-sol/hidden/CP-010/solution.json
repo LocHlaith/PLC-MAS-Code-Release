@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_temperature_logic_control",
+  "notes": "The caller supplies the analog temperature through TemperatureSensorInput. Timing uses exact 10 ms calls: continuous heating trips at 5.01 s, followed by a 3.00 s lockout. Equal temperatures preserve the heater state.",
+  "pous": [
+    {
+      "name": "FB_temperature_logic_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_temperature_logic_control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeatingTicks : DINT := 0;\n    CoolingTicks : DINT := 0;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n// The trip call starts the cooldown at elapsed time zero.\nIF #OverheatProtection THEN\n    #CoolingTicks := #CoolingTicks + 1;\n    IF #CoolingTicks >= 300 THEN\n        #OverheatProtection := FALSE;\n        #CoolingTicks := 0;\n    END_IF;\nELSE\n    #CoolingTicks := 0;\nEND_IF;\n\n// Advance elapsed heating time using the preceding output state.\n// The turn-on call itself leaves HeatingTicks at zero.\nIF #HeaterOutput THEN\n    #HeatingTicks := #HeatingTicks + 1;\n    IF #HeatingTicks > 500 THEN\n        #OverheatProtection := TRUE;\n        #CoolingTicks := 0;\n    END_IF;\nELSE\n    #HeatingTicks := 0;\nEND_IF;\n\n// Faults and protection override the temperature command.\nIF (#TemperatureSensorInput < 0.0)\n    OR (#TemperatureSensorInput > 100.0)\n    OR #OverheatProtection THEN\n    #HeaterOutput := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #HeaterOutput := TRUE;\nELSIF #TemperatureSensorInput > #SetTemperature THEN\n    #HeaterOutput := FALSE;\nEND_IF;\n\nIF NOT #HeaterOutput THEN\n    #HeatingTicks := 0;\nEND_IF;\n\n#HeaterStatus := #HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

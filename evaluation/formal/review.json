@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-04",
+  "contract_set": "current",
+  "baseline_commit": "3556d67fb1d0aa17208653c4357a97481b283ffc",
+  "specification_versions": {
+    "2.0": 48,
+    "2.0.1": 2
+  },
+  "historical_review": "../results/reference/formal/reference-v21/review.json",
+  "scope": "Restored complete original 2.0 contracts; reviewed retained source arguments and exact-mean replacement. Written mathematics and source/native-model correspondence are reviewed, not mechanically checked by the runner.",
+  "case_index_sha256": "cf4d29c297bf9f21cdc7e22a1d07a3d05a0dd78498931bdfaf55ac10bf22b01a",
+  "compatibility": {
+    "identical_complete_records": 48,
+    "identical_public_questions": 50,
+    "shared_semantics": "byte-identical to 2.0",
+    "errata": [
+      "CP-008:E001",
+      "CP-009:E002"
+    ]
+  },
+  "source_changes": {
+    "CP009": "Exact 66-limb signed accumulation, exact division and one nearest-even binary64 rounding."
+  },
+  "review_findings": [
+    "LP-006 hold, LP-014 exact knots and CP-020 temperature holds strengthen the original equations; additional 2.1 properties removed.",
+    "LP-012 integer safety already belongs to the 2.0 conventions.",
+    "LP-007 directed rounding meets the original nominal full-step equation within 2^-45 per active call and 1e-282 at the cutoff.",
+    "CP-018 positive DINT capacity is already in the original question; item/buffer nonoverlap is a physical binding qualification premise.",
+    "CP-008 finite old-tolerance results remain accepted even where correctly signed final-overflow infinity is permitted.",
+    "CP-009 removes the magnitude-scaled error allowance; root, word_proofs and timer_route_proofs reviewed every integer helper loop, range and rounding case.",
+    "New functional assertions inspect finite/infinity encodings before arithmetic; original frozen host bytes are covered by all-50 golden digests."
+  ],
+  "native_recheck": {
+    "tasks": 50,
+    "outcomes": {
+      "PROVED": 50
+    }
+  },
+  "supplementary_exact_mean": {
+    "probes": 1522,
+    "oracle": "Independent Fraction exact sum/mean; supplementary algorithm probes, not native PLC execution."
+  },
+  "unit_checks": {
+    "evaluation": 74,
+    "specifications": 17
+  },
+  "acceptance_tests": {
+    "case_ids": 500,
+    "modified_cases": [
+      "CP-008:T06",
+      "CP-009:T07"
+    ],
+    "new_native_vendor_simulation": false
+  },
+  "archived_experiments": {
+    "closeout_check": "pass",
+    "context_audit": "pass",
+    "generation_invocations": 330,
+    "status": "closed_with_unassessed_cases"
+  },
+  "interfaces": {
+    "correct_replacement": "PROVED",
+    "incorrect_replacement": "DISPROVED",
+    "typed_fifo": "PROVED",
+    "obsolete_behaviors_disproved": 3
+  }
+}

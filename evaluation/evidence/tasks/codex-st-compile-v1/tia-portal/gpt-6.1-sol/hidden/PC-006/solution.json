@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Uses synthetic 10 ms ticks without system timers. Both directions are initially ready; each release interval starts at zero when its command turns off.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool;\n    RunRight : Bool;\n    Conflict : Bool;\nEND_VAR\nVAR\n    Initialized : Bool;\n    LeftOffTicks : Int;\n    RightOffTicks : Int;\nEND_VAR",
+      "implementation": "IF NOT #Initialized THEN\n    #RunLeft := FALSE;\n    #RunRight := FALSE;\n    #LeftOffTicks := 10;\n    #RightOffTicks := 10;\n    #Initialized := TRUE;\nELSE\n    // Advance release clocks using the preceding invocation's commands.\n    IF #RunLeft THEN\n        #LeftOffTicks := 0;\n    ELSIF #LeftOffTicks < 10 THEN\n        #LeftOffTicks := #LeftOffTicks + 1;\n    END_IF;\n\n    IF #RunRight THEN\n        #RightOffTicks := 0;\n    ELSIF #RightOffTicks < 10 THEN\n        #RightOffTicks := #RightOffTicks + 1;\n    END_IF;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\n#RunLeft := #Permit AND #Left AND NOT #Right AND (#RightOffTicks >= 10);\n#RunRight := #Permit AND #Right AND NOT #Left AND (#LeftOffTicks >= 10);\n\n// An energized command has accumulated no release time.\nIF #RunLeft THEN\n    #LeftOffTicks := 0;\nEND_IF;\nIF #RunRight THEN\n    #RightOffTicks := 0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

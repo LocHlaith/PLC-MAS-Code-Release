@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_WeldGapAlarm",
+  "notes": "The task omits an explicit POU name, so FB_WeldGapAlarm was adopted. Both clarification questions were unavailable, so the plan's provisional choices apply: (1) an active emergency stop (Weld_E_Stop_NC FALSE) does not force Weld_Soft_Start_Active FALSE; that output continues to report only the 5-second inhibition window, while Operator_Alert and the debounce accumulator respond to the stop; (2) the 5-second inhibition clock keeps running from power-up through an emergency stop, so monitoring resumes at an absolute 5 s. Debounce accumulates T#10MS per qualifying TRUE sample, arms on an inclusive >= DebounceTime comparison, and saturates at DebounceTime; the power-up clock saturates at T#5S. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_WeldGapAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_WeldGapAlarm\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localElapsed : TIME := T#0MS;\n    localDebounce : TIME := T#0MS;\nEND_VAR",
+      "implementation": "IF NOT Weld_E_Stop_NC THEN\n    Operator_Alert := FALSE;\n    localDebounce := T#0MS;\n    IF localElapsed < T#5S THEN\n        Weld_Soft_Start_Active := TRUE;\n    ELSE\n        Weld_Soft_Start_Active := FALSE;\n    END_IF;\nELSIF localElapsed < T#5S THEN\n    Operator_Alert := FALSE;\n    Weld_Soft_Start_Active := TRUE;\n    localDebounce := T#0MS;\nELSE\n    Weld_Soft_Start_Active := FALSE;\n    IF Gap_Exceeded THEN\n        localDebounce := localDebounce + T#10MS;\n        IF localDebounce > DebounceTime THEN\n            localDebounce := DebounceTime;\n        END_IF;\n        IF localDebounce >= DebounceTime THEN\n            Operator_Alert := TRUE;\n        ELSE\n            Operator_Alert := FALSE;\n        END_IF;\n    ELSE\n        localDebounce := T#0MS;\n        Operator_Alert := FALSE;\n    END_IF;\nEND_IF;\n\nIF localElapsed < T#5S THEN\n    localElapsed := localElapsed + T#10MS;\n    IF localElapsed > T#5S THEN\n        localElapsed := T#5S;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

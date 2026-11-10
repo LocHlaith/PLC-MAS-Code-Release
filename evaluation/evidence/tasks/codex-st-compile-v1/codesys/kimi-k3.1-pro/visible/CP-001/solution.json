@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Filling_Line_Control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    localPhase : INT;\n    previousCleaningConfirmButton : BOOL;\n    previousFillingConfirmButton : BOOL;\n    previousCappingConfirmButton : BOOL;\n    previousPackingConfirmButton : BOOL;\n    previousFinishedButton : BOOL;\nEND_VAR",
+      "implementation": "CASE localPhase OF\n    0:\n        IF bottleSensor THEN\n            localPhase := 1;\n        END_IF;\n    1:\n        IF cleaningConfirmButton AND NOT previousCleaningConfirmButton THEN\n            localPhase := 2;\n        END_IF;\n    2:\n        IF fillingConfirmButton AND NOT previousFillingConfirmButton THEN\n            localPhase := 3;\n        END_IF;\n    3:\n        IF cappingConfirmButton AND NOT previousCappingConfirmButton THEN\n            localPhase := 4;\n        END_IF;\n    4:\n        IF packingConfirmButton AND NOT previousPackingConfirmButton THEN\n            localPhase := 5;\n        END_IF;\n    5:\n        IF finishedButton AND NOT previousFinishedButton THEN\n            localPhase := 0;\n        END_IF;\nEND_CASE;\n\npreviousCleaningConfirmButton := cleaningConfirmButton;\npreviousFillingConfirmButton := fillingConfirmButton;\npreviousCappingConfirmButton := cappingConfirmButton;\npreviousPackingConfirmButton := packingConfirmButton;\npreviousFinishedButton := finishedButton;\n\nPump_Motor := (localPhase = 1);\nFilling_Valve := (localPhase = 2);\nCapping_Machine := (localPhase = 3);\nPacking_Machine := (localPhase = 4);\nCompletion_Light := (localPhase = 5);"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements rising-edge confirmations accepted only in their current phase, with all button histories updated every invocation and at most one phase transition per call."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Store : Bool;\n    Retrieve : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Occupied : Array[1..9] of Bool;\n    Count : USInt;\n    Free : USInt;\n    SelectedSlot : USInt;\n    Status : Word;\nEND_VAR\nVAR\n    Store_R : Bool := FALSE;\n    Retrieve_R : Bool := FALSE;\n    Slots : Array[1..9] of Bool;\n    i : Int;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #i := 1 TO 9 DO\n        #Slots[#i] := FALSE;\n    END_FOR;\n    #SelectedSlot := USINT#0;\n    #Status := W#16#0;\nELSIF (#Store AND NOT #Store_R) AND (#Retrieve AND NOT #Retrieve_R) THEN\n    #SelectedSlot := USINT#0;\n    #Status := W#16#8003;\nELSIF (#Store AND NOT #Store_R) THEN\n    #SelectedSlot := USINT#0;\n    #Status := W#16#0;\n    FOR #i := 9 TO 1 BY -1 DO\n        IF NOT #Slots[#i] THEN\n            #Slots[#i] := TRUE;\n            #SelectedSlot := INT_TO_USINT(#i);\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF #SelectedSlot = USINT#0 THEN\n        #Status := W#16#8001;\n    END_IF;\nELSIF (#Retrieve AND NOT #Retrieve_R) THEN\n    #SelectedSlot := USINT#0;\n    #Status := W#16#0;\n    FOR #i := 1 TO 9 DO\n        IF #Slots[#i] THEN\n            #Slots[#i] := FALSE;\n            #SelectedSlot := INT_TO_USINT(#i);\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF #SelectedSlot = USINT#0 THEN\n        #Status := W#16#8002;\n    END_IF;\nELSE\n    #SelectedSlot := USINT#0;\n    #Status := W#16#0;\nEND_IF;\n\n#Store_R := #Store;\n#Retrieve_R := #Retrieve;\n\n#Count := USINT#0;\n#Free := USINT#0;\nFOR #i := 1 TO 9 DO\n    #Occupied[#i] := #Slots[#i];\n    IF #Slots[#i] THEN\n        #Count := #Count + USINT#1;\n    ELSE\n        #Free := #Free + USINT#1;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [],
+  "notes": "Occupancy is maintained in the persistent internal Slots array and mirrored into the Occupied output every call, so the block never reads uninitialized output elements. The loop counter remains Int and SelectedSlot is assigned via INT_TO_USINT, replacing the undefined USINT_TO_USINT conversion that caused the compile errors. No unsupported features are required."
+}

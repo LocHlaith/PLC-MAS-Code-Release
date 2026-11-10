@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_010",
+  "pous": [
+    {
+      "name": "FB_LP_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_010\nVAR_INPUT\n\tStart : BOOL;\n\tPause : BOOL;\n\tReset : BOOL;\n\tPoints : ARRAY[0..3] OF LREAL;\n\tDurationTicks : ARRAY[1..3] OF UINT;\nEND_VAR\nVAR_OUTPUT\n\tValue : LREAL;\n\tBusy : BOOL;\n\tDone : BOOL;\n\tError : BOOL;\nEND_VAR\nVAR\n\tisValid : BOOL;\n\tstartRise : BOOL;\n\tstartPrev : BOOL;\n\tj : INT;\n\tt : UDINT;\n\tu : UDINT;\n\tdU : UDINT;\n\tcfgPoints : ARRAY[0..3] OF LREAL;\n\tcfgDurations : ARRAY[1..3] OF UINT;\nEND_VAR",
+      "implementation": "startRise := Start AND NOT startPrev;\n\nIF Reset THEN\n\tValue := 0.0;\n\tBusy := FALSE;\n\tDone := FALSE;\n\tError := FALSE;\n\tj := 1;\n\tt := UDINT#0;\nELSIF NOT Busy THEN\n\tIF startRise THEN\n\t\tisValid := TRUE;\n\n\t\tIF (Points[0] < -1000.0) OR (Points[0] > 1000.0) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\t\tIF (Points[1] < -1000.0) OR (Points[1] > 1000.0) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\t\tIF (Points[2] < -1000.0) OR (Points[2] > 1000.0) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\t\tIF (Points[3] < -1000.0) OR (Points[3] > 1000.0) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\n\t\tIF (DurationTicks[1] = UINT#0) OR (DurationTicks[1] > UINT#60000) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\t\tIF (DurationTicks[2] = UINT#0) OR (DurationTicks[2] > UINT#60000) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\t\tIF (DurationTicks[3] = UINT#0) OR (DurationTicks[3] > UINT#60000) THEN\n\t\t\tisValid := FALSE;\n\t\tEND_IF;\n\n\t\tIF isValid THEN\n\t\t\tcfgPoints[0] := Points[0];\n\t\t\tcfgPoints[1] := Points[1];\n\t\t\tcfgPoints[2] := Points[2];\n\t\t\tcfgPoints[3] := Points[3];\n\t\t\tcfgDurations[1] := DurationTicks[1];\n\t\t\tcfgDurations[2] := DurationTicks[2];\n\t\t\tcfgDurations[3] := DurationTicks[3];\n\t\t\tj := 1;\n\t\t\tt := UDINT#0;\n\t\t\tValue := Points[0];\n\t\t\tBusy := TRUE;\n\t\t\tDone := FALSE;\n\t\t\tError := FALSE;\n\t\tELSE\n\t\t\tBusy := FALSE;\n\t\t\tDone := FALSE;\n\t\t\tError := TRUE;\n\t\tEND_IF;\n\tEND_IF;\nELSIF NOT Pause THEN\n\tu := t + UDINT#1;\n\tdU := UINT_TO_UDINT(cfgDurations[j]);\n\tValue := cfgPoints[j - 1] + (cfgPoints[j] - cfgPoints[j - 1]) * UDINT_TO_LREAL(u) / UDINT_TO_LREAL(dU);\n\tError := FALSE;\n\n\tIF u < dU THEN\n\t\tt := u;\n\t\tBusy := TRUE;\n\t\tDone := FALSE;\n\tELSIF j < 3 THEN\n\t\tj := j + 1;\n\t\tt := UDINT#0;\n\t\tBusy := TRUE;\n\t\tDone := FALSE;\n\tELSE\n\t\tt := dU;\n\t\tBusy := FALSE;\n\t\tDone := TRUE;\n\tEND_IF;\nEND_IF;\n\nstartPrev := Start;"
+    }
+  ],
+  "duts": [],
+  "notes": "Pure IEC 61131-3 Structured Text; no platform-specific dependencies or known CODESYS V3.5 SP22 incompatibilities."
+}

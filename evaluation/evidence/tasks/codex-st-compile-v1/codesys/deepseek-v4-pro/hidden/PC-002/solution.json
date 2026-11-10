@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL;\nEND_VAR\nVAR\n    localRequested : BOOL;\n    localButtonPrev : BOOL;\n    localRisingEdge : BOOL;\nEND_VAR",
+      "implementation": "localRisingEdge := Button AND NOT localButtonPrev;\n\nIF Reset OR NOT Available THEN\n    localRequested := FALSE;\nELSIF localRisingEdge THEN\n    localRequested := NOT localRequested;\nEND_IF;\n\nlocalButtonPrev := Button;\nRequested := localRequested;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

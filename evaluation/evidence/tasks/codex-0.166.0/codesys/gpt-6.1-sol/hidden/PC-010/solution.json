@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Timing uses the specified 10 ms invocation interval. The initial stopped state is ready to start.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    Request : BOOL;\n    RunTicks : UINT := UINT#0;\n    StopTicks : UINT := UINT#100;\nEND_VAR",
+      "implementation": "Request := Demand OR Manual;\n\nIF Pump THEN\n    (* Advance only on calls after the start transition. *)\n    IF RunTicks < UINT#200 THEN\n        RunTicks := RunTicks + UINT#1;\n    END_IF;\n\n    IF (NOT Permit) OR ((RunTicks >= UINT#200) AND (NOT Request)) THEN\n        Pump := FALSE;\n        RunTicks := UINT#0;\n        StopTicks := UINT#0;\n    END_IF;\nELSE\n    (* Stopped time advances regardless of permission. *)\n    IF StopTicks < UINT#100 THEN\n        StopTicks := StopTicks + UINT#1;\n    END_IF;\n\n    IF Permit AND Request AND (StopTicks >= UINT#100) THEN\n        Pump := TRUE;\n        RunTicks := UINT#0;\n        StopTicks := UINT#0;\n\n        IF Starts < UINT#65535 THEN\n            Starts := Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

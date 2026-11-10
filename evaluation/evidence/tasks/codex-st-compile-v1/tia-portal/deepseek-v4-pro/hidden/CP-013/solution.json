@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_Mode_Energy_Saving_Control",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_Mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Office_HVAC_Multi_Mode_Energy_Saving_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n  OCCUPANCY_DETECTED : Bool;\n  ENERGY_SAVING_MODE : Bool;\n  HVAC_MODE_SELECTOR : Int;\nEND_VAR\nVAR_OUTPUT\n  SUPPLY_FAN_RUN : Bool;\n  TEMP_SETPOINT_ADJUST : Int;\nEND_VAR\nVAR\n  delayCounter : Int;\nEND_VAR",
+      "implementation": "#TEMP_SETPOINT_ADJUST := 0;\nCASE #HVAC_MODE_SELECTOR OF\n  0:\n    IF #OCCUPANCY_DETECTED THEN\n      #TEMP_SETPOINT_ADJUST := 0;\n    ELSIF #ENERGY_SAVING_MODE THEN\n      #TEMP_SETPOINT_ADJUST := 3;\n    ELSE\n      #TEMP_SETPOINT_ADJUST := 2;\n    END_IF;\n  1:\n    IF #OCCUPANCY_DETECTED THEN\n      #TEMP_SETPOINT_ADJUST := 0;\n    ELSE\n      #TEMP_SETPOINT_ADJUST := 1;\n    END_IF;\n  2:\n    IF #OCCUPANCY_DETECTED THEN\n      #TEMP_SETPOINT_ADJUST := 0;\n    ELSE\n      #TEMP_SETPOINT_ADJUST := 4;\n    END_IF;\n  3:\n    #TEMP_SETPOINT_ADJUST := 4;\n  ELSE\n    #TEMP_SETPOINT_ADJUST := 0;\nEND_CASE;\nIF #TEMP_SETPOINT_ADJUST > 4 THEN\n  #TEMP_SETPOINT_ADJUST := 4;\nEND_IF;\nIF #TEMP_SETPOINT_ADJUST < -4 THEN\n  #TEMP_SETPOINT_ADJUST := -4;\nEND_IF;\nIF #OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3) THEN\n  IF #delayCounter < 3000 THEN\n    #delayCounter := #delayCounter + 1;\n  END_IF;\n  #SUPPLY_FAN_RUN := (#delayCounter >= 3000);\nELSE\n  #delayCounter := 0;\n  #SUPPLY_FAN_RUN := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features were required. Because no explicit entry-point name was supplied, the block is named FB_Office_HVAC_Multi_Mode_Energy_Saving_Control from the task title. The 30-second qualification is implemented as a persistent 3000-tick counter at the 10 ms invocation cycle, and the setpoint adjustment is clamped to [-4, +4] after mode selection."
+}

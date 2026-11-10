@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    e0 : UINT := 100;\n    e : UINT;\n    prevPump : BOOL;\n    prevStarts : UINT;\n    req : BOOL;\nEND_VAR",
+      "implementation": "prevPump := Pump;\nprevStarts := Starts;\nreq := Demand OR Manual;\n\ne := e0 + UINT#1;\nIF prevPump THEN\n    IF e > UINT#200 THEN\n        e := UINT#200;\n    END_IF;\nELSE\n    IF e > UINT#100 THEN\n        e := UINT#100;\n    END_IF;\nEND_IF;\n\nIF NOT Permit THEN\n    Pump := FALSE;\nELSIF prevPump THEN\n    Pump := req OR (e < UINT#200);\nELSE\n    Pump := req AND (e >= UINT#100);\nEND_IF;\n\nIF Pump AND (NOT prevPump) THEN\n    IF prevStarts < UINT#65535 THEN\n        Starts := prevStarts + UINT#1;\n    ELSE\n        Starts := UINT#65535;\n    END_IF;\nEND_IF;\n\nIF Pump <> prevPump THEN\n    e0 := UINT#0;\nELSE\n    e0 := e;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Uses only IEC built-ins and UINT typed literals. e0 is initialized to 100 so a fresh instance begins stopped and ready to start, per the stated initial condition."
+}

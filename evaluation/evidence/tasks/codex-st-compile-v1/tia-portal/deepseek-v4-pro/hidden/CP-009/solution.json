@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Calculate_Moving_Average",
+  "pous": [
+    {
+      "name": "FB_Calculate_Moving_Average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Calculate_Moving_Average\"\nVERSION : 0.1\nVAR_INPUT\n  cyclicExecution : BOOL;\n  trigger : BOOL;\n  value : LREAL;\n  windowSize : INT;\n  reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n  average : LREAL;\n  windowSizeReached : BOOL;\n  error : BOOL;\n  status : WORD;\nEND_VAR\nVAR\n  buffer : ARRAY[1..100] OF LREAL;\n  sum : LREAL;\n  fillCount : INT;\n  nextIndex : INT;\n  lastTrigger : BOOL;\nEND_VAR\nVAR_TEMP\n  triggerRising : BOOL;\nEND_VAR",
+      "implementation": "#triggerRising := #trigger AND NOT #lastTrigger;\n\nIF (#windowSize < 1) OR (#windowSize > 100) THEN\n    #error := TRUE;\n    #status := 16#8200;\nELSE\n    #error := FALSE;\n    #status := 16#0000;\nEND_IF;\n\nIF #reset THEN\n    #average := 0.0;\n    #windowSizeReached := FALSE;\n    #sum := 0.0;\n    #fillCount := 0;\n    #nextIndex := 1;\nEND_IF;\n\nIF (NOT #error) AND (NOT #reset) AND (#cyclicExecution OR #triggerRising) THEN\n    IF #fillCount < #windowSize THEN\n        #fillCount := #fillCount + 1;\n        #sum := #sum + #value;\n        #buffer[#fillCount] := #value;\n        #average := #sum / INT_TO_LREAL(#fillCount);\n        #windowSizeReached := (#fillCount >= #windowSize);\n    ELSE\n        #sum := #sum - #buffer[#nextIndex] + #value;\n        #buffer[#nextIndex] := #value;\n        #average := #sum / INT_TO_LREAL(#windowSize);\n        #windowSizeReached := TRUE;\n        #nextIndex := #nextIndex + 1;\n        IF #nextIndex > #windowSize THEN\n            #nextIndex := 1;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#lastTrigger := #trigger;"
+    }
+  ],
+  "duts": [],
+  "notes": "No explicit entry block name was supplied, so the block is named FB_Calculate_Moving_Average. The implementation uses an internal LREAL ring buffer of 100 entries with explicit INT_TO_LREAL conversion for the divisor, samples on every scan when cyclicExecution is TRUE, and samples on trigger rising edges otherwise. No external libraries or unsupported features are required."
+}

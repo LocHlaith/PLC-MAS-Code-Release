@@ -1,0 +1,47 @@
+FUNCTION_BLOCK "FB_dual_word_edge_detection"
+VERSION : 0.1
+VAR_INPUT
+    value : DWord;
+END_VAR
+VAR_OUTPUT
+    hasChanged : Bool;
+    hasRisingEdges : Bool;
+    risingBits : DWord;
+    noOfRisingBits : USInt;
+    hasFallingEdges : Bool;
+    fallingBits : DWord;
+    noOfFallingBits : USInt;
+END_VAR
+VAR
+    previousValue : DWord;
+END_VAR
+VAR_TEMP
+    bitIndex : Int;
+    testMask : DWord;
+    shiftCount : UInt;
+END_VAR
+BEGIN
+#risingBits := #value AND NOT #previousValue;
+#fallingBits := #previousValue AND NOT #value;
+#noOfRisingBits := 0; #noOfFallingBits := 0;
+#hasRisingEdges := #risingBits <> DWORD#0;
+#hasFallingEdges := #fallingBits <> DWORD#0;
+#hasChanged := #value <> #previousValue;
+#previousValue := #value;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT value : DWORD; END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR
+ subject : "FB_dual_word_edge_detection";
+ first : BOOL := TRUE;
+ previous : DWORD;
+END_VAR
+VAR_TEMP initialized : BOOL; END_VAR
+BEGIN
+#initialized := NOT #first OR (#subject.previousValue = DWORD#0 AND NOT #subject.hasChanged AND NOT #subject.hasRisingEdges AND NOT #subject.hasFallingEdges AND #subject.risingBits = DWORD#0 AND #subject.fallingBits = DWORD#0 AND #subject.noOfRisingBits = 0 AND #subject.noOfFallingBits = 0);
+#subject.value := #value; #subject();
+#fv_ok := #initialized AND #subject.risingBits = (#value AND NOT #previous) AND #subject.fallingBits = (#previous AND NOT #value) AND #subject.hasRisingEdges = (#subject.risingBits <> DWORD#0) AND #subject.hasFallingEdges = (#subject.fallingBits <> DWORD#0) AND #subject.hasChanged = (#value <> #previous) AND #subject.previousValue = #value;
+#previous := #value; #first := FALSE;
+END_FUNCTION_BLOCK

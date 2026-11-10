@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\nVERSION : '0.1'\nVAR_INPUT\n    Flow : LReal;\n    Enable : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Volume : LReal;\n    Error : Bool;\nEND_VAR\nVAR\n    prevFlow : LReal;\n    prevValid : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := 0.0;\n    #Error := FALSE;\n    #prevValid := FALSE;\n    #prevFlow := 0.0;\nELSIF NOT #Enable THEN\n    #Error := FALSE;\n    #prevValid := FALSE;\n    #prevFlow := 0.0;\nELSIF (#Flow < 0.0) OR (#Flow > 1000.0) THEN\n    #Error := TRUE;\n    #prevValid := FALSE;\n    #prevFlow := 0.0;\nELSIF #prevValid THEN\n    IF (#Volume + 0.005 * (#prevFlow + #Flow)) > 1.0E9 THEN\n        #Error := TRUE;\n        #prevValid := FALSE;\n        #prevFlow := 0.0;\n    ELSE\n        #Volume := #Volume + 0.005 * (#prevFlow + #Flow);\n        #Error := FALSE;\n        #prevFlow := #Flow;\n    END_IF;\nELSE\n    #Error := FALSE;\n    #prevValid := TRUE;\n    #prevFlow := #Flow;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Trapezoidal integration at the fixed 10 ms scan period; increment is 0.005*(prevFlow+Flow). Continuity breaks on Reset, Disable, invalid Flow, and overflow. No external libraries, system functions, or hardware addresses used."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "Reset is interpreted as a dominant, level-sensitive clear. Button history advances on every call, including during reset or unavailability.",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousButton : BOOL := FALSE;\n    localButtonSample : BOOL;\n    localAvailableSample : BOOL;\n    localResetSample : BOOL;\n    localButtonRise : BOOL;\nEND_VAR",
+      "implementation": "localButtonSample := Button;\nlocalAvailableSample := Available;\nlocalResetSample := Reset;\n\nlocalButtonRise := localButtonSample AND NOT localPreviousButton;\n\nIF localResetSample OR NOT localAvailableSample THEN\n    Requested := FALSE;\nELSIF localButtonRise THEN\n    Requested := NOT Requested;\nEND_IF;\n\nlocalPreviousButton := localButtonSample;"
+    }
+  ],
+  "duts": []
+}

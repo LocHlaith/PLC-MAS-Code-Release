@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    LowCount : UDINT;\n    TimeoutTimer : UDINT;\n    AckPrev : BOOL;\n    ValvePrev : BOOL;\n    AckRising : BOOL;\nEND_VAR",
+      "implementation": "ValvePrev := Valve;\nAckRising := Acknowledge AND NOT AckPrev;\nAckPrev := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := 1;\nEND_IF\n\nIF AckRising AND Alarm AND NOT Leak AND NOT LowLevel THEN\n    Alarm := FALSE;\n    Cause := 0;\nEND_IF\n\nIF LowLevel THEN\n    LowCount := LowCount + 1;\n    IF LowCount > 60000 THEN\n        LowCount := 60000;\n    END_IF\nELSE\n    LowCount := 0;\n    Valve := FALSE;\n    TimeoutTimer := 0;\nEND_IF\n\nIF LowLevel AND NOT Alarm AND (LowCount >= 20) THEN\n    IF ValvePrev THEN\n        Valve := TRUE;\n        TimeoutTimer := TimeoutTimer + 1;\n    ELSE\n        Valve := TRUE;\n        TimeoutTimer := 0;\n    END_IF\n    IF TimeoutTimer >= 3000 THEN\n        Valve := FALSE;\n        Alarm := TRUE;\n        Cause := 2;\n    END_IF\nELSE\n    Valve := FALSE;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

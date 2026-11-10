@@ -1,0 +1,28 @@
+{
+  "task_id": "CP-018",
+  "entry_point": "FB_CP_018",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-018/attempt-02/tia/candidate.scl",
+  "original_source_sha256": "376a450dfc941bd54bc9ea740919dcba94906c82c44098bad9fbbd0f93f128bb",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Replace unsupported runtime VARIANT reflection with the user-approved concrete scalar-type binding; derive exact bounds from ARRAY[*]."
+  ],
+  "binding": {
+    "kind": "typed-fifo",
+    "default_element_type": "BOOL",
+    "contract": "Parametric in every permitted scalar type and every positive capacity fitting DINT; original VARIANT ports map to typed IN_OUT ports.",
+    "qualification": "Concrete Item and Buffer storage must not overlap; this is a physical typed-interface qualification premise. The positive DINT capacity bound is already in the original 2.0 question."
+  },
+  "reference_sha256": "373e6c2fca466aac6ec368dbd1ef07cdc9a27bdca873d1cbffbaeec24f23b132",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

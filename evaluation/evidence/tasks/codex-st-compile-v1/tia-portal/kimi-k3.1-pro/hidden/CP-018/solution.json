@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_FIFO_First_In_First_Out_Queue",
+  "pous": [
+    {
+      "name": "FB_FIFO_First_In_First_Out_Queue",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_FIFO_First_In_First_Out_Queue\"\nVERSION : 0.1\nVAR_INPUT\n    enqueue : BOOL;\n    dequeue : BOOL;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    elementCount : DINT;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    item : VARIANT;\n    buffer : VARIANT;\nEND_VAR\nVAR\n    previousEnqueue : BOOL;\n    previousDequeue : BOOL;\n    headIndex : DINT;\n    tailIndex : DINT;\nEND_VAR\nVAR_TEMP\n    enqueueEdge : BOOL;\n    dequeueEdge : BOOL;\n    capacity : DINT;\n    moveStatus : INT;\nEND_VAR",
+      "implementation": "#status := WORD#16#0000;\n#enqueueEdge := #enqueue AND NOT #previousEnqueue;\n#dequeueEdge := #dequeue AND NOT #previousDequeue;\n#previousEnqueue := #enqueue;\n#previousDequeue := #dequeue;\n#capacity := UDINT_TO_DINT(CountOfElements(#buffer));\n\nIF #reset THEN\n    #headIndex := DINT#0;\n    #tailIndex := DINT#0;\n    #elementCount := DINT#0;\nELSIF #enqueueEdge THEN\n    IF #elementCount < #capacity THEN\n        #moveStatus := MOVE_BLK_VARIANT(\n            SRC := #item,\n            COUNT := UDINT#1,\n            SRC_INDEX := DINT#0,\n            DEST_INDEX := #tailIndex,\n            DEST => #buffer);\n        #tailIndex := #tailIndex + DINT#1;\n        IF #tailIndex >= #capacity THEN\n            #tailIndex := DINT#0;\n        END_IF;\n        #elementCount := #elementCount + DINT#1;\n    ELSE\n        #status := WORD#16#8002;\n    END_IF;\nELSIF #dequeueEdge THEN\n    IF #elementCount > DINT#0 THEN\n        #moveStatus := MOVE_BLK_VARIANT(\n            SRC := #buffer,\n            COUNT := UDINT#1,\n            SRC_INDEX := #headIndex,\n            DEST_INDEX := DINT#0,\n            DEST => #item);\n        #headIndex := #headIndex + DINT#1;\n        IF #headIndex >= #capacity THEN\n            #headIndex := DINT#0;\n        END_IF;\n        #elementCount := #elementCount - DINT#1;\n    ELSE\n        #status := WORD#16#8001;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Capacity is derived with CountOfElements on every invocation. One-element MOVE_BLK_VARIANT transfers use zero-based element offsets, independent of the array's declared bounds. The stated caller preconditions are assumed: a fixed nonempty one-dimensional homogeneous buffer, a writable scalar item of the same element type, and a capacity representable as a positive DINT."
+}

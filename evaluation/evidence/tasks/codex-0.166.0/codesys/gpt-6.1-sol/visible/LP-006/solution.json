@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := 0.0;\n    Count : USINT := 0;\nEND_VAR\nVAR\n    PreviousSample : BOOL := FALSE;\n    History : ARRAY[1..5] OF LREAL;\n    SortedValues : ARRAY[1..5] OF LREAL;\n    n : INT;\n    i : INT;\n    j : INT;\n    Middle : INT;\n    Temporary : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Count := USINT#0;\n    Median := LREAL#0.0;\n    FOR i := 1 TO 5 DO\n        History[i] := LREAL#0.0;\n        SortedValues[i] := LREAL#0.0;\n    END_FOR;\nELSIF Sample AND NOT PreviousSample THEN\n    IF Count < USINT#5 THEN\n        Count := Count + USINT#1;\n    ELSE\n        // Discard the oldest value while preserving acquisition order.\n        FOR i := 1 TO 4 DO\n            History[i] := History[i + 1];\n        END_FOR;\n    END_IF;\n\n    n := USINT_TO_INT(Count);\n    History[n] := Value;\n\n    // Sort a working copy, leaving chronological history unchanged.\n    FOR i := 1 TO n DO\n        SortedValues[i] := History[i];\n    END_FOR;\n\n    FOR i := 1 TO (n - 1) DO\n        FOR j := (i + 1) TO n DO\n            IF SortedValues[j] < SortedValues[i] THEN\n                Temporary := SortedValues[i];\n                SortedValues[i] := SortedValues[j];\n                SortedValues[j] := Temporary;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    IF (n MOD 2) = 0 THEN\n        Middle := n / 2;\n        Median := (SortedValues[Middle] + SortedValues[Middle + 1]) / LREAL#2.0;\n    ELSE\n        Middle := (n + 1) / 2;\n        Median := SortedValues[Middle];\n    END_IF;\nEND_IF;\n\n// Track the input on every invocation, including reset invocations.\nPreviousSample := Sample;"
+    }
+  ],
+  "duts": []
+}

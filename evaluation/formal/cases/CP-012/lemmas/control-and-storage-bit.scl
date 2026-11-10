@@ -1,0 +1,136 @@
+FUNCTION_BLOCK FV_SlabControl
+VERSION : 0.1
+VAR_INPUT
+    THICKNESS_FAULT : BOOL;
+    THICKNESS_SIGNAL_VALID : BOOL;
+    CUTTING_RUN : BOOL;
+    FaultTimestamp : BOOL;
+    fv_below500 : BOOL;
+    fv_counter_max : BOOL;
+    fv_increment_bit : BOOL;
+    fv_runtime_bit : BOOL;
+END_VAR
+VAR_OUTPUT
+    THICKNESS_ALARM : BOOL;
+    Slab_Fault_Counter : BOOL;
+    Slab_Runtime_Accumulator : BOOL;
+    Slab_Fault_History : ARRAY[0..4] OF BOOL;
+END_VAR
+VAR
+    HoldActive : BOOL := FALSE;
+    PrevFault : BOOL := FALSE;
+    FirstScan : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    CurrentFault : BOOL;
+END_VAR
+BEGIN
+#CurrentFault := #THICKNESS_SIGNAL_VALID AND #THICKNESS_FAULT;
+
+IF #FirstScan THEN
+    #THICKNESS_ALARM := FALSE;
+    #Slab_Fault_Counter := FALSE;
+    #Slab_Runtime_Accumulator := FALSE;
+    #Slab_Fault_History[0] := FALSE;
+    #Slab_Fault_History[1] := FALSE;
+    #Slab_Fault_History[2] := FALSE;
+    #Slab_Fault_History[3] := FALSE;
+    #Slab_Fault_History[4] := FALSE;
+    #HoldActive := FALSE;
+    #PrevFault := FALSE;
+    #FirstScan := FALSE;
+END_IF;
+
+IF NOT #THICKNESS_SIGNAL_VALID THEN
+    #THICKNESS_ALARM := FALSE;
+    #HoldActive := FALSE;
+    #PrevFault := #CurrentFault;
+ELSIF #CurrentFault AND NOT #PrevFault THEN
+    #HoldActive := TRUE;
+    #THICKNESS_ALARM := TRUE;
+    IF NOT #fv_counter_max THEN
+        #Slab_Fault_Counter := #fv_increment_bit;
+    END_IF;
+    #Slab_Fault_History[4] := #Slab_Fault_History[3];
+    #Slab_Fault_History[3] := #Slab_Fault_History[2];
+    #Slab_Fault_History[2] := #Slab_Fault_History[1];
+    #Slab_Fault_History[1] := #Slab_Fault_History[0];
+    #Slab_Fault_History[0] := #FaultTimestamp;
+    #PrevFault := #CurrentFault;
+ELSE
+
+    IF #CurrentFault OR (#HoldActive AND #fv_below500) THEN
+        #HoldActive := TRUE;
+    ELSE
+        #HoldActive := FALSE;
+    END_IF;
+    #THICKNESS_ALARM := #HoldActive;
+    #PrevFault := #CurrentFault;
+END_IF;
+
+IF #CUTTING_RUN AND #THICKNESS_SIGNAL_VALID AND NOT #THICKNESS_FAULT THEN
+    #Slab_Runtime_Accumulator := #fv_runtime_bit;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+ fault : BOOL;
+ valid : BOOL;
+ cutting : BOOL;
+ timestampBit : BOOL;
+ below500 : BOOL;
+ counterMax : BOOL;
+ incrementBit : BOOL;
+ runtimeBit : BOOL;
+END_VAR
+VAR_OUTPUT
+ fv_ok : BOOL;
+END_VAR
+VAR
+ subject : FV_SlabControl;
+ previousFault : BOOL;
+ expectedHold : BOOL;
+ first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+ initialized : BOOL;
+ f : BOOL;
+ edge : BOOL;
+ expectedCount : BOOL;
+ expectedRuntime : BOOL;
+ h0 : BOOL;
+ h1 : BOOL;
+ h2 : BOOL;
+ h3 : BOOL;
+ h4 : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR (NOT #subject.THICKNESS_ALARM AND NOT #subject.Slab_Fault_Counter AND NOT #subject.Slab_Runtime_Accumulator AND NOT #subject.Slab_Fault_History[0] AND NOT #subject.Slab_Fault_History[1] AND NOT #subject.Slab_Fault_History[2] AND NOT #subject.Slab_Fault_History[3] AND NOT #subject.Slab_Fault_History[4] AND NOT #subject.HoldActive AND NOT #subject.PrevFault AND #subject.FirstScan);
+#f := #fault AND #valid;
+#edge := #f AND NOT #previousFault;
+#expectedCount := #subject.Slab_Fault_Counter;
+#expectedRuntime := #subject.Slab_Runtime_Accumulator;
+#h0 := #subject.Slab_Fault_History[0]; #h1 := #subject.Slab_Fault_History[1]; #h2 := #subject.Slab_Fault_History[2]; #h3 := #subject.Slab_Fault_History[3]; #h4 := #subject.Slab_Fault_History[4];
+IF NOT #valid THEN
+ #expectedHold := FALSE;
+ELSE
+ #expectedHold := #f OR (#expectedHold AND #below500);
+END_IF;
+IF #edge THEN
+ IF NOT #counterMax THEN #expectedCount := #incrementBit; END_IF;
+ #h4 := #h3; #h3 := #h2; #h2 := #h1; #h1 := #h0; #h0 := #timestampBit;
+END_IF;
+IF #cutting AND #valid AND NOT #fault THEN #expectedRuntime := #runtimeBit; END_IF;
+#subject.THICKNESS_FAULT := #fault;
+#subject.THICKNESS_SIGNAL_VALID := #valid;
+#subject.CUTTING_RUN := #cutting;
+#subject.FaultTimestamp := #timestampBit;
+#subject.fv_below500 := #below500;
+#subject.fv_counter_max := #counterMax;
+#subject.fv_increment_bit := #incrementBit;
+#subject.fv_runtime_bit := #runtimeBit;
+#subject();
+#fv_ok := #initialized AND #subject.THICKNESS_ALARM = #expectedHold AND #subject.HoldActive = #expectedHold AND #subject.PrevFault = #f AND NOT #subject.FirstScan AND #subject.Slab_Fault_Counter = #expectedCount AND #subject.Slab_Runtime_Accumulator = #expectedRuntime AND #subject.Slab_Fault_History[0] = #h0 AND #subject.Slab_Fault_History[1] = #h1 AND #subject.Slab_Fault_History[2] = #h2 AND #subject.Slab_Fault_History[3] = #h3 AND #subject.Slab_Fault_History[4] = #h4;
+#previousFault := #f; #first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "A permitted single jog request can run on the first call. When a command turns off, the opposite direction becomes eligible on the tenth subsequent call.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR CONSTANT\n    localReleaseDelayTicks : INT := INT#10;\nEND_VAR\nVAR\n    localLeftReleaseTicks : INT := INT#0;\n    localRightReleaseTicks : INT := INT#0;\nEND_VAR",
+      "implementation": "(* Update both countdowns from the commands held during the preceding interval. *)\nIF RunLeft THEN\n    localLeftReleaseTicks := localReleaseDelayTicks;\nELSIF localLeftReleaseTicks > INT#0 THEN\n    localLeftReleaseTicks := localLeftReleaseTicks - INT#1;\nEND_IF;\n\nIF RunRight THEN\n    localRightReleaseTicks := localReleaseDelayTicks;\nELSIF localRightReleaseTicks > INT#0 THEN\n    localRightReleaseTicks := localRightReleaseTicks - INT#1;\nEND_IF;\n\nConflict := Left AND Right;\nRunLeft := Permit AND Left AND NOT Conflict AND (localRightReleaseTicks = INT#0);\nRunRight := Permit AND Right AND NOT Conflict AND (localLeftReleaseTicks = INT#0);"
+    }
+  ],
+  "duts": []
+}

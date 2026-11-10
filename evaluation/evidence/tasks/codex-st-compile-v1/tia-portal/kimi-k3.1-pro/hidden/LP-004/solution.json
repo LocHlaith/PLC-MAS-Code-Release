@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\n\nIF #Reset OR #Error THEN\n    #Demand := FALSE;\nELSIF #Temperature > #OnLimit THEN\n    #Demand := TRUE;\nELSIF #Temperature < #OffLimit THEN\n    #Demand := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset and invalid limits take priority. Demand retains its previous FB output state when Temperature is between the valid switching limits."
+}

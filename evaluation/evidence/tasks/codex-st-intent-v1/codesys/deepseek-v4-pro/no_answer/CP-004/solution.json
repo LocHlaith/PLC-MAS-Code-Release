@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "notes": "POU name follows the convention for an unnamed task by deriving a slug from the task title, since no explicit task ID was supplied. Power-up initialization is performed on the first invocation via localInitialized, so VFD_RUN, PUMP_MAINT_DUE, and PUMP_RUNTIME_ACC start OFF/FALSE/zero as required. CycleTime and DebounceTime are converted with TIME_TO_LTIME, and the 500-hour threshold is expressed as LTIME#500h. No platform incompatibilities identified.",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    localInitialized : BOOL;\n    localDebounceAcc : LTIME;\n    localDebounceLimit : LTIME;\n    localCycleLTIME : LTIME;\n    localViscosityValid : BOOL;\nEND_VAR",
+      "implementation": "IF NOT localInitialized THEN\n    VFD_RUN := FALSE;\n    PUMP_MAINT_DUE := FALSE;\n    PUMP_RUNTIME_ACC := LTIME#0s;\n    localDebounceAcc := LTIME#0s;\n    localInitialized := TRUE;\nEND_IF\n\nlocalCycleLTIME := TIME_TO_LTIME(CycleTime);\nlocalDebounceLimit := TIME_TO_LTIME(DebounceTime);\n\nIF VISCOSITY_OK THEN\n    localDebounceAcc := localDebounceAcc + localCycleLTIME;\nELSE\n    localDebounceAcc := LTIME#0s;\nEND_IF\n\nIF NOT PASTE_E_STOP_NC THEN\n    IF localDebounceAcc < localDebounceLimit THEN\n        localDebounceAcc := LTIME#0s;\n    END_IF\nEND_IF\n\nlocalViscosityValid := VISCOSITY_OK AND (localDebounceAcc >= localDebounceLimit);\nVFD_RUN := PASTE_E_STOP_NC AND localViscosityValid;\n\nIF VFD_RUN THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + localCycleLTIME;\nEND_IF\n\nPUMP_MAINT_DUE := (PUMP_RUNTIME_ACC >= LTIME#500h);"
+    }
+  ],
+  "duts": []
+}

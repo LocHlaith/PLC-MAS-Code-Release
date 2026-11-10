@@ -1,0 +1,108 @@
+FUNCTION_BLOCK "FB_PC_012"
+VERSION : '0.1'
+VAR_INPUT
+  Enqueue : Bool;
+  Dispatch : Bool;
+  JobId : UInt;
+  Priority : USInt;
+  Reset : Bool;
+END_VAR
+VAR_OUTPUT
+  Count : USInt;
+  DispatchedId : UInt;
+  Status : Word;
+END_VAR
+VAR
+  QueueIds : Array[0..3] of UInt;
+  QueuePrios : Array[0..3] of USInt;
+  QLen : Int;
+  InitDone : Bool;
+  PrevEnqueue : Bool;
+  PrevDispatch : Bool;
+END_VAR
+VAR_TEMP
+  e : Bool;
+  d : Bool;
+  i : Int;
+  found : Bool;
+  minIndex : Int;
+  minPrio : USInt;
+END_VAR
+BEGIN
+IF NOT #InitDone THEN
+  FOR #i := 0 TO 3 DO
+    #QueueIds[#i] := 0;
+    #QueuePrios[#i] := 0;
+  END_FOR;
+  #QLen := 0;
+  #DispatchedId := 0;
+  #Status := 0;
+  #InitDone := TRUE;
+END_IF;
+
+#e := #Enqueue AND NOT #PrevEnqueue;
+#d := #Dispatch AND NOT #PrevDispatch;
+
+IF #Reset THEN
+  #QLen := 0;
+  FOR #i := 0 TO 3 DO
+    #QueueIds[#i] := 0;
+    #QueuePrios[#i] := 0;
+  END_FOR;
+  #DispatchedId := 0;
+  #Status := 0;
+ELSIF #e AND #d THEN
+  #DispatchedId := 0;
+  #Status := W#16#8003;
+ELSIF #e THEN
+  #DispatchedId := 0;
+  IF #JobId = 0 THEN
+    #Status := W#16#8004;
+  ELSE
+    #found := FALSE;
+    FOR #i := 0 TO #QLen - 1 DO
+      IF #QueueIds[#i] = #JobId THEN
+        #found := TRUE;
+      END_IF;
+    END_FOR;
+    IF #found THEN
+      #Status := W#16#8004;
+    ELSIF #QLen >= 4 THEN
+      #Status := W#16#8001;
+    ELSE
+      #QueueIds[#QLen] := #JobId;
+      #QueuePrios[#QLen] := #Priority;
+      #QLen := #QLen + 1;
+      #Status := 0;
+    END_IF;
+  END_IF;
+ELSIF #d THEN
+  #DispatchedId := 0;
+  IF #QLen = 0 THEN
+    #Status := W#16#8002;
+  ELSE
+    #minIndex := 0;
+    #minPrio := #QueuePrios[0];
+    FOR #i := 1 TO #QLen - 1 DO
+      IF #QueuePrios[#i] < #minPrio THEN
+        #minIndex := #i;
+        #minPrio := #QueuePrios[#i];
+      END_IF;
+    END_FOR;
+    #DispatchedId := #QueueIds[#minIndex];
+    FOR #i := #minIndex TO #QLen - 2 DO
+      #QueueIds[#i] := #QueueIds[#i + 1];
+      #QueuePrios[#i] := #QueuePrios[#i + 1];
+    END_FOR;
+    #QLen := #QLen - 1;
+    #Status := 0;
+  END_IF;
+ELSE
+  #DispatchedId := 0;
+  #Status := 0;
+END_IF;
+
+#Count := INT_TO_USINT(#QLen);
+#PrevEnqueue := #Enqueue;
+#PrevDispatch := #Dispatch;
+END_FUNCTION_BLOCK

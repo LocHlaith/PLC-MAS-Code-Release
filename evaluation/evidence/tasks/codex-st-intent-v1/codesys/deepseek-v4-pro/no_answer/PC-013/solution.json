@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localOwner : USINT := 0;\n    localNext : USINT := 1;\n    localReleasePrev : BOOL := FALSE;\n    localReleaseEdge : BOOL;\n    localFound : BOOL;\n    localIdx : USINT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localOwner := 0;\n    localNext := 1;\nELSE\n    localReleaseEdge := Release AND NOT localReleasePrev;\n\n    IF localOwner <> 0 THEN\n        IF (NOT Enable) OR (NOT Request[localOwner]) OR localReleaseEdge THEN\n            localNext := (localOwner MOD 4) + 1;\n            localOwner := 0;\n        END_IF;\n    ELSIF Enable THEN\n        localFound := FALSE;\n        FOR localIdx := localNext TO 4 DO\n            IF Request[localIdx] THEN\n                localOwner := localIdx;\n                localNext := (localIdx MOD 4) + 1;\n                localFound := TRUE;\n                EXIT;\n            END_IF;\n        END_FOR;\n        IF NOT localFound THEN\n            IF localNext > 1 THEN\n                FOR localIdx := 1 TO localNext - 1 DO\n                    IF Request[localIdx] THEN\n                        localOwner := localIdx;\n                        localNext := (localIdx MOD 4) + 1;\n                        EXIT;\n                    END_IF;\n                END_FOR;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\nlocalReleasePrev := Release;\n\nOwner := localOwner;\nFOR localIdx := 1 TO 4 DO\n    Grant[localIdx] := FALSE;\nEND_FOR;\nIF (localOwner >= 1) AND (localOwner <= 4) THEN\n    Grant[localOwner] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

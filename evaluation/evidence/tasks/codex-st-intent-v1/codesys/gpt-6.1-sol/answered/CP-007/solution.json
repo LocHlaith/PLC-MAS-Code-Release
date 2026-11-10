@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "No task ID was supplied, so the entry-point name is derived from the task title. Assumption for unanswered Q2: run authorization persists across mode changes. Start history is sampled during stop, so a fresh start edge is required after stop releases.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    localPreviousStart : BOOL := FALSE;\n    localRunEnabled : BOOL := FALSE;\n    localStartEdge : BOOL;\n    localPumpIndex : DINT;\n    localCompareIndex : DINT;\n    localOutrankingCount : DINT;\nEND_VAR",
+      "implementation": "localStartEdge := start AND NOT localPreviousStart;\nlocalPreviousStart := start;\n\nIF stop THEN\n    localRunEnabled := FALSE;\nELSIF localStartEdge THEN\n    localRunEnabled := TRUE;\nEND_IF;\n\nFOR localPumpIndex := 1 TO 5 DO\n    IF localRunEnabled THEN\n        IF mode THEN\n            localOutrankingCount := 0;\n            FOR localCompareIndex := 1 TO 5 DO\n                IF (pumpGroup[localCompareIndex].priority > pumpGroup[localPumpIndex].priority)\n                    OR ((pumpGroup[localCompareIndex].priority = pumpGroup[localPumpIndex].priority)\n                    AND (localCompareIndex < localPumpIndex)) THEN\n                    localOutrankingCount := localOutrankingCount + 1;\n                END_IF;\n            END_FOR;\n            pumpGroup[localPumpIndex].RunComd := localOutrankingCount < 3;\n        ELSE\n            pumpGroup[localPumpIndex].RunComd := pumpGroup[localPumpIndex].selection;\n        END_IF;\n    ELSE\n        pumpGroup[localPumpIndex].RunComd := FALSE;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

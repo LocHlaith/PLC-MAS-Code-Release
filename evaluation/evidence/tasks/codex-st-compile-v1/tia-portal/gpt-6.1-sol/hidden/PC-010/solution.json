@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Uses exact 10 ms synthetic ticks. Starts stopped and ready. Timing resets to zero at each output transition; stopped time includes permission loss.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    elapsedRunningTicks : UINT := UINT#0;\n    elapsedStoppedTicks : UINT := UINT#100;\nEND_VAR\nVAR_TEMP\n    requestActive : BOOL;\nEND_VAR",
+      "implementation": "#requestActive := #Demand OR #Manual;\n\nIF #Pump THEN\n    IF #elapsedRunningTicks < UINT#200 THEN\n        #elapsedRunningTicks := #elapsedRunningTicks + UINT#1;\n    END_IF;\n\n    IF (NOT #Permit) OR ((#elapsedRunningTicks >= UINT#200) AND (NOT #requestActive)) THEN\n        #Pump := FALSE;\n        #elapsedRunningTicks := UINT#0;\n        #elapsedStoppedTicks := UINT#0;\n    END_IF;\nELSE\n    IF #elapsedStoppedTicks < UINT#100 THEN\n        #elapsedStoppedTicks := #elapsedStoppedTicks + UINT#1;\n    END_IF;\n\n    IF #Permit AND #requestActive AND (#elapsedStoppedTicks >= UINT#100) THEN\n        #Pump := TRUE;\n        #elapsedRunningTicks := UINT#0;\n        #elapsedStoppedTicks := UINT#0;\n\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "source-induction",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "harness_sha256": "9ef049ae0f1049b578f3e4e16850f532c3bda8f6071b66ee4eb02a0d087554b8",
+  "reviewed_source_sha256": "46664c48f05414067ce9abfe73cbf88da7cec93ed18294ef8cf1db27c2e08de4",
+  "evaluation_prompt_sha256": "b7e4c5d575c010edf79cb9c0a14c24697a2f514f64dcb8a659ca79be0cdf4f56",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; guarded TIME addition and subtraction stay in range.",
+  "proof_sha256": "fc1e9c19d3b0921045475f5ba23499eb8fdbc74f20682292586571e4dd688ad1",
+  "missing_obligations": [],
+  "algorithm": "Ic3",
+  "solver": "sat-induction",
+  "max_k": 100,
+  "sat_timeout_seconds": 60
+}

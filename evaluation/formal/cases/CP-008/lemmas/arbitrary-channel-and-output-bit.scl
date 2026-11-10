@@ -1,0 +1,49 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    selected : BOOL; enabled : BOOL; invalidLimits : BOOL;
+    mode : INT; oldStatus : WORD; oldBit : BOOL;
+    scaledBit : BOOL; tenthBit : BOOL; hundredthBit : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+    status : WORD; valueBit : BOOL;
+    expectedStatus : WORD; expectedBit : BOOL;
+END_VAR
+BEGIN
+#status := #oldStatus; #valueBit := #oldBit;
+IF #selected THEN
+IF #enabled THEN
+        IF (#mode <> 0) AND (#mode <> 1) AND (#mode <> 2) THEN
+            #status := W#16#8001;
+        ELSIF #invalidLimits THEN
+            #status := W#16#8002;
+        ELSE
+            
+            IF #mode = 0 THEN
+                #valueBit := #scaledBit;
+            ELSIF #mode = 1 THEN
+                #valueBit := #tenthBit;
+            ELSE
+                #valueBit := #hundredthBit;
+            END_IF;
+            #status := W#16#0;
+        END_IF;
+    END_IF;
+END_IF;
+#expectedStatus := #oldStatus; #expectedBit := #oldBit;
+IF #selected AND #enabled THEN
+    IF #mode < 0 OR #mode > 2 THEN #expectedStatus := 16#8001;
+    ELSIF #invalidLimits THEN #expectedStatus := 16#8002;
+    ELSE
+        #expectedStatus := 0;
+        CASE #mode OF
+        0: #expectedBit := #scaledBit;
+        1: #expectedBit := #tenthBit;
+        2: #expectedBit := #hundredthBit;
+        END_CASE;
+    END_IF;
+END_IF;
+#fv_ok := #status = #expectedStatus AND #valueBit = #expectedBit;
+END_FUNCTION_BLOCK

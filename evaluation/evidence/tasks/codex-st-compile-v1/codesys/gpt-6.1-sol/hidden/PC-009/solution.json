@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "notes": "A low-level demand that clears on the 30-second deadline sample counts as a successful refill.",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL := FALSE;\n    Alarm : BOOL := FALSE;\n    Cause : USINT := USINT#0;\nEND_VAR\nVAR\n    localPreviousAcknowledge : BOOL := FALSE;\n    localAcknowledgeRise : BOOL;\n    localLowSamples : UINT := UINT#0;\n    localFillTicks : UINT := UINT#0;\nEND_VAR",
+      "implementation": "localAcknowledgeRise := Acknowledge AND NOT localPreviousAcknowledge;\nlocalPreviousAcknowledge := Acknowledge;\n\nIF Leak THEN\n    Alarm := TRUE;\n    Cause := USINT#1;\nELSIF Alarm THEN\n    IF localAcknowledgeRise AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := USINT#0;\n    END_IF;\nELSIF LowLevel THEN\n    IF Valve THEN\n        (* Count 10 ms ticks starting on the call after opening. *)\n        localFillTicks := localFillTicks + UINT#1;\n        IF localFillTicks >= UINT#3000 THEN\n            Alarm := TRUE;\n            Cause := USINT#2;\n        END_IF;\n    ELSE\n        localLowSamples := localLowSamples + UINT#1;\n        IF localLowSamples >= UINT#20 THEN\n            Valve := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF Alarm OR NOT LowLevel THEN\n    Valve := FALSE;\n    localLowSamples := UINT#0;\n    localFillTicks := UINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

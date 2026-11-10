@@ -1,0 +1,33 @@
+model = "kimi-k3.1-pro"
+model_provider = "kimi"
+model_reasoning_effort = "max"
+model_reasoning_summary = "none"
+model_context_window = 1048576
+model_auto_compact_token_limit = 900000
+web_search = "disabled"
+approval_policy = "never"
+sandbox_mode = "read-only"
+project_doc_max_bytes = 0
+
+[model_providers.kimi]
+name = "Kimi"
+base_url = "https://api.moonshot.cn/v1"
+env_key = "KIMI_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+request_max_retries = 2
+stream_max_retries = 10
+stream_idle_timeout_ms = 180000
+
+[features]
+multi_agent = false
+plugins = false
+recommended_plugins = false
+
+[windows]
+sandbox = "unelevated"
+
+[shell_environment_policy]
+inherit = "core"
+exclude = ["KIMI_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY", "CODEX_API_KEY"]

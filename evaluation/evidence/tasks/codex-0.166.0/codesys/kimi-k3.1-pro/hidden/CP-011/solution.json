@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Production_Line_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    AutoState : INT := 0;\nEND_VAR",
+      "implementation": "MotorForward := FALSE;\nMotorReverse := FALSE;\n\nIF NOT Mode THEN\n    AutoState := 0;\n    CompletionLight := FALSE;\n\n    IF ForwardButton AND NOT ReverseButton THEN\n        MotorForward := TRUE;\n    ELSIF ReverseButton AND NOT ForwardButton THEN\n        MotorReverse := TRUE;\n    END_IF;\nELSE\n    CASE AutoState OF\n        0:\n            CompletionLight := FALSE;\n            IF SensorA AND ButtonA THEN\n                AutoState := 1;\n                MotorForward := TRUE;\n            END_IF;\n\n        1:\n            IF SensorB THEN\n                AutoState := 2;\n            ELSE\n                MotorForward := TRUE;\n            END_IF;\n\n        2:\n            IF SensorB AND ButtonB THEN\n                AutoState := 3;\n                MotorForward := TRUE;\n            END_IF;\n\n        3:\n            IF SensorC THEN\n                AutoState := 4;\n            ELSE\n                MotorForward := TRUE;\n            END_IF;\n\n        4:\n            IF NOT SensorC THEN\n                CompletionLight := FALSE;\n                AutoState := 0;\n            ELSIF ButtonC THEN\n                CompletionLight := TRUE;\n            END_IF;\n\n        ELSE\n            AutoState := 0;\n            CompletionLight := FALSE;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Manual forward and reverse commands are mutually interlocked; simultaneous commands produce no motor output. Automatic operation retains the workstation sequence, and the completion light remains on after ButtonC until SensorC indicates product removal. No known platform incompatibilities."
+}

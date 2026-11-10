@@ -1,0 +1,56 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    reset : BOOL;
+    enqueueEdge : BOOL;
+    dequeueEdge : BOOL;
+    full : BOOL;
+    empty : BOOL;
+    oldItem : BOOL;
+    headValue : BOOL;
+    oldTailValue : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+    status : WORD;
+    item : BOOL;
+    tailValue : BOOL;
+    delta : INT;
+    movedHead : BOOL;
+    movedTail : BOOL;
+    cleared : BOOL;
+END_VAR
+BEGIN
+#status := WORD#0;
+#item := #oldItem;
+#tailValue := #oldTailValue;
+#delta := 0;
+#movedHead := FALSE; #movedTail := FALSE; #cleared := FALSE;
+IF #reset THEN
+    #cleared := TRUE;
+ELSIF #enqueueEdge THEN
+    IF #full THEN #status := WORD#16#8002;
+    ELSE
+        #tailValue := #oldItem;
+        #delta := 1;
+        #movedTail := TRUE;
+    END_IF;
+ELSIF #dequeueEdge THEN
+    IF #empty THEN #status := WORD#16#8001;
+    ELSE
+        #item := #headValue;
+        #delta := -1;
+        #movedHead := TRUE;
+    END_IF;
+END_IF;
+#fv_ok := (#cleared = #reset)
+    AND (#movedTail = (NOT #reset AND #enqueueEdge AND NOT #full))
+    AND (#movedHead = (NOT #reset AND NOT #enqueueEdge AND #dequeueEdge AND NOT #empty))
+    AND ((NOT #movedTail) OR (#delta = 1 AND #tailValue = #oldItem AND #item = #oldItem))
+    AND ((NOT #movedHead) OR (#delta = -1 AND #item = #headValue AND #tailValue = #oldTailValue))
+    AND (#movedHead OR #movedTail OR (#delta = 0 AND #item = #oldItem AND #tailValue = #oldTailValue))
+    AND ((#status = WORD#16#8002) = (NOT #reset AND #enqueueEdge AND #full))
+    AND ((#status = WORD#16#8001) = (NOT #reset AND NOT #enqueueEdge AND #dequeueEdge AND #empty))
+    AND ((#status = WORD#0) = NOT ((NOT #reset AND #enqueueEdge AND #full) OR (NOT #reset AND NOT #enqueueEdge AND #dequeueEdge AND #empty)));
+END_FUNCTION_BLOCK

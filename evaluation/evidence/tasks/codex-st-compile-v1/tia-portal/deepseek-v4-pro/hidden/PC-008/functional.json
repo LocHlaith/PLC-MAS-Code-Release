@@ -1,0 +1,105 @@
+{
+  "task_id": "PC-008",
+  "collection": "process_control",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "d32122d601be64fec01cd4ef8be85d89f6aa5aae0f322110640f593ab18ae047",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 10
+    }
+  ],
+  "assertions": 85,
+  "passed_assertions": 82,
+  "failed_assertions": [
+    {
+      "case_id": "T08",
+      "tick": 2,
+      "expression": "#subject8.State",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0060",
+      "actual_type": "USINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[60]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[60]",
+      "executed": true,
+      "passed": false,
+      "actual": "3"
+    },
+    {
+      "case_id": "T08",
+      "tick": 2,
+      "expression": "#subject8.Fault",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0061",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[61]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[61]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 3,
+      "expression": "#subject8.State",
+      "expected": "0",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0065",
+      "actual_type": "USINT",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[65]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[65]",
+      "executed": true,
+      "passed": false,
+      "actual": "3"
+    }
+  ]
+}

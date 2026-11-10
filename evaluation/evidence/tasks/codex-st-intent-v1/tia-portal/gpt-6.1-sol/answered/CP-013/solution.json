@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "notes": "No task ID was supplied; the block name uses the task-title slug. The first qualifying call starts timing at zero; qualifying call 3001 completes the 30-second delay using synthetic 10 ms intervals.",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_office_hvac_multi_mode_energy_saving_control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    fanPhase : INT := 0;\n    delayTicks : DINT := DINT#0;\nEND_VAR\nVAR_TEMP\n    sampledOccupancy : BOOL;\n    sampledEnergySaving : BOOL;\n    sampledMode : INT;\n    fanQualified : BOOL;\n    nextTemperature : INT;\nEND_VAR",
+      "implementation": "#sampledOccupancy := #OCCUPANCY_DETECTED;\n#sampledEnergySaving := #ENERGY_SAVING_MODE;\n#sampledMode := #HVAC_MODE_SELECTOR;\n#fanQualified := #sampledOccupancy AND (#sampledMode <> 3);\n\nIF NOT #fanQualified THEN\n    #fanPhase := 0;\n    #delayTicks := DINT#0;\nELSE\n    CASE #fanPhase OF\n        0:\n            #delayTicks := DINT#0;\n            #fanPhase := 1;\n        1:\n            IF #delayTicks < DINT#3000 THEN\n                #delayTicks := #delayTicks + DINT#1;\n            END_IF;\n            IF #delayTicks >= DINT#3000 THEN\n                #fanPhase := 2;\n            END_IF;\n        2:\n            #delayTicks := DINT#3000;\n        ELSE\n            #delayTicks := DINT#0;\n            #fanPhase := 1;\n    END_CASE;\nEND_IF;\n\n#nextTemperature := 0;\nCASE #sampledMode OF\n    0:\n        IF NOT #sampledOccupancy THEN\n            IF #sampledEnergySaving THEN\n                #nextTemperature := 3;\n            ELSE\n                #nextTemperature := 2;\n            END_IF;\n        END_IF;\n    1:\n        IF NOT #sampledOccupancy THEN\n            #nextTemperature := 1;\n        END_IF;\n    2:\n        IF NOT #sampledOccupancy THEN\n            #nextTemperature := 4;\n        END_IF;\n    3:\n        #nextTemperature := 4;\nEND_CASE;\n\n#SUPPLY_FAN_RUN := (#fanPhase = 2);\n#TEMP_SETPOINT_ADJUST := #nextTemperature;"
+    }
+  ],
+  "duts": []
+}

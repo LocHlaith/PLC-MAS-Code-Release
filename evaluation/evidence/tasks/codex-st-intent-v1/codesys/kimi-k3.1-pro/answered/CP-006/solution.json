@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AERATION_BLOWER_DELAYED_START",
+  "pous": [
+    {
+      "name": "FB_AERATION_BLOWER_DELAYED_START",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AERATION_BLOWER_DELAYED_START\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := 0;\nEND_VAR\nVAR\n    localQualificationTicks : UINT := 0;\n    localPreviousRun : BOOL := FALSE;\n    localNextRun : BOOL;\n    localQualified : BOOL;\nEND_VAR",
+      "implementation": "localQualified := DO_LOW AND AERATION_E_STOP_NC;\nlocalNextRun := localPreviousRun;\n\nIF NOT localQualified THEN\n    localQualificationTicks := 0;\n    localNextRun := FALSE;\nELSIF NOT localPreviousRun THEN\n    IF localQualificationTicks < UINT#500 THEN\n        localQualificationTicks := localQualificationTicks + UINT#1;\n    END_IF;\n\n    IF localQualificationTicks >= UINT#500 THEN\n        localNextRun := TRUE;\n    END_IF;\nELSE\n    localQualificationTicks := UINT#500;\nEND_IF;\n\nIF localNextRun AND NOT localPreviousRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\nBLOWER_RUN := localNextRun;\nlocalPreviousRun := localNextRun;"
+    }
+  ],
+  "duts": [],
+  "notes": "The entry-point name is derived from the task title because no name was specified. The start delay is 500 consecutive qualifying 10 ms invocations, including the current invocation. Lost demand or an active emergency stop takes priority, immediately disables the blower, and resets qualification while preserving the cycle count. Normal UINT arithmetic is used because no cycle-count overflow policy was specified. No platform incompatibilities are identified."
+}

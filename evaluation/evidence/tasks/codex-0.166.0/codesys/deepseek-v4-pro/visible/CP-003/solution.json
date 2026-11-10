@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AlarmHandling",
+  "pous": [
+    {
+      "name": "FB_AlarmHandling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AlarmHandling\nVAR_INPUT\n\tValue : REAL;\n\thiLevel : REAL;\n\tloLevel : REAL;\n\thystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n\thiAlarm : BOOL;\n\tloAlarm : BOOL;\n\terror : BOOL;\n\tstatus : WORD;\nEND_VAR",
+      "implementation": "IF loLevel >= hiLevel THEN\n    error := TRUE;\n    status := 16#8001;\nELSIF hystWindow >= (hiLevel - loLevel) THEN\n    error := TRUE;\n    status := 16#8002;\nELSE\n    error := FALSE;\n    status := 0;\n    IF Value > hiLevel THEN\n        hiAlarm := TRUE;\n    ELSIF Value < (hiLevel - hystWindow) THEN\n        hiAlarm := FALSE;\n    END_IF;\n    IF Value < loLevel THEN\n        loAlarm := TRUE;\n    ELSIF Value > (loLevel + hystWindow) THEN\n        loAlarm := FALSE;\n    END_IF;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Standard CODESYS V3.5 Structured Text; uses only IEC built-ins and the Standard library. hystWindow >= 0 is assumed per the task conventions (negative hysteresis is outside the evaluation domain). Alarm outputs hold their previous values whenever an error status is active; status resets to 0 when configuration is valid. No custom data types are required."
+}

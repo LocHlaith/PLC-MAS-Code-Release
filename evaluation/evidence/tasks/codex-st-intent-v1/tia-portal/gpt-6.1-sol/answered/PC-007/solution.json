@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "notes": "Uses Siemens SCL as requested instead of the original CODESYS dialect. Reset is assumed level-sensitive and dominant. Request histories advance during reset and rejection; only simultaneous rising edges conflict. Operations complete within the current 10 ms invocation.",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Store : BOOL;\n    Retrieve : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Occupied : ARRAY[1..9] OF BOOL;\n    Count : USINT;\n    Free : USINT;\n    SelectedSlot : USINT;\n    Status : WORD;\nEND_VAR\nVAR\n    previousStore : BOOL := FALSE;\n    previousRetrieve : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    sampledStore : BOOL;\n    sampledRetrieve : BOOL;\n    sampledReset : BOOL;\n    storeEdge : BOOL;\n    retrieveEdge : BOOL;\n    slotIndex : INT;\n    chosenIndex : INT;\n    occupiedTotal : INT;\nEND_VAR",
+      "implementation": "#sampledStore := #Store;\n#sampledRetrieve := #Retrieve;\n#sampledReset := #Reset;\n\n#storeEdge := #sampledStore AND NOT #previousStore;\n#retrieveEdge := #sampledRetrieve AND NOT #previousRetrieve;\n#previousStore := #sampledStore;\n#previousRetrieve := #sampledRetrieve;\n\n#Status := W#16#0000;\n#SelectedSlot := USINT#0;\n#chosenIndex := 0;\n#occupiedTotal := 0;\n\nIF #sampledReset THEN\n    FOR #slotIndex := 1 TO 9 DO\n        #Occupied[#slotIndex] := FALSE;\n    END_FOR;\nELSIF #storeEdge AND #retrieveEdge THEN\n    #Status := W#16#8003;\nELSIF #storeEdge THEN\n    FOR #slotIndex := 9 TO 1 BY -1 DO\n        IF NOT #Occupied[#slotIndex] THEN\n            #chosenIndex := #slotIndex;\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF #chosenIndex > 0 THEN\n        #Occupied[#chosenIndex] := TRUE;\n        #SelectedSlot := INT_TO_USINT(#chosenIndex);\n    ELSE\n        #Status := W#16#8001;\n    END_IF;\nELSIF #retrieveEdge THEN\n    FOR #slotIndex := 1 TO 9 DO\n        IF #Occupied[#slotIndex] THEN\n            #chosenIndex := #slotIndex;\n            EXIT;\n        END_IF;\n    END_FOR;\n    IF #chosenIndex > 0 THEN\n        #Occupied[#chosenIndex] := FALSE;\n        #SelectedSlot := INT_TO_USINT(#chosenIndex);\n    ELSE\n        #Status := W#16#8002;\n    END_IF;\nEND_IF;\n\nFOR #slotIndex := 1 TO 9 DO\n    IF #Occupied[#slotIndex] THEN\n        #occupiedTotal := #occupiedTotal + 1;\n    END_IF;\nEND_FOR;\n\n#Count := INT_TO_USINT(#occupiedTotal);\n#Free := INT_TO_USINT(9 - #occupiedTotal);"
+    }
+  ],
+  "duts": []
+}

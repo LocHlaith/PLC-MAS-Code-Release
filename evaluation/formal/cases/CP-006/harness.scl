@@ -1,0 +1,42 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_timer:INT; fv_seed_count:UINT;
+DO_LOW : BOOL;
+      AERATION_E_STOP_NC : BOOL;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_aeration_blower_delayed_start";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_b : INT := 0;
+fv_count : UINT;
+fv_pre_AERATION_BLOWER_CYCLE_COUNT : UINT;
+fv_pre_BLOWER_RUN : BOOL;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR ((#fv_candidate.BLOWER_RUN = FALSE) AND (#fv_candidate.AERATION_BLOWER_CYCLE_COUNT = 0));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.StartTimer := #fv_seed_timer;
+#fv_b := #fv_seed_timer;
+#fv_candidate.BLOWER_RUN := #fv_seed_timer = 500;
+#fv_candidate.PrevRun := #fv_seed_timer = 500;
+#fv_candidate.AERATION_BLOWER_CYCLE_COUNT := #fv_seed_count;
+#fv_seed_domain := #fv_seed_timer >= 0 AND #fv_seed_timer <= 500;
+#fv_pre_AERATION_BLOWER_CYCLE_COUNT := #fv_candidate.AERATION_BLOWER_CYCLE_COUNT;
+#fv_pre_BLOWER_RUN := #fv_candidate.BLOWER_RUN;
+IF #DO_LOW AND #AERATION_E_STOP_NC THEN IF #fv_b < 500 THEN #fv_b := #fv_b + 1; END_IF; ELSE #fv_b := 0; END_IF;
+#fv_count := #fv_pre_AERATION_BLOWER_CYCLE_COUNT;
+#fv_candidate.DO_LOW := #DO_LOW;
+#fv_candidate.AERATION_E_STOP_NC := #AERATION_E_STOP_NC;
+#fv_candidate();
+#fv_p02 := #fv_candidate.BLOWER_RUN = (#fv_b = 500);
+#fv_p03 := ((NOT (#fv_candidate.BLOWER_RUN AND NOT #fv_pre_BLOWER_RUN)) OR (((NOT (#fv_pre_AERATION_BLOWER_CYCLE_COUNT < 65535)) OR (#fv_candidate.AERATION_BLOWER_CYCLE_COUNT = #fv_count + 1)) AND ((NOT (#fv_pre_AERATION_BLOWER_CYCLE_COUNT = 65535)) OR (#fv_candidate.AERATION_BLOWER_CYCLE_COUNT = 65535)))) AND ((NOT (NOT (#fv_candidate.BLOWER_RUN AND NOT #fv_pre_BLOWER_RUN))) OR ((#fv_candidate.AERATION_BLOWER_CYCLE_COUNT = #fv_pre_AERATION_BLOWER_CYCLE_COUNT)));
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR ((((#fv_p00)) AND ((#fv_p02) AND (#fv_p03))) AND (#fv_candidate.StartTimer = #fv_b AND #fv_b >= 0 AND #fv_b <= 500 AND #fv_candidate.PrevRun = #fv_candidate.BLOWER_RUN)));
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

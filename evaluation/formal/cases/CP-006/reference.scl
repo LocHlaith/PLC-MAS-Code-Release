@@ -1,0 +1,36 @@
+FUNCTION_BLOCK "FB_aeration_blower_delayed_start"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+   VAR_INPUT
+      DO_LOW : BOOL;
+      AERATION_E_STOP_NC : BOOL;
+   END_VAR
+
+   VAR_OUTPUT
+      BLOWER_RUN : BOOL;
+      AERATION_BLOWER_CYCLE_COUNT : UINT;
+   END_VAR
+
+   VAR
+      StartTimer : INT;
+      PrevRun : BOOL;
+   END_VAR
+BEGIN
+IF #DO_LOW AND #AERATION_E_STOP_NC THEN
+    IF #StartTimer < INT#500 THEN
+        #StartTimer := #StartTimer + INT#1;
+    END_IF;
+ELSE
+    #StartTimer := INT#0;
+END_IF;
+
+#BLOWER_RUN := (#StartTimer >= INT#500);
+
+IF #BLOWER_RUN AND (NOT #PrevRun) THEN
+    IF #AERATION_BLOWER_CYCLE_COUNT < 65535 THEN
+        #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + 1;
+    END_IF;
+END_IF;
+
+#PrevRun := #BLOWER_RUN;
+END_FUNCTION_BLOCK

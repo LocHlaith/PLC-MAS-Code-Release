@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Slab_Thickness_Alarm_and_Fault_History",
+  "pous": [
+    {
+      "name": "FB_Slab_Thickness_Alarm_and_Fault_History",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Slab_Thickness_Alarm_and_Fault_History\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL;\n    Slab_Fault_Counter : UINT;\n    Slab_Runtime_Accumulator : LTIME;\n    Slab_Fault_History : ARRAY[0..4] OF DINT;\nEND_VAR\nVAR\n    localInitialized : BOOL;\n    localPreviousValidFault : BOOL;\n    localFaultRising : BOOL;\n    localAlarmHoldElapsed : TIME;\n    localHistoryIndex : INT;\nEND_VAR",
+      "implementation": "IF NOT localInitialized THEN\n    localInitialized := TRUE;\n    localPreviousValidFault := FALSE;\n    localAlarmHoldElapsed := T#0MS;\n    THICKNESS_ALARM := FALSE;\n    Slab_Fault_Counter := UINT#0;\n    Slab_Runtime_Accumulator := LTIME#0MS;\n    FOR localHistoryIndex := 0 TO 4 DO\n        Slab_Fault_History[localHistoryIndex] := DINT#0;\n    END_FOR;\nEND_IF;\n\nIF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    localAlarmHoldElapsed := T#0MS;\n    localPreviousValidFault := FALSE;\nELSE\n    localFaultRising := THICKNESS_FAULT AND NOT localPreviousValidFault;\n    localPreviousValidFault := THICKNESS_FAULT;\n\n    IF localFaultRising THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + UINT#1;\n        FOR localHistoryIndex := 4 TO 1 BY -1 DO\n            Slab_Fault_History[localHistoryIndex] := Slab_Fault_History[localHistoryIndex - 1];\n        END_FOR;\n        Slab_Fault_History[0] := FaultTimestamp;\n        THICKNESS_ALARM := TRUE;\n        localAlarmHoldElapsed := T#0MS;\n    ELSE\n        IF THICKNESS_ALARM AND (localAlarmHoldElapsed < T#500MS) THEN\n            IF CycleTime >= (T#500MS - localAlarmHoldElapsed) THEN\n                localAlarmHoldElapsed := T#500MS;\n            ELSE\n                localAlarmHoldElapsed := localAlarmHoldElapsed + CycleTime;\n            END_IF;\n        END_IF;\n\n        IF THICKNESS_FAULT THEN\n            THICKNESS_ALARM := TRUE;\n        ELSIF localAlarmHoldElapsed >= T#500MS THEN\n            THICKNESS_ALARM := FALSE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF CUTTING_RUN AND THICKNESS_SIGNAL_VALID AND NOT THICKNESS_FAULT THEN\n    Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TIME_TO_LTIME(CycleTime);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Replaced the untyped zero assigned to the LTIME output with the typed literal LTIME#0MS."
+}

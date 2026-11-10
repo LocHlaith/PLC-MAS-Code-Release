@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "notes": "Uses Siemens SCL as explicitly requested, superseding the benchmark's CODESYS format. Reset is assumed level-sensitive and dominant. Advance history updates during Reset, consuming reset-time edges. Each invocation represents the supplied 10 ms scan; no timers are needed.",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL := FALSE;\n    Red : BOOL := FALSE;\n    Yellow : BOOL := FALSE;\n    Pattern : USINT := USINT#0;\nEND_VAR\nVAR\n    selectedPattern : USINT := USINT#0;\n    previousAdvance : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    sampledAdvance : BOOL;\n    sampledReset : BOOL;\n    advanceEdge : BOOL;\nEND_VAR",
+      "implementation": "#sampledAdvance := #Advance;\n#sampledReset := #Reset;\n#advanceEdge := #sampledAdvance AND NOT #previousAdvance;\n#previousAdvance := #sampledAdvance;\n\nIF #sampledReset THEN\n    #selectedPattern := USINT#0;\nELSIF #advanceEdge THEN\n    IF #selectedPattern < USINT#4 THEN\n        #selectedPattern := #selectedPattern + USINT#1;\n    ELSE\n        #selectedPattern := USINT#0;\n    END_IF;\nEND_IF;\n\n#Pattern := #selectedPattern;\n#Green := (#selectedPattern = USINT#1) OR (#selectedPattern = USINT#4);\n#Red := (#selectedPattern = USINT#2) OR (#selectedPattern = USINT#4);\n#Yellow := (#selectedPattern = USINT#3) OR (#selectedPattern = USINT#4);"
+    }
+  ],
+  "duts": []
+}

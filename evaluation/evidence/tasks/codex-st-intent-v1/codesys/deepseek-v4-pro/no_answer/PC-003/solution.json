@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_003\nVAR_INPUT\n    Advance : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Pattern : USINT;\nEND_VAR\nVAR\n    prevAdvance : BOOL := FALSE;\n    patternIndex : USINT := 0;\n    advanceEdge : BOOL;\nEND_VAR",
+      "implementation": "advanceEdge := Advance AND NOT prevAdvance;\n\nIF Reset THEN\n    patternIndex := 0;\nELSE\n    IF advanceEdge THEN\n        patternIndex := patternIndex + 1;\n        IF patternIndex > 4 THEN\n            patternIndex := 0;\n        END_IF;\n    END_IF;\nEND_IF;\n\nPattern := patternIndex;\n\nCASE patternIndex OF\n    0:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\n    1:\n        Green := TRUE;\n        Red := FALSE;\n        Yellow := FALSE;\n    2:\n        Green := FALSE;\n        Red := TRUE;\n        Yellow := FALSE;\n    3:\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := TRUE;\n    4:\n        Green := TRUE;\n        Red := TRUE;\n        Yellow := TRUE;\n    ELSE\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := FALSE;\nEND_CASE;\n\nprevAdvance := Advance;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as a level: while TRUE it forces Pattern=0 and Green/Red/Yellow off, taking priority over a coincident Advance rising edge, which is consumed and ignored so a new edge is required after Reset is released. The clarification transcript left Q1-Q3 unanswered, so these follow the plan's provisional default assumptions. No platform incompatibilities identified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_FIFO",
+  "pous": [
+    {
+      "name": "FB_FIFO",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_FIFO\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    enqueue : Bool;\n    dequeue : Bool;\n    reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    elementCount : DInt;\n    status : Word;\nEND_VAR\nVAR_IN_OUT\n    item : Variant;\n    buffer : Variant;\nEND_VAR\nVAR\n    head : DInt;\n    tail : DInt;\n    count : DInt;\n    prevEnqueue : Bool;\n    prevDequeue : Bool;\nEND_VAR\nVAR_TEMP\n    capacity : DInt;\n    enqRise : Bool;\n    deqRise : Bool;\n    tmpCount : UDInt;\n    moveResult : Int;\nEND_VAR",
+      "implementation": "#status := 16#0000;\n#tmpCount := CountOfElements(IN := #buffer);\n#capacity := UDINT_TO_DINT(#tmpCount);\n#enqRise := (#enqueue AND NOT #prevEnqueue);\n#deqRise := (#dequeue AND NOT #prevDequeue);\n\nIF #reset THEN\n    #head := 0;\n    #tail := 0;\n    #count := 0;\nELSE\n    IF #enqRise AND NOT #deqRise THEN\n        IF #count >= #capacity THEN\n            #status := 16#8002;\n        ELSE\n            #moveResult := MOVE_BLK_VARIANT(SRC := #item, COUNT := 1, SRC_INDEX := 0, DEST_INDEX := #tail, DEST := #buffer);\n            #tail := (#tail + 1) MOD #capacity;\n            #count := #count + 1;\n        END_IF;\n    ELSIF #deqRise AND NOT #enqRise THEN\n        IF #count <= 0 THEN\n            #status := 16#8001;\n        ELSE\n            #moveResult := MOVE_BLK_VARIANT(SRC := #buffer, COUNT := 1, SRC_INDEX := #head, DEST_INDEX := 0, DEST := #item);\n            #head := (#head + 1) MOD #capacity;\n            #count := #count - 1;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#elementCount := #count;\n#prevEnqueue := #enqueue;\n#prevDequeue := #dequeue;"
+    }
+  ],
+  "duts": [],
+  "notes": "Capacity is derived from the actual buffer array length via the native S7-1500 CountOfElements instruction, and generic single-element copies use the native MOVE_BLK_VARIANT instruction with its returned value consumed into a VAR_TEMP so the TIA SCL compiler no longer reports 'The function returns a value.' No LGF/OSCAT/CODESYS libraries are referenced. Simultaneous enqueue and dequeue requests remain a no-op with status 16#0000 because the specification forbids that invocation. No DUTs are required."
+}

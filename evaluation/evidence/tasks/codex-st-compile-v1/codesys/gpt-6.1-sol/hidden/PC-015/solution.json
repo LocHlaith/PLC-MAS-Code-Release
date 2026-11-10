@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_015",
+  "notes": "Reset takes priority and records both request levels, so a request held through Reset requires a new rising edge. A deactivation edge preempts activation and active-state checks. While active, loss of health or active feedback latches a fault if no deactivation edge occurs.",
+  "pous": [
+    {
+      "name": "FB_PC_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_015\nVAR_INPUT\n    Activate : BOOL;\n    Deactivate : BOOL;\n    ActiveFeedback : BOOL;\n    Healthy : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Command : BOOL;\n    State : USINT;\n    Fault : BOOL;\nEND_VAR\nVAR\n    localPreviousActivate : BOOL;\n    localPreviousDeactivate : BOOL;\n    localActivateEdge : BOOL;\n    localDeactivateEdge : BOOL;\n    localElapsedTicks : UINT;\nEND_VAR\nVAR CONSTANT\n    localDeadlineTicks : UINT := UINT#100;\nEND_VAR",
+      "implementation": "localActivateEdge := Activate AND NOT localPreviousActivate;\nlocalDeactivateEdge := Deactivate AND NOT localPreviousDeactivate;\nlocalPreviousActivate := Activate;\nlocalPreviousDeactivate := Deactivate;\n\nIF Reset THEN\n    State := USINT#0;\n    localElapsedTicks := UINT#0;\nELSIF localDeactivateEdge AND (State < USINT#3) THEN\n    State := USINT#3;\n    localElapsedTicks := UINT#0;\nELSE\n    CASE State OF\n        USINT#0: (* Idle *)\n            IF localActivateEdge THEN\n                IF Healthy AND NOT ActiveFeedback THEN\n                    State := USINT#1;\n                    localElapsedTicks := UINT#0;\n                ELSE\n                    State := USINT#4;\n                END_IF;\n            END_IF;\n\n        USINT#1: (* Activating *)\n            localElapsedTicks := localElapsedTicks + UINT#1;\n            IF NOT Healthy THEN\n                State := USINT#4;\n            ELSIF ActiveFeedback THEN\n                State := USINT#2;\n            ELSIF localElapsedTicks >= localDeadlineTicks THEN\n                State := USINT#4;\n            END_IF;\n\n        USINT#2: (* Active *)\n            IF NOT Healthy OR NOT ActiveFeedback THEN\n                State := USINT#4;\n            END_IF;\n\n        USINT#3: (* Deactivating *)\n            localElapsedTicks := localElapsedTicks + UINT#1;\n            IF NOT ActiveFeedback THEN\n                State := USINT#0;\n            ELSIF localElapsedTicks >= localDeadlineTicks THEN\n                State := USINT#4;\n            END_IF;\n    END_CASE;\nEND_IF;\n\nCommand := (State = USINT#1) OR (State = USINT#2);\nFault := (State = USINT#4);"
+    }
+  ],
+  "duts": []
+}

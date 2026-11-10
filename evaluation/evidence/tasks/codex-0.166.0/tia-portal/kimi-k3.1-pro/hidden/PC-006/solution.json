@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\nVERSION : 0.1\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    Initialized : BOOL;\n    LeftOffTicks : INT;\n    RightOffTicks : INT;\nEND_VAR",
+      "implementation": "IF NOT #Initialized THEN\n    #RunLeft := FALSE;\n    #RunRight := FALSE;\n    #LeftOffTicks := 10;\n    #RightOffTicks := 10;\n    #Initialized := TRUE;\nELSE\n    IF #RunLeft THEN\n        #LeftOffTicks := 0;\n    ELSIF #LeftOffTicks < 10 THEN\n        #LeftOffTicks := #LeftOffTicks + 1;\n    END_IF;\n\n    IF #RunRight THEN\n        #RightOffTicks := 0;\n    ELSIF #RightOffTicks < 10 THEN\n        #RightOffTicks := #RightOffTicks + 1;\n    END_IF;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n#RunLeft := FALSE;\n#RunRight := FALSE;\n\nIF #Permit AND NOT #Conflict THEN\n    IF #Left AND NOT #Right AND (#RightOffTicks >= 10) THEN\n        #RunLeft := TRUE;\n    ELSIF #Right AND NOT #Left AND (#LeftOffTicks >= 10) THEN\n        #RunRight := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the fixed 10 ms invocation interval: 10 elapsed ticks equal 100 ms. Each contactor has a saturating off-time counter, initialized to 10 ticks so a fresh instance is immediately ready for either direction. A counter is zero whenever its contactor was commanded on during the preceding invocation and advances on subsequent off invocations, including while Permit is absent. No external libraries, system functions, hardware addresses, or additional public parameters are used."
+}

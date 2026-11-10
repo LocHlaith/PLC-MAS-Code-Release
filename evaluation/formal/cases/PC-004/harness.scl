@@ -1,0 +1,58 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+fv_seed_count:UINT; fv_seed_min:DINT; fv_seed_max:DINT; fv_seed_valid:BOOL; fv_seed_sample:BOOL;
+Sample : Bool;
+    LatencyMs : DInt;
+    NodeOK : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_004";
+fv_first : BOOL := TRUE;
+fv_seed_domain : BOOL;
+fv_history_Sample : Bool := FALSE;
+fv_count : UINT;
+fv_min : DINT;
+fv_max : DINT;
+fv_pre_ErrorCount : UInt;
+fv_pre_HaveValid : Bool;
+fv_pre_MinLatencyMs : DInt;
+fv_pre_MaxLatencyMs : DInt;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((#fv_candidate.ErrorCount = 0) AND (#fv_candidate.MinLatencyMs = 0)) AND ((#fv_candidate.MaxLatencyMs = 0) AND (#fv_candidate.HaveValid = FALSE)));
+// Arbitrary related pre-state for one-step induction.
+#fv_candidate.ErrorCount := #fv_seed_count;
+#fv_candidate.MinLatencyMs := #fv_seed_min;
+#fv_candidate.MaxLatencyMs := #fv_seed_max;
+#fv_candidate.HaveValid := #fv_seed_valid;
+#fv_candidate.prevSample := #fv_seed_sample;
+#fv_history_Sample := #fv_seed_sample;
+#fv_seed_domain := TRUE;
+#fv_pre_ErrorCount := #fv_candidate.ErrorCount;
+#fv_pre_HaveValid := #fv_candidate.HaveValid;
+#fv_pre_MinLatencyMs := #fv_candidate.MinLatencyMs;
+#fv_pre_MaxLatencyMs := #fv_candidate.MaxLatencyMs;
+#fv_count := #fv_pre_ErrorCount; IF #fv_count < 65535 THEN #fv_count := #fv_count + 1; END_IF;
+#fv_min := #LatencyMs; #fv_max := #LatencyMs; IF #fv_pre_HaveValid THEN IF #fv_pre_MinLatencyMs < #fv_min THEN #fv_min := #fv_pre_MinLatencyMs; END_IF; IF #fv_pre_MaxLatencyMs > #fv_max THEN #fv_max := #fv_pre_MaxLatencyMs; END_IF; END_IF;
+#fv_candidate.Sample := #Sample;
+#fv_candidate.LatencyMs := #LatencyMs;
+#fv_candidate.NodeOK := #NodeOK;
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := (NOT (#Reset)) OR (((#fv_candidate.ErrorCount = 0) AND (#fv_candidate.MinLatencyMs = 0)) AND ((#fv_candidate.MaxLatencyMs = 0) AND (#fv_candidate.HaveValid = FALSE)));
+#fv_p02 := (NOT (((NOT #Reset)) AND (((#Sample) AND (NOT #fv_history_Sample)) AND (NOT (((#NodeOK)) AND ((#LatencyMs >= 1) AND (#LatencyMs <= 60000))))))) OR ((#fv_candidate.ErrorCount = #fv_count) AND (((#fv_candidate.MinLatencyMs = #fv_pre_MinLatencyMs)) AND ((#fv_candidate.MaxLatencyMs = #fv_pre_MaxLatencyMs) AND (#fv_candidate.HaveValid = #fv_pre_HaveValid))));
+#fv_p03 := (NOT (((NOT #Reset)) AND (((#Sample) AND (NOT #fv_history_Sample)) AND (((#NodeOK)) AND ((#LatencyMs >= 1) AND (#LatencyMs <= 60000)))))) OR ((((#fv_candidate.ErrorCount = #fv_pre_ErrorCount)) AND (#fv_candidate.HaveValid)) AND ((#fv_candidate.MinLatencyMs = #fv_min) AND (#fv_candidate.MaxLatencyMs = #fv_max)));
+#fv_p04 := (NOT ((NOT #Reset) AND (NOT ((#Sample) AND (NOT #fv_history_Sample))))) OR (((#fv_candidate.ErrorCount = #fv_pre_ErrorCount) AND (#fv_candidate.MinLatencyMs = #fv_pre_MinLatencyMs)) AND ((#fv_candidate.MaxLatencyMs = #fv_pre_MaxLatencyMs) AND (#fv_candidate.HaveValid = #fv_pre_HaveValid)));
+#fv_ok := #fv_p00 AND ((NOT #fv_seed_domain) OR ((((#fv_p00) AND (#fv_p01)) AND (((#fv_p02)) AND ((#fv_p03) AND (#fv_p04)))) AND (#fv_candidate.prevSample = #Sample)));
+#fv_history_Sample := #Sample;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

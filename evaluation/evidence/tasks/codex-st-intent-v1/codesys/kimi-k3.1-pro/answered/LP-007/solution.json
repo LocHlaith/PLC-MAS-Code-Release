@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Reset is given priority over disable and invalid-rate retention, while Error independently reports current rate validity on every call. Finite Target values outside 0..100 are clamped to the nearest boundary during valid enabled operation; Error remains determined solely by the two rate inputs. Each eligible invocation represents one exact 10 ms slew interval.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localTarget : LREAL;\n    localStep : LREAL;\n    localDistance : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= 0.0) OR (UpPerSecond > 10000.0) OR (DownPerSecond <= 0.0) OR (DownPerSecond > 10000.0);\n\nIF Reset THEN\n    OutputValue := 0.0;\nELSIF Enable AND NOT Error THEN\n    localTarget := Target;\n    IF localTarget < 0.0 THEN\n        localTarget := 0.0;\n    ELSIF localTarget > 100.0 THEN\n        localTarget := 100.0;\n    END_IF;\n\n    IF localTarget > OutputValue THEN\n        localDistance := localTarget - OutputValue;\n        localStep := UpPerSecond * 0.01;\n        IF localStep >= localDistance THEN\n            OutputValue := localTarget;\n        ELSE\n            OutputValue := OutputValue + localStep;\n        END_IF;\n    ELSIF localTarget < OutputValue THEN\n        localDistance := OutputValue - localTarget;\n        localStep := DownPerSecond * 0.01;\n        IF localStep >= localDistance THEN\n            OutputValue := localTarget;\n        ELSE\n            OutputValue := OutputValue - localStep;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

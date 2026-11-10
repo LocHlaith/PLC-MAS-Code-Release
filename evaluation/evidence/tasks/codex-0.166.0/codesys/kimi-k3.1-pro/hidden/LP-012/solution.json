@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    nLength : INT;\n    nIndex : INT;\n    nDigitPosition : INT;\n    nDigit : DINT;\n    nAccum : DINT;\n    nLimit : DINT;\n    bNegative : BOOL;\n    bValid : BOOL;\n    sChar : STRING(1);\nEND_VAR",
+      "implementation": "Value := 0;\nError := TRUE;\n\nnLength := LEN(Text);\nnIndex := 1;\nbNegative := FALSE;\nbValid := TRUE;\n\nIF nLength = 0 THEN\n    bValid := FALSE;\nELSE\n    sChar := MID(Text, 1, 1);\n    IF sChar = '-' THEN\n        bNegative := TRUE;\n        nIndex := 2;\n    ELSIF sChar = '+' THEN\n        nIndex := 2;\n    END_IF;\n\n    IF nIndex > nLength THEN\n        bValid := FALSE;\n    END_IF;\nEND_IF;\n\nnLimit := 32767;\nIF bNegative THEN\n    nLimit := 32768;\nEND_IF;\n\nnAccum := 0;\nWHILE (nIndex <= nLength) AND bValid DO\n    sChar := MID(Text, 1, nIndex);\n    nDigitPosition := FIND('0123456789', sChar);\n\n    IF nDigitPosition = 0 THEN\n        bValid := FALSE;\n    ELSE\n        nDigit := INT_TO_DINT(nDigitPosition - 1);\n        IF (nAccum > 3276) OR\n           ((nAccum = 3276) AND (nDigit > (nLimit - 32760))) THEN\n            bValid := FALSE;\n        ELSE\n            nAccum := (nAccum * 10) + nDigit;\n        END_IF;\n    END_IF;\n\n    nIndex := nIndex + 1;\nEND_WHILE;\n\nIF bValid THEN\n    IF bNegative THEN\n        Value := DINT_TO_INT(-nAccum);\n    ELSE\n        Value := DINT_TO_INT(nAccum);\n    END_IF;\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Parsing uses standard string functions and range checks before DINT accumulation to prevent arithmetic wraparound."
+}

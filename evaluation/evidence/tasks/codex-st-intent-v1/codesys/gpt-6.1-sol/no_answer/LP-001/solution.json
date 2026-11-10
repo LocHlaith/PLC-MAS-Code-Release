@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "A set bit in Mask selects the corresponding position. A zero mask yields Match = TRUE and MismatchCount = 0.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    localDifference : DWORD;\n    localIndex : DINT;\n    localTally : DINT;\nEND_VAR",
+      "implementation": "localDifference := (Actual XOR Expected) AND Mask;\nlocalTally := DINT#0;\n\nFOR localIndex := DINT#0 TO DINT#31 DO\n    IF (localDifference AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        localTally := localTally + DINT#1;\n    END_IF;\n    localDifference := SHR(localDifference, 1);\nEND_FOR;\n\nMismatchCount := DINT_TO_USINT(localTally);\nMatch := (localTally = DINT#0);"
+    }
+  ],
+  "duts": []
+}

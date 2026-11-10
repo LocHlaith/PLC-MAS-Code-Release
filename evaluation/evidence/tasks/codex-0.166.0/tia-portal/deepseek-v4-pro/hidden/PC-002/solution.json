@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\nVERSION : 0.1\nVAR_INPUT\n    Button : Bool;\n    Available : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Requested : Bool;\nEND_VAR\nVAR\n    PrevButton : Bool;\nEND_VAR\nVAR_TEMP\n    ButtonRising : Bool;\nEND_VAR",
+      "implementation": "#ButtonRising := #Button AND NOT #PrevButton;\n#PrevButton := #Button;\nIF #Reset OR NOT #Available THEN\n    #Requested := FALSE;\nELSIF #ButtonRising THEN\n    #Requested := NOT #Requested;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Standard SCL only; no libraries or hardware resources required. Reset and loss of availability both force Requested to FALSE. A rising Button edge toggles the request only while Available is TRUE; presses while unavailable are discarded and restoring availability does not create a request."
+}

@@ -1,0 +1,74 @@
+FUNCTION_BLOCK "FB_PC_005"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    Tick : Bool;
+    Signals : Array[1..5] of Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+    Data : Array[1..20] of Bool;
+    Frames : USInt;
+    Finished : Bool;
+END_VAR
+VAR
+    lastTick : Bool;
+END_VAR
+VAR_TEMP
+    idx : Int;
+END_VAR
+BEGIN
+IF #Reset THEN
+    #Data[1] := FALSE;
+    #Data[2] := FALSE;
+    #Data[3] := FALSE;
+    #Data[4] := FALSE;
+    #Data[5] := FALSE;
+    #Data[6] := FALSE;
+    #Data[7] := FALSE;
+    #Data[8] := FALSE;
+    #Data[9] := FALSE;
+    #Data[10] := FALSE;
+    #Data[11] := FALSE;
+    #Data[12] := FALSE;
+    #Data[13] := FALSE;
+    #Data[14] := FALSE;
+    #Data[15] := FALSE;
+    #Data[16] := FALSE;
+    #Data[17] := FALSE;
+    #Data[18] := FALSE;
+    #Data[19] := FALSE;
+    #Data[20] := FALSE;
+    #Frames := 0; #Finished := FALSE;
+ELSIF #Tick AND NOT #lastTick AND (#Frames < 4) THEN
+    CASE #Frames OF
+    0:
+        #Data[1] := #Signals[1];
+        #Data[2] := #Signals[2];
+        #Data[3] := #Signals[3];
+        #Data[4] := #Signals[4];
+        #Data[5] := #Signals[5];
+    1:
+        #Data[6] := #Signals[1];
+        #Data[7] := #Signals[2];
+        #Data[8] := #Signals[3];
+        #Data[9] := #Signals[4];
+        #Data[10] := #Signals[5];
+    2:
+        #Data[11] := #Signals[1];
+        #Data[12] := #Signals[2];
+        #Data[13] := #Signals[3];
+        #Data[14] := #Signals[4];
+        #Data[15] := #Signals[5];
+    3:
+        #Data[16] := #Signals[1];
+        #Data[17] := #Signals[2];
+        #Data[18] := #Signals[3];
+        #Data[19] := #Signals[4];
+        #Data[20] := #Signals[5];
+    END_CASE;
+    #Frames := #Frames + 1;
+    #Finished := #Frames = 4;
+END_IF;
+#lastTick := #Tick;
+END_FUNCTION_BLOCK

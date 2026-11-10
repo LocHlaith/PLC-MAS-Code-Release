@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_004\"\nVERSION : '0.1'\nVAR_INPUT\n    Sample : Bool;\n    LatencyMs : DInt;\n    NodeOK : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UInt;\n    MinLatencyMs : DInt;\n    MaxLatencyMs : DInt;\n    HaveValid : Bool;\nEND_VAR\nVAR\n    LastSample : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #ErrorCount := UINT#0;\n    #MinLatencyMs := DINT#0;\n    #MaxLatencyMs := DINT#0;\n    #HaveValid := FALSE;\nELSE\n    IF #Sample AND NOT #LastSample THEN\n        IF #NodeOK AND (#LatencyMs >= DINT#1) AND (#LatencyMs <= DINT#60000) THEN\n            IF #HaveValid THEN\n                IF #LatencyMs < #MinLatencyMs THEN\n                    #MinLatencyMs := #LatencyMs;\n                END_IF;\n                IF #LatencyMs > #MaxLatencyMs THEN\n                    #MaxLatencyMs := #LatencyMs;\n                END_IF;\n            ELSE\n                #MinLatencyMs := #LatencyMs;\n                #MaxLatencyMs := #LatencyMs;\n                #HaveValid := TRUE;\n            END_IF;\n        ELSE\n            IF #ErrorCount < UINT#65535 THEN\n                #ErrorCount := #ErrorCount + UINT#1;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n#LastSample := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\nVERSION : '0.1'\nVAR_INPUT\n    mode : Bool;\n    start : Bool;\n    stop : Bool;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : Array[1..5] of \"ST_Pump\";\nEND_VAR\nVAR\n    lastStart : Bool;\n    lastStop : Bool;\n    runState : Bool;\nEND_VAR\nVAR_TEMP\n    i : Int;\n    j : Int;\n    higher : Int;\n    startEdge : Bool;\n    stopEdge : Bool;\n    autoSelected : Array[1..5] of Bool;\nEND_VAR",
+      "implementation": "#startEdge := #start AND NOT #lastStart;\n#stopEdge := #stop AND NOT #lastStop;\n#lastStart := #start;\n#lastStop := #stop;\n\nIF #stopEdge THEN\n    #runState := FALSE;\nELSIF #startEdge THEN\n    #runState := TRUE;\nEND_IF;\n\nFOR #i := 1 TO 5 DO\n    #higher := 0;\n    FOR #j := 1 TO 5 DO\n        IF (#pumpGroup[#j].priority > #pumpGroup[#i].priority) OR\n           ((#pumpGroup[#j].priority = #pumpGroup[#i].priority) AND (#j < #i)) THEN\n            #higher := #higher + 1;\n        END_IF;\n    END_FOR;\n    #autoSelected[#i] := #higher < 3;\nEND_FOR;\n\nFOR #i := 1 TO 5 DO\n    IF #runState THEN\n        IF #mode THEN\n            #pumpGroup[#i].RunComd := #autoSelected[#i];\n        ELSE\n            #pumpGroup[#i].RunComd := #pumpGroup[#i].selection;\n        END_IF;\n    ELSE\n        #pumpGroup[#i].RunComd := FALSE;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : '0.1'\nSTRUCT\n    priority : Int;\n    selection : Bool;\n    RunComd : Bool;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Start and stop are interpreted as rising-edge events that latch a run state; a rising stop edge has priority and clears every RunComd output. Manual mode drives RunComd directly from each pump's selection while running. Automatic mode ranks all five pumps by descending priority, breaks ties by lower array index, and enables exactly the three highest-ranked pumps. No unsupported features were required."
+}

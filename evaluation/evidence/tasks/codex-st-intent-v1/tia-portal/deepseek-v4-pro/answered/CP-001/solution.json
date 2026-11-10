@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Filling_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Filling_Line_Control\"\nVERSION : '1.0'\nVAR_INPUT\n    bottleSensor : Bool;\n    cleaningConfirmButton : Bool;\n    fillingConfirmButton : Bool;\n    cappingConfirmButton : Bool;\n    packingConfirmButton : Bool;\n    finishedButton : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : Bool;\n    Filling_Valve : Bool;\n    Capping_Machine : Bool;\n    Packing_Machine : Bool;\n    Completion_Light : Bool;\nEND_VAR\nVAR\n    state : Int;\n    bPrevBottle : Bool;\n    bPrevCleaning : Bool;\n    bPrevFilling : Bool;\n    bPrevCapping : Bool;\n    bPrevPacking : Bool;\n    bPrevFinished : Bool;\nEND_VAR",
+      "implementation": "IF #state = 0 THEN\n    IF #bottleSensor AND NOT #bPrevBottle THEN\n        #state := 1;\n    END_IF;\nELSIF #state = 1 THEN\n    IF #cleaningConfirmButton AND NOT #bPrevCleaning THEN\n        #state := 2;\n    END_IF;\nELSIF #state = 2 THEN\n    IF #fillingConfirmButton AND NOT #bPrevFilling THEN\n        #state := 3;\n    END_IF;\nELSIF #state = 3 THEN\n    IF #cappingConfirmButton AND NOT #bPrevCapping THEN\n        #state := 4;\n    END_IF;\nELSIF #state = 4 THEN\n    IF #packingConfirmButton AND NOT #bPrevPacking THEN\n        #state := 5;\n    END_IF;\nELSIF #state = 5 THEN\n    IF #finishedButton AND NOT #bPrevFinished THEN\n        #state := 0;\n    END_IF;\nEND_IF;\n\n#Pump_Motor := (#state = 1);\n#Filling_Valve := (#state = 2);\n#Capping_Machine := (#state = 3);\n#Packing_Machine := (#state = 4);\n#Completion_Light := (#state = 5);\n\n#bPrevBottle := #bottleSensor;\n#bPrevCleaning := #cleaningConfirmButton;\n#bPrevFilling := #fillingConfirmButton;\n#bPrevCapping := #cappingConfirmButton;\n#bPrevPacking := #packingConfirmButton;\n#bPrevFinished := #finishedButton;"
+    }
+  ],
+  "duts": [],
+  "notes": "No task ID was supplied, so the entry point is named FB_Filling_Line_Control. The function block implements an edge-triggered state machine: a rising edge on bottleSensor starts cleaning (Pump_Motor on), and each operator button edge advances through filling, capping, packing and completion; finishedButton resets to idle and clears Completion_Light. Persistent state and edge memories are declared in VAR, initialized to zero/FALSE on a fresh instance."
+}

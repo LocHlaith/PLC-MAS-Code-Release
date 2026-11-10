@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_calculate_moving_average",
+  "pous": [
+    {
+      "name": "FB_calculate_moving_average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_calculate_moving_average\nVAR_INPUT\n    cyclicExecution : BOOL;\n    trigger : BOOL;\n    value : LREAL;\n    windowSize : INT;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    average : LREAL;\n    windowSizeReached : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR\n    sampleBuffer : ARRAY[1..100] OF LREAL;\n    writeIndex : INT := 1;\n    sampleCount : INT;\n    oldestIndex : INT;\n    total : LREAL;\n    previousTrigger : BOOL;\n    triggerRising : BOOL;\nEND_VAR",
+      "implementation": "triggerRising := trigger AND NOT previousTrigger;\npreviousTrigger := trigger;\n\nIF reset THEN\n    writeIndex := 1;\n    sampleCount := 0;\n    total := 0.0;\n    average := 0.0;\n    windowSizeReached := FALSE;\nEND_IF;\n\nIF (windowSize < 1) OR (windowSize > 100) THEN\n    error := TRUE;\n    status := 16#8200;\n    RETURN;\nEND_IF;\n\nerror := FALSE;\nstatus := 16#0000;\n\nIF reset THEN\n    RETURN;\nEND_IF;\n\nIF cyclicExecution OR triggerRising THEN\n    IF sampleCount = 100 THEN\n        total := total - sampleBuffer[writeIndex];\n        sampleCount := sampleCount - 1;\n    END_IF;\n\n    sampleBuffer[writeIndex] := value;\n    total := total + value;\n    sampleCount := sampleCount + 1;\n    writeIndex := writeIndex + 1;\n\n    IF writeIndex > 100 THEN\n        writeIndex := 1;\n    END_IF;\nEND_IF;\n\nWHILE sampleCount > windowSize DO\n    oldestIndex := writeIndex - sampleCount;\n    IF oldestIndex < 1 THEN\n        oldestIndex := oldestIndex + 100;\n    END_IF;\n\n    total := total - sampleBuffer[oldestIndex];\n    sampleCount := sampleCount - 1;\nEND_WHILE;\n\nIF sampleCount > 0 THEN\n    average := total / INT_TO_LREAL(sampleCount);\nELSE\n    average := 0.0;\nEND_IF;\n\nwindowSizeReached := sampleCount = windowSize;"
+    }
+  ],
+  "duts": [],
+  "notes": "No known CODESYS V3.5 platform incompatibilities. Invalid window sizes inhibit acquisition and preserve the last valid calculation history. Reducing a valid window size discards the oldest excess samples."
+}

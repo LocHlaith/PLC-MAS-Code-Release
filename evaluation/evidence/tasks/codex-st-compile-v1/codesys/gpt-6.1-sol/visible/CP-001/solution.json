@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "notes": "The entry point uses the task title as its identifier.",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Filling_Line_Control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    localPhase : INT := 0;\n    localPreviousCleaningConfirm : BOOL := FALSE;\n    localPreviousFillingConfirm : BOOL := FALSE;\n    localPreviousCappingConfirm : BOOL := FALSE;\n    localPreviousPackingConfirm : BOOL := FALSE;\n    localPreviousFinished : BOOL := FALSE;\nEND_VAR",
+      "implementation": "CASE localPhase OF\n    0: (* Idle *)\n        IF bottleSensor THEN\n            localPhase := 1;\n        END_IF;\n    1: (* Cleaning *)\n        IF cleaningConfirmButton AND NOT localPreviousCleaningConfirm THEN\n            localPhase := 2;\n        END_IF;\n    2: (* Filling *)\n        IF fillingConfirmButton AND NOT localPreviousFillingConfirm THEN\n            localPhase := 3;\n        END_IF;\n    3: (* Capping *)\n        IF cappingConfirmButton AND NOT localPreviousCappingConfirm THEN\n            localPhase := 4;\n        END_IF;\n    4: (* Packing *)\n        IF packingConfirmButton AND NOT localPreviousPackingConfirm THEN\n            localPhase := 5;\n        END_IF;\n    5: (* Complete *)\n        IF finishedButton AND NOT localPreviousFinished THEN\n            localPhase := 0;\n        END_IF;\nEND_CASE;\n\n(* Update every button history on every call so out-of-phase edges are consumed. *)\nlocalPreviousCleaningConfirm := cleaningConfirmButton;\nlocalPreviousFillingConfirm := fillingConfirmButton;\nlocalPreviousCappingConfirm := cappingConfirmButton;\nlocalPreviousPackingConfirm := packingConfirmButton;\nlocalPreviousFinished := finishedButton;\n\nPump_Motor := (localPhase = 1);\nFilling_Valve := (localPhase = 2);\nCapping_Machine := (localPhase = 3);\nPacking_Machine := (localPhase = 4);\nCompletion_Light := (localPhase = 5);"
+    }
+  ],
+  "duts": []
+}

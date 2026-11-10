@@ -1,0 +1,108 @@
+FUNCTION "FV_Decode32" : LREAL
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    value : REAL;
+END_VAR
+VAR_TEMP
+    stored : REAL;
+    bits AT stored : DWORD;
+    exponent : INT;
+    power : INT;
+    significand : DINT;
+    factor : LREAL;
+END_VAR
+BEGIN
+// Decode all finite binary32 values using only normal binary64 arithmetic.
+#stored := #value;
+#exponent := DWORD_TO_INT(SHR(IN := (#bits AND DWORD#16#7F800000), N := 23));
+#significand := DWORD_TO_DINT(#bits AND DWORD#16#007FFFFF);
+IF #exponent = 0 THEN
+    #power := -149;
+ELSE
+    #significand := #significand + DINT#8388608;
+    #power := #exponent - 150;
+END_IF;
+#factor := LREAL#1.0;
+WHILE #power < 0 DO
+    #factor := #factor * LREAL#0.5;
+    #power := #power + 1;
+END_WHILE;
+WHILE #power > 0 DO
+    #factor := #factor * LREAL#2.0;
+    #power := #power - 1;
+END_WHILE;
+#FV_Decode32 := DINT_TO_LREAL(#significand) * #factor;
+IF (#bits AND DWORD#16#80000000) <> DWORD#0 THEN
+    #FV_Decode32 := -#FV_Decode32;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_Temperature_Logic_Control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    TemperatureSensorInput : REAL;
+    SetTemperature : REAL;
+END_VAR
+VAR_OUTPUT
+    CurrentTemperature : REAL;
+    SetTempDisplay : REAL;
+    HeaterStatus : BOOL;
+    OverheatProtection : BOOL;
+    HeaterOutput : BOOL;
+END_VAR
+VAR
+    q0 : BOOL;
+    prevHeaterOutput : BOOL;
+    r0 : DINT;
+    c0 : DINT;
+END_VAR
+VAR_TEMP
+    trip : BOOL;
+END_VAR
+BEGIN
+// Pass-through displays
+#CurrentTemperature := #TemperatureSensorInput;
+#SetTempDisplay := #SetTemperature;
+
+// Overheating trip decision (uses state from the previous scan)
+#trip := (NOT #q0) AND #prevHeaterOutput AND (#r0 >= 500);
+#OverheatProtection := #trip OR (#q0 AND (#c0 < 300));
+
+// Cooling-off scan counter
+IF #q0 AND (#c0 < 300) THEN
+    #c0 := #c0 + 1;
+ELSIF #trip THEN
+    #c0 := 1;
+ELSE
+    #c0 := 0;
+END_IF;
+
+// Heater demand with fault and protection interlocks
+IF #OverheatProtection OR ("FV_Decode32"(value := #TemperatureSensorInput) < LREAL#0.0) OR ("FV_Decode32"(value := #TemperatureSensorInput) > LREAL#100.0) THEN
+    #HeaterOutput := FALSE;
+ELSIF "FV_Decode32"(value := #TemperatureSensorInput) < "FV_Decode32"(value := #SetTemperature) THEN
+    #HeaterOutput := TRUE;
+ELSIF "FV_Decode32"(value := #TemperatureSensorInput) > "FV_Decode32"(value := #SetTemperature) THEN
+    #HeaterOutput := FALSE;
+ELSE
+    #HeaterOutput := #prevHeaterOutput;
+END_IF;
+
+// Continuous-on scan counter
+IF #HeaterOutput AND #prevHeaterOutput THEN
+    #r0 := #r0 + 1;
+ELSIF #HeaterOutput THEN
+    #r0 := 1;
+ELSE
+    #r0 := 0;
+END_IF;
+
+// Save protection and heater history for the next scan
+#q0 := #OverheatProtection;
+#prevHeaterOutput := #HeaterOutput;
+
+// Heater status display
+#HeaterStatus := #HeaterOutput;
+END_FUNCTION_BLOCK

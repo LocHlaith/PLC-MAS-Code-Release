@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_012\nVAR_INPUT\n    Enqueue : BOOL;\n    Dispatch : BOOL;\n    JobId : UINT;\n    Priority : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Count : USINT;\n    DispatchedId : UINT;\n    Status : WORD;\nEND_VAR\nVAR\n    localJobIds : ARRAY[1..4] OF UINT;\n    localPriorities : ARRAY[1..4] OF USINT;\n    localCount : INT;\n    localPreviousEnqueue : BOOL;\n    localPreviousDispatch : BOOL;\n    localEnqueueEdge : BOOL;\n    localDispatchEdge : BOOL;\n    localIndex : INT;\n    localBestIndex : INT;\n    localDuplicate : BOOL;\nEND_VAR",
+      "implementation": "localEnqueueEdge := Enqueue AND NOT localPreviousEnqueue;\nlocalDispatchEdge := Dispatch AND NOT localPreviousDispatch;\nlocalPreviousEnqueue := Enqueue;\nlocalPreviousDispatch := Dispatch;\n\nDispatchedId := 0;\nStatus := WORD#0;\n\nIF Reset THEN\n    localCount := 0;\n    FOR localIndex := 1 TO 4 DO\n        localJobIds[localIndex] := 0;\n        localPriorities[localIndex] := 0;\n    END_FOR;\nELSIF localEnqueueEdge AND localDispatchEdge THEN\n    Status := WORD#16#8003;\nELSIF localEnqueueEdge THEN\n    localDuplicate := FALSE;\n    FOR localIndex := 1 TO localCount DO\n        IF localJobIds[localIndex] = JobId THEN\n            localDuplicate := TRUE;\n        END_IF;\n    END_FOR;\n\n    IF (JobId = 0) OR localDuplicate THEN\n        Status := WORD#16#8004;\n    ELSIF localCount = 4 THEN\n        Status := WORD#16#8001;\n    ELSE\n        localCount := localCount + 1;\n        localJobIds[localCount] := JobId;\n        localPriorities[localCount] := Priority;\n    END_IF;\nELSIF localDispatchEdge THEN\n    IF localCount = 0 THEN\n        Status := WORD#16#8002;\n    ELSE\n        localBestIndex := 1;\n        FOR localIndex := 2 TO localCount DO\n            IF localPriorities[localIndex] < localPriorities[localBestIndex] THEN\n                localBestIndex := localIndex;\n            END_IF;\n        END_FOR;\n\n        DispatchedId := localJobIds[localBestIndex];\n        FOR localIndex := localBestIndex TO localCount - 1 DO\n            localJobIds[localIndex] := localJobIds[localIndex + 1];\n            localPriorities[localIndex] := localPriorities[localIndex + 1];\n        END_FOR;\n\n        localJobIds[localCount] := 0;\n        localPriorities[localCount] := 0;\n        localCount := localCount - 1;\n    END_IF;\nEND_IF;\n\nCount := INT_TO_USINT(localCount);"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

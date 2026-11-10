@@ -1,0 +1,24 @@
+{
+  "task_id": "CP-009",
+  "original_candidate": "E:\\course\\genai\\PLC-MAS\\evaluation\\formal\\cases\\CP-009\\reference.scl",
+  "candidate_sha256": "186a9e781ccebb7b5af2f7ab671b1fb91f3dfcc8fa5f90eeb3dd29a5a25aed90",
+  "question_sha256": "09761671e5966ad82946d86429101b606998087b32f18901f81da270370030ec",
+  "evaluation_prompt_sha256": "67ac9087f6b73dd12e91d896c53e6d81dd9ae2b32b337690324f711fba0245c7",
+  "specification_version": "2.1",
+  "required_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "entry_point": "FB_Calculate_Moving_Average",
+  "bindings": {},
+  "inputs": {
+    "candidate.scl": "186a9e781ccebb7b5af2f7ab671b1fb91f3dfcc8fa5f90eeb3dd29a5a25aed90",
+    "plan.json": "cae78483a61cf829b40f69c9bb35b6ee9df6251a8423524703863eb11b340b75",
+    "proof.md": "7c3c68596a04b0968bb4ebcafdce015665da4e838b1ec74bdb30fb2d67c3fa78",
+    "task.json": "069f7acecd3efc71d0734479017f505818abe0fa325724a57694c9232333c5b6",
+    "lemmas/window-control-and-mean-bit.scl": "e8b255b9e6a1b231e5de7ea5e6ffa0086ba9fe1c5f9f9597819a449b0ba0cbf1"
+  }
+}

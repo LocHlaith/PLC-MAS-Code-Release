@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : '1.0'\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    packedValue : DINT;\n    digitThousands : DINT;\n    digitHundreds : DINT;\n    digitTens : DINT;\n    digitUnits : DINT;\nEND_VAR",
+      "implementation": "#packedValue := WORD_TO_DINT(#Packed);\n#digitThousands := (#packedValue / DINT#4096) MOD DINT#16;\n#digitHundreds := (#packedValue / DINT#256) MOD DINT#16;\n#digitTens := (#packedValue / DINT#16) MOD DINT#16;\n#digitUnits := #packedValue MOD DINT#16;\nIF (#digitThousands > DINT#9) OR (#digitHundreds > DINT#9) OR (#digitTens > DINT#9) OR (#digitUnits > DINT#9) THEN\n    #BatchNumber := 0;\n    #Error := TRUE;\nELSE\n    #BatchNumber := DINT_TO_UINT((#digitThousands * DINT#1000) + (#digitHundreds * DINT#100) + (#digitTens * DINT#10) + #digitUnits);\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless per-call packed-BCD decoder. All four nibbles are validated, including the leading digit positions. A valid reading maps to 0..9999 with Error FALSE; an invalid reading sets BatchNumber to 0 and Error to TRUE. No unsupported features."
+}

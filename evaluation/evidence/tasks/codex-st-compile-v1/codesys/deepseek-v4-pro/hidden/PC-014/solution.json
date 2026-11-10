@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localTicks : DINT;\n    localAutoPrev : BOOL;\n    localCodePrev : USINT;\n    localRestart : BOOL;\nEND_VAR",
+      "implementation": "Error := (NOT Automatic) AND (ModeCode > 3);\n\nlocalRestart := (Automatic <> localAutoPrev) OR ((NOT Automatic) AND (ModeCode <> localCodePrev));\n\nIF Reset THEN\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    localTicks := 0;\nELSIF Automatic THEN\n    IF localRestart THEN\n        localTicks := 0;\n    END_IF;\n    IF (localTicks MOD 300) < 100 THEN\n        Green := TRUE;\n        Red := FALSE;\n        Yellow := FALSE;\n    ELSIF (localTicks MOD 300) < 200 THEN\n        Green := FALSE;\n        Red := TRUE;\n        Yellow := FALSE;\n    ELSE\n        Green := FALSE;\n        Red := FALSE;\n        Yellow := TRUE;\n    END_IF;\nELSIF ModeCode <= 3 THEN\n    IF localRestart THEN\n        localTicks := 0;\n    END_IF;\n    CASE ModeCode OF\n        0:\n            Green := FALSE;\n            Red := FALSE;\n            Yellow := FALSE;\n        1:\n            Green := TRUE;\n            Yellow := FALSE;\n            IF (localTicks MOD 200) >= 100 THEN\n                Red := TRUE;\n            ELSE\n                Red := FALSE;\n            END_IF;\n        2:\n            Red := TRUE;\n            Green := FALSE;\n            IF (localTicks MOD 100) >= 50 THEN\n                Yellow := TRUE;\n            ELSE\n                Yellow := FALSE;\n            END_IF;\n        3:\n            Yellow := TRUE;\n            Red := FALSE;\n            IF (localTicks MOD 100) >= 50 THEN\n                Green := TRUE;\n            ELSE\n                Green := FALSE;\n            END_IF;\n    END_CASE;\nELSE\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    localTicks := 0;\nEND_IF;\n\nIF NOT Reset THEN\n    localTicks := localTicks + 1;\n    IF localTicks >= 600 THEN\n        localTicks := 0;\n    END_IF;\nEND_IF;\n\nlocalAutoPrev := Automatic;\nlocalCodePrev := ModeCode;"
+    }
+  ],
+  "duts": [],
+  "notes": "Timing is derived from the guaranteed 10 ms invocation period (100 calls per second). No platform incompatibilities identified; only IEC built-ins and Standard library types are used."
+}

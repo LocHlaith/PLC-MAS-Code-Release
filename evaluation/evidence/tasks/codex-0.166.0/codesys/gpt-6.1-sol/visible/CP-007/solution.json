@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "No task ID was supplied; the entry-point name is derived from the task title.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Multi_Pump_Switching_Control_System\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    enabled : BOOL := FALSE;\n    previousStart : BOOL := FALSE;\n    pumpIndex : INT;\n    compareIndex : INT;\n    higherPriorityCount : INT;\nEND_VAR",
+      "implementation": "IF stop THEN\n    enabled := FALSE;\nELSIF start AND NOT previousStart THEN\n    enabled := TRUE;\nEND_IF;\npreviousStart := start;\n\nIF NOT mode THEN\n    FOR pumpIndex := 1 TO 5 DO\n        pumpGroup[pumpIndex].RunComd := enabled AND pumpGroup[pumpIndex].selection;\n    END_FOR;\nELSE\n    FOR pumpIndex := 1 TO 5 DO\n        higherPriorityCount := 0;\n        FOR compareIndex := 1 TO 5 DO\n            IF (pumpGroup[compareIndex].priority > pumpGroup[pumpIndex].priority)\n                OR ((pumpGroup[compareIndex].priority = pumpGroup[pumpIndex].priority)\n                    AND (compareIndex < pumpIndex)) THEN\n                higherPriorityCount := higherPriorityCount + 1;\n            END_IF;\n        END_FOR;\n        pumpGroup[pumpIndex].RunComd := enabled AND (higherPriorityCount < 3);\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

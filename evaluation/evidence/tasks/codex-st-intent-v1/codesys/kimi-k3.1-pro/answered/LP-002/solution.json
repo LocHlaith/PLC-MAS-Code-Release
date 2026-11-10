@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localDecoded : WORD;\n    localUnused : WORD;\nEND_VAR",
+      "implementation": "Position := UINT#0;\nError := TRUE;\n\nIF (Width >= USINT#1) AND (Width <= USINT#16) THEN\n    localUnused := WORD#0;\n    IF Width < USINT#16 THEN\n        localUnused := SHR(Gray, Width);\n    END_IF;\n\n    IF localUnused = WORD#0 THEN\n        localDecoded := Gray;\n        localDecoded := localDecoded XOR SHR(localDecoded, 1);\n        localDecoded := localDecoded XOR SHR(localDecoded, 2);\n        localDecoded := localDecoded XOR SHR(localDecoded, 4);\n        localDecoded := localDecoded XOR SHR(localDecoded, 8);\n        Position := WORD_TO_UINT(localDecoded);\n        Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Active bits are interpreted as the right-justified low-order Width bits; Width 16 uses the entire WORD. No platform-specific dependencies are used."
+}

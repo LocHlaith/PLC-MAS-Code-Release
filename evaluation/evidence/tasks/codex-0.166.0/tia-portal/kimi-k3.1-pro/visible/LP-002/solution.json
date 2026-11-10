@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Gray : WORD;\n      Width : USINT;\n   END_VAR\n\n   VAR_OUTPUT\n      Position : UINT;\n      Error : BOOL;\n   END_VAR\n\n   VAR_TEMP\n      Binary : WORD;\n      WidthInt : INT;\n   END_VAR",
+      "implementation": "#Position := UINT#0;\n#Error := TRUE;\n#WidthInt := USINT_TO_INT(#Width);\n\nIF (#WidthInt < 1) OR (#WidthInt > 16) THEN\n    RETURN;\nEND_IF;\n\nIF #WidthInt < 16 THEN\n    IF (#Gray AND SHL(IN := WORD#16#FFFF, N := #WidthInt)) <> WORD#16#0000 THEN\n        RETURN;\n    END_IF;\nEND_IF;\n\n#Binary := #Gray;\n#Binary := #Binary XOR SHR(IN := #Binary, N := 1);\n#Binary := #Binary XOR SHR(IN := #Binary, N := 2);\n#Binary := #Binary XOR SHR(IN := #Binary, N := 4);\n#Binary := #Binary XOR SHR(IN := #Binary, N := 8);\n\n#Position := WORD_TO_UINT(#Binary);\n#Error := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless Gray-code decoder with validation of width and unused bits. No unsupported features or timing-dependent behavior."
+}

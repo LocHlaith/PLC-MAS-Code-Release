@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    PreviousAcknowledge : BOOL;\n    LowLevelSamples : USINT;\n    RefillTicks : UINT;\nEND_VAR",
+      "implementation": "IF #Leak THEN\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := USINT#1;\n    #LowLevelSamples := USINT#0;\n    #RefillTicks := UINT#0;\nELSIF #Alarm THEN\n    #Valve := FALSE;\n    #LowLevelSamples := USINT#0;\n    #RefillTicks := UINT#0;\n    IF #Acknowledge AND NOT #PreviousAcknowledge AND NOT #LowLevel THEN\n        #Alarm := FALSE;\n        #Cause := USINT#0;\n    END_IF;\nELSIF NOT #LowLevel THEN\n    #Valve := FALSE;\n    #Alarm := FALSE;\n    #Cause := USINT#0;\n    #LowLevelSamples := USINT#0;\n    #RefillTicks := UINT#0;\nELSIF NOT #Valve THEN\n    IF #LowLevelSamples < USINT#20 THEN\n        #LowLevelSamples := #LowLevelSamples + USINT#1;\n    END_IF;\n    #Valve := (#LowLevelSamples = USINT#20);\n    #RefillTicks := UINT#0;\n    #Alarm := FALSE;\n    #Cause := USINT#0;\nELSE\n    #RefillTicks := #RefillTicks + UINT#1;\n    IF #RefillTicks >= UINT#3000 THEN\n        #Valve := FALSE;\n        #Alarm := TRUE;\n        #Cause := USINT#2;\n    ELSE\n        #Valve := TRUE;\n        #Alarm := FALSE;\n        #Cause := USINT#0;\n    END_IF;\nEND_IF;\n#PreviousAcknowledge := #Acknowledge;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the shared 10 ms scan semantics: 20 consecutive low-level samples are required before opening, and the valve closes with Cause=2 on the 3000th subsequent open-valve scan. Leak handling has highest priority. Acknowledge history is updated on every invocation."
+}

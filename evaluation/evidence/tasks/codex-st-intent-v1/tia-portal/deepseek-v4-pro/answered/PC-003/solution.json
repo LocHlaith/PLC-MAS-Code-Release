@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Advance : Bool;\n    Reset : Bool;\nEND_VAR\n\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Pattern : USInt;\nEND_VAR\n\nVAR\n    PatternIdx : USInt;\n    PrevAdvance : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #PatternIdx := USInt#0;\nELSE\n    IF (#Advance AND (NOT #PrevAdvance)) THEN\n        IF #PatternIdx >= USInt#4 THEN\n            #PatternIdx := USInt#0;\n        ELSE\n            #PatternIdx := #PatternIdx + USInt#1;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#PrevAdvance := #Advance;\n\n#Green := (#PatternIdx = USInt#1) OR (#PatternIdx = USInt#4);\n#Red := (#PatternIdx = USInt#2) OR (#PatternIdx = USInt#4);\n#Yellow := (#PatternIdx = USInt#3) OR (#PatternIdx = USInt#4);\n#Pattern := #PatternIdx;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is implemented as a level input that holds the display off while TRUE and wins over a coincident Advance rising edge, whose edge is consumed for that call. These follow the plan defaults because the clarification answers were unavailable. The block uses no external libraries, system functions, or additional public parameters."
+}

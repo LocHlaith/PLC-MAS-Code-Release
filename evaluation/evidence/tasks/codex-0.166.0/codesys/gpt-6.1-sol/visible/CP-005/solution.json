@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "notes": "No task ID was supplied; the entry-point name uses the task title. Timing uses exact 10 ms invocation intervals. DebounceTime must be positive.",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Weld_Gap_Alarm_and_Startup_Inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL := FALSE;\n    Weld_Soft_Start_Active : BOOL := TRUE;\nEND_VAR\nVAR\n    StartupElapsed : TIME := T#0ms;\n    DebounceElapsed : TIME := T#0ms;\nEND_VAR",
+      "implementation": "(* Calls 1 through 500 are inhibited; monitoring starts on call 501. *)\nWeld_Soft_Start_Active := StartupElapsed < T#5s;\n\n(* Power-up age advances independently of the emergency stop. *)\nIF StartupElapsed < T#5s THEN\n    StartupElapsed := StartupElapsed + T#10ms;\nEND_IF;\n\nIF Weld_Soft_Start_Active OR (NOT Weld_E_Stop_NC) OR (NOT Gap_Exceeded) THEN\n    DebounceElapsed := T#0ms;\nELSIF DebounceElapsed >= DebounceTime THEN\n    DebounceElapsed := DebounceTime;\nELSIF (DebounceTime - DebounceElapsed) <= T#10ms THEN\n    DebounceElapsed := DebounceTime;\nELSE\n    (* The remaining-time comparison prevents TIME addition overflow. *)\n    DebounceElapsed := DebounceElapsed + T#10ms;\nEND_IF;\n\nOperator_Alert := (NOT Weld_Soft_Start_Active)\n                  AND Weld_E_Stop_NC\n                  AND Gap_Exceeded\n                  AND (DebounceElapsed >= DebounceTime);"
+    }
+  ],
+  "duts": []
+}

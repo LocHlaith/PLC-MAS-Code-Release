@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    curOwner : USINT;\n    lastOwner : USINT;\n    releasePrev : BOOL;\n    releaseR : BOOL;\n    termNow : BOOL;\n    c1 : USINT;\n    c2 : USINT;\n    c3 : USINT;\n    c4 : USINT;\nEND_VAR",
+      "implementation": "releaseR := Release AND NOT releasePrev;\nreleasePrev := Release;\ntermNow := FALSE;\n\nIF Reset THEN\n    curOwner := 0;\n    lastOwner := 0;\nELSE\n    IF curOwner <> 0 THEN\n        IF releaseR OR NOT Request[curOwner] THEN\n            curOwner := 0;\n            termNow := TRUE;\n        ELSIF NOT Enable THEN\n            curOwner := 0;\n        END_IF;\n    END_IF;\n\n    IF curOwner = 0 THEN\n        IF Enable AND NOT termNow THEN\n            c1 := lastOwner + 1;\n            IF c1 > 4 THEN\n                c1 := c1 - 4;\n            END_IF;\n            c2 := c1 + 1;\n            IF c2 > 4 THEN\n                c2 := c2 - 4;\n            END_IF;\n            c3 := c2 + 1;\n            IF c3 > 4 THEN\n                c3 := c3 - 4;\n            END_IF;\n            c4 := c3 + 1;\n            IF c4 > 4 THEN\n                c4 := c4 - 4;\n            END_IF;\n\n            IF Request[c1] THEN\n                curOwner := c1;\n            ELSIF Request[c2] THEN\n                curOwner := c2;\n            ELSIF Request[c3] THEN\n                curOwner := c3;\n            ELSIF Request[c4] THEN\n                curOwner := c4;\n            END_IF;\n\n            IF curOwner <> 0 THEN\n                lastOwner := curOwner;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\nOwner := curOwner;\nGrant[1] := (curOwner = 1);\nGrant[2] := (curOwner = 2);\nGrant[3] := (curOwner = 3);\nGrant[4] := (curOwner = 4);"
+    }
+  ],
+  "duts": []
+}

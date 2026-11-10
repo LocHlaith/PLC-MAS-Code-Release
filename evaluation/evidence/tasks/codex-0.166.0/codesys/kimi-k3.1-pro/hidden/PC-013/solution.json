@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    LastOwner : USINT;\n    ReleasePrevious : BOOL;\n    ReleaseRising : BOOL;\n    Index : INT;\n    Candidate : INT;\n    Found : BOOL;\nEND_VAR",
+      "implementation": "ReleaseRising := Release AND NOT ReleasePrevious;\nReleasePrevious := Release;\n\nFOR Index := 1 TO 4 DO\n    Grant[Index] := FALSE;\nEND_FOR;\n\nIF Reset THEN\n    Owner := 0;\n    LastOwner := 0;\nELSIF NOT Enable THEN\n    Owner := 0;\nELSIF Owner <> 0 THEN\n    IF NOT Request[Owner] OR ReleaseRising THEN\n        Owner := 0;\n    END_IF;\nELSE\n    Found := FALSE;\n    FOR Index := 1 TO 4 DO\n        Candidate := ((USINT_TO_INT(LastOwner) + Index - 1) MOD 4) + 1;\n        IF NOT Found AND Request[Candidate] THEN\n            Owner := INT_TO_USINT(Candidate);\n            LastOwner := Owner;\n            Found := TRUE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF Owner <> 0 THEN\n    Grant[Owner] := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

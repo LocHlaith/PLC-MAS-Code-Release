@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    LowLevel : Bool;\n    Leak : Bool;\n    Acknowledge : Bool;\nEND_VAR\nVAR_OUTPUT\n    Valve : Bool;\n    Alarm : Bool;\n    Cause : USInt;\nEND_VAR\nVAR\n    LowLevelSamples : UInt;\n    RefillTicks : UInt;\n    AcknowledgePrevious : Bool;\nEND_VAR\nVAR_TEMP\n    PreviousAlarm : Bool;\n    PreviousValve : Bool;\n    AcknowledgeRising : Bool;\nEND_VAR",
+      "implementation": "#PreviousAlarm := #Alarm;\n#PreviousValve := #Valve;\n#AcknowledgeRising := #Acknowledge AND NOT #AcknowledgePrevious;\n#AcknowledgePrevious := #Acknowledge;\n\nIF #Leak THEN\n    #Valve := FALSE;\n    #Alarm := TRUE;\n    #Cause := USINT#1;\n    #LowLevelSamples := UINT#0;\n    #RefillTicks := UINT#0;\nELSIF #PreviousAlarm THEN\n    #Valve := FALSE;\n    #LowLevelSamples := UINT#0;\n    #RefillTicks := UINT#0;\n    IF #AcknowledgeRising AND NOT #LowLevel THEN\n        #Alarm := FALSE;\n        #Cause := USINT#0;\n    ELSE\n        #Alarm := TRUE;\n    END_IF;\nELSIF NOT #LowLevel THEN\n    #Valve := FALSE;\n    #Alarm := FALSE;\n    #Cause := USINT#0;\n    #LowLevelSamples := UINT#0;\n    #RefillTicks := UINT#0;\nELSIF NOT #PreviousValve THEN\n    IF #LowLevelSamples < UINT#20 THEN\n        #LowLevelSamples := #LowLevelSamples + UINT#1;\n    END_IF;\n    #Valve := (#LowLevelSamples = UINT#20);\n    #RefillTicks := UINT#0;\n    #Alarm := FALSE;\n    #Cause := USINT#0;\nELSE\n    #RefillTicks := #RefillTicks + UINT#1;\n    #Valve := (#RefillTicks < UINT#3000);\n    #Alarm := (#RefillTicks >= UINT#3000);\n    IF #RefillTicks >= UINT#3000 THEN\n        #Cause := USINT#2;\n    ELSE\n        #Cause := USINT#0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the shared 10 ms synthetic scan: 20 consecutive low-level samples qualify refill, and the 3000th subsequent low-level scan latches the refill timeout. Acknowledge edge history is updated on every invocation, including leak and blocked-alarm scans. Leak handling has highest priority. No unsupported features or external dependencies."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\nVERSION : '1.0'\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    prevFlow : LREAL;\n    hasPrev : BOOL;\nEND_VAR\nVAR_TEMP\n    delta : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := LREAL#0.0;\n    #Error := FALSE;\n    #hasPrev := FALSE;\n    #prevFlow := LREAL#0.0;\nELSIF NOT #Enable THEN\n    #Error := FALSE;\n    #hasPrev := FALSE;\nELSIF (#Flow < LREAL#0.0) OR (#Flow > LREAL#1000.0) THEN\n    #Error := TRUE;\n    #hasPrev := FALSE;\nELSIF NOT #hasPrev THEN\n    #Error := FALSE;\n    #hasPrev := TRUE;\n    #prevFlow := #Flow;\nELSE\n    #delta := LREAL#0.005 * (#prevFlow + #Flow);\n    IF (#Volume + #delta) > LREAL#1.0E9 THEN\n        #Error := TRUE;\n        #hasPrev := FALSE;\n    ELSE\n        #Volume := #Volume + #delta;\n        #Error := FALSE;\n        #hasPrev := TRUE;\n        #prevFlow := #Flow;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Trapezoidal integration uses the exact 10 ms scan period, so each accepted consecutive pair contributes 0.005*(prevFlow + Flow) litres. Continuity (hasPrev) is broken by reset, disable, out-of-range sample, or overflow-limit rejection. No unsupported features."
+}

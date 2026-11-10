@@ -1,0 +1,25 @@
+{
+  "task_id": "PC-013",
+  "entry_point": "FB_PC_013",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/PC-013/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "86ca7045c7f61bd01a60155baa285f36d9f39bc95d05f2196d1f08c4801764d5",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use context-typed decimal unsigned literals; preserve variable widths and literal values while avoiding the PLCverif prefixed-literal parser defect.",
+    "Make the range-preserving USINT-to-INT conversion explicit for array indices in 1..4.",
+    "Expand the four cyclic request orders and four grant cells explicitly. Each CASE lists the successors of LastOwner in cyclic order; its first TRUE request wins. The same LastOwner/Owner/history recurrence and release-call gap hold without dynamic array access or runtime loops."
+  ],
+  "reference_sha256": "3e99f2412191ab3221566e2a3200624030397e21b2158464d16a0bda85f71f8c",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "CP-018",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "no_compiled_candidate",
+  "solution_sha256": null,
+  "cases": [
+    {
+      "id": "T01",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T02",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T03",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T04",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T05",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T06",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T07",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T08",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T09",
+      "status": "not_assessed"
+    },
+    {
+      "id": "T10",
+      "status": "not_assessed"
+    }
+  ],
+  "assertions": 0,
+  "passed_assertions": 0,
+  "failed_assertions": []
+}

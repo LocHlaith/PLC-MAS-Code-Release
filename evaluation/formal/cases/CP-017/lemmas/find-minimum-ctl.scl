@@ -1,0 +1,111 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+matches : ARRAY[1..10] OF BOOL;
+empties : ARRAY[1..10] OF BOOL;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+matchFound : BOOL;
+emptyFound : BOOL;
+matchIndex : INT;
+emptyIndex : INT;
+em : INT;
+ee : INT;
+END_VAR
+BEGIN
+#matchFound := FALSE; #emptyFound := FALSE; #matchIndex := 0; #emptyIndex := 0;
+IF #matches[1] AND NOT #matchFound THEN
+        #matchIndex := 1;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[1] AND NOT #emptyFound THEN
+        #emptyIndex := 1;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[2] AND NOT #matchFound THEN
+        #matchIndex := 2;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[2] AND NOT #emptyFound THEN
+        #emptyIndex := 2;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[3] AND NOT #matchFound THEN
+        #matchIndex := 3;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[3] AND NOT #emptyFound THEN
+        #emptyIndex := 3;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[4] AND NOT #matchFound THEN
+        #matchIndex := 4;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[4] AND NOT #emptyFound THEN
+        #emptyIndex := 4;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[5] AND NOT #matchFound THEN
+        #matchIndex := 5;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[5] AND NOT #emptyFound THEN
+        #emptyIndex := 5;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[6] AND NOT #matchFound THEN
+        #matchIndex := 6;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[6] AND NOT #emptyFound THEN
+        #emptyIndex := 6;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[7] AND NOT #matchFound THEN
+        #matchIndex := 7;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[7] AND NOT #emptyFound THEN
+        #emptyIndex := 7;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[8] AND NOT #matchFound THEN
+        #matchIndex := 8;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[8] AND NOT #emptyFound THEN
+        #emptyIndex := 8;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[9] AND NOT #matchFound THEN
+        #matchIndex := 9;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[9] AND NOT #emptyFound THEN
+        #emptyIndex := 9;
+        #emptyFound := TRUE;
+    END_IF;
+IF #matches[10] AND NOT #matchFound THEN
+        #matchIndex := 10;
+        #matchFound := TRUE;
+    END_IF;
+    IF #empties[10] AND NOT #emptyFound THEN
+        #emptyIndex := 10;
+        #emptyFound := TRUE;
+    END_IF;
+#em := 0; #ee := 0;
+IF #matches[10] THEN #em := 10; END_IF; IF #empties[10] THEN #ee := 10; END_IF;
+IF #matches[9] THEN #em := 9; END_IF; IF #empties[9] THEN #ee := 9; END_IF;
+IF #matches[8] THEN #em := 8; END_IF; IF #empties[8] THEN #ee := 8; END_IF;
+IF #matches[7] THEN #em := 7; END_IF; IF #empties[7] THEN #ee := 7; END_IF;
+IF #matches[6] THEN #em := 6; END_IF; IF #empties[6] THEN #ee := 6; END_IF;
+IF #matches[5] THEN #em := 5; END_IF; IF #empties[5] THEN #ee := 5; END_IF;
+IF #matches[4] THEN #em := 4; END_IF; IF #empties[4] THEN #ee := 4; END_IF;
+IF #matches[3] THEN #em := 3; END_IF; IF #empties[3] THEN #ee := 3; END_IF;
+IF #matches[2] THEN #em := 2; END_IF; IF #empties[2] THEN #ee := 2; END_IF;
+IF #matches[1] THEN #em := 1; END_IF; IF #empties[1] THEN #ee := 1; END_IF;
+#fv_ok := (#matchIndex = #em) AND (#emptyIndex = #ee) AND (#matchFound = (#em <> 0)) AND (#emptyFound = (#ee <> 0));
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "notes": "Entry name derived from the task title because no task ID was supplied. Each 10 ms call permits one state transition. Confirmation inputs are level-sensitive and accepted only in their corresponding stage.",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Filling_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    stage : USINT := 0;\nEND_VAR",
+      "implementation": "CASE #stage OF\n    0: // Waiting for a bottle\n        IF #bottleSensor THEN\n            #stage := 1;\n        END_IF;\n\n    1: // Cleaning\n        IF #cleaningConfirmButton THEN\n            #stage := 2;\n        END_IF;\n\n    2: // Filling\n        IF #fillingConfirmButton THEN\n            #stage := 3;\n        END_IF;\n\n    3: // Capping\n        IF #cappingConfirmButton THEN\n            #stage := 4;\n        END_IF;\n\n    4: // Packaging\n        IF #packingConfirmButton THEN\n            #stage := 5;\n        END_IF;\n\n    5: // Waiting for bottle pickup confirmation\n        IF #finishedButton THEN\n            #stage := 0;\n        END_IF;\n\n    ELSE\n        #stage := 0;\nEND_CASE;\n\n#Pump_Motor := (#stage = 1);\n#Filling_Valve := (#stage = 2);\n#Capping_Machine := (#stage = 3);\n#Packing_Machine := (#stage = 4);\n#Completion_Light := (#stage = 5);"
+    }
+  ],
+  "duts": []
+}

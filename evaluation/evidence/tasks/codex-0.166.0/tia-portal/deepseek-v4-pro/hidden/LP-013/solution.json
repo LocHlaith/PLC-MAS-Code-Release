@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    idx : USINT;\n    v : INT;\nEND_VAR",
+      "implementation": "#Bins[0] := 0;\n#Bins[1] := 0;\n#Bins[2] := 0;\n#Bins[3] := 0;\n#Outside := 0;\n#Error := FALSE;\nIF #Count > 16 THEN\n    #Error := TRUE;\nELSIF #Count > 0 THEN\n    FOR #idx := 0 TO #Count - 1 DO\n        #v := #Values[#idx];\n        IF #v < 0 OR #v > 40 THEN\n            #Outside := #Outside + 1;\n        ELSIF #v < 10 THEN\n            #Bins[0] := #Bins[0] + 1;\n        ELSIF #v < 20 THEN\n            #Bins[1] := #Bins[1] + 1;\n        ELSIF #v < 30 THEN\n            #Bins[2] := #Bins[2] + 1;\n        ELSE\n            #Bins[3] := #Bins[3] + 1;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Pure S7-1500 SCL FUNCTION_BLOCK with no CODESYS/OSCAT/LGF or system dependencies. Each 10 ms call recomputes a fresh histogram from the active prefix Values[0..Count-1] using bins [0,10), [10,20), [20,30), [30,40], with values below zero or above forty counted in Outside. Count greater than 16 sets Error and leaves all counts at zero; any usable batch, including an empty batch, clears Error. The final END_IF is terminated with a semicolon as required by SCL."
+}

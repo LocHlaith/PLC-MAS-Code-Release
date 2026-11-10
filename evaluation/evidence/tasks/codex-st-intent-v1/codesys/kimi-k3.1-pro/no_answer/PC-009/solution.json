@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    localLowLevelCount : DINT;\n    localRefillTicks : DINT;\n    localAcknowledgePrevious : BOOL;\n    localAcknowledgeRising : BOOL;\nEND_VAR",
+      "implementation": "localAcknowledgeRising := Acknowledge AND NOT localAcknowledgePrevious;\nlocalAcknowledgePrevious := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := USINT#1;\n    localLowLevelCount := 0;\n    localRefillTicks := 0;\nELSIF Alarm THEN\n    Valve := FALSE;\n    localLowLevelCount := 0;\n    localRefillTicks := 0;\n    IF localAcknowledgeRising AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := USINT#0;\n    END_IF;\nELSE\n    IF NOT LowLevel THEN\n        Valve := FALSE;\n        localLowLevelCount := 0;\n        localRefillTicks := 0;\n    ELSIF Valve THEN\n        localRefillTicks := localRefillTicks + 1;\n        IF localRefillTicks >= 3000 THEN\n            Valve := FALSE;\n            Alarm := TRUE;\n            Cause := USINT#2;\n            localLowLevelCount := 0;\n            localRefillTicks := 0;\n        END_IF;\n    ELSE\n        localRefillTicks := 0;\n        IF localLowLevelCount < 20 THEN\n            localLowLevelCount := localLowLevelCount + 1;\n        END_IF;\n        IF localLowLevelCount >= 20 THEN\n            Valve := TRUE;\n            localRefillTicks := 0;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the exact 10 ms invocation interval: 20 consecutive samples qualify refill, and 3000 subsequent ticks reach the 30-second timeout. Leak handling has priority over acknowledgment and timeout handling. No platform incompatibilities identified."
+}

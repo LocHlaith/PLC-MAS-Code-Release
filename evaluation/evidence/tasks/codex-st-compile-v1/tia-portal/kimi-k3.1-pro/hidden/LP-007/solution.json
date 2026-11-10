@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    RequestedValue : LREAL;\n    SlewStep : LREAL;\nEND_VAR",
+      "implementation": "#Error := (#UpPerSecond <= LREAL#0.0) OR (#UpPerSecond > LREAL#10000.0) OR (#DownPerSecond <= LREAL#0.0) OR (#DownPerSecond > LREAL#10000.0);\n\nIF #Reset THEN\n    #OutputValue := LREAL#0.0;\nELSIF #Enable AND (NOT #Error) THEN\n    #RequestedValue := #Target;\n    IF #RequestedValue < LREAL#0.0 THEN\n        #RequestedValue := LREAL#0.0;\n    ELSIF #RequestedValue > LREAL#100.0 THEN\n        #RequestedValue := LREAL#100.0;\n    END_IF;\n\n    IF #OutputValue < #RequestedValue THEN\n        #SlewStep := #UpPerSecond * LREAL#0.01;\n        #OutputValue := #OutputValue + #SlewStep;\n        IF #OutputValue > #RequestedValue THEN\n            #OutputValue := #RequestedValue;\n        END_IF;\n    ELSIF #OutputValue > #RequestedValue THEN\n        #SlewStep := #DownPerSecond * LREAL#0.01;\n        #OutputValue := #OutputValue - #SlewStep;\n        IF #OutputValue < #RequestedValue THEN\n            #OutputValue := #RequestedValue;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses an exact 10 ms synthetic interval, giving a per-invocation slew step of rate * 0.01. Reset has highest priority; disable or an invalid rate otherwise freezes OutputValue. No unsupported features."
+}

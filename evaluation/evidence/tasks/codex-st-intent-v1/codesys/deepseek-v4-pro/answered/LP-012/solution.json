@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localText : STRING(16);\n    localLength : INT;\n    localIndex : INT;\n    localNeg : BOOL;\n    localMagnitude : LINT;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "localText := Text;\nlocalLength := Standard.LEN(localText);\nlocalValid := TRUE;\nValue := 0;\nError := FALSE;\n\nIF localLength < 1 THEN\n    localValid := FALSE;\nELSE\n    localIndex := 0;\n    localMagnitude := 0;\n    localNeg := FALSE;\n\n    IF localText[0] = BYTE#45 THEN\n        localNeg := TRUE;\n        localIndex := 1;\n    ELSIF localText[0] = BYTE#43 THEN\n        localIndex := 1;\n    END_IF;\n\n    IF localIndex >= localLength THEN\n        localValid := FALSE;\n    ELSE\n        WHILE localIndex <= localLength - 1 DO\n            IF localText[localIndex] >= BYTE#48 AND localText[localIndex] <= BYTE#57 THEN\n                localMagnitude := localMagnitude * 10 + (BYTE_TO_INT(localText[localIndex]) - 48);\n                localIndex := localIndex + 1;\n            ELSE\n                localValid := FALSE;\n                EXIT;\n            END_IF;\n        END_WHILE;\n    END_IF;\n\n    IF localValid THEN\n        IF localNeg THEN\n            localMagnitude := -localMagnitude;\n        END_IF;\n        IF localMagnitude < -32768 OR localMagnitude > 32767 THEN\n            localValid := FALSE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF localValid THEN\n    Value := LINT_TO_INT(localMagnitude);\n    Error := FALSE;\nELSE\n    Value := 0;\n    Error := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Parsing is stateless and recomputes Value/Error every call from the current Text sample. Empty and sign-only fields, surrounding whitespace, non-decimal bytes, and magnitudes outside -32768..32767 are rejected with Value=0 and Error=TRUE. Both leading '+' and '-' are accepted; leading zeros are permitted. The 16-character capacity keeps every accumulated magnitude within LINT, so no arithmetic wraparound occurs. No project-defined DUTs are required."
+}

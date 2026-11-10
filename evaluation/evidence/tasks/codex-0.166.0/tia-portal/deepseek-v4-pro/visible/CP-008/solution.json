@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Analog_Batch_Processing\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n\nVAR_INPUT\n    count : DInt;\nEND_VAR\n\nVAR_IN_OUT\n    analogValues : Array[*] OF Int;\n    channels : Array[*] OF \"ST_AnalogChannel\";\nEND_VAR\n\nVAR_TEMP\n    i : DInt;\n    idxAnalog : DInt;\n    idxChannel : DInt;\n    rawValue : Int;\n    span : Real;\nEND_VAR\n",
+      "implementation": "// Process count channels, matching by ordinal position from each array's lower bound.\nFOR #i := 0 TO #count - 1 DO\n    #idxAnalog := LOWER_BOUND(ARR := #analogValues, DIM := 1) + #i;\n    #idxChannel := LOWER_BOUND(ARR := #channels, DIM := 1) + #i;\n    #rawValue := #analogValues[#idxAnalog];\n\n    IF #channels[#idxChannel].enable THEN\n        IF (#channels[#idxChannel].measuringMode < 0) OR (#channels[#idxChannel].measuringMode > 2) THEN\n            #channels[#idxChannel].retVal := W#16#8001;\n        ELSIF #channels[#idxChannel].hiLIM <= #channels[#idxChannel].loLIM THEN\n            #channels[#idxChannel].retVal := W#16#8002;\n        ELSE\n            #channels[#idxChannel].retVal := 0;\n            CASE #channels[#idxChannel].measuringMode OF\n                0:\n                    #span := #channels[#idxChannel].hiLIM - #channels[#idxChannel].loLIM;\n                    IF #channels[#idxChannel].bipolar THEN\n                        #channels[#idxChannel].outputValue := #channels[#idxChannel].loLIM + (INT_TO_REAL(#rawValue) + 27648.0) / 55296.0 * #span;\n                    ELSE\n                        #channels[#idxChannel].outputValue := #channels[#idxChannel].loLIM + INT_TO_REAL(#rawValue) / 27648.0 * #span;\n                    END_IF;\n                1:\n                    #channels[#idxChannel].outputValue := INT_TO_REAL(#rawValue) / 10.0;\n                2:\n                    #channels[#idxChannel].outputValue := INT_TO_REAL(#rawValue) / 100.0;\n            END_CASE;\n        END_IF;\n    END_IF;\nEND_FOR;\n"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE \"ST_AnalogChannel\"\nSTRUCT\n    enable : Bool;\n    hiLIM : Real;\n    loLIM : Real;\n    bipolar : Bool;\n    measuringMode : Int;\n    retVal : Word;\n    outputValue : Real;\nEND_STRUCT\nEND_TYPE\n"
+    }
+  ],
+  "notes": "No unsupported features. Uses TIA variable-length ARRAY[*] block parameters; LOWER_BOUND is called with named formal parameters (ARR, DIM) to match the TIA built-in signature, so ordinals start at each array's own lower bound. Only retVal and outputValue are written, and error paths leave outputValue untouched."
+}

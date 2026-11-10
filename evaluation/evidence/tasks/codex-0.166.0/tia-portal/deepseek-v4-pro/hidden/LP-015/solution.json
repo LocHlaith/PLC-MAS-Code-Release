@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "notes": "Packed BCD validation covers all four nibbles including the leading digit positions. An invalid reading sets Error TRUE and BatchNumber 0; a valid reading outputs the decimal value (0..9999, leading zeros allowed) and clears Error. Uses only standard SCL shift/mask operators and WORD_TO_UINT; no libraries, hardware access, or external files are required.",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\n{ S7_Optimized_Access := 'FALSE' }\nVERSION : '0.1'\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    nib3 : WORD;\n    nib2 : WORD;\n    nib1 : WORD;\n    nib0 : WORD;\n    resultWord : WORD;\nEND_VAR",
+      "implementation": "#nib3 := SHR(IN := #Packed, N := 12) AND W#16#000F;\n#nib2 := SHR(IN := #Packed, N := 8) AND W#16#000F;\n#nib1 := SHR(IN := #Packed, N := 4) AND W#16#000F;\n#nib0 := #Packed AND W#16#000F;\n\n#Error := (#nib3 > W#16#0009) OR (#nib2 > W#16#0009) OR (#nib1 > W#16#0009) OR (#nib0 > W#16#0009);\n\nIF #Error THEN\n    #BatchNumber := 0;\nELSE\n    #resultWord := SHL(IN := #nib3, N := 12) OR SHL(IN := #nib2, N := 8) OR SHL(IN := #nib1, N := 4) OR #nib0;\n    #BatchNumber := WORD_TO_UINT(#resultWord);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

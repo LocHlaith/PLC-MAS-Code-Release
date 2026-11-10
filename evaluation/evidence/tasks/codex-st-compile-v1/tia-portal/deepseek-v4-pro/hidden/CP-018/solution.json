@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_FIFO",
+  "notes": "Repaired the TIA SCL instruction interfaces: CountOfElements takes IN, and MOVE_BLK_VARIANT uses SRC_INDEX, DEST_INDEX and DEST with DEST bound via '=>'. Internal queue positions and counts are DINT to match the DInt index parameters, while COUNT is passed as UDINT. Capacity is derived once per instance with CountOfElements and converted with UDINT_TO_DINT. VARIANT item and buffer interfaces are preserved.",
+  "pous": [
+    {
+      "name": "FB_FIFO",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_FIFO\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    enqueue : BOOL;\n    dequeue : BOOL;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    elementCount : DINT;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    item : VARIANT;\n    buffer : VARIANT;\nEND_VAR\nVAR\n    initialized : BOOL;\n    prevEnqueue : BOOL;\n    prevDequeue : BOOL;\n    capacity : DINT;\n    count : DINT;\n    head : DINT;\n    tail : DINT;\nEND_VAR\nVAR_TEMP\n    risingEnqueue : BOOL;\n    risingDequeue : BOOL;\n    moveRet : INT;\nEND_VAR",
+      "implementation": "IF NOT #initialized THEN\n    #capacity := UDINT_TO_DINT(CountOfElements(IN := #buffer));\n    #head := DINT#0;\n    #tail := DINT#0;\n    #count := DINT#0;\n    #initialized := TRUE;\nEND_IF;\n\n#risingEnqueue := #enqueue AND NOT #prevEnqueue;\n#risingDequeue := #dequeue AND NOT #prevDequeue;\n#prevEnqueue := #enqueue;\n#prevDequeue := #dequeue;\n\n#status := 16#0000;\n\nIF #reset THEN\n    #count := DINT#0;\n    #head := DINT#0;\n    #tail := DINT#0;\n    #elementCount := DINT#0;\nELSE\n    IF #risingEnqueue THEN\n        IF #count >= #capacity THEN\n            #status := 16#8002;\n        ELSE\n            #moveRet := MOVE_BLK_VARIANT(SRC := #item, COUNT := UDINT#1, SRC_INDEX := DINT#0, DEST_INDEX := #tail, DEST => #buffer);\n            #tail := #tail + DINT#1;\n            IF #tail >= #capacity THEN\n                #tail := DINT#0;\n            END_IF;\n            #count := #count + DINT#1;\n        END_IF;\n    END_IF;\n\n    IF #risingDequeue THEN\n        IF #count = DINT#0 THEN\n            #status := 16#8001;\n        ELSE\n            #moveRet := MOVE_BLK_VARIANT(SRC := #buffer, COUNT := UDINT#1, SRC_INDEX := #head, DEST_INDEX := DINT#0, DEST => #item);\n            #head := #head + DINT#1;\n            IF #head >= #capacity THEN\n                #head := DINT#0;\n            END_IF;\n            #count := #count - DINT#1;\n        END_IF;\n    END_IF;\n\n    #elementCount := #count;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

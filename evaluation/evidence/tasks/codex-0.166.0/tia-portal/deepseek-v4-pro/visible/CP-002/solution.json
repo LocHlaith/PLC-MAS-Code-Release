@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Dual_Word_Edge_Detection\"\nVERSION : 0.1\nVAR_INPUT\n    value : DWord;\nEND_VAR\n\nVAR_OUTPUT\n    hasChanged : Bool;\n    hasRisingEdges : Bool;\n    risingBits : DWord;\n    noOfRisingBits : USInt;\n    hasFallingEdges : Bool;\n    fallingBits : DWord;\n    noOfFallingBits : USInt;\nEND_VAR\n\nVAR\n    prev : DWord;\nEND_VAR\n\nVAR_TEMP\n    i : Int;\n    mask : DWord;\nEND_VAR",
+      "implementation": "#risingBits := #value AND (NOT #prev);\n#fallingBits := #prev AND (NOT #value);\n#hasRisingEdges := #risingBits <> DWORD#0;\n#hasFallingEdges := #fallingBits <> DWORD#0;\n#hasChanged := #value <> #prev;\n#noOfRisingBits := 0;\n#noOfFallingBits := 0;\n#mask := DWORD#16#00000001;\nFOR #i := 0 TO 31 DO\n    IF (#risingBits AND #mask) <> DWORD#0 THEN\n        #noOfRisingBits := #noOfRisingBits + 1;\n    END_IF;\n    IF (#fallingBits AND #mask) <> DWORD#0 THEN\n        #noOfFallingBits := #noOfFallingBits + 1;\n    END_IF;\n    #mask := #mask * DWORD#2;\nEND_FOR;\n#prev := #value;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a persistent previous-value DWord (initialized to 0) to compute per-bit rising and falling edge masks every 10 ms call. Bit counts are computed with a 0..31 loop since no library popcount is available; no unsupported features are used."
+}

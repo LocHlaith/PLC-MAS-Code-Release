@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LReal := LREAL#0.0;\n    Maximum : LReal := LREAL#0.0;\n    Valid : Bool := FALSE;\nEND_VAR\nVAR\n    PreviousSample : Bool := FALSE;\nEND_VAR\nVAR_TEMP\n    RisingSample : Bool;\nEND_VAR",
+      "implementation": "#RisingSample := #Sample AND NOT #PreviousSample;\n#PreviousSample := #Sample;\n\nIF #Reset THEN\n    #Minimum := LREAL#0.0;\n    #Maximum := LREAL#0.0;\n    #Valid := FALSE;\nELSIF #RisingSample THEN\n    IF NOT #Valid THEN\n        #Minimum := #Value;\n        #Maximum := #Value;\n        #Valid := TRUE;\n    ELSE\n        IF #Value < #Minimum THEN\n            #Minimum := #Value;\n        END_IF;\n        IF #Value > #Maximum THEN\n            #Maximum := #Value;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in Siemens TIA Portal V21 SCL external-source form for the configured S7-1500 target, notwithstanding the original CODESYS wording. Reset has priority over a simultaneous Sample rising edge. Raw Sample history advances on every invocation, including Reset calls, so an edge occurring during Reset is discarded rather than deferred. No libraries, system functions, timers, or hardware access are used."
+}

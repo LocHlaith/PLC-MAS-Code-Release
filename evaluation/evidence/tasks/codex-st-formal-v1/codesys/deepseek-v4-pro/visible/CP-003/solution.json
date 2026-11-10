@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_alarm_handling",
+  "pous": [
+    {
+      "name": "FB_alarm_handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_alarm_handling\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL;\n    loAlarm : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR",
+      "implementation": "IF loLevel >= hiLevel THEN\n    error := TRUE;\n    status := 16#8001;\n    RETURN;\nELSIF hystWindow >= (hiLevel - loLevel) THEN\n    error := TRUE;\n    status := 16#8002;\n    RETURN;\nEND_IF;\n\nerror := FALSE;\nstatus := 16#0000;\n\nIF Value > hiLevel THEN\n    hiAlarm := TRUE;\nELSIF Value < (hiLevel - hystWindow) THEN\n    hiAlarm := FALSE;\nEND_IF;\n\nIF Value < loLevel THEN\n    loAlarm := TRUE;\nELSIF Value > (loLevel + hystWindow) THEN\n    loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Entry point name was not specified in the task; FB_alarm_handling was derived from the task title per the default naming rule."
+}

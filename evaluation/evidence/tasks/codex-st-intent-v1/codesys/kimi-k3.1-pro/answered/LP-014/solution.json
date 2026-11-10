@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localTableValid : BOOL;\n    localIndex : INT;\n    localSegment : INT;\n    localSeparation : LREAL;\n    localFraction : LREAL;\nEND_VAR",
+      "implementation": "localTableValid := TRUE;\n\nFOR localIndex := 0 TO 4 DO\n    IF NOT ((X[localIndex] >= -LREAL#1000000.0) AND (X[localIndex] <= LREAL#1000000.0)) THEN\n        localTableValid := FALSE;\n    END_IF;\n    IF NOT ((Y[localIndex] >= -LREAL#1000000.0) AND (Y[localIndex] <= LREAL#1000000.0)) THEN\n        localTableValid := FALSE;\n    END_IF;\nEND_FOR;\n\nFOR localIndex := 1 TO 4 DO\n    localSeparation := X[localIndex] - X[localIndex - 1];\n    IF localSeparation < LREAL#0.001 THEN\n        localTableValid := FALSE;\n    END_IF;\nEND_FOR;\n\nIF NOT localTableValid THEN\n    Value := LREAL#0.0;\n    Clamped := FALSE;\n    Error := TRUE;\nELSE\n    Error := FALSE;\n\n    IF InputValue < X[0] THEN\n        Value := Y[0];\n        Clamped := TRUE;\n    ELSIF InputValue > X[4] THEN\n        Value := Y[4];\n        Clamped := TRUE;\n    ELSE\n        Clamped := FALSE;\n        localSegment := 0;\n\n        FOR localIndex := 0 TO 3 DO\n            IF (InputValue >= X[localIndex]) AND (InputValue <= X[localIndex + 1]) THEN\n                localSegment := localIndex;\n            END_IF;\n        END_FOR;\n\n        IF InputValue = X[localSegment] THEN\n            Value := Y[localSegment];\n        ELSIF InputValue = X[localSegment + 1] THEN\n            Value := Y[localSegment + 1];\n        ELSE\n            localFraction := (InputValue - X[localSegment]) / (X[localSegment + 1] - X[localSegment]);\n            Value := Y[localSegment] + localFraction * (Y[localSegment + 1] - Y[localSegment]);\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses no retained state or external helpers. Every invocation validates the current table and assigns all outputs. Ordered coordinate-bound comparisons reject out-of-range and non-finite table coordinates; explicit calibration-point branches preserve the corresponding ordinates exactly."
+}

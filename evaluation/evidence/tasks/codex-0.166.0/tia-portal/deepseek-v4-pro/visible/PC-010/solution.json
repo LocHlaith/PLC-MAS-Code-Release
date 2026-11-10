@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Implements FB_PC_010 for S7-1500 SCL with exact public interface. Timing uses 10 ms scan ticks: 200 ticks minimum run and 100 ticks minimum stopped. Elapsed stopped time includes time without Permit. Starts saturates at 65535. No external libraries or unsupported features are used.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\nVERSION : '1.0'\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\nVAR\n    elapsed : UInt;\n    initialized : Bool;\nEND_VAR\nVAR_TEMP\n    request : Bool;\n    runThreshold : UInt;\n    elapsedNow : UInt;\n    nextPump : Bool;\nEND_VAR",
+      "implementation": "IF NOT #initialized THEN\n    #elapsed := UINT#100;\n    #initialized := TRUE;\nEND_IF;\n\n#request := #Demand OR #Manual;\n\nIF #Pump THEN\n    #runThreshold := UINT#200;\nELSE\n    #runThreshold := UINT#100;\nEND_IF;\n\n#elapsedNow := #elapsed + UINT#1;\nIF #elapsedNow > #runThreshold THEN\n    #elapsedNow := #runThreshold;\nEND_IF;\n\nIF NOT #Permit THEN\n    #nextPump := FALSE;\nELSIF #Pump THEN\n    #nextPump := #request OR (#elapsedNow < #runThreshold);\nELSE\n    #nextPump := #request AND (#elapsedNow >= #runThreshold);\nEND_IF;\n\nIF #nextPump <> #Pump THEN\n    #elapsed := UINT#0;\nELSE\n    #elapsed := #elapsedNow;\nEND_IF;\n\nIF #nextPump AND NOT #Pump THEN\n    IF #Starts < UINT#65535 THEN\n        #Starts := #Starts + UINT#1;\n    END_IF;\nEND_IF;\n\n#Pump := #nextPump;"
+    }
+  ],
+  "duts": []
+}

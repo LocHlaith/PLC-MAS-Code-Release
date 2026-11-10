@@ -1,0 +1,22 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "harness_sha256": "3a002e9a61a9ec7576bda138c8fc6615b406d01612edc75774c933573d4c90a5",
+  "reviewed_source_sha256": "5d866c252d2edcdaaf4dece18aef85d7c32aae844eafb19beeafbc3d5d51caa5",
+  "evaluation_prompt_sha256": "9f3a121b263e975240da03089629dd20afbc0a5a23919118af26947a3a53d3d9",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; j stays in 0..7 and j+1<=8.",
+  "observer_definitions": {
+    "P03": "Independent waiting/running and fresh-start recurrence; initial upper-left feedback gate.",
+    "P04": "Independent one-completion-per-invocation action recurrence and step/cycle/continuous behavior."
+  },
+  "missing_obligations": [],
+  "proof_sha256": "65a47165c8f922aa6a44b568925cc0d6e0df2bc2feef0381f4bb7bdd197d1dfc"
+}

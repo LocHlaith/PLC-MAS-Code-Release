@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "No platform incompatibilities. The 10 ms call period is counted directly: 200 ticks for the 2 s minimum run and 100 ticks for the 1 s minimum stop. Starts saturates at 65535.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR CONSTANT\n    cMinRunTicks : UDINT := 200;\n    cMinStopTicks : UDINT := 100;\n    cStartLimit : UINT := 65535;\nEND_VAR\nVAR\n    localRequest : BOOL;\n    localPumpState : BOOL;\n    localRunTicks : UDINT;\n    localStopTicks : UDINT := 100;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\n\nIF NOT Permit THEN\n    IF localPumpState THEN\n        localPumpState := FALSE;\n        localRunTicks := 0;\n        localStopTicks := 0;\n    ELSE\n        localStopTicks := localStopTicks + UDINT#1;\n    END_IF\nELSE\n    IF localPumpState THEN\n        localRunTicks := localRunTicks + UDINT#1;\n        IF (NOT localRequest) AND (localRunTicks >= cMinRunTicks) THEN\n            localPumpState := FALSE;\n            localRunTicks := 0;\n            localStopTicks := 0;\n        END_IF\n    ELSE\n        localStopTicks := localStopTicks + UDINT#1;\n        IF localRequest AND (localStopTicks >= cMinStopTicks) THEN\n            localPumpState := TRUE;\n            IF Starts < cStartLimit THEN\n                Starts := Starts + UINT#1;\n            END_IF\n            localRunTicks := 0;\n        END_IF\n    END_IF\nEND_IF\n\nPump := localPumpState;"
+    }
+  ],
+  "duts": []
+}

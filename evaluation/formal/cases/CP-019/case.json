@@ -1,0 +1,21 @@
+{
+  "task_id": "CP-019",
+  "entry_point": "FB_mechanical_arm_control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-019/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "f97d09c7a460355c00e45b424e18ab107b79ceff8e7b8e4f2922b11a976a5fa5",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [],
+  "reference_sha256": "5d866c252d2edcdaaf4dece18aef85d7c32aae844eafb19beeafbc3d5d51caa5",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

@@ -1,0 +1,177 @@
+{
+  "status": "offline_validated",
+  "recorded_at": "2026-11-07T05:23:48.980502+00:00",
+  "checks": {
+    "python_syntax": {
+      "status": "pass",
+      "method": "ast.parse without importing or executing agent modules",
+      "files": [
+        "agents/codex-st-intent-v1/audit.py",
+        "agents/codex-st-intent-v1/capability.py",
+        "agents/codex-st-intent-v1/clarification.py",
+        "agents/codex-st-intent-v1/common.py",
+        "agents/codex-st-intent-v1/context.py",
+        "agents/codex-st-intent-v1/interface.py",
+        "agents/codex-st-intent-v1/planning.py",
+        "agents/codex-st-intent-v1/runner.py",
+        "agents/codex-st-intent-v1/test_agent.py",
+        "agents/codex-st-intent-v1/test_intent_tia.py",
+        "agents/codex-st-intent-v1/tia/backend.py",
+        "evaluation/clarifications/build_bank.py",
+        "evaluation/analysis/clarification-design-20261107/audit_history.py"
+      ]
+    },
+    "json_parse": {
+      "status": "pass",
+      "files": [
+        "agents/codex-st-intent-v1/clarification-policy.json",
+        "agents/codex-st-intent-v1/configs/answered-deepseek-v4-pro.json",
+        "agents/codex-st-intent-v1/configs/answered-gpt-6.1-sol.json",
+        "agents/codex-st-intent-v1/configs/answered-kimi-k3.1-pro.json",
+        "agents/codex-st-intent-v1/configs/no-answer-deepseek-v4-pro.json",
+        "agents/codex-st-intent-v1/configs/no-answer-gpt-6.1-sol.json",
+        "agents/codex-st-intent-v1/configs/no-answer-kimi-k3.1-pro.json",
+        "agents/codex-st-intent-v1/development-status.json",
+        "agents/codex-st-intent-v1/intent.schema.json",
+        "agents/codex-st-intent-v1/outline.schema.json",
+        "agents/codex-st-intent-v1/parent-lock.json",
+        "agents/codex-st-intent-v1/platform-profile.json",
+        "agents/codex-st-intent-v1/tia/configs/answered-deepseek-v4-pro.json",
+        "agents/codex-st-intent-v1/tia/configs/answered-gpt-6.1-sol.json",
+        "agents/codex-st-intent-v1/tia/configs/answered-kimi-k3.1-pro.json",
+        "agents/codex-st-intent-v1/tia/configs/no-answer-deepseek-v4-pro.json",
+        "agents/codex-st-intent-v1/tia/configs/no-answer-gpt-6.1-sol.json",
+        "agents/codex-st-intent-v1/tia/configs/no-answer-kimi-k3.1-pro.json",
+        "agents/codex-st-intent-v1/tia/platform-profile.json",
+        "evaluation/clarifications/plc-intent-v1.json",
+        "evaluation/analysis/clarification-design-20261107/evidence.json"
+      ]
+    },
+    "hidden_condition_pairs": {
+      "status": "pass",
+      "platforms": [
+        "codesys",
+        "tia"
+      ],
+      "models_per_platform": 3,
+      "conditions_per_platform": 6,
+      "total_conditions": 12
+    },
+    "answer_bank": {
+      "status": "pass",
+      "entries": 61,
+      "tasks": 50,
+      "max_answer_characters": 267,
+      "scope": "Unique task/topic keys; schema topics; prompt and private provenance hashes; policy hash; build --check passed."
+    },
+    "parent_hashes": {
+      "status": "pass",
+      "files": {
+        "agents/codex-st-compile-v1/context.py": "1633df462c559d9583d612420efbc3984eb20742b332ef7f85e6c59073102530",
+        "agents/codex-st-compile-v1/knowledge/common.md": "0d77c07ff94e86e69b6cdb8c8b9b85be8b5b0599fb92ce48a55105f012900e53",
+        "agents/codex-st-compile-v1/knowledge/cards.json": "e8ac1462a60ff2206f24ec2c54b6fffd33ab067488ca19e708bd4b9ab2f73979",
+        "evaluation/run.py": "69087e5e80a65bb593c6ff988dad431d696d68aacdb696d762711e6f67cc0ecd"
+      }
+    },
+    "historical_evidence": {
+      "status": "pass",
+      "source_files": 635,
+      "tasks": 300,
+      "invocations": 325
+    },
+    "local_links": {
+      "status": "pass",
+      "files": [
+        "README.md",
+        "agents/codex-st-intent-v1/README.md",
+        "agents/codex-st-intent-v1/tia/README.md",
+        "evaluation/clarifications/README.md",
+        "evaluation/analysis/clarification-design-20261107/report.md"
+      ]
+    },
+    "references": {
+      "status": "pass",
+      "commands": [
+        "py -3 -B references/tools/library.py build",
+        "py -3 -B references/tools/library.py validate",
+        "py -3 -B references/tools/library.py build --check"
+      ],
+      "scholarly_works": 93,
+      "technical_resources": 36
+    },
+    "whitespace": {
+      "status": "pass",
+      "command": "git diff --check"
+    },
+    "tia_profile": {
+      "status": "pass",
+      "template_sha256": "4c4428ab1ba969346efc899cd18407b1aee8b74c3c51df55b7d18340965492ff",
+      "files": {
+        "agents/codex-st-compile-v1/tia/context.py": "630d889a0adf33ee30bb52493f7dfefadb20e4b0af1962da4d54bf18fbcdd07e",
+        "agents/codex-st-compile-v1/tia/knowledge/common.md": "82ad10c2e08266938c818394a514a095b583adcb9fa64d9184b58abd47b5c437",
+        "agents/codex-st-compile-v1/tia/knowledge/cards.json": "59889ceeed9a8f625164e7246c8a411149d297f98fa55113670bf0a304186c2a",
+        "evaluation/tia/Bridge.cs": "fc7ebfcd94306b6c465962015bfcf7a2feefde10be46787ee3f7d45953116dd8"
+      }
+    },
+    "offline_regression": {
+      "status": "pass",
+      "command": "py -3 -S -B -m unittest discover -s agents/codex-st-intent-v1 -p 'test_*.py'",
+      "tests": 27,
+      "scope": "External execution and compilation replaced by fixtures. Covers shared logic, TIA projection, paired answers, planner transport reuse, prompt reconstruction and tamper detection."
+    }
+  },
+  "not_run": [
+    "Provider preflight during integration",
+    "Model calls during integration",
+    "Native compiler or simulator execution during integration",
+    "New-agent benchmark experiments"
+  ],
+  "source_sha256": {
+    "agents/codex-st-intent-v1/audit.py": "bdd286d7164f7646143ba32b396484ce69b085b4beba5479eee41a0731b94f9d",
+    "agents/codex-st-intent-v1/capability.py": "9dd848efbd3197ae0b8611d210299f0c0b035e2f66ee4b61a5f7987c1edc142e",
+    "agents/codex-st-intent-v1/clarification-policy.json": "080eafcd09f0a865b52ae28446fbf4bdde3b8f6f66d43d9ec4f8ad78aeb28a3e",
+    "agents/codex-st-intent-v1/clarification.py": "5a241def6779d1ee2536c7520ae56ef4b86a3fd5f4548814b33ce4114c9ad02f",
+    "agents/codex-st-intent-v1/common.py": "d1f7a41fe6e0b3cfee49414c631ba598bcddafbbdf53e4cbe7f5098bf14116ff",
+    "agents/codex-st-intent-v1/configs/answered-deepseek-v4-pro.json": "04bec3c294f8eaded5acf7a8bd017c07778e3d00532421eb6c8a87495e40c4ee",
+    "agents/codex-st-intent-v1/configs/answered-gpt-6.1-sol.json": "60a44a6b97b320efca69bc36435e466cc35a45306e4aa99e6c64c2966722d9d6",
+    "agents/codex-st-intent-v1/configs/answered-kimi-k3.1-pro.json": "73094c29b4f744b7da339d39ff5e051c2541473016544bb4541211df99a34f26",
+    "agents/codex-st-intent-v1/configs/no-answer-deepseek-v4-pro.json": "48c91fda5266a44cf22ae03fcac92a465a93fc3a26bb88dbf593e6fb938eca33",
+    "agents/codex-st-intent-v1/configs/no-answer-gpt-6.1-sol.json": "433793b9e5d3ff3d53723de76a85551fc0d4bc79aec2e113f82b376415558458",
+    "agents/codex-st-intent-v1/configs/no-answer-kimi-k3.1-pro.json": "cbd2c6fe6f50d5862ddab2735c66161941f28d17ff204f9ac77bbe8da1c2aea1",
+    "agents/codex-st-intent-v1/context.py": "c2d00a5522c2c07c8c4a081bdded183c5a287e3bfd00c0e8236fb0dcbd8ba146",
+    "agents/codex-st-intent-v1/intent.schema.json": "60a4c90a91618a7e11465201b922ec4054c19cf38b3d338990be337c6d931e8e",
+    "agents/codex-st-intent-v1/interface.py": "013fca48065ebc8b7067dca73c5ec225578651058095d931997a80e995aebf37",
+    "agents/codex-st-intent-v1/outline.schema.json": "44fadf62b8ee9a093df0c1b85634d00c3effe11c79b1e8b9f9286d3c261e5b6e",
+    "agents/codex-st-intent-v1/parent-lock.json": "27828f0af90ee8cd3039cf67f6e3317d6019ca8b2bea8bc03c4e2905405b6936",
+    "agents/codex-st-intent-v1/planning.py": "fda9e4763eb9947cc5d7b0232810e6998d1e1c27b05749aec9d5f9d267437869",
+    "agents/codex-st-intent-v1/platform-profile.json": "0e2fb419dba3e4230deca0be981b2aa5475cc90f25b6fb82e2c0ead86a874325",
+    "agents/codex-st-intent-v1/prompts/coder.md": "e7412c7478b3704b0e060ee6aa937792d3dd388ce59ac69a15163d71e1d5ef93",
+    "agents/codex-st-intent-v1/prompts/evidence.md": "19c8681e98c9f646a8bbe6e083bcd9db693bda36dbe930ace552095c6845dff4",
+    "agents/codex-st-intent-v1/prompts/outline.md": "b45e5e4e6051def5be278fabf388b4c53c8bdebdba32c72c291c820d137f9b05",
+    "agents/codex-st-intent-v1/README.md": "802780117817894551b2857b2d55a494965588108522617882a048d7f82fa47d",
+    "agents/codex-st-intent-v1/runner.py": "003c37b989e97c7372d28054d84ceaeb626e97cb315a397a02ff48efb8fe81d5",
+    "agents/codex-st-intent-v1/test_agent.py": "2c2463de3fb19d8cd4cc2971ddaf7c989e821fa2f57a8905f898c1d71502d109",
+    "agents/codex-st-intent-v1/test_intent_tia.py": "8bf9e069acffe942257d9f0fe0475f2731f73effb62aeaba4c6bd9dea44fcb04",
+    "agents/codex-st-intent-v1/tia/backend.py": "a85d1871319af92bf20f13f3de07957b0acbfc6d5d63a9072764f360ca629c12",
+    "agents/codex-st-intent-v1/tia/coder.md": "ce654026770fc9a51b1dc620e3145caf3264202a65fa8d6a70781b78daa613ef",
+    "agents/codex-st-intent-v1/tia/configs/answered-deepseek-v4-pro.json": "62db41656a06ee80a57612e1ba8acdd6c54b911f84dfcaa98b367ebf971f6ab5",
+    "agents/codex-st-intent-v1/tia/configs/answered-gpt-6.1-sol.json": "f42c050c4a98ec4d57387e47610d26d8f01dcdcc49f0b656c964070916d1a6e6",
+    "agents/codex-st-intent-v1/tia/configs/answered-kimi-k3.1-pro.json": "d7f98cfee48cd2cb09ac93b022fa1273a5fe9ce693520e22018ad1c7cd7b7119",
+    "agents/codex-st-intent-v1/tia/configs/no-answer-deepseek-v4-pro.json": "947fb2085a9621a80dd1da9be2018a6c36c4463886f233a89578b70b53590eed",
+    "agents/codex-st-intent-v1/tia/configs/no-answer-gpt-6.1-sol.json": "9168e9a60d5fe4e60837b0ef913d12984351d95a760cf47f9e3a390ff3816c09",
+    "agents/codex-st-intent-v1/tia/configs/no-answer-kimi-k3.1-pro.json": "413054ba2418fb2cb835ce2c2a1abac4bf2f28e5300f2d129b2f6429f43ec9cc",
+    "agents/codex-st-intent-v1/tia/platform-profile.json": "05d56a8bbc357242203248ac1b484a95b15647f728a280a9e2a5d105a05d6ba6",
+    "agents/codex-st-intent-v1/tia/README.md": "2353a7a4b2e483f8dfd99d4c09313e826660b1b5b1c33c4198f15a5e157af793",
+    "evaluation/analysis/clarification-design-20261107/audit_history.py": "6f525a5f41309ef11e60132f0656496d31e3ad65c94edeae309c9a08f754ab2a",
+    "evaluation/analysis/clarification-design-20261107/evidence.json": "ac3849470878a04cd85771aae5dda5d8088da8ffb01227a64e23bfb3c8213e1d",
+    "evaluation/analysis/clarification-design-20261107/report.md": "01ada12daedc074b5f06198278e8006a1e26849b63a743456da043e3bcb84855",
+    "evaluation/clarifications/build_bank.py": "61c96af2e339a6a588c1c3e4d624567780da6d72547ff07841241ed2bf231d6f",
+    "evaluation/clarifications/plc-intent-v1.json": "c041d389c4d6ba60753bb07fa43b2bb13d28df111cb93407c29f1cd149a045c0",
+    "evaluation/clarifications/README.md": "e1d01bf2dd72bd81fc226fa58d8ea1e997b6df986bb7c7e9f0a327390222c296"
+  },
+  "limitations": [
+    "Offline fixture checks do not establish native toolchain compatibility or a functional benchmark improvement.",
+    "The frozen answer bank has agent source review, not independent human review.",
+    "Lexical answer routing needs semantic review of later transcripts."
+  ]
+}

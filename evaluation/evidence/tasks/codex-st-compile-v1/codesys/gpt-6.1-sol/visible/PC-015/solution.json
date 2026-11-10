@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_015",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_015\nVAR_INPUT\n    Activate : BOOL;\n    Deactivate : BOOL;\n    ActiveFeedback : BOOL;\n    Healthy : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Command : BOOL := FALSE;\n    State : USINT := USINT#0;\n    Fault : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousActivate : BOOL := FALSE;\n    localPreviousDeactivate : BOOL := FALSE;\n    localActivateRise : BOOL;\n    localDeactivateRise : BOOL;\n    localElapsedTicks : UINT := UINT#0;\nEND_VAR\nVAR CONSTANT\n    localTimeoutTicks : UINT := UINT#100;\nEND_VAR",
+      "implementation": "localActivateRise := Activate AND NOT localPreviousActivate;\nlocalDeactivateRise := Deactivate AND NOT localPreviousDeactivate;\nlocalPreviousActivate := Activate;\nlocalPreviousDeactivate := Deactivate;\n\nIF Reset THEN\n    State := USINT#0;\n    localElapsedTicks := UINT#0;\nELSIF localDeactivateRise AND (State <= USINT#2) THEN\n    State := USINT#3;\n    localElapsedTicks := UINT#0;\nELSE\n    CASE State OF\n        USINT#0:\n            IF localActivateRise THEN\n                IF Healthy AND NOT ActiveFeedback THEN\n                    State := USINT#1;\n                    localElapsedTicks := UINT#0;\n                ELSE\n                    State := USINT#4;\n                END_IF;\n            END_IF;\n\n        USINT#1:\n            IF NOT Healthy THEN\n                State := USINT#4;\n            ELSIF ActiveFeedback THEN\n                State := USINT#2;\n            ELSE\n                localElapsedTicks := localElapsedTicks + UINT#1;\n                IF localElapsedTicks >= localTimeoutTicks THEN\n                    State := USINT#4;\n                END_IF;\n            END_IF;\n\n        USINT#2:\n            IF NOT Healthy OR NOT ActiveFeedback THEN\n                State := USINT#4;\n            END_IF;\n\n        USINT#3:\n            IF NOT ActiveFeedback THEN\n                State := USINT#0;\n            ELSE\n                localElapsedTicks := localElapsedTicks + UINT#1;\n                IF localElapsedTicks >= localTimeoutTicks THEN\n                    State := USINT#4;\n                END_IF;\n            END_IF;\n    END_CASE;\nEND_IF;\n\nCommand := (State = USINT#1) OR (State = USINT#2);\nFault := (State = USINT#4);"
+    }
+  ],
+  "duts": []
+}

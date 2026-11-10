@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Sorting uses a temporary copy, preserving chronological history. Reset takes priority; Sample edge history updates on every invocation.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := LREAL#0.0;\n    Count : USINT := USINT#0;\nEND_VAR\nVAR\n    PreviousSample : BOOL := FALSE;\n    History : ARRAY[1..5] OF LREAL;\nEND_VAR\nVAR_TEMP\n    RisingSample : BOOL;\n    Sorted : ARRAY[1..5] OF LREAL;\n    N : INT;\n    I : INT;\n    J : INT;\n    SwapValue : LREAL;\nEND_VAR",
+      "implementation": "#RisingSample := #Sample AND NOT #PreviousSample;\n#PreviousSample := #Sample;\n\nIF #Reset THEN\n    #Count := USINT#0;\n    #Median := LREAL#0.0;\n    FOR #I := 1 TO 5 DO\n        #History[#I] := LREAL#0.0;\n    END_FOR;\nELSIF #RisingSample THEN\n    IF #Count < USINT#5 THEN\n        #Count := #Count + USINT#1;\n    ELSE\n        FOR #I := 1 TO 4 DO\n            #History[#I] := #History[#I + 1];\n        END_FOR;\n    END_IF;\n\n    #N := USINT_TO_INT(#Count);\n    #History[#N] := #Value;\n\n    FOR #I := 1 TO #N DO\n        #Sorted[#I] := #History[#I];\n    END_FOR;\n\n    IF #N > 1 THEN\n        FOR #I := 1 TO (#N - 1) DO\n            FOR #J := (#I + 1) TO #N DO\n                IF #Sorted[#J] < #Sorted[#I] THEN\n                    #SwapValue := #Sorted[#I];\n                    #Sorted[#I] := #Sorted[#J];\n                    #Sorted[#J] := #SwapValue;\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n\n    CASE #N OF\n        1:\n            #Median := #Sorted[1];\n        2:\n            #Median := (#Sorted[1] + #Sorted[2]) / LREAL#2.0;\n        3:\n            #Median := #Sorted[2];\n        4:\n            #Median := (#Sorted[2] + #Sorted[3]) / LREAL#2.0;\n        5:\n            #Median := #Sorted[3];\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Uses the specified 10 ms invocation period. TemperatureSensorInput supplies the analog temperature reading from the caller.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL := REAL#0.0;\n    SetTempDisplay : REAL := REAL#0.0;\n    HeaterStatus : BOOL := FALSE;\n    OverheatProtection : BOOL := FALSE;\n    HeaterOutput : BOOL := FALSE;\nEND_VAR\nVAR\n    localTemperatureSample : REAL := REAL#0.0;\n    localSetTemperatureSample : REAL := REAL#0.0;\n    localPreviousHeater : BOOL := FALSE;\n    localPreviousProtection : BOOL := FALSE;\n    localTrip : BOOL := FALSE;\n    localHeatingScans : UINT := UINT#0;\n    localCoolingScans : UINT := UINT#0;\nEND_VAR",
+      "implementation": "localTemperatureSample := TemperatureSensorInput;\nlocalSetTemperatureSample := SetTemperature;\nlocalPreviousHeater := HeaterOutput;\nlocalPreviousProtection := OverheatProtection;\n\nCurrentTemperature := localTemperatureSample;\nSetTempDisplay := localSetTemperatureSample;\n\nlocalTrip := (NOT localPreviousProtection)\n    AND localPreviousHeater\n    AND (localHeatingScans >= UINT#500);\n\nOverheatProtection := localTrip\n    OR (localPreviousProtection AND (localCoolingScans < UINT#300));\n\nIF OverheatProtection\n    OR (localTemperatureSample < REAL#0.0)\n    OR (localTemperatureSample > REAL#100.0) THEN\n    HeaterOutput := FALSE;\nELSIF localTemperatureSample < localSetTemperatureSample THEN\n    HeaterOutput := TRUE;\nELSIF localTemperatureSample > localSetTemperatureSample THEN\n    HeaterOutput := FALSE;\nELSE\n    HeaterOutput := localPreviousHeater;\nEND_IF;\n\nIF HeaterOutput THEN\n    IF localPreviousHeater THEN\n        localHeatingScans := localHeatingScans + UINT#1;\n    ELSE\n        localHeatingScans := UINT#1;\n    END_IF;\nELSE\n    localHeatingScans := UINT#0;\nEND_IF;\n\nIF localPreviousProtection AND (localCoolingScans < UINT#300) THEN\n    localCoolingScans := localCoolingScans + UINT#1;\nELSIF localTrip THEN\n    localCoolingScans := UINT#1;\nELSE\n    localCoolingScans := UINT#0;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": []
+}

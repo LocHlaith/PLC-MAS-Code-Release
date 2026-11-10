@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "notes": "No task ID was supplied, so the entry-point identifier uses the task title. With clarification unavailable, completed qualification survives an emergency stop while viscosity remains TRUE; DebounceTime changes apply live while qualification is pending and do not revoke completed qualification. Runtime saturates at the LTIME maximum.",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    localViscosityQualified : BOOL := FALSE;\n    localDebounceElapsed : LTIME := LTIME#0ns;\n    localCycleDuration : LTIME;\n    localRequiredDuration : LTIME;\nEND_VAR\nVAR CONSTANT\n    localMaintenanceThreshold : LTIME := LTIME#500h;\n    localRuntimeMaximum : LTIME := LTIME#213503d23h34m33s709ms551us615ns;\nEND_VAR",
+      "implementation": "localCycleDuration := TIME_TO_LTIME(CycleTime);\nlocalRequiredDuration := TIME_TO_LTIME(DebounceTime);\n\nIF NOT VISCOSITY_OK THEN\n    localViscosityQualified := FALSE;\n    localDebounceElapsed := LTIME#0ns;\nELSIF NOT PASTE_E_STOP_NC THEN\n    localDebounceElapsed := LTIME#0ns;\nELSIF NOT localViscosityQualified THEN\n    IF localDebounceElapsed >= localRequiredDuration THEN\n        localViscosityQualified := TRUE;\n        localDebounceElapsed := LTIME#0ns;\n    ELSIF localCycleDuration >= (localRequiredDuration - localDebounceElapsed) THEN\n        localViscosityQualified := TRUE;\n        localDebounceElapsed := LTIME#0ns;\n    ELSE\n        localDebounceElapsed := localDebounceElapsed + localCycleDuration;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND localViscosityQualified;\n\nIF VFD_RUN THEN\n    IF localCycleDuration > (localRuntimeMaximum - PUMP_RUNTIME_ACC) THEN\n        PUMP_RUNTIME_ACC := localRuntimeMaximum;\n    ELSE\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + localCycleDuration;\n    END_IF;\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= localMaintenanceThreshold;"
+    }
+  ],
+  "duts": []
+}

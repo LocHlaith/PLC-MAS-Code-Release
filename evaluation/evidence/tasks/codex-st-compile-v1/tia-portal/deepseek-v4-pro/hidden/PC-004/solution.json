@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '1.0'\nVAR_INPUT\n    Sample : BOOL;\n    LatencyMs : DINT;\n    NodeOK : BOOL;\n    Reset : BOOL;\nEND_VAR\n\nVAR_OUTPUT\n    ErrorCount : UINT;\n    MinLatencyMs : DINT;\n    MaxLatencyMs : DINT;\n    HaveValid : BOOL;\nEND_VAR\n\nVAR\n    lastSample : BOOL := FALSE;\n    validSeen : BOOL := FALSE;\n    minLat : DINT := 0;\n    maxLat : DINT := 0;\n    errCount : UINT := 0;\nEND_VAR\n\nVAR_TEMP\n    rising : BOOL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #ErrorCount := 0;\n    #MinLatencyMs := 0;\n    #MaxLatencyMs := 0;\n    #HaveValid := FALSE;\n    #validSeen := FALSE;\n    #minLat := 0;\n    #maxLat := 0;\n    #errCount := 0;\n    #lastSample := #Sample;\n    RETURN;\nEND_IF;\n\n#rising := NOT #lastSample AND #Sample;\n\nIF #rising THEN\n    IF #NodeOK AND (#LatencyMs >= DINT#1) AND (#LatencyMs <= DINT#60000) THEN\n        IF NOT #validSeen THEN\n            #minLat := #LatencyMs;\n            #maxLat := #LatencyMs;\n            #validSeen := TRUE;\n        ELSE\n            IF #LatencyMs < #minLat THEN\n                #minLat := #LatencyMs;\n            END_IF;\n            IF #LatencyMs > #maxLat THEN\n                #maxLat := #LatencyMs;\n            END_IF;\n        END_IF;\n    ELSE\n        IF #errCount < UINT#65535 THEN\n            #errCount := #errCount + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#lastSample := #Sample;\n\n#ErrorCount := #errCount;\n#MinLatencyMs := #minLat;\n#MaxLatencyMs := #maxLat;\n#HaveValid := #validSeen;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements rising-edge sampling on Sample with persistent FALSE-to-TRUE history. Reset has priority and also re-arms the edge detector to the current Sample value. Usable observations require NodeOK = TRUE and 1 <= LatencyMs <= 60000; usable observations update MinLatencyMs/MaxLatencyMs, while unusable observations increment ErrorCount with UINT saturation at 65535. No CODESYS/OSCAT/LGF or Siemens system functions are used; the 10 ms scan contract does not require additional timing logic."
+}

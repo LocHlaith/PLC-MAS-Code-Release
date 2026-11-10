@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Filling_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Filling_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Filling_Line_Control\nVAR_INPUT\n    bottleSensor: BOOL;\n    cleaningConfirmButton: BOOL;\n    fillingConfirmButton: BOOL;\n    cappingConfirmButton: BOOL;\n    packingConfirmButton: BOOL;\n    finishedButton: BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor: BOOL;\n    Filling_Valve: BOOL;\n    Capping_Machine: BOOL;\n    Packing_Machine: BOOL;\n    Completion_Light: BOOL;\nEND_VAR\nVAR\n    currentStage: INT;\n    prevCleaningConfirmButton: BOOL;\n    prevFillingConfirmButton: BOOL;\n    prevCappingConfirmButton: BOOL;\n    prevPackingConfirmButton: BOOL;\n    prevFinishedButton: BOOL;\nEND_VAR",
+      "implementation": "IF (currentStage = 0) AND bottleSensor THEN\n    currentStage := 1;\nELSIF (currentStage = 1) AND cleaningConfirmButton AND (NOT prevCleaningConfirmButton) THEN\n    currentStage := 2;\nELSIF (currentStage = 2) AND fillingConfirmButton AND (NOT prevFillingConfirmButton) THEN\n    currentStage := 3;\nELSIF (currentStage = 3) AND cappingConfirmButton AND (NOT prevCappingConfirmButton) THEN\n    currentStage := 4;\nELSIF (currentStage = 4) AND packingConfirmButton AND (NOT prevPackingConfirmButton) THEN\n    currentStage := 5;\nELSIF (currentStage = 5) AND finishedButton AND (NOT prevFinishedButton) THEN\n    currentStage := 0;\nEND_IF;\n\nPump_Motor := (currentStage = 1);\nFilling_Valve := (currentStage = 2);\nCapping_Machine := (currentStage = 3);\nPacking_Machine := (currentStage = 4);\nCompletion_Light := (currentStage = 5);\n\nprevCleaningConfirmButton := cleaningConfirmButton;\nprevFillingConfirmButton := fillingConfirmButton;\nprevCappingConfirmButton := cappingConfirmButton;\nprevPackingConfirmButton := packingConfirmButton;\nprevFinishedButton := finishedButton;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

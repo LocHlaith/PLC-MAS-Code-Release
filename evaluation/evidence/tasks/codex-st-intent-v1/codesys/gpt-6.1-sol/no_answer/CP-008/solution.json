@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_analog_batch_processing",
+  "notes": "The entry-point name is derived from the task title. Conversion and validation are gated by enable. Success sets retVal to 16#0000. Invalid mode takes precedence over invalid limits, and either error writes only retVal. Linear scaling extrapolates beyond the nominal raw range. An out-of-range count causes an early return.",
+  "pous": [
+    {
+      "name": "FB_analog_batch_processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_analog_batch_processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    localAnalogLower : DINT;\n    localChannelLower : DINT;\n    localLastOffset : DINT;\n    localOffset : DINT;\n    localAnalogIndex : DINT;\n    localChannelIndex : DINT;\n    localMode : INT;\n    localRaw : LREAL;\n    localRawOffset : LREAL;\n    localRawSpan : LREAL;\n    localValue : LREAL;\nEND_VAR",
+      "implementation": "IF count <= DINT#0 THEN\n    RETURN;\nEND_IF;\n\nlocalAnalogLower := LOWER_BOUND(analogValues, 1);\nlocalChannelLower := LOWER_BOUND(channels, 1);\nlocalLastOffset := count - DINT#1;\n\n// Validate the requested prefix before indexing either array.\nIF ((DINT_TO_LINT(localAnalogLower) + DINT_TO_LINT(localLastOffset)) >\n    DINT_TO_LINT(UPPER_BOUND(analogValues, 1))) OR\n   ((DINT_TO_LINT(localChannelLower) + DINT_TO_LINT(localLastOffset)) >\n    DINT_TO_LINT(UPPER_BOUND(channels, 1))) THEN\n    RETURN;\nEND_IF;\n\nFOR localOffset := DINT#0 TO localLastOffset DO\n    localChannelIndex := localChannelLower + localOffset;\n    IF channels[localChannelIndex].enable THEN\n        localMode := channels[localChannelIndex].measuringMode;\n        IF (localMode < INT#0) OR (localMode > INT#2) THEN\n            channels[localChannelIndex].retVal := WORD#16#8001;\n        ELSIF channels[localChannelIndex].hiLIM <= channels[localChannelIndex].loLIM THEN\n            channels[localChannelIndex].retVal := WORD#16#8002;\n        ELSE\n            localAnalogIndex := localAnalogLower + localOffset;\n            localRaw := INT_TO_LREAL(analogValues[localAnalogIndex]);\n            CASE localMode OF\n                0:\n                    IF channels[localChannelIndex].bipolar THEN\n                        localRawOffset := localRaw + LREAL#27648.0;\n                        localRawSpan := LREAL#55296.0;\n                    ELSE\n                        localRawOffset := localRaw;\n                        localRawSpan := LREAL#27648.0;\n                    END_IF;\n                    localValue :=\n                        (REAL_TO_LREAL(channels[localChannelIndex].loLIM) * (localRawSpan - localRawOffset)\n                        + REAL_TO_LREAL(channels[localChannelIndex].hiLIM) * localRawOffset) / localRawSpan;\n                1:\n                    localValue := localRaw / LREAL#10.0;\n                2:\n                    localValue := localRaw / LREAL#100.0;\n            END_CASE;\n            channels[localChannelIndex].outputValue := LREAL_TO_REAL(localValue);\n            channels[localChannelIndex].retVal := WORD#16#0000;\n        END_IF;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ]
+}

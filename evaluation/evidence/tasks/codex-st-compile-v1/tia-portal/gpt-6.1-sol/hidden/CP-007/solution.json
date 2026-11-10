@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "Start latches a shared run enable; stop takes precedence. Mode, selections and priorities are reevaluated each call. Equal priorities favor lower pump indices. No timing is required. The entry name is derived from the task title because no task ID was supplied.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR\n    operationEnabled : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    pumpIndex : INT;\n    otherPumpIndex : INT;\n    higherPriorityCount : INT;\nEND_VAR",
+      "implementation": "IF #stop THEN\n    #operationEnabled := FALSE;\nELSIF #start THEN\n    #operationEnabled := TRUE;\nEND_IF;\n\nFOR #pumpIndex := 1 TO 5 DO\n    IF NOT #operationEnabled THEN\n        #pumpGroup[#pumpIndex].RunComd := FALSE;\n    ELSIF #mode THEN\n        #higherPriorityCount := 0;\n        FOR #otherPumpIndex := 1 TO 5 DO\n            IF (#pumpGroup[#otherPumpIndex].priority > #pumpGroup[#pumpIndex].priority)\n                OR ((#pumpGroup[#otherPumpIndex].priority = #pumpGroup[#pumpIndex].priority)\n                AND (#otherPumpIndex < #pumpIndex)) THEN\n                #higherPriorityCount := #higherPriorityCount + 1;\n            END_IF;\n        END_FOR;\n        #pumpGroup[#pumpIndex].RunComd := (#higherPriorityCount < 3);\n    ELSE\n        #pumpGroup[#pumpIndex].RunComd := #pumpGroup[#pumpIndex].selection;\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ]
+}

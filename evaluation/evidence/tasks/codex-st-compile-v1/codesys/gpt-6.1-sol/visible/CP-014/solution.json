@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "The entry-point name is derived from the task title because the supplied context omits a task ID.",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4_Parsing_with_Format_and_Range_Checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR_TEMP\n    localTextLength : INT;\n    localIndex : INT;\n    localCharacter : BYTE;\n    localDigitCount : INT;\n    localDotCount : INT;\n    localSegmentValue : UDINT;\n    localAddress : UDINT;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalTextLength := Standard.LEN(ipText);\nIF (localTextLength < 7) OR (localTextLength > 15) THEN\n    RETURN;\nEND_IF;\n\nlocalDigitCount := 0;\nlocalDotCount := 0;\nlocalSegmentValue := UDINT#0;\nlocalAddress := UDINT#0;\n\nFOR localIndex := 0 TO localTextLength - 1 DO\n    localCharacter := ipText[localIndex];\n    IF (localCharacter >= BYTE#48) AND (localCharacter <= BYTE#57) THEN\n        localDigitCount := localDigitCount + 1;\n        localSegmentValue := localSegmentValue * UDINT#10\n            + (BYTE_TO_UDINT(localCharacter) - UDINT#48);\n        IF (localDigitCount > 3) OR (localSegmentValue > UDINT#255) THEN\n            RETURN;\n        END_IF;\n    ELSIF localCharacter = BYTE#46 THEN\n        IF (localDigitCount = 0) OR (localDotCount = 3) THEN\n            RETURN;\n        END_IF;\n        localAddress := localAddress * UDINT#256 + localSegmentValue;\n        localDotCount := localDotCount + 1;\n        localDigitCount := 0;\n        localSegmentValue := UDINT#0;\n    ELSE\n        RETURN;\n    END_IF;\nEND_FOR;\n\nIF (localDotCount = 3) AND (localDigitCount > 0) THEN\n    ipValue := localAddress * UDINT#256 + localSegmentValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

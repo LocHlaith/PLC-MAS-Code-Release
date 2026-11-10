@@ -1,0 +1,21 @@
+{
+  "kind": "decomposed",
+  "reviewed_source_sha256": "373e6c2fca466aac6ec368dbd1ef07cdc9a27bdca873d1cbffbaeec24f23b132",
+  "evaluation_prompt_sha256": "bc0f78d20661e913c59d7fdff57c11b5c04190c7688e7fd2e8d73885b1f87394",
+  "proof_sha256": "26c8655a28afca563043ddd35ac9f6607610e026f6057b647de1a5c37e9f0e0a",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "lemmas": [
+    {
+      "file": "arbitration.scl",
+      "sha256": "38bad945553bf7be68f2f5e24b2588cf1ab6c302ef4fbc136aaf2d13b5bcd992",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free; typed bound arithmetic and guarded offsets fit their types."
+}

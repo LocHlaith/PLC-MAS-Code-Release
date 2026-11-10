@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_production_line_control",
+  "notes": "Manual mode pauses automatic sequencing. Pressing both manual direction buttons stops the motor. Processing buttons are level-sensitive. Completion remains indicated until SensorC clears, including in manual mode.",
+  "pous": [
+    {
+      "name": "FB_automated_production_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_automated_production_line_control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    // 0: Await A completion; 1: Move to B; 2: Await B completion;\n    // 3: Move to C; 4: Await C completion; 5: Await removal.\n    AutoStep : USINT := 0;\nEND_VAR",
+      "implementation": "#MotorForward := FALSE;\n#MotorReverse := FALSE;\n\n// Product removal clears completed status in either mode.\nIF (#AutoStep = 5) AND NOT #SensorC THEN\n    #AutoStep := 0;\nEND_IF;\n\nIF #Mode THEN\n    CASE #AutoStep OF\n        0:\n            IF #SensorA AND #ButtonA THEN\n                #AutoStep := 1;\n            END_IF;\n        1:\n            IF #SensorB THEN\n                #AutoStep := 2;\n            END_IF;\n        2:\n            IF #SensorB AND #ButtonB THEN\n                #AutoStep := 3;\n            END_IF;\n        3:\n            IF #SensorC THEN\n                #AutoStep := 4;\n            END_IF;\n        4:\n            IF #SensorC AND #ButtonC THEN\n                #AutoStep := 5;\n            END_IF;\n    END_CASE;\n\n    // Derive motion from the updated step for this sampled scan.\n    #MotorForward := ((#AutoStep = 1) AND NOT #SensorB)\n        OR ((#AutoStep = 3) AND NOT #SensorC);\nELSE\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\nEND_IF;\n\n#CompletionLight := (#AutoStep = 5) AND #SensorC;"
+    }
+  ],
+  "duts": []
+}

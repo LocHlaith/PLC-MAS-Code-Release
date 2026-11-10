@@ -1,0 +1,86 @@
+FUNCTION_BLOCK "FB_PC_015"
+VERSION : '1.0'
+VAR_INPUT
+    Activate : BOOL;
+    Deactivate : BOOL;
+    ActiveFeedback : BOOL;
+    Healthy : BOOL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    Command : BOOL;
+    State : USINT;
+    Fault : BOOL;
+END_VAR
+VAR
+    prevActivate : BOOL := FALSE;
+    prevDeactivate : BOOL := FALSE;
+    elapsed : INT := 0;
+END_VAR
+VAR_TEMP
+    oldState : USINT;
+    edgeAct : BOOL;
+    edgeDeact : BOOL;
+END_VAR
+BEGIN
+oldState := #State;
+edgeAct := #Activate AND (NOT #prevActivate);
+edgeDeact := #Deactivate AND (NOT #prevDeactivate);
+
+IF #Reset THEN
+    #State := 0;
+    #elapsed := 0;
+ELSIF (oldState = 0) OR (oldState = 1) OR (oldState = 2) THEN
+    IF edgeDeact THEN
+        #State := 3;
+        #elapsed := 0;
+    ELSIF oldState = 0 THEN
+        IF edgeAct THEN
+            IF #Healthy AND (NOT #ActiveFeedback) THEN
+                #State := 1;
+                #elapsed := 0;
+            ELSE
+                #State := 4;
+            END_IF;
+        END_IF;
+    ELSIF oldState = 1 THEN
+        IF NOT #Healthy THEN
+            #State := 4;
+        ELSIF #ActiveFeedback THEN
+            #State := 2;
+        ELSE
+            #elapsed := #elapsed + 1;
+            IF #elapsed >= 100 THEN
+                #State := 4;
+            ELSE
+                #State := 1;
+            END_IF;
+        END_IF;
+    ELSE
+        IF #Healthy AND #ActiveFeedback THEN
+            #State := 2;
+        ELSE
+            #State := 4;
+        END_IF;
+    END_IF;
+ELSIF oldState = 3 THEN
+    IF NOT #ActiveFeedback THEN
+        #State := 0;
+    ELSE
+        #elapsed := #elapsed + 1;
+        IF #elapsed >= 100 THEN
+            #State := 4;
+        ELSE
+            #State := 3;
+        END_IF;
+    END_IF;
+ELSE
+    #State := 4;
+END_IF;
+
+#Command := (#State = 1) OR (#State = 2);
+#Fault := (#State = 4);
+
+#prevActivate := #Activate;
+#prevDeactivate := #Deactivate;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    PreviousTick : BOOL;\n    Channel : INT;\n    Offset : INT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    FOR Channel := 1 TO 20 DO\n        Data[Channel] := FALSE;\n    END_FOR;\n    Frames := 0;\n    Finished := FALSE;\n    PreviousTick := FALSE;\n    RETURN;\nEND_IF;\n\nIF Tick AND NOT PreviousTick THEN\n    IF Frames < 4 THEN\n        Offset := USINT_TO_INT(Frames) * 5;\n        FOR Channel := 1 TO 5 DO\n            Data[Offset + Channel] := Signals[Channel];\n        END_FOR;\n        Frames := Frames + 1;\n        IF Frames = 4 THEN\n            Finished := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nPreviousTick := Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over capture and clears all frame data, count, completion state, and edge history. Completed recordings remain unchanged until Reset."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Automated_Production_Line_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    AutoStep : USInt;\nEND_VAR",
+      "implementation": "#MotorForward := FALSE;\n#MotorReverse := FALSE;\n\nIF NOT #SensorC THEN\n    #CompletionLight := FALSE;\nEND_IF;\n\nIF #Mode THEN\n    CASE #AutoStep OF\n        0:\n            IF #SensorA AND #ButtonA THEN\n                #MotorForward := TRUE;\n                #AutoStep := 1;\n            END_IF;\n        1:\n            IF #SensorB THEN\n                #AutoStep := 2;\n            ELSE\n                #MotorForward := TRUE;\n            END_IF;\n        2:\n            IF #ButtonB THEN\n                #MotorForward := TRUE;\n                #AutoStep := 3;\n            END_IF;\n        3:\n            IF #SensorC THEN\n                #AutoStep := 4;\n            ELSE\n                #MotorForward := TRUE;\n            END_IF;\n        4:\n            IF #SensorC AND #ButtonC THEN\n                #CompletionLight := TRUE;\n            END_IF;\n            IF NOT #SensorC THEN\n                #AutoStep := 0;\n            END_IF;\n        ELSE\n            #AutoStep := 0;\n    END_CASE;\nELSE\n    #AutoStep := 0;\n    #MotorForward := #ForwardButton AND NOT #ReverseButton;\n    #MotorReverse := #ReverseButton AND NOT #ForwardButton;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Buttons are level-sensitive. Entering manual mode resets the automatic sequence. Simultaneous manual forward and reverse commands inhibit both motor outputs. The completion light remains on until SensorC becomes FALSE."
+}

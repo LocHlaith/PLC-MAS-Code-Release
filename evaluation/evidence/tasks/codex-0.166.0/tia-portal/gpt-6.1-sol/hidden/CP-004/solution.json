@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "notes": "Debounce and runtime advance using CycleTime, including the first qualifying invocation. Emergency stop resets debounce qualification. Nonpositive timing inputs inhibit running. The required LTIME interface is preserved; compilation has not been verified.",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\nEND_VAR\nVAR\n    DebounceElapsed : TIME := T#0ms;\nEND_VAR",
+      "implementation": "IF (NOT #PASTE_E_STOP_NC) OR (NOT #VISCOSITY_OK)\n    OR (#DebounceTime <= T#0ms) OR (#CycleTime <= T#0ms) THEN\n    #DebounceElapsed := T#0ms;\n    #VFD_RUN := FALSE;\nELSE\n    // Clamp before addition to avoid overflowing the TIME accumulator.\n    IF #DebounceElapsed < #DebounceTime THEN\n        IF #CycleTime >= (#DebounceTime - #DebounceElapsed) THEN\n            #DebounceElapsed := #DebounceTime;\n        ELSE\n            #DebounceElapsed := #DebounceElapsed + #CycleTime;\n        END_IF;\n    END_IF;\n    #VFD_RUN := (#DebounceElapsed >= #DebounceTime);\nEND_IF;\n\nIF #VFD_RUN THEN\n    #PUMP_RUNTIME_ACC := #PUMP_RUNTIME_ACC + TIME_TO_LTIME(#CycleTime);\nEND_IF;\n\n#PUMP_MAINT_DUE := (#PUMP_RUNTIME_ACC >= LTIME#500h);"
+    }
+  ],
+  "duts": []
+}

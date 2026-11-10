@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\nVERSION : 0.1\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\nVAR\n    running : Bool := FALSE;\n    ready : Bool := TRUE;\n    runTicks : DInt := 0;\n    stopTicks : DInt := 0;\nEND_VAR",
+      "implementation": "// Automatic or manual demand calls for pumping; Permit gates operation\nIF NOT #running THEN\n    IF #stopTicks < DINT#100 THEN\n        #stopTicks := #stopTicks + DINT#1;\n    END_IF;\n    IF #stopTicks >= DINT#100 THEN\n        #ready := TRUE;\n    END_IF;\n    IF #ready AND #Permit AND (#Demand OR #Manual) THEN\n        #running := TRUE;\n        #ready := FALSE;\n        #runTicks := DINT#0;\n        #stopTicks := DINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nELSE\n    IF #runTicks < DINT#200 THEN\n        #runTicks := #runTicks + DINT#1;\n    END_IF;\n    IF NOT #Permit THEN\n        #running := FALSE;\n        #ready := FALSE;\n        #runTicks := DINT#0;\n        #stopTicks := DINT#0;\n    ELSIF (#runTicks >= DINT#200) AND NOT (#Demand OR #Manual) THEN\n        #running := FALSE;\n        #ready := FALSE;\n        #runTicks := DINT#0;\n        #stopTicks := DINT#0;\n    END_IF;\nEND_IF;\n#Pump := #running;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a TIA Portal S7-1500 SCL FUNCTION_BLOCK using fixed 10 ms tick counters (minimum run 2 s = 200 ticks, minimum stop 1 s = 100 ticks). Permit loss stops immediately. Start count saturates at 65535. No libraries or unsupported features are required."
+}

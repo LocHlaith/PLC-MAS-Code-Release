@@ -1,0 +1,19 @@
+{
+  "entry_point": "FB_alarm_handling",
+  "notes": "The task ID alarm-handling is inferred from the title. The clarification changes the provisional 16#8002 behavior so both alarms retain their prior values. It also specifies zero status on valid calls and limits the input domain to nonnegative hysteresis. The exact comparisons rely on binary64 LREAL arithmetic in the simulator.",
+  "pous": [
+    {
+      "name": "FB_alarm_handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_alarm_handling\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL := FALSE;\n    loAlarm : BOOL := FALSE;\n    error : BOOL := FALSE;\n    status : WORD := WORD#16#0000;\nEND_VAR\nVAR\n    localValue : LREAL;\n    localHigh : LREAL;\n    localLow : LREAL;\n    localWindow : LREAL;\nEND_VAR",
+      "implementation": "IF loLevel >= hiLevel THEN\n    error := TRUE;\n    status := WORD#16#8001;\n    RETURN;\nEND_IF;\n\nlocalHigh := REAL_TO_LREAL(hiLevel);\nlocalLow := REAL_TO_LREAL(loLevel);\nlocalWindow := REAL_TO_LREAL(hystWindow);\n\nIF F_AlarmHandlingSumSign(localWindow, localLow, -localHigh) >= INT#0 THEN\n    error := TRUE;\n    status := WORD#16#8002;\n    RETURN;\nEND_IF;\n\nerror := FALSE;\nstatus := WORD#16#0000;\nlocalValue := REAL_TO_LREAL(Value);\n\nIF Value > hiLevel THEN\n    hiAlarm := TRUE;\nELSIF F_AlarmHandlingSumSign(localHigh, -localWindow, -localValue) > INT#0 THEN\n    hiAlarm := FALSE;\nEND_IF;\n\nIF Value < loLevel THEN\n    loAlarm := TRUE;\nELSIF F_AlarmHandlingSumSign(localValue, -localLow, -localWindow) > INT#0 THEN\n    loAlarm := FALSE;\nEND_IF;"
+    },
+    {
+      "name": "F_AlarmHandlingSumSign",
+      "kind": "function",
+      "declaration": "FUNCTION F_AlarmHandlingSumSign : INT\nVAR_INPUT\n    termA : LREAL;\n    termB : LREAL;\n    termC : LREAL;\nEND_VAR\nVAR\n    localLowerPair : LREAL;\n    localUpperPair : LREAL;\n    localLowest : LREAL;\n    localMiddle : LREAL;\n    localHighest : LREAL;\n    localLoneMagnitude : LREAL;\n    localLoneSign : INT;\n    localLargerMagnitude : LREAL;\n    localSmallerMagnitude : LREAL;\n    localGap : LREAL;\nEND_VAR",
+      "implementation": "(* Sort the terms to identify the lone sign in a mixed sum. *)\nlocalLowerPair := MIN(termA, termB);\nlocalUpperPair := MAX(termA, termB);\nlocalLowest := MIN(localLowerPair, termC);\nlocalMiddle := LIMIT(localLowerPair, termC, localUpperPair);\nlocalHighest := MAX(localUpperPair, termC);\n\nIF localLowest >= LREAL#0.0 THEN\n    F_AlarmHandlingSumSign := BOOL_TO_INT(localHighest > LREAL#0.0);\n    RETURN;\nELSIF localHighest <= LREAL#0.0 THEN\n    F_AlarmHandlingSumSign := -INT#1;\n    RETURN;\nEND_IF;\n\nIF localMiddle >= LREAL#0.0 THEN\n    localLoneMagnitude := -localLowest;\n    localLoneSign := -INT#1;\n    localLargerMagnitude := localHighest;\n    localSmallerMagnitude := localMiddle;\nELSE\n    localLoneMagnitude := localHighest;\n    localLoneSign := INT#1;\n    localLargerMagnitude := -localLowest;\n    localSmallerMagnitude := -localMiddle;\nEND_IF;\n\nIF localLoneMagnitude < localLargerMagnitude THEN\n    F_AlarmHandlingSumSign := -localLoneSign;\nELSIF localLoneMagnitude > LREAL#2.0 * localLargerMagnitude THEN\n    F_AlarmHandlingSumSign := localLoneSign;\nELSE\n    (* The magnitudes are within a factor of two, so the subtraction is exact. *)\n    localGap := localLoneMagnitude - localLargerMagnitude;\n    IF localGap < localSmallerMagnitude THEN\n        F_AlarmHandlingSumSign := -localLoneSign;\n    ELSIF localGap > localSmallerMagnitude THEN\n        F_AlarmHandlingSumSign := localLoneSign;\n    ELSE\n        F_AlarmHandlingSumSign := INT#0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_007",
+  "pous": [
+    {
+      "name": "FB_PC_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_007\nVAR_INPUT\n\tStore : BOOL;\n\tRetrieve : BOOL;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tOccupied : ARRAY[1..9] OF BOOL;\n\tCount : USINT;\n\tFree : USINT;\n\tSelectedSlot : USINT;\n\tStatus : WORD;\nEND_VAR\nVAR\n\tocc : ARRAY[1..9] OF BOOL;\n\tprevStore : BOOL;\n\tprevRetrieve : BOOL;\n\ti : USINT;\n\tidx : USINT;\n\tslot : USINT;\n\tfound : BOOL;\n\tstoreRise : BOOL;\n\tretrieveRise : BOOL;\nEND_VAR",
+      "implementation": "storeRise := Store AND NOT prevStore;\nretrieveRise := Retrieve AND NOT prevRetrieve;\nprevStore := Store;\nprevRetrieve := Retrieve;\n\nSelectedSlot := 0;\nStatus := 0;\n\nIF Reset THEN\n    FOR i := 1 TO 9 DO\n        occ[i] := FALSE;\n    END_FOR;\n    SelectedSlot := 0;\n    Status := 0;\nELSIF storeRise AND retrieveRise THEN\n    SelectedSlot := 0;\n    Status := 16#8003;\nELSIF storeRise THEN\n    found := FALSE;\n    idx := 0;\n    FOR i := 1 TO 9 DO\n        slot := USINT#10 - i;\n        IF (NOT occ[slot]) AND (NOT found) THEN\n            idx := slot;\n            found := TRUE;\n        END_IF;\n    END_FOR;\n    IF found THEN\n        occ[idx] := TRUE;\n        SelectedSlot := idx;\n        Status := 0;\n    ELSE\n        SelectedSlot := 0;\n        Status := 16#8001;\n    END_IF;\nELSIF retrieveRise THEN\n    found := FALSE;\n    idx := 0;\n    FOR i := 1 TO 9 DO\n        IF occ[i] AND (NOT found) THEN\n            idx := i;\n            found := TRUE;\n        END_IF;\n    END_FOR;\n    IF found THEN\n        occ[idx] := FALSE;\n        SelectedSlot := idx;\n        Status := 0;\n    ELSE\n        SelectedSlot := 0;\n        Status := 16#8002;\n    END_IF;\nEND_IF;\n\nFOR i := 1 TO 9 DO\n    Occupied[i] := occ[i];\nEND_FOR;\n\nCount := 0;\nFOR i := 1 TO 9 DO\n    IF occ[i] THEN\n        Count := Count + 1;\n    END_IF;\nEND_FOR;\n\nFree := USINT#9 - Count;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only standard CODESYS V3.5 Structured Text constructs. The identifiers 's' and 'r' from the previous attempt were rejected by the CODESYS compiler as reserved tokens, so the edge variables were renamed to storeRise and retrieveRise. Rising-edge detection relies on internal Boolean history initialized to FALSE, so a TRUE input on the first call is treated as a rising edge. No platform incompatibilities identified."
+}

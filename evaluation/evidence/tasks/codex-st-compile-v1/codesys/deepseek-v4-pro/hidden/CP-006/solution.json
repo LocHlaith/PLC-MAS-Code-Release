@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Aeration_Blower_Delayed_Start\nVAR_INPUT\n\tDO_LOW : BOOL;\n\tAERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tBLOWER_RUN : BOOL;\n\tAERATION_BLOWER_CYCLE_COUNT : UINT;\nEND_VAR\nVAR\n\tlocalStartTimer : TON;\n\tlocalLastBlowerRun : BOOL;\nEND_VAR",
+      "implementation": "localStartTimer(IN := DO_LOW AND AERATION_E_STOP_NC, PT := T#5S);\nBLOWER_RUN := localStartTimer.Q;\n\nIF BLOWER_RUN AND NOT localLastBlowerRun THEN\n\tAERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + 1;\nEND_IF\nlocalLastBlowerRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the Standard library TON function block for the 5-second start delay; no platform incompatibilities identified."
+}

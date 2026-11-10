@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Office_HVAC_Multi_mode_Energy_Saving_Control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL;\n    TEMP_SETPOINT_ADJUST : INT;\nEND_VAR\nVAR\n    FanDelayTicks : INT := 0; (* 30 s fan delay in 10 ms ticks, 0..3000 *)\nEND_VAR",
+      "implementation": "IF OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3) THEN\n    FanDelayTicks := FanDelayTicks + 1;\n    IF FanDelayTicks > 3000 THEN\n        FanDelayTicks := 3000;\n    END_IF;\nELSE\n    FanDelayTicks := 0;\nEND_IF;\n\nSUPPLY_FAN_RUN := (FanDelayTicks = 3000);\n\nIF HVAC_MODE_SELECTOR = 3 THEN\n    TEMP_SETPOINT_ADJUST := 4;\nELSIF OCCUPANCY_DETECTED THEN\n    TEMP_SETPOINT_ADJUST := 0;\nELSIF HVAC_MODE_SELECTOR = 0 THEN\n    IF ENERGY_SAVING_MODE THEN\n        TEMP_SETPOINT_ADJUST := 3;\n    ELSE\n        TEMP_SETPOINT_ADJUST := 2;\n    END_IF;\nELSIF HVAC_MODE_SELECTOR = 1 THEN\n    TEMP_SETPOINT_ADJUST := 1;\nELSE\n    TEMP_SETPOINT_ADJUST := 4;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No project-defined data types are required; BOOL and INT are IEC built-ins. The 30-second fan delay is implemented as a 3000-tick counter under the 10 ms scan convention, where each qualifying call (occupancy detected and Night mode not selected) contributes one tick; mode changes among Auto/Comfort/Economy do not reset the counter, while lost occupancy or Night mode resets it immediately. Outputs default to FALSE/0 at power-up via CODESYS instance initialization. No entry-point name was specified, so the function block is named FB_Office_HVAC_Multi_mode_Energy_Saving_Control per the default naming convention. No platform incompatibilities were identified."
+}

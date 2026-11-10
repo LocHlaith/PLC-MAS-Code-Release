@@ -1,0 +1,21 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "098bc0837c5fb69f5db9778a4a0d0b0e7e7c748b8ca736afcf015afeba1a37c1",
+  "evaluation_prompt_sha256": "6b455ddbae4f9b80cf7f7d676a4f9fe3711ab3315a2dbac2d588b81a556a30f2",
+  "proof_sha256": "f892eef754d80d6e8520920cd2e6265f0b92889d25ff85fcada04dd8484cf9ba",
+  "lemmas": [
+    {
+      "file": "arbitrary-related-timer-state-and-display-bit.scl",
+      "sha256": "c6a4a7a10ee6876873afeb74e00b21e0833e966a7febb9091b5bddfda27a3ef3",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Complete control/copy induction and full-domain IEEE arithmetic bounds; all source/helper loops have explicit finite ranks."
+}

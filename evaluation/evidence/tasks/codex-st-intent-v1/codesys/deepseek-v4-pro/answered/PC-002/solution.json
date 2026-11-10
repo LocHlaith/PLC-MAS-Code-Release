@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_002\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL;\nEND_VAR\nVAR\n    lastButton : BOOL;\nEND_VAR",
+      "implementation": "IF Reset OR NOT Available THEN\n    Requested := FALSE;\nELSIF NOT lastButton AND Button THEN\n    Requested := NOT Requested;\nEND_IF;\nlastButton := Button;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Cancel conditions (Reset held TRUE or loss of availability) take precedence over a simultaneous Button rising edge: Requested is forced FALSE and that call's edge is consumed rather than deferred. A press occurring while maintenance is unavailable is therefore discarded, and restoring availability cannot itself create a request because lastButton retains the held Button sample."
+}

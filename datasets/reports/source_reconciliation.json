@@ -1,0 +1,294 @@
+{
+  "method": "Layout-aware extraction and heading-delimited comparison. Remove Markdown layout, whitespace, repeated table headers, bullets and case. Character inventories tolerate table-cell reading-order differences; they do not establish word order or semantic equivalence.",
+  "pdf_pages": 25,
+  "sources": [
+    {
+      "path": "大作业题库.json",
+      "sha256": "05170ae18c1ec7c316d8334a84b6ecd48de322c8236735d519b50f72f2d8d362"
+    },
+    {
+      "path": "大作业题库.pdf",
+      "sha256": "2c69ce26107e158aea4a9f1bd2efad272b994a9d5207f5e2b20500fdef6e2100"
+    }
+  ],
+  "records": [
+    {
+      "id": "CP-001",
+      "title": "Automated Filling Line Control",
+      "difficulty": "easy",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 12
+    },
+    {
+      "id": "CP-002",
+      "title": "Dual-Word Edge Detection",
+      "difficulty": "easy",
+      "pdf_pages": [
+        3
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 4
+    },
+    {
+      "id": "CP-003",
+      "title": "Alarm Handling",
+      "difficulty": "easy",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "normalized_text_equal": true,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 0
+    },
+    {
+      "id": "CP-004",
+      "title": "Jam Pump Debouncing and Runtime Maintenance",
+      "difficulty": "easy",
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-005",
+      "title": "Weld Gap Alarm and Startup Inhibition",
+      "difficulty": "easy",
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-006",
+      "title": "Aeration Blower Delayed Start",
+      "difficulty": "easy",
+      "pdf_pages": [
+        6,
+        7
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 4
+    },
+    {
+      "id": "CP-007",
+      "title": "Multi-Pump Switching Control System",
+      "difficulty": "medium",
+      "pdf_pages": [
+        7
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 7
+    },
+    {
+      "id": "CP-008",
+      "title": "Analog Batch Processing",
+      "difficulty": "medium",
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 21
+    },
+    {
+      "id": "CP-009",
+      "title": "Calculate Moving Average",
+      "difficulty": "medium",
+      "pdf_pages": [
+        10
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-010",
+      "title": "Temperature Logic Control",
+      "difficulty": "medium",
+      "pdf_pages": [
+        11
+      ],
+      "normalized_text_equal": true,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 0
+    },
+    {
+      "id": "CP-011",
+      "title": "Automated Production Line Control",
+      "difficulty": "medium",
+      "pdf_pages": [
+        11,
+        12,
+        13
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-012",
+      "title": "Slab Thickness Alarm and Fault History",
+      "difficulty": "medium",
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 17
+    },
+    {
+      "id": "CP-013",
+      "title": "Office HVAC Multi-mode Energy-Saving Control",
+      "difficulty": "medium",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-014",
+      "title": "IPv4 Parsing with Format and Range Checks",
+      "difficulty": "medium",
+      "pdf_pages": [
+        15
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-015",
+      "title": "Material Proportioning Process Control",
+      "difficulty": "hard",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 4
+    },
+    {
+      "id": "CP-016",
+      "title": "Flexible Processing Control",
+      "difficulty": "hard",
+      "pdf_pages": [
+        17,
+        18
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 4
+    },
+    {
+      "id": "CP-017",
+      "title": "Recipe Management System",
+      "difficulty": "hard",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 6
+    },
+    {
+      "id": "CP-018",
+      "title": "FIFO First-In-First-Out Queue",
+      "difficulty": "hard",
+      "pdf_pages": [
+        20,
+        21
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 6
+    },
+    {
+      "id": "CP-019",
+      "title": "Mechanical Arm Control",
+      "difficulty": "hard",
+      "pdf_pages": [
+        21,
+        22,
+        23
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    },
+    {
+      "id": "CP-020",
+      "title": "Production Control",
+      "difficulty": "hard",
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "normalized_text_equal": false,
+      "character_inventory_equal": true,
+      "json_only_characters": {},
+      "pdf_only_characters": {},
+      "reading_order_difference_count": 2
+    }
+  ]
+}

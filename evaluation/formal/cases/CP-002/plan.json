@@ -1,0 +1,25 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "reviewed_source_sha256": "c2c5868142986e4e1a7febe2be8aed28a6060e168e321f0b187d9f94f9348093",
+  "evaluation_prompt_sha256": "24c88a68827e7bd8ffb4c4e77673df9d78fa66823373cb79a88567fedaf3e57c",
+  "proof_sha256": "5aa76c1f447742f6e625e7d5e09c60eed92d633798e4ea41e8e0b12e79009c15",
+  "lemmas": [
+    {
+      "file": "masks-flags-and-history.scl",
+      "sha256": "bc8c0d937be2075119302afee91c4a856feec50300b35992a7a11998bd9d4aa2",
+      "timeout": 30
+    },
+    {
+      "file": "bounded-count-increment.scl",
+      "sha256": "bee7ca565ef74cc50ffc5e6c30c76097b74ad7c9e31ab7947856dd0d8bc58699",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free source; two finite 32-clause population-count inductions."
+}

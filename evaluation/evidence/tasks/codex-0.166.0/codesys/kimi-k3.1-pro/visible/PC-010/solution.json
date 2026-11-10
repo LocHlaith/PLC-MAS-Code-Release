@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    Elapsed : UINT := 100;\n    Request : BOOL;\n    WasRunning : BOOL;\nEND_VAR",
+      "implementation": "Request := Demand OR Manual;\nWasRunning := Pump;\n\nIF WasRunning THEN\n    IF Elapsed < 200 THEN\n        Elapsed := Elapsed + 1;\n    END_IF;\nELSE\n    IF Elapsed < 100 THEN\n        Elapsed := Elapsed + 1;\n    END_IF;\nEND_IF;\n\nIF NOT Permit THEN\n    Pump := FALSE;\nELSIF WasRunning THEN\n    Pump := Request OR (Elapsed < 200);\nELSE\n    Pump := Request AND (Elapsed >= 100);\nEND_IF;\n\nIF Pump <> WasRunning THEN\n    Elapsed := 0;\nEND_IF;\n\nIF Pump AND NOT WasRunning THEN\n    IF Starts < 65535 THEN\n        Starts := Starts + 1;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks: 200 ticks minimum running time and 100 ticks minimum stopped time. Permit loss overrides the minimum running time. The start counter saturates at 65535. No known platform incompatibilities."
+}

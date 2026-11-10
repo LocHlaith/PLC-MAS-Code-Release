@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR_TEMP\n    chosen : ARRAY[1..5] OF BOOL;\n    scanIndex : INT;\n    candidateIndex : INT;\n    passIndex : INT;\n    bestIndex : INT;\nEND_VAR",
+      "implementation": "IF #stop THEN\n    FOR #scanIndex := 1 TO 5 DO\n        #pumpGroup[#scanIndex].RunComd := FALSE;\n    END_FOR;\nELSIF #start THEN\n    IF #mode THEN\n        FOR #scanIndex := 1 TO 5 DO\n            #chosen[#scanIndex] := FALSE;\n            #pumpGroup[#scanIndex].RunComd := FALSE;\n        END_FOR;\n\n        FOR #passIndex := 1 TO 3 DO\n            #bestIndex := 0;\n\n            FOR #candidateIndex := 1 TO 5 DO\n                IF NOT #chosen[#candidateIndex] THEN\n                    IF #bestIndex = 0 THEN\n                        #bestIndex := #candidateIndex;\n                    ELSIF #pumpGroup[#candidateIndex].priority > #pumpGroup[#bestIndex].priority THEN\n                        #bestIndex := #candidateIndex;\n                    END_IF;\n                END_IF;\n            END_FOR;\n\n            IF #bestIndex > 0 THEN\n                #chosen[#bestIndex] := TRUE;\n                #pumpGroup[#bestIndex].RunComd := TRUE;\n            END_IF;\n        END_FOR;\n    ELSE\n        FOR #scanIndex := 1 TO 5 DO\n            #pumpGroup[#scanIndex].RunComd := #pumpGroup[#scanIndex].selection;\n        END_FOR;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 1.0\n    STRUCT\n        priority : INT;\n        selection : BOOL;\n        RunComd : BOOL;\n    END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "No clarification answers were available. The implementation therefore assumes level-sensitive start processing, stop precedence when start and stop are simultaneously TRUE, retention of RunComd during idle calls and idle mode changes, and ascending array index as the tie-breaker for equal automatic-mode priorities. Automatic selection uses three direct-comparison passes and writes only RunComd. No unsupported features or external libraries are required."
+}

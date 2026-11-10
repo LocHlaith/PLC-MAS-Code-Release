@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Fixed 10 ms tick timing is implemented with 200-tick minimum run and 100-tick minimum stop. A fresh instance is treated as already stopped long enough, matching 'begin stopped and ready to start'. No external libraries or system functions are used.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\n{ S7_Optimized_Access := 'FALSE' }\nVERSION : 0.1\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\nVAR\n    run_ticks : UDInt;\n    stop_ticks : UDInt;\n    init_done : Bool;\nEND_VAR",
+      "implementation": "IF NOT #init_done THEN\n    #init_done := TRUE;\n    #stop_ticks := 100;\nEND_IF;\n\nIF #Pump THEN\n    IF NOT #Permit THEN\n        #Pump := FALSE;\n        #run_ticks := 0;\n        #stop_ticks := 0;\n    ELSE\n        #run_ticks := #run_ticks + 1;\n        IF (#run_ticks >= 200) AND NOT (#Demand OR #Manual) THEN\n            #Pump := FALSE;\n            #run_ticks := 0;\n            #stop_ticks := 0;\n        END_IF;\n    END_IF;\nELSE\n    #stop_ticks := #stop_ticks + 1;\n    IF #Permit AND (#Demand OR #Manual) AND (#stop_ticks >= 100) THEN\n        #Pump := TRUE;\n        #run_ticks := 0;\n        IF #Starts < 65535 THEN\n            #Starts := #Starts + 1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

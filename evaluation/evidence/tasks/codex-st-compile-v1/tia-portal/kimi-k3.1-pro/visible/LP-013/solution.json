@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    Index : INT;\n    ActiveCount : INT;\n    Measurement : INT;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n#Outside := USINT#0;\n#ActiveCount := USINT_TO_INT(#Count);\n\nFOR #Index := 0 TO 3 DO\n    #Bins[#Index] := USINT#0;\nEND_FOR;\n\nIF #Count > USINT#16 THEN\n    #Error := TRUE;\nELSE\n    FOR #Index := 0 TO 15 DO\n        IF #Index < #ActiveCount THEN\n            #Measurement := #Values[#Index];\n            IF (#Measurement < 0) OR (#Measurement > 40) THEN\n                #Outside := #Outside + USINT#1;\n            ELSIF #Measurement < 10 THEN\n                #Bins[0] := #Bins[0] + USINT#1;\n            ELSIF #Measurement < 20 THEN\n                #Bins[1] := #Bins[1] + USINT#1;\n            ELSIF #Measurement < 30 THEN\n                #Bins[2] := #Bins[2] + USINT#1;\n            ELSE\n                #Bins[3] := #Bins[3] + USINT#1;\n            END_IF;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The block recomputes the complete histogram on every invocation, preserves the input array, and requires no helper blocks, libraries, or persistent state."
+}

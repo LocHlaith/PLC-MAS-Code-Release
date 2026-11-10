@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_003\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "Error := Band < 0.0;\n\nIF Error THEN\n    Correction := 0.0;\nELSIF Command > Band THEN\n    Correction := Command - Band;\nELSIF Command < -Band THEN\n    Correction := Command + Band;\nELSE\n    Correction := 0.0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless implementation with no persistent history. No platform incompatibilities identified."
+}

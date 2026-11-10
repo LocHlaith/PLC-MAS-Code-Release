@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_weld_gap_alarm_and_startup_inhibition\"\nVERSION : 0.1\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    PowerUpTicks : DINT := 0;\n    DebounceTicks : LINT := 0;\nEND_VAR\nVAR_TEMP\n    DebounceMilliseconds : LINT;\n    RequiredTicks : LINT;\nEND_VAR",
+      "implementation": "IF #PowerUpTicks < 500 THEN\n    #Weld_Soft_Start_Active := TRUE;\n    #PowerUpTicks := #PowerUpTicks + 1;\nELSE\n    #Weld_Soft_Start_Active := FALSE;\nEND_IF;\n\nIF NOT #Weld_E_Stop_NC THEN\n    #Operator_Alert := FALSE;\n    #DebounceTicks := 0;\nELSIF #Weld_Soft_Start_Active THEN\n    #Operator_Alert := FALSE;\n    #DebounceTicks := 0;\nELSE\n    IF #Gap_Exceeded THEN\n        #DebounceMilliseconds := DINT_TO_LINT(TIME_TO_DINT(#DebounceTime));\n        #RequiredTicks := (#DebounceMilliseconds + 9) / 10;\n        IF #DebounceTicks < #RequiredTicks THEN\n            #DebounceTicks := #DebounceTicks + 1;\n        END_IF;\n        #Operator_Alert := #DebounceTicks >= #RequiredTicks;\n    ELSE\n        #DebounceTicks := 0;\n        #Operator_Alert := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses 500 exact 10 ms startup ticks; the first call is elapsed zero and normal monitoring begins on call 501. The startup epoch advances during emergency-stop calls. Because clarification was unavailable, Weld_Soft_Start_Active remains TRUE during an unexpired startup window even when the emergency stop is active. Emergency stop forces Operator_Alert FALSE and clears all debounce qualification, so a continuously TRUE gap must complete a fresh debounce interval after release without requiring a new edge. DebounceTime is read live on each normal qualifying sample and converted with exact ceiling division into 10 ms ticks. The stated positive DebounceTime precondition is assumed."
+}

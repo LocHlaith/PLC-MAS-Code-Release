@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0ms;\nEND_VAR\nVAR\n    localViscosityQualified : BOOL := FALSE;\n    localDebounceElapsed : LTIME := LTIME#0ms;\nEND_VAR",
+      "implementation": "IF NOT PASTE_E_STOP_NC THEN\n    localViscosityQualified := FALSE;\n    localDebounceElapsed := LTIME#0ms;\nELSIF NOT VISCOSITY_OK THEN\n    localViscosityQualified := FALSE;\n    localDebounceElapsed := LTIME#0ms;\nELSIF NOT localViscosityQualified THEN\n    IF CycleTime > TIME#0ms THEN\n        localDebounceElapsed := localDebounceElapsed + TIME_TO_LTIME(CycleTime);\n    END_IF;\n    IF localDebounceElapsed >= TIME_TO_LTIME(DebounceTime) THEN\n        localViscosityQualified := TRUE;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND localViscosityQualified;\n\nIF VFD_RUN AND (CycleTime > TIME#0ms) THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + TIME_TO_LTIME(CycleTime);\nEND_IF;\n\nIF PUMP_RUNTIME_ACC >= LTIME#500h THEN\n    PUMP_MAINT_DUE := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "DebounceTime and CycleTime are assumed positive as specified; a nonpositive CycleTime does not advance either time accumulator. Each qualifying invocation contributes one CycleTime before testing the debounce threshold. VISCOSITY_OK FALSE or an emergency stop clears qualification and debounce progress, requiring a fresh continuous debounce interval. PUMP_MAINT_DUE remains latched because no reset behavior is specified and does not inhibit pump operation."
+}

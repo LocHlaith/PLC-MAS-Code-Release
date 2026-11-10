@@ -1,0 +1,20 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "reviewed_source_sha256": "f720f6ceede73f28e3d8d50980bee73ad5e0bc80fdfcc5232c3e3dce1446e803",
+  "evaluation_prompt_sha256": "73d2245ab4b412339b5a0ce1da09421c49d3c5d18aa25e405be7472ee399ad5c",
+  "proof_sha256": "70a31fe2198260decd607d8b884ec249f08a9e9c0e5b582d3a3ef3497efeff74",
+  "lemmas": [
+    {
+      "file": "all-int-bin-classification.scl",
+      "sha256": "433891e8fa0b9bc4d4ab397dc24efe4b7c3145b604e68879cde23165faea9ff1",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Histogram prefix cardinalities and at most 16 iterations; every USINT update is bounded by 16."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Chronological history is preserved by sorting a temporary copy. Reset takes priority, and Sample edge history updates on every invocation.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := LREAL#0.0;\n    Count : USINT := USINT#0;\nEND_VAR\nVAR\n    previousSample : BOOL := FALSE;\n    history : ARRAY[1..5] OF LREAL;\nEND_VAR\nVAR_TEMP\n    acceptSample : BOOL;\n    activeLength : INT;\n    sampleIndex : INT;\n    compareIndex : INT;\n    sortedValues : ARRAY[1..5] OF LREAL;\n    swapValue : LREAL;\nEND_VAR",
+      "implementation": "#acceptSample := #Sample AND NOT #previousSample;\n#previousSample := #Sample;\n\nIF #Reset THEN\n    #Count := USINT#0;\n    #Median := LREAL#0.0;\n    FOR #sampleIndex := 1 TO 5 DO\n        #history[#sampleIndex] := LREAL#0.0;\n    END_FOR;\nELSIF #acceptSample THEN\n    IF #Count < USINT#5 THEN\n        #Count := #Count + USINT#1;\n        #activeLength := USINT_TO_INT(#Count);\n        #history[#activeLength] := #Value;\n    ELSE\n        FOR #sampleIndex := 1 TO 4 DO\n            #history[#sampleIndex] := #history[#sampleIndex + 1];\n        END_FOR;\n        #history[5] := #Value;\n    END_IF;\n\n    #activeLength := USINT_TO_INT(#Count);\n    FOR #sampleIndex := 1 TO #activeLength DO\n        #sortedValues[#sampleIndex] := #history[#sampleIndex];\n    END_FOR;\n\n    FOR #sampleIndex := 1 TO #activeLength DO\n        FOR #compareIndex := #sampleIndex + 1 TO #activeLength DO\n            IF #sortedValues[#compareIndex] < #sortedValues[#sampleIndex] THEN\n                #swapValue := #sortedValues[#sampleIndex];\n                #sortedValues[#sampleIndex] := #sortedValues[#compareIndex];\n                #sortedValues[#compareIndex] := #swapValue;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    CASE #Count OF\n        USINT#1:\n            #Median := #sortedValues[1];\n        USINT#2:\n            #Median := (#sortedValues[1] + #sortedValues[2]) / LREAL#2.0;\n        USINT#3:\n            #Median := #sortedValues[2];\n        USINT#4:\n            #Median := (#sortedValues[2] + #sortedValues[3]) / LREAL#2.0;\n        USINT#5:\n            #Median := #sortedValues[3];\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

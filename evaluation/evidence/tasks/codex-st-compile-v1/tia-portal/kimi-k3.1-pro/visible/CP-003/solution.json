@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Alarm_Handling",
+  "pous": [
+    {
+      "name": "FB_Alarm_Handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Alarm_Handling\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Value : REAL;\n      hiLevel : REAL;\n      loLevel : REAL;\n      hystWindow : REAL;\n   END_VAR\n   VAR_OUTPUT\n      hiAlarm : BOOL;\n      loAlarm : BOOL;\n      error : BOOL;\n      status : WORD;\n   END_VAR",
+      "implementation": "#error := FALSE;\n#status := 16#0000;\n\nIF #loLevel >= #hiLevel THEN\n   #error := TRUE;\n   #status := 16#8001;\n   RETURN;\nEND_IF;\n\nIF #hystWindow >= (#hiLevel - #loLevel) THEN\n   #error := TRUE;\n   #status := 16#8002;\n   RETURN;\nEND_IF;\n\nIF #Value > #hiLevel THEN\n   #hiAlarm := TRUE;\nELSIF #Value < (#hiLevel - #hystWindow) THEN\n   #hiAlarm := FALSE;\nEND_IF;\n\nIF #Value < #loLevel THEN\n   #loAlarm := TRUE;\nELSIF #Value > (#loLevel + #hystWindow) THEN\n   #loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Invalid configurations preserve both alarm outputs. Status 16#8001 has priority over 16#8002; valid invocations clear error and status. No unsupported features are required."
+}

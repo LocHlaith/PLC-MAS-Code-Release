@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Analog_Batch_Processing",
+  "pous": [
+    {
+      "name": "FB_Analog_Batch_Processing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Analog_Batch_Processing\nVAR_INPUT\n    count : DINT;\nEND_VAR\nVAR_IN_OUT\n    analogValues : ARRAY[*] OF INT;\n    channels : ARRAY[*] OF ST_AnalogChannel;\nEND_VAR\nVAR\n    localOffset : DINT;\n    localAnalogIndex : DINT;\n    localChannelIndex : DINT;\n    localAnalogLowerBound : DINT;\n    localChannelLowerBound : DINT;\n    localRawValue : LREAL;\n    localLowerLimit : LREAL;\n    localUpperLimit : LREAL;\n    localFraction : LREAL;\n    localResult : LREAL;\nEND_VAR",
+      "implementation": "IF count > 0 THEN\n    localAnalogLowerBound := LOWER_BOUND(analogValues, 1);\n    localChannelLowerBound := LOWER_BOUND(channels, 1);\n\n    FOR localOffset := 0 TO count - 1 DO\n        localAnalogIndex := localAnalogLowerBound + localOffset;\n        localChannelIndex := localChannelLowerBound + localOffset;\n\n        IF channels[localChannelIndex].enable THEN\n            CASE channels[localChannelIndex].measuringMode OF\n                0, 1, 2:\n                    IF channels[localChannelIndex].hiLIM <= channels[localChannelIndex].loLIM THEN\n                        channels[localChannelIndex].retVal := WORD#16#8002;\n                    ELSE\n                        localRawValue := INT_TO_LREAL(analogValues[localAnalogIndex]);\n\n                        CASE channels[localChannelIndex].measuringMode OF\n                            0:\n                                localLowerLimit := REAL_TO_LREAL(channels[localChannelIndex].loLIM);\n                                localUpperLimit := REAL_TO_LREAL(channels[localChannelIndex].hiLIM);\n\n                                IF channels[localChannelIndex].bipolar THEN\n                                    localFraction := (localRawValue + LREAL#27648.0) / LREAL#55296.0;\n                                ELSE\n                                    localFraction := localRawValue / LREAL#27648.0;\n                                END_IF;\n\n                                localResult := localLowerLimit + localFraction * (localUpperLimit - localLowerLimit);\n                            1:\n                                localResult := localRawValue / LREAL#10.0;\n                            2:\n                                localResult := localRawValue / LREAL#100.0;\n                        END_CASE;\n\n                        channels[localChannelIndex].outputValue := LREAL_TO_REAL(localResult);\n                        channels[localChannelIndex].retVal := WORD#16#0000;\n                    END_IF;\n            ELSE\n                channels[localChannelIndex].retVal := WORD#16#8001;\n            END_CASE;\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_AnalogChannel",
+      "declaration": "TYPE ST_AnalogChannel :\nSTRUCT\n    enable : BOOL;\n    hiLIM : REAL;\n    loLIM : REAL;\n    bipolar : BOOL;\n    measuringMode : INT;\n    retVal : WORD;\n    outputValue : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Assumptions where the requirements overlap or are silent: an unsupported measuringMode takes priority over invalid limits and returns 16#8001; hiLIM <= loLIM is checked for every enabled channel with a supported mode, including temperature modes; and successful conversion sets retVal to 16#0000. Disabled channels and elements outside the count prefix remain unchanged, while conversion errors preserve outputValue. Mode 0 applies the affine mapping without clamping raw values outside the nominal ranges. The caller's count precondition is trusted."
+}

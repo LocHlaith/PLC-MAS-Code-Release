@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "notes": "Reset takes priority over capture. A Tick held high through Reset must fall and rise again before another frame is captured.",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    localPreviousTick : BOOL := FALSE;\n    localFrameOffset : DINT;\n    localIndex : DINT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    FOR localIndex := DINT#1 TO DINT#20 DO\n        Data[localIndex] := FALSE;\n    END_FOR;\n    Frames := USINT#0;\nELSIF Tick AND (NOT localPreviousTick) AND (Frames < USINT#4) THEN\n    localFrameOffset := USINT_TO_DINT(Frames) * DINT#5;\n    FOR localIndex := DINT#1 TO DINT#5 DO\n        Data[localFrameOffset + localIndex] := Signals[localIndex];\n    END_FOR;\n    Frames := Frames + USINT#1;\nEND_IF;\n\nFinished := (Frames = USINT#4);\nlocalPreviousTick := Tick;"
+    }
+  ],
+  "duts": []
+}

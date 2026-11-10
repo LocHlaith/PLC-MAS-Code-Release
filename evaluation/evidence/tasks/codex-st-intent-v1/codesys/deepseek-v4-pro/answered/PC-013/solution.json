@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    releaseEdge : BOOL;\n    releasedThisScan : BOOL;\n    nextIndex : USINT := 1;\n    localOwner : USINT := 0;\n    prevRelease : BOOL := FALSE;\n    localIndex : USINT;\n    localCandidate : USINT;\nEND_VAR",
+      "implementation": "releaseEdge := Release AND NOT prevRelease;\nIF Reset THEN\n    localOwner := 0;\n    nextIndex := 1;\n    releasedThisScan := FALSE;\n    prevRelease := Release;\n    Owner := 0;\n    FOR localIndex := 1 TO 4 DO\n        Grant[localIndex] := FALSE;\n    END_FOR;\n    RETURN;\nEND_IF;\n\nreleasedThisScan := FALSE;\n\nIF localOwner <> 0 THEN\n    IF NOT Enable THEN\n        localOwner := 0;\n        releasedThisScan := TRUE;\n    ELSIF NOT Request[localOwner] THEN\n        localOwner := 0;\n        releasedThisScan := TRUE;\n    ELSIF releaseEdge THEN\n        localOwner := 0;\n        releasedThisScan := TRUE;\n    END_IF;\nEND_IF;\n\nprevRelease := Release;\n\nIF (localOwner = 0) AND Enable AND (NOT releasedThisScan) THEN\n    localCandidate := nextIndex;\n    FOR localIndex := 1 TO 4 DO\n        IF Request[localCandidate] THEN\n            localOwner := localCandidate;\n            nextIndex := (localCandidate MOD 4) + 1;\n            EXIT;\n        END_IF;\n        localCandidate := (localCandidate MOD 4) + 1;\n    END_FOR;\nEND_IF;\n\nOwner := localOwner;\nFOR localIndex := 1 TO 4 DO\n    Grant[localIndex] := (localOwner = localIndex);\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

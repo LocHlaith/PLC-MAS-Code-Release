@@ -1,0 +1,20 @@
+{
+  "task_id": "LP-011",
+  "entry_point": "FB_LP_011",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-011/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "5fb8cb2179a2511b1a5c8bf7c7385e230719e9f5f8fdaffef4036fe38151b217",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Assemble disjoint unsigned byte slices with exact weighted sums instead of platform-overloaded shift calls."
+  ],
+  "reference_sha256": "f1944b80dcb3544502ea11ce11508212468f425f0bc29e291f3f7ca83951e3be",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

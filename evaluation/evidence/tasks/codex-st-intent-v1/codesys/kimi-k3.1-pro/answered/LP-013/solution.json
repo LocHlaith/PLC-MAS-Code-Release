@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n    Values : ARRAY[0..15] OF INT;\n    Count : USINT;\nEND_VAR\nVAR_OUTPUT\n    Bins : ARRAY[0..3] OF USINT;\n    Outside : USINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localIndex : DINT;\n    localCount : DINT;\n    localValue : INT;\n    localBinTotals : ARRAY[0..3] OF DINT;\n    localOutsideTotal : DINT;\nEND_VAR",
+      "implementation": "localBinTotals[0] := 0;\nlocalBinTotals[1] := 0;\nlocalBinTotals[2] := 0;\nlocalBinTotals[3] := 0;\nlocalOutsideTotal := 0;\nlocalCount := USINT_TO_DINT(Count);\nError := FALSE;\n\nIF localCount > 16 THEN\n    Error := TRUE;\nELSIF localCount > 0 THEN\n    FOR localIndex := 0 TO localCount - 1 BY 1 DO\n        localValue := Values[localIndex];\n        IF (localValue >= 0) AND (localValue < 10) THEN\n            localBinTotals[0] := localBinTotals[0] + DINT#1;\n        ELSIF (localValue >= 10) AND (localValue < 20) THEN\n            localBinTotals[1] := localBinTotals[1] + DINT#1;\n        ELSIF (localValue >= 20) AND (localValue < 30) THEN\n            localBinTotals[2] := localBinTotals[2] + DINT#1;\n        ELSIF (localValue >= 30) AND (localValue <= 40) THEN\n            localBinTotals[3] := localBinTotals[3] + DINT#1;\n        ELSE\n            localOutsideTotal := localOutsideTotal + DINT#1;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nBins[0] := DINT_TO_USINT(localBinTotals[0]);\nBins[1] := DINT_TO_USINT(localBinTotals[1]);\nBins[2] := DINT_TO_USINT(localBinTotals[2]);\nBins[3] := DINT_TO_USINT(localBinTotals[3]);\nOutside := DINT_TO_USINT(localOutsideTotal);"
+    }
+  ],
+  "duts": [],
+  "notes": "Each invocation produces a fresh summary of the active prefix. Count values above 16 set Error, clear all published counts, and skip all Values access. Empty and otherwise valid batches clear Error. No platform incompatibilities identified."
+}

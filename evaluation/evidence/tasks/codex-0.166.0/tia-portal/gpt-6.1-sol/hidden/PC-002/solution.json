@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Button : BOOL;\n    Available : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Requested : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousButton : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF #Reset OR NOT #Available THEN\n    #Requested := FALSE;\nELSIF #Button AND NOT #PreviousButton THEN\n    #Requested := NOT #Requested;\nEND_IF;\n\n#PreviousButton := #Button;"
+    }
+  ],
+  "duts": []
+}

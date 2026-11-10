@@ -1,0 +1,17 @@
+{
+  "task_id": "CP-003",
+  "verdict": "PROVED",
+  "native_result": "all_lemmas_satisfied",
+  "lemmas": [
+    {
+      "name": "alarm_control",
+      "verdict": "PROVED",
+      "native_result": "Satisfied",
+      "result_sha256": "584861eef88ea5254bf2c1264ecaf6dacdc332fe0dca72db323bbf842160528e"
+    }
+  ],
+  "reason": "All explicit native lemmas and the pinned complete-source composition argument passed",
+  "candidate_sha256": "acb5dd951b33d921ccf83f45f83c6cb4e54824f7b3becdeacff25358a9d01e5e",
+  "task_sha256": "2def8ff7f29cf4a286899ec7496b64aecd2a6d5350928f9aa2d8724a0ea9161a",
+  "plan_sha256": "cbaa3f86f24d2cc33053d3b19e25bbff41463475a33ffe2698c7681721a33e43"
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "harness_sha256": "20e002abb8f00a62b8d87b2ec3024db528d577961d890593b09521281e321361",
+  "reviewed_source_sha256": "7cf25f2739f4834e1702f84ea096ecd85c37d23dac6dd99b1a423c5669e765a6",
+  "evaluation_prompt_sha256": "f47ff5727005d0b5243967caf75c1fa3f53aca3d522fbe31dc4a9835e9b26ab3",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free explicit clauses over the fixed task interface; all paths reach the block end.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "d0dd82aaa3bc98dda1dc7791c7d108f8fb84e528a68cda957dfd07e119f71019"
+}

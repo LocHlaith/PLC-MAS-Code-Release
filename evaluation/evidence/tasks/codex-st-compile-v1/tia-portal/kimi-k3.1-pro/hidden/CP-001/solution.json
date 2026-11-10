@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_automated_filling_line_control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    productionStage : INT;\nEND_VAR",
+      "implementation": "CASE #productionStage OF\n    0:\n        IF #bottleSensor THEN\n            #productionStage := 1;\n        END_IF;\n    1:\n        IF #cleaningConfirmButton THEN\n            #productionStage := 2;\n        END_IF;\n    2:\n        IF #fillingConfirmButton THEN\n            #productionStage := 3;\n        END_IF;\n    3:\n        IF #cappingConfirmButton THEN\n            #productionStage := 4;\n        END_IF;\n    4:\n        IF #packingConfirmButton THEN\n            #productionStage := 5;\n        END_IF;\n    5:\n        IF #finishedButton THEN\n            #productionStage := 0;\n        END_IF;\nELSE\n    #productionStage := 0;\nEND_CASE;\n\n#Pump_Motor := FALSE;\n#Filling_Valve := FALSE;\n#Capping_Machine := FALSE;\n#Packing_Machine := FALSE;\n#Completion_Light := FALSE;\n\nCASE #productionStage OF\n    1:\n        #Pump_Motor := TRUE;\n    2:\n        #Filling_Valve := TRUE;\n    3:\n        #Capping_Machine := TRUE;\n    4:\n        #Packing_Machine := TRUE;\n    5:\n        #Completion_Light := TRUE;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements a persistent six-state production cycle. Bottle detection starts cleaning; each operator confirmation advances exactly one stage and activates the next operation. Packaging completion latches the indicator through stage 5, and finishedButton returns the line to idle. Only the actuator or indicator associated with the current stage is energized. No unsupported features are required."
+}

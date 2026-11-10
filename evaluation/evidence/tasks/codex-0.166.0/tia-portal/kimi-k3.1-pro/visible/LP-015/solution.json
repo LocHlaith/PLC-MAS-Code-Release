@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : 0.1\n   VAR_INPUT\n      Packed : WORD;\n   END_VAR\n\n   VAR_OUTPUT\n      BatchNumber : UINT;\n      Error : BOOL;\n   END_VAR\n\n   VAR_TEMP\n      UnitsDigit : UINT;\n      TensDigit : UINT;\n      HundredsDigit : UINT;\n      ThousandsDigit : UINT;\n   END_VAR",
+      "implementation": "#UnitsDigit := WORD_TO_UINT(#Packed AND WORD#16#000F);\n#TensDigit := WORD_TO_UINT(#Packed AND WORD#16#00F0) / UINT#16;\n#HundredsDigit := WORD_TO_UINT(#Packed AND WORD#16#0F00) / UINT#256;\n#ThousandsDigit := WORD_TO_UINT(#Packed AND WORD#16#F000) / UINT#4096;\n\n#Error := (#UnitsDigit > UINT#9)\n   OR (#TensDigit > UINT#9)\n   OR (#HundredsDigit > UINT#9)\n   OR (#ThousandsDigit > UINT#9);\n\nIF #Error THEN\n   #BatchNumber := UINT#0;\nELSE\n   #BatchNumber := #UnitsDigit\n      + (#TensDigit * UINT#10)\n      + (#HundredsDigit * UINT#100)\n      + (#ThousandsDigit * UINT#1000);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. The function block is stateless and validates all four BCD digits on every invocation."
+}

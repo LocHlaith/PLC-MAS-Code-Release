@@ -1,0 +1,62 @@
+{
+  "task_id": "PC-012",
+  "collection": "process_control",
+  "difficulty": "hard",
+  "status": "infrastructure_error",
+  "solution_sha256": "438577726419a236a5696419aca04bcbcdc928d61b74c0178119ad89ad05af87",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "not_assessed",
+      "assertions": 4
+    },
+    {
+      "id": "T02",
+      "status": "not_assessed",
+      "assertions": 9
+    },
+    {
+      "id": "T03",
+      "status": "not_assessed",
+      "assertions": 3
+    },
+    {
+      "id": "T04",
+      "status": "not_assessed",
+      "assertions": 14
+    },
+    {
+      "id": "T05",
+      "status": "not_assessed",
+      "assertions": 14
+    },
+    {
+      "id": "T06",
+      "status": "not_assessed",
+      "assertions": 14
+    },
+    {
+      "id": "T07",
+      "status": "not_assessed",
+      "assertions": 14
+    },
+    {
+      "id": "T08",
+      "status": "not_assessed",
+      "assertions": 14
+    },
+    {
+      "id": "T09",
+      "status": "not_assessed",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "not_assessed",
+      "assertions": 15
+    }
+  ],
+  "assertions": 0,
+  "passed_assertions": 0,
+  "failed_assertions": []
+}

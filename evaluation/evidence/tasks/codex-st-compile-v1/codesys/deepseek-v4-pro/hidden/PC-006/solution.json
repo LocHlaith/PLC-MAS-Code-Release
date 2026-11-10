@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n\tLeft : BOOL;\n\tRight : BOOL;\n\tPermit : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tRunLeft : BOOL;\n\tRunRight : BOOL;\n\tConflict : BOOL;\nEND_VAR\nVAR\n\toffTimerRight : DINT := 10;\n\toffTimerLeft : DINT := 10;\n\tpreviousRunRight : BOOL;\n\tpreviousRunLeft : BOOL;\nEND_VAR",
+      "implementation": "Conflict := Left AND Right;\n\nIF previousRunRight THEN\n\toffTimerRight := 0;\nELSIF offTimerRight < 10 THEN\n\toffTimerRight := offTimerRight + 1;\nEND_IF;\n\nIF previousRunLeft THEN\n\toffTimerLeft := 0;\nELSIF offTimerLeft < 10 THEN\n\toffTimerLeft := offTimerLeft + 1;\nEND_IF;\n\nRunLeft := FALSE;\nRunRight := FALSE;\n\nIF Permit AND (NOT Conflict) THEN\n\tIF Left AND (NOT Right) AND (offTimerRight >= 10) THEN\n\t\tRunLeft := TRUE;\n\tELSIF Right AND (NOT Left) AND (offTimerLeft >= 10) THEN\n\t\tRunRight := TRUE;\n\tEND_IF;\nEND_IF;\n\npreviousRunRight := RunRight;\npreviousRunLeft := RunLeft;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

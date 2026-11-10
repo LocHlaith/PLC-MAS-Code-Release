@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "Parses the entire field as an optional leading sign followed by one or more decimal digits, rejecting empty, sign-only, whitespace, partial, and out-of-range inputs. Accumulation is done in a LINT with a range check before narrowing to INT to avoid wraparound. Outputs are overwritten on every invocation. Assumes ASCII-only input as specified by the interface.",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localLen : INT;\n    localIndex : INT;\n    localStart : INT;\n    localIsNegative : BOOL;\n    localValid : BOOL;\n    localDigit : INT;\n    localMagnitude : LINT;\n    localValue : LINT;\nEND_VAR",
+      "implementation": "localLen := Standard.LEN(Text);\nlocalValid := localLen > 0;\nlocalIsNegative := FALSE;\nlocalStart := 0;\nlocalMagnitude := 0;\nlocalValue := 0;\n\nIF localValid THEN\n    IF Text[0] = BYTE#45 THEN\n        localIsNegative := TRUE;\n        localStart := 1;\n    ELSIF Text[0] = BYTE#43 THEN\n        localStart := 1;\n    END_IF;\n\n    IF localStart >= localLen THEN\n        localValid := FALSE;\n    END_IF;\nEND_IF;\n\nIF localValid THEN\n    FOR localIndex := localStart TO localLen - 1 BY 1 DO\n        localDigit := BYTE_TO_INT(Text[localIndex]);\n        IF localDigit >= 48 AND localDigit <= 57 THEN\n            localMagnitude := localMagnitude * LINT#10 + INT_TO_LINT(localDigit - 48);\n        ELSE\n            localValid := FALSE;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF localValid THEN\n    IF localIsNegative THEN\n        IF localMagnitude > LINT#32768 THEN\n            localValid := FALSE;\n        END_IF;\n    ELSE\n        IF localMagnitude > LINT#32767 THEN\n            localValid := FALSE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF localValid THEN\n    IF localIsNegative THEN\n        localValue := -localMagnitude;\n    ELSE\n        localValue := localMagnitude;\n    END_IF;\n    Value := LINT_TO_INT(localValue);\n    Error := FALSE;\nELSE\n    Value := 0;\n    Error := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

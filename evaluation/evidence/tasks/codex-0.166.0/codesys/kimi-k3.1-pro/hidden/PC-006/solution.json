@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    LeftOffTicks : UINT := 10;\n    RightOffTicks : UINT := 10;\nEND_VAR",
+      "implementation": "IF NOT RunLeft AND (LeftOffTicks < 10) THEN\n    LeftOffTicks := LeftOffTicks + 1;\nEND_IF;\n\nIF NOT RunRight AND (RightOffTicks < 10) THEN\n    RightOffTicks := RightOffTicks + 1;\nEND_IF;\n\nConflict := Left AND Right;\n\nIF NOT Permit OR Conflict THEN\n    RunLeft := FALSE;\n    RunRight := FALSE;\nELSE\n    RunLeft := Left AND (RightOffTicks >= 10);\n    RunRight := Right AND (LeftOffTicks >= 10);\nEND_IF;\n\nIF RunLeft THEN\n    LeftOffTicks := 0;\nEND_IF;\n\nIF RunRight THEN\n    RightOffTicks := 0;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No known platform incompatibilities. The 100 ms release interval uses 10 elapsed 10 ms ticks. Initialized expired off-time counters make a fresh instance immediately ready for either direction."
+}

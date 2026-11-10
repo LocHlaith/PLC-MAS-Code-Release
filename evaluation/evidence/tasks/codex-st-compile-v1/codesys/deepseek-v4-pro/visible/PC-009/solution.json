@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    localPrevValve : BOOL;\n    localPrevAck : BOOL;\n    localPrevAlarm : BOOL;\n    localDebounce : DINT;\n    localRefillTicks : DINT;\n    localAckRising : BOOL;\nEND_VAR",
+      "implementation": "localAckRising := Acknowledge AND NOT localPrevAck;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := 1;\n    localDebounce := 0;\n    localRefillTicks := 0;\nELSIF localPrevAlarm THEN\n    IF localAckRising AND NOT LowLevel THEN\n        Valve := FALSE;\n        Alarm := FALSE;\n        Cause := 0;\n        localDebounce := 0;\n        localRefillTicks := 0;\n    ELSE\n        Valve := FALSE;\n        Alarm := TRUE;\n        localDebounce := 0;\n        localRefillTicks := 0;\n    END_IF;\nELSIF NOT LowLevel THEN\n    Valve := FALSE;\n    Alarm := FALSE;\n    Cause := 0;\n    localDebounce := 0;\n    localRefillTicks := 0;\nELSIF NOT localPrevValve THEN\n    IF localDebounce < 20 THEN\n        localDebounce := localDebounce + 1;\n    END_IF;\n    IF localDebounce = 20 THEN\n        Valve := TRUE;\n    ELSE\n        Valve := FALSE;\n    END_IF;\n    Alarm := FALSE;\n    Cause := 0;\n    localRefillTicks := 0;\nELSE\n    localRefillTicks := localRefillTicks + 1;\n    IF localRefillTicks < 3000 THEN\n        Valve := TRUE;\n        Alarm := FALSE;\n        Cause := 0;\n    ELSE\n        Valve := FALSE;\n        Alarm := TRUE;\n        Cause := 2;\n    END_IF;\nEND_IF;\n\nIF Alarm THEN\n    Valve := FALSE;\nEND_IF;\n\nlocalPrevValve := Valve;\nlocalPrevAck := Acknowledge;\nlocalPrevAlarm := Alarm;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Timing assumes the documented fixed 10 ms invocation period, so the 30 second refill limit is 3000 scans."
+}

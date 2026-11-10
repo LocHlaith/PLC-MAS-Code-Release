@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    unusedBits : WORD;\n    decodedValue : WORD;\nEND_VAR",
+      "implementation": "#Position := UINT#0;\n#Error := TRUE;\n\nIF (#Width >= USINT#1) AND (#Width <= USINT#16) THEN\n    #unusedBits := W#16#0000;\n    IF #Width < USINT#16 THEN\n        #unusedBits := SHR(IN := #Gray, N := #Width);\n    END_IF;\n\n    IF #unusedBits = W#16#0000 THEN\n        #decodedValue := #Gray XOR SHR(IN := #Gray, N := 1);\n        #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 2);\n        #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 4);\n        #decodedValue := #decodedValue XOR SHR(IN := #decodedValue, N := 8);\n        #Position := WORD_TO_UINT(#decodedValue);\n        #Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

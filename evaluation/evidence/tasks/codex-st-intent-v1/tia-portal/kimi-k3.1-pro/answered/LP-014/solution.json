@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    tableInvalid : BOOL;\n    matchFound : BOOL;\n    coordinateIndex : INT;\n    segmentIndex : INT;\n    segmentWidth : LREAL;\n    localFraction : LREAL;\nEND_VAR",
+      "implementation": "#Value := LREAL#0.0;\n#Clamped := FALSE;\n#Error := FALSE;\n#tableInvalid := FALSE;\n\nFOR #coordinateIndex := 0 TO 4 DO\n    IF NOT ((#X[#coordinateIndex] >= LREAL#-1.0E6) AND (#X[#coordinateIndex] <= LREAL#1.0E6) AND (#Y[#coordinateIndex] >= LREAL#-1.0E6) AND (#Y[#coordinateIndex] <= LREAL#1.0E6)) THEN\n        #tableInvalid := TRUE;\n    END_IF;\nEND_FOR;\n\nFOR #segmentIndex := 0 TO 3 DO\n    #segmentWidth := #X[#segmentIndex + 1] - #X[#segmentIndex];\n    IF NOT (#segmentWidth >= LREAL#0.001) THEN\n        #tableInvalid := TRUE;\n    END_IF;\nEND_FOR;\n\nIF #tableInvalid THEN\n    #Error := TRUE;\nELSE\n    IF #InputValue < #X[0] THEN\n        #Value := #Y[0];\n        #Clamped := TRUE;\n    ELSIF #InputValue > #X[4] THEN\n        #Value := #Y[4];\n        #Clamped := TRUE;\n    ELSE\n        #matchFound := FALSE;\n        FOR #coordinateIndex := 0 TO 4 DO\n            IF #InputValue = #X[#coordinateIndex] THEN\n                #Value := #Y[#coordinateIndex];\n                #matchFound := TRUE;\n            END_IF;\n        END_FOR;\n\n        IF NOT #matchFound THEN\n            FOR #segmentIndex := 0 TO 3 DO\n                IF (#InputValue > #X[#segmentIndex]) AND (#InputValue < #X[#segmentIndex + 1]) THEN\n                    #segmentWidth := #X[#segmentIndex + 1] - #X[#segmentIndex];\n                    #localFraction := (#InputValue - #X[#segmentIndex]) / #segmentWidth;\n                    #Value := #Y[#segmentIndex] + #localFraction * (#Y[#segmentIndex + 1] - #Y[#segmentIndex]);\n                END_IF;\n            END_FOR;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the required TIA Portal V21 SCL external-source format rather than the planner's provisional CODESYS source format; the public interface and numerical behavior are unchanged. The current table is fully validated and all outputs are recomputed on every invocation, with invalid-table handling taking priority over clamping. Exact calibration points return their stored ordinates directly. No external libraries, timers, retained conversion state, or unsupported platform features are required."
+}

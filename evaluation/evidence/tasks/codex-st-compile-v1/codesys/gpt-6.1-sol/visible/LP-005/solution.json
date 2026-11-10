@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_005\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LREAL := LREAL#0.0;\n    Maximum : LREAL := LREAL#0.0;\n    Valid : BOOL := FALSE;\nEND_VAR\nVAR\n    localPreviousSample : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Minimum := LREAL#0.0;\n    Maximum := LREAL#0.0;\n    Valid := FALSE;\nELSIF Sample AND NOT localPreviousSample THEN\n    IF NOT Valid THEN\n        Minimum := Value;\n        Maximum := Value;\n        Valid := TRUE;\n    ELSE\n        IF Value < Minimum THEN\n            Minimum := Value;\n        END_IF;\n        IF Value > Maximum THEN\n            Maximum := Value;\n        END_IF;\n    END_IF;\nEND_IF;\n\n(* Track Sample during reset so an edge seen during reset is consumed. *)\nlocalPreviousSample := Sample;"
+    }
+  ],
+  "duts": []
+}

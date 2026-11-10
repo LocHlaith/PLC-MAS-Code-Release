@@ -1,0 +1,95 @@
+FUNCTION "FV_Order64" : INT
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : '1.0'
+VAR_INPUT
+    left : LREAL;
+    right : LREAL;
+    negateRight : BOOL;
+END_VAR
+VAR_TEMP
+    a : LREAL;
+    aw AT a : LWORD;
+    b : LREAL;
+    bw AT b : LWORD;
+    am : LWORD;
+    bm : LWORD;
+    an : BOOL;
+    bn : BOOL;
+END_VAR
+BEGIN
+// Compare finite IEEE encodings without floating-point comparisons.
+#a := #left; #b := #right;
+IF #negateRight THEN #bw := #bw XOR LWORD#16#8000000000000000; END_IF;
+#am := #aw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#bm := #bw AND LWORD#16#7FFFFFFFFFFFFFFF;
+#an := (#aw AND LWORD#16#8000000000000000) <> LWORD#0;
+#bn := (#bw AND LWORD#16#8000000000000000) <> LWORD#0;
+IF (#am = LWORD#0 AND #bm = LWORD#0) OR (#aw = #bw) THEN
+    #FV_Order64 := 0;
+ELSIF #an <> #bn THEN
+    IF #an THEN #FV_Order64 := -1; ELSE #FV_Order64 := 1; END_IF;
+ELSIF (#an AND (#am > #bm)) OR (NOT #an AND (#am < #bm)) THEN
+    #FV_Order64 := -1;
+ELSE
+    #FV_Order64 := 1;
+END_IF;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_LP_009"
+VERSION : '1.0'
+VAR_INPUT
+    Flow : LREAL;
+    Enable : BOOL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    Volume : LREAL;
+    Error : BOOL;
+END_VAR
+VAR
+    v0 : LREAL;
+    h0 : BOOL;
+END_VAR
+VAR_TEMP
+    inc : LREAL;
+    big : LREAL;
+    small : LREAL;
+    remainingScaled : LREAL;
+    rejectAddition : BOOL;
+    proposed : LREAL;
+END_VAR
+BEGIN
+IF #Reset THEN
+    #Volume := LREAL#0.0; #Error := FALSE; #h0 := FALSE; #v0 := LREAL#0.0;
+ELSIF NOT #Enable THEN
+    #Error := FALSE; #h0 := FALSE;
+ELSIF ("FV_Order64"(left := #Flow, right := LREAL#0.0, negateRight := FALSE) < 0) OR ("FV_Order64"(left := #Flow, right := LREAL#1000.0, negateRight := FALSE) > 0) THEN
+    #Error := TRUE; #h0 := FALSE;
+ELSIF NOT #h0 THEN
+    #Error := FALSE; #h0 := TRUE; #v0 := #Flow;
+ELSE
+    #inc := (#v0 + #Flow) / LREAL#200.0;
+    #rejectAddition := FALSE;
+    IF #Volume >= LREAL#999999990.0 THEN
+        // Exact near-cap grid arithmetic; compare positive terms without losing a tiny addend.
+        #remainingScaled := (LREAL#1.0E9 - #Volume) * LREAL#200.0;
+        IF "FV_Order64"(left := #Flow, right := #v0, negateRight := FALSE) > 0 THEN #big := #Flow; #small := #v0;
+        ELSE #big := #v0; #small := #Flow; END_IF;
+        IF "FV_Order64"(left := #big, right := #remainingScaled, negateRight := FALSE) > 0 THEN
+            #rejectAddition := TRUE;
+        ELSIF "FV_Order64"(left := #big, right := #remainingScaled, negateRight := FALSE) = 0 THEN
+            #rejectAddition := "FV_Order64"(left := #small, right := LREAL#0.0, negateRight := FALSE) > 0;
+        ELSIF #big >= (#remainingScaled * LREAL#0.5) THEN
+            #rejectAddition := "FV_Order64"(left := #small, right := (#remainingScaled - #big), negateRight := FALSE) > 0;
+        END_IF;
+    END_IF;
+    IF #rejectAddition THEN
+        #Error := TRUE; #h0 := FALSE;
+    ELSE
+        #proposed := #Volume + #inc;
+        IF #proposed > LREAL#1.0E9 THEN #proposed := LREAL#1.0E9; END_IF;
+        #Volume := #proposed;
+        #Error := FALSE; #h0 := TRUE; #v0 := #Flow;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

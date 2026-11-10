@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    rCount : DINT;\n    cCount : DINT;\n    prevHeaterOutput : BOOL;\n    prevOverheatProtection : BOOL;\n    trip : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\ntrip := (NOT prevOverheatProtection) AND prevHeaterOutput AND (rCount >= 500);\n\nIF trip THEN\n    OverheatProtection := TRUE;\n    cCount := 1;\nELSIF prevOverheatProtection AND (cCount < 300) THEN\n    OverheatProtection := TRUE;\n    cCount := cCount + 1;\nELSE\n    OverheatProtection := FALSE;\n    cCount := 0;\nEND_IF;\n\nIF OverheatProtection OR (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0) THEN\n    HeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    HeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    HeaterOutput := FALSE;\nELSE\n    HeaterOutput := prevHeaterOutput;\nEND_IF;\n\nIF HeaterOutput AND prevHeaterOutput THEN\n    rCount := rCount + 1;\nELSIF HeaterOutput THEN\n    rCount := 1;\nELSE\n    rCount := 0;\nEND_IF;\n\nHeaterStatus := HeaterOutput;\n\nprevHeaterOutput := HeaterOutput;\nprevOverheatProtection := OverheatProtection;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified; the block uses only standard IEC 61131-3 Structured Text constructs. Timing thresholds of 500 scans (5 s) and 300 scans (3 s) assume the stated 10 ms cyclic invocation. The function block is named FB as specified in the task."
+}

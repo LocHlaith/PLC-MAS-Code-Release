@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Recipe_Management_System",
+  "notes": "Invoke once every 10 ms. Requests use rising edges with priority query > add > delete > modify. All request histories update on every invocation.",
+  "pous": [
+    {
+      "name": "FB_Recipe_Management_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Recipe_Management_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    addRecipe : BOOL;\n    deleteRecipe : BOOL;\n    modifyRecipe : BOOL;\n    queryRecipe : BOOL;\n    recipeIn : \"ST_Recipe\";\nEND_VAR\nVAR_OUTPUT\n    recipeAdded : BOOL := FALSE;\n    recipeDeleted : BOOL := FALSE;\n    recipeModified : BOOL := FALSE;\n    recipeQueryResult : \"ST_Recipe\";\n    error : BOOL := FALSE;\n    status : WORD := W#16#0000;\nEND_VAR\nVAR_IN_OUT\n    recipe : ARRAY[1..10] OF \"ST_Recipe\";\nEND_VAR\nVAR\n    previousAddRecipe : BOOL := FALSE;\n    previousDeleteRecipe : BOOL := FALSE;\n    previousModifyRecipe : BOOL := FALSE;\n    previousQueryRecipe : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    addEdge : BOOL;\n    deleteEdge : BOOL;\n    modifyEdge : BOOL;\n    queryEdge : BOOL;\n    matchingIndex : INT;\n    emptyIndex : INT;\n    i : INT;\nEND_VAR",
+      "implementation": "#addEdge := #addRecipe AND NOT #previousAddRecipe;\n#deleteEdge := #deleteRecipe AND NOT #previousDeleteRecipe;\n#modifyEdge := #modifyRecipe AND NOT #previousModifyRecipe;\n#queryEdge := #queryRecipe AND NOT #previousQueryRecipe;\n\n#previousAddRecipe := #addRecipe;\n#previousDeleteRecipe := #deleteRecipe;\n#previousModifyRecipe := #modifyRecipe;\n#previousQueryRecipe := #queryRecipe;\n\n#recipeAdded := FALSE;\n#recipeDeleted := FALSE;\n#recipeModified := FALSE;\n#status := W#16#0000;\n\n#matchingIndex := 0;\n#emptyIndex := 0;\nFOR #i := 1 TO 10 DO\n    IF (#recipeIn.recipeID <> 0) AND\n       (#recipe[#i].recipeID = #recipeIn.recipeID) AND\n       (#matchingIndex = 0) THEN\n        #matchingIndex := #i;\n    END_IF;\n    IF (#recipe[#i].recipeID = 0) AND (#emptyIndex = 0) THEN\n        #emptyIndex := #i;\n    END_IF;\nEND_FOR;\n\nIF #queryEdge THEN\n    IF #matchingIndex = 0 THEN\n        #status := W#16#8001;\n    ELSE\n        #recipeQueryResult := #recipe[#matchingIndex];\n    END_IF;\nELSIF #addEdge THEN\n    IF (#recipeIn.recipeID = 0) OR (#matchingIndex <> 0) THEN\n        #status := W#16#8002;\n    ELSIF #emptyIndex = 0 THEN\n        #status := W#16#8003;\n    ELSE\n        #recipe[#emptyIndex] := #recipeIn;\n        #recipeAdded := TRUE;\n    END_IF;\nELSIF #deleteEdge THEN\n    IF #matchingIndex = 0 THEN\n        #status := W#16#8004;\n    ELSE\n        #recipe[#matchingIndex].recipeID := 0;\n        #recipeDeleted := TRUE;\n    END_IF;\nELSIF #modifyEdge THEN\n    IF #matchingIndex = 0 THEN\n        #status := W#16#8005;\n    ELSE\n        #recipe[#matchingIndex] := #recipeIn;\n        #recipeModified := TRUE;\n    END_IF;\nEND_IF;\n\n#error := (#status <> W#16#0000);"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE \"ST_Recipe\"\nVERSION : 0.1\nSTRUCT\n    recipeID : INT;\n    ingredientType : INT;\n    ingredientRatio : REAL;\n    productionTemperature : REAL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ]
+}

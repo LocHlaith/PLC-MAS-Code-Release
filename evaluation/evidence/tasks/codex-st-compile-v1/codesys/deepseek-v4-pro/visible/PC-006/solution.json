@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    localOffLeft : INT := 10;\n    localOffRight : INT := 10;\nEND_VAR",
+      "implementation": "IF RunLeft THEN\n    localOffLeft := 0;\nELSE\n    localOffLeft := MIN(10, localOffLeft + 1);\nEND_IF;\n\nIF RunRight THEN\n    localOffRight := 0;\nELSE\n    localOffRight := MIN(10, localOffRight + 1);\nEND_IF;\n\nConflict := Left AND Right;\nRunLeft := Permit AND Left AND NOT Right AND (localOffRight >= 10);\nRunRight := Permit AND Right AND NOT Left AND (localOffLeft >= 10);"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Off-time counters are initialized to 10 ticks (100 ms at the 10 ms cycle) so the drive is ready for either direction on the first invocation, matching the contract initial state l0=r0=10."
+}

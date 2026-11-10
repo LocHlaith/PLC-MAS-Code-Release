@@ -1,0 +1,73 @@
+{
+  "task_id": "PC-005",
+  "collection": "process_control",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "8ede75407119a12a980d05c782c382235c4b1b413b737b9fb75387471e249b35",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 45
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 21
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 56
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 56
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 56
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 56
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 56
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 56
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 56
+    }
+  ],
+  "assertions": 488,
+  "passed_assertions": 487,
+  "failed_assertions": [
+    {
+      "expected": "0",
+      "actual": "'1'",
+      "tolerance": null,
+      "executed": true,
+      "passed": false,
+      "tick": 6,
+      "case_id": "T01",
+      "expression": "subject1.Frames"
+    }
+  ]
+}

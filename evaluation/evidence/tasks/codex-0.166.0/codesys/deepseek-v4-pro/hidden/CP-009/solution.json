@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_moving_average",
+  "notes": "No platform incompatibilities. Renamed the internal accumulation variable from 's' to 'sum' because 's' is reserved in CODESYS Structured Text and caused compile errors. No explicit entry-point name was provided, so the POU is named FB_moving_average.",
+  "pous": [
+    {
+      "name": "FB_moving_average",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_moving_average\nVAR_INPUT\n\tcyclicExecution : BOOL;\n\ttrigger : BOOL;\n\tvalue : LREAL;\n\twindowSize : INT;\n\treset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\taverage : LREAL;\n\twindowSizeReached : BOOL;\n\terror : BOOL;\n\tstatus : WORD;\nEND_VAR\nVAR\n\tbuffer : ARRAY[0..99] OF LREAL;\n\tidx : INT;\n\tcount : INT;\n\ttrigOld : BOOL;\n\ttriggerRising : BOOL;\n\ti : INT;\n\tj : INT;\n\tn : INT;\n\tsum : LREAL;\nEND_VAR",
+      "implementation": "triggerRising := NOT trigOld AND trigger;\ntrigOld := trigger;\n\nIF reset THEN\n\tidx := 0;\n\tcount := 0;\n\tFOR i := 0 TO 99 BY 1 DO\n\t\tbuffer[i] := 0.0;\n\tEND_FOR;\n\taverage := 0.0;\n\twindowSizeReached := FALSE;\n\terror := FALSE;\n\tstatus := 0;\nEND_IF;\n\nIF (windowSize < 1) OR (windowSize > 100) THEN\n\terror := TRUE;\n\tstatus := 16#8200;\n\twindowSizeReached := FALSE;\n\taverage := 0.0;\nELSE\n\terror := FALSE;\n\tstatus := 0;\n\tIF cyclicExecution OR triggerRising THEN\n\t\tbuffer[idx] := value;\n\t\tidx := (idx + 1) MOD 100;\n\t\tIF count < 100 THEN\n\t\t\tcount := count + 1;\n\t\tEND_IF;\n\n\t\tn := windowSize;\n\t\tIF count < n THEN\n\t\t\tn := count;\n\t\tEND_IF;\n\n\t\tIF n > 0 THEN\n\t\t\tsum := 0.0;\n\t\t\tFOR i := 0 TO n - 1 BY 1 DO\n\t\t\t\tj := (idx + 100 - n + i) MOD 100;\n\t\t\t\tsum := sum + buffer[j];\n\t\t\tEND_FOR;\n\t\t\taverage := sum / INT_TO_LREAL(n);\n\t\tELSE\n\t\t\taverage := 0.0;\n\t\tEND_IF;\n\tEND_IF;\n\twindowSizeReached := count >= windowSize;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

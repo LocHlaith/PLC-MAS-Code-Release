@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_014\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    i : INT;\nEND_VAR",
+      "implementation": "Error := FALSE;\nClamped := FALSE;\nValue := 0.0;\n\nFOR i := 0 TO 4 DO\n    IF (NOT ((X[i] >= -1.0E6) AND (X[i] <= 1.0E6))) OR (NOT ((Y[i] >= -1.0E6) AND (Y[i] <= 1.0E6))) THEN\n        Error := TRUE;\n    END_IF\nEND_FOR\n\nFOR i := 0 TO 3 DO\n    IF (X[i + 1] - X[i]) < 0.001 THEN\n        Error := TRUE;\n    END_IF\nEND_FOR\n\nIF Error THEN\n    Value := 0.0;\n    Clamped := FALSE;\nELSE\n    IF InputValue <= X[0] THEN\n        Value := Y[0];\n        Clamped := InputValue < X[0];\n    ELSIF InputValue >= X[4] THEN\n        Value := Y[4];\n        Clamped := InputValue > X[4];\n    ELSIF InputValue <= X[1] THEN\n        Value := Y[0] + (Y[1] - Y[0]) * (InputValue - X[0]) / (X[1] - X[0]);\n    ELSIF InputValue <= X[2] THEN\n        Value := Y[1] + (Y[2] - Y[1]) * (InputValue - X[1]) / (X[2] - X[1]);\n    ELSIF InputValue <= X[3] THEN\n        Value := Y[2] + (Y[3] - Y[2]) * (InputValue - X[2]) / (X[3] - X[2]);\n    ELSE\n        Value := Y[3] + (Y[4] - Y[3]) * (InputValue - X[3]) / (X[4] - X[3]);\n    END_IF\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities. Uses only IEC 61131-3 Standard-library operators; no hardware, network, external file, or third-party library dependencies. Coordinates are validated for finite values and magnitude at most 1.0E6 via range checks, which also reject NaN and infinity, and adjacent abscissas are validated for strictly increasing spacing of at least 0.001."
+}

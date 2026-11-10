@@ -1,0 +1,162 @@
+TYPE ST_Recipe STRUCT
+recipeID: BOOL;
+END_STRUCT END_TYPE
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+edgeQuery : BOOL; edgeAdd : BOOL; edgeDelete : BOOL; edgeModify : BOOL;
+matchIndex : USINT; emptyIndex : USINT; idZero : BOOL;
+entry : ARRAY[1..10] OF ST_Recipe;
+recipeIn : ST_Recipe;
+oldQuery : ST_Recipe;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL; recipeAdded : BOOL; recipeDeleted : BOOL; recipeModified : BOOL; recipeQueryResult : ST_Recipe; error : BOOL; status : WORD; recipe : ARRAY[1..10] OF ST_Recipe;
+END_VAR
+VAR_TEMP
+matchFound:BOOL; emptyFound:BOOL; op:INT; es:WORD; expect:BOOL;
+expect_1_recipeID:BOOL;
+expect_2_recipeID:BOOL;
+expect_3_recipeID:BOOL;
+expect_4_recipeID:BOOL;
+expect_5_recipeID:BOOL;
+expect_6_recipeID:BOOL;
+expect_7_recipeID:BOOL;
+expect_8_recipeID:BOOL;
+expect_9_recipeID:BOOL;
+expect_10_recipeID:BOOL;
+expectedQuery_recipeID:BOOL;
+END_VAR
+BEGIN
+#recipeAdded := FALSE; #recipeDeleted := FALSE; #recipeModified := FALSE; #error := FALSE; #status := 0;
+#matchFound := #matchIndex <> 0; #emptyFound := #emptyIndex <> 0;
+#recipe[1].recipeID := #entry[1].recipeID;
+#recipe[2].recipeID := #entry[2].recipeID;
+#recipe[3].recipeID := #entry[3].recipeID;
+#recipe[4].recipeID := #entry[4].recipeID;
+#recipe[5].recipeID := #entry[5].recipeID;
+#recipe[6].recipeID := #entry[6].recipeID;
+#recipe[7].recipeID := #entry[7].recipeID;
+#recipe[8].recipeID := #entry[8].recipeID;
+#recipe[9].recipeID := #entry[9].recipeID;
+#recipe[10].recipeID := #entry[10].recipeID;
+#recipeQueryResult.recipeID := #oldQuery.recipeID;
+IF #edgeQuery THEN
+    IF #matchFound THEN
+        IF #matchIndex = 1 THEN #recipeQueryResult.recipeID := #recipe[1].recipeID; END_IF;
+IF #matchIndex = 2 THEN #recipeQueryResult.recipeID := #recipe[2].recipeID; END_IF;
+IF #matchIndex = 3 THEN #recipeQueryResult.recipeID := #recipe[3].recipeID; END_IF;
+IF #matchIndex = 4 THEN #recipeQueryResult.recipeID := #recipe[4].recipeID; END_IF;
+IF #matchIndex = 5 THEN #recipeQueryResult.recipeID := #recipe[5].recipeID; END_IF;
+IF #matchIndex = 6 THEN #recipeQueryResult.recipeID := #recipe[6].recipeID; END_IF;
+IF #matchIndex = 7 THEN #recipeQueryResult.recipeID := #recipe[7].recipeID; END_IF;
+IF #matchIndex = 8 THEN #recipeQueryResult.recipeID := #recipe[8].recipeID; END_IF;
+IF #matchIndex = 9 THEN #recipeQueryResult.recipeID := #recipe[9].recipeID; END_IF;
+IF #matchIndex = 10 THEN #recipeQueryResult.recipeID := #recipe[10].recipeID; END_IF;
+        
+        
+        
+        #status := 0;
+    ELSE
+        #status := 16#8001;
+        #error := TRUE;
+    END_IF;
+ELSIF #edgeAdd THEN
+    IF #idZero OR #matchFound THEN
+        #status := 16#8002;
+        #error := TRUE;
+    ELSIF NOT #emptyFound THEN
+        #status := 16#8003;
+        #error := TRUE;
+    ELSE
+        IF #emptyIndex = 1 THEN #recipe[1].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 2 THEN #recipe[2].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 3 THEN #recipe[3].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 4 THEN #recipe[4].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 5 THEN #recipe[5].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 6 THEN #recipe[6].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 7 THEN #recipe[7].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 8 THEN #recipe[8].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 9 THEN #recipe[9].recipeID := #recipeIn.recipeID; END_IF;
+IF #emptyIndex = 10 THEN #recipe[10].recipeID := #recipeIn.recipeID; END_IF;
+        
+        
+        
+        #recipeAdded := TRUE;
+        #status := 0;
+    END_IF;
+ELSIF #edgeDelete THEN
+    IF NOT #matchFound THEN
+        #status := 16#8004;
+        #error := TRUE;
+    ELSE
+        IF #matchIndex = 1 THEN #recipe[1].recipeID := FALSE; END_IF;
+IF #matchIndex = 2 THEN #recipe[2].recipeID := FALSE; END_IF;
+IF #matchIndex = 3 THEN #recipe[3].recipeID := FALSE; END_IF;
+IF #matchIndex = 4 THEN #recipe[4].recipeID := FALSE; END_IF;
+IF #matchIndex = 5 THEN #recipe[5].recipeID := FALSE; END_IF;
+IF #matchIndex = 6 THEN #recipe[6].recipeID := FALSE; END_IF;
+IF #matchIndex = 7 THEN #recipe[7].recipeID := FALSE; END_IF;
+IF #matchIndex = 8 THEN #recipe[8].recipeID := FALSE; END_IF;
+IF #matchIndex = 9 THEN #recipe[9].recipeID := FALSE; END_IF;
+IF #matchIndex = 10 THEN #recipe[10].recipeID := FALSE; END_IF;
+        #recipeDeleted := TRUE;
+        #status := 0;
+    END_IF;
+ELSIF #edgeModify THEN
+    IF NOT #matchFound THEN
+        #status := 16#8005;
+        #error := TRUE;
+    ELSE
+        IF #matchIndex = 1 THEN #recipe[1].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 2 THEN #recipe[2].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 3 THEN #recipe[3].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 4 THEN #recipe[4].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 5 THEN #recipe[5].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 6 THEN #recipe[6].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 7 THEN #recipe[7].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 8 THEN #recipe[8].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 9 THEN #recipe[9].recipeID := #recipeIn.recipeID; END_IF;
+IF #matchIndex = 10 THEN #recipe[10].recipeID := #recipeIn.recipeID; END_IF;
+        
+        
+        
+        #recipeModified := TRUE;
+        #status := 0;
+    END_IF;
+END_IF;
+
+#op := 0; IF #edgeQuery THEN #op := 1; ELSIF #edgeAdd THEN #op := 2; ELSIF #edgeDelete THEN #op := 3; ELSIF #edgeModify THEN #op := 4; END_IF;
+#es := WORD#0; IF #op = 1 AND #matchIndex = 0 THEN #es := WORD#16#8001; ELSIF #op = 2 AND (#idZero OR #matchIndex <> 0) THEN #es := WORD#16#8002; ELSIF #op = 2 AND #emptyIndex = 0 THEN #es := WORD#16#8003; ELSIF #op = 3 AND #matchIndex = 0 THEN #es := WORD#16#8004; ELSIF #op = 4 AND #matchIndex = 0 THEN #es := WORD#16#8005; END_IF;
+#expect := #entry[1].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 1) OR (#op = 4 AND #matchIndex = 1) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 1 THEN #expect := FALSE; END_IF; END_IF;
+#expect_1_recipeID := #expect;
+#expect := #entry[2].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 2) OR (#op = 4 AND #matchIndex = 2) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 2 THEN #expect := FALSE; END_IF; END_IF;
+#expect_2_recipeID := #expect;
+#expect := #entry[3].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 3) OR (#op = 4 AND #matchIndex = 3) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 3 THEN #expect := FALSE; END_IF; END_IF;
+#expect_3_recipeID := #expect;
+#expect := #entry[4].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 4) OR (#op = 4 AND #matchIndex = 4) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 4 THEN #expect := FALSE; END_IF; END_IF;
+#expect_4_recipeID := #expect;
+#expect := #entry[5].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 5) OR (#op = 4 AND #matchIndex = 5) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 5 THEN #expect := FALSE; END_IF; END_IF;
+#expect_5_recipeID := #expect;
+#expect := #entry[6].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 6) OR (#op = 4 AND #matchIndex = 6) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 6 THEN #expect := FALSE; END_IF; END_IF;
+#expect_6_recipeID := #expect;
+#expect := #entry[7].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 7) OR (#op = 4 AND #matchIndex = 7) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 7 THEN #expect := FALSE; END_IF; END_IF;
+#expect_7_recipeID := #expect;
+#expect := #entry[8].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 8) OR (#op = 4 AND #matchIndex = 8) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 8 THEN #expect := FALSE; END_IF; END_IF;
+#expect_8_recipeID := #expect;
+#expect := #entry[9].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 9) OR (#op = 4 AND #matchIndex = 9) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 9 THEN #expect := FALSE; END_IF; END_IF;
+#expect_9_recipeID := #expect;
+#expect := #entry[10].recipeID; IF #es = WORD#0 THEN IF (#op = 2 AND #emptyIndex = 10) OR (#op = 4 AND #matchIndex = 10) THEN #expect := #recipeIn.recipeID; ELSIF #op = 3 AND #matchIndex = 10 THEN #expect := FALSE; END_IF; END_IF;
+#expect_10_recipeID := #expect;
+#expectedQuery_recipeID := #oldQuery.recipeID;
+IF #op = 1 AND #matchIndex = 1 THEN #expectedQuery_recipeID := #entry[1].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 2 THEN #expectedQuery_recipeID := #entry[2].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 3 THEN #expectedQuery_recipeID := #entry[3].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 4 THEN #expectedQuery_recipeID := #entry[4].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 5 THEN #expectedQuery_recipeID := #entry[5].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 6 THEN #expectedQuery_recipeID := #entry[6].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 7 THEN #expectedQuery_recipeID := #entry[7].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 8 THEN #expectedQuery_recipeID := #entry[8].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 9 THEN #expectedQuery_recipeID := #entry[9].recipeID; END_IF;
+IF #op = 1 AND #matchIndex = 10 THEN #expectedQuery_recipeID := #entry[10].recipeID; END_IF;
+#fv_ok := NOT (#matchIndex >= 0 AND #matchIndex <= 10 AND #emptyIndex >= 0 AND #emptyIndex <= 10) OR ((#status = #es) AND (#error = (#es <> WORD#0)) AND (#recipeAdded = (#op = 2 AND #es = WORD#0)) AND (#recipeDeleted = (#op = 3 AND #es = WORD#0)) AND (#recipeModified = (#op = 4 AND #es = WORD#0)) AND (#recipe[1].recipeID = #expect_1_recipeID) AND (#recipe[2].recipeID = #expect_2_recipeID) AND (#recipe[3].recipeID = #expect_3_recipeID) AND (#recipe[4].recipeID = #expect_4_recipeID) AND (#recipe[5].recipeID = #expect_5_recipeID) AND (#recipe[6].recipeID = #expect_6_recipeID) AND (#recipe[7].recipeID = #expect_7_recipeID) AND (#recipe[8].recipeID = #expect_8_recipeID) AND (#recipe[9].recipeID = #expect_9_recipeID) AND (#recipe[10].recipeID = #expect_10_recipeID) AND (#recipeQueryResult.recipeID = #expectedQuery_recipeID));
+END_FUNCTION_BLOCK

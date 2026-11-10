@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    windowValues : ARRAY[0..4] OF LREAL;\n    sortedValues : ARRAY[0..4] OF LREAL;\n    localCount : INT;\n    prevSample : BOOL;\n    localI : INT;\n    localJ : INT;\n    localTemp : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    localCount := 0;\n    Median := 0.0;\n    FOR localI := 0 TO 4 DO\n        windowValues[localI] := 0.0;\n    END_FOR;\nELSIF Sample AND NOT prevSample THEN\n    IF localCount < 5 THEN\n        windowValues[localCount] := Value;\n        localCount := localCount + 1;\n    ELSE\n        FOR localI := 0 TO 3 DO\n            windowValues[localI] := windowValues[localI + 1];\n        END_FOR;\n        windowValues[4] := Value;\n    END_IF;\nEND_IF;\n\nprevSample := Sample;\n\nCount := INT_TO_USINT(localCount);\n\nIF localCount = 0 THEN\n    Median := 0.0;\nELSE\n    FOR localI := 0 TO localCount - 1 DO\n        sortedValues[localI] := windowValues[localI];\n    END_FOR;\n    FOR localI := 0 TO localCount - 2 DO\n        FOR localJ := 0 TO localCount - 2 - localI DO\n            IF sortedValues[localJ] > sortedValues[localJ + 1] THEN\n                localTemp := sortedValues[localJ];\n                sortedValues[localJ] := sortedValues[localJ + 1];\n                sortedValues[localJ + 1] := localTemp;\n            END_IF;\n        END_FOR;\n    END_FOR;\n    IF (localCount MOD 2) = 1 THEN\n        Median := sortedValues[(localCount - 1) / 2];\n    ELSE\n        Median := (sortedValues[localCount / 2 - 1] + sortedValues[localCount / 2]) / 2.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The block keeps a fixed five-entry chronological window (oldest first) and recomputes the median every scan from a sorted copy, including warm-up; even counts use the mean of the two central entries."
+}

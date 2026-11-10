@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_office_hvac_multi_mode_energy_saving_control\nVAR_INPUT\n\tOCCUPANCY_DETECTED : BOOL;\n\tENERGY_SAVING_MODE : BOOL;\n\tHVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n\tSUPPLY_FAN_RUN : BOOL;\n\tTEMP_SETPOINT_ADJUST : INT;\nEND_VAR\nVAR\n\tfanDelayCount : DINT;\nEND_VAR",
+      "implementation": "IF OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3) THEN\n\tIF fanDelayCount < 3000 THEN\n\t\tfanDelayCount := fanDelayCount + 1;\n\tEND_IF;\nELSE\n\tfanDelayCount := 0;\nEND_IF;\nSUPPLY_FAN_RUN := (fanDelayCount >= 3000);\nIF HVAC_MODE_SELECTOR = 3 THEN\n\tTEMP_SETPOINT_ADJUST := 4;\nELSIF OCCUPANCY_DETECTED THEN\n\tTEMP_SETPOINT_ADJUST := 0;\nELSIF HVAC_MODE_SELECTOR = 0 THEN\n\tIF ENERGY_SAVING_MODE THEN\n\t\tTEMP_SETPOINT_ADJUST := 3;\n\tELSE\n\t\tTEMP_SETPOINT_ADJUST := 2;\n\tEND_IF;\nELSIF HVAC_MODE_SELECTOR = 1 THEN\n\tTEMP_SETPOINT_ADJUST := 1;\nELSE\n\tTEMP_SETPOINT_ADJUST := 4;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

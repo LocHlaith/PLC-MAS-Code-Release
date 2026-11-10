@@ -1,0 +1,30 @@
+{
+  "task_id": "LP-006",
+  "status": "compiled",
+  "elapsed_seconds": 130.725,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 12848,
+          "cached_input_tokens": 0,
+          "output_tokens": 3308
+        },
+        "process": {
+          "elapsed_seconds": 99.566
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "1434d105a31b06c563fe99bbffb40be4688198421079da040f64f10d2c47b01f"
+      },
+      "compile": {
+        "status": "pass",
+        "solution_sha256": "1434d105a31b06c563fe99bbffb40be4688198421079da040f64f10d2c47b01f",
+        "warning_count": 4,
+        "error_count": 0,
+        "elapsed_seconds": 30.9642828
+      }
+    }
+  ]
+}

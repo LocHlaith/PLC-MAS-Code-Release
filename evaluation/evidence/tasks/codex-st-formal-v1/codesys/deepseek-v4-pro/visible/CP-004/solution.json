@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    localDebounceAccum : LTIME;\n    localCycle : LTIME;\n    localDebounce : LTIME;\n    localMaxRuntime : LTIME := LTIME#106751d23h47m16s854ms775us807ns;\n    localMaintThreshold : LTIME := LTIME#500h;\nEND_VAR",
+      "implementation": "localCycle := TIME_TO_LTIME(CycleTime);\nlocalDebounce := TIME_TO_LTIME(DebounceTime);\n\nIF (NOT VISCOSITY_OK) OR (NOT PASTE_E_STOP_NC) THEN\n    localDebounceAccum := LTIME#0s;\nELSE\n    localDebounceAccum := localDebounceAccum + localCycle;\n    IF localDebounceAccum > localDebounce THEN\n        localDebounceAccum := localDebounce;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND VISCOSITY_OK AND (localDebounceAccum >= localDebounce);\n\nIF VFD_RUN THEN\n    IF PUMP_RUNTIME_ACC <= localMaxRuntime - localCycle THEN\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + localCycle;\n    ELSE\n        PUMP_RUNTIME_ACC := localMaxRuntime;\n    END_IF;\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= localMaintThreshold;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Uses TIME_TO_LTIME from the Standard library and LTIME literals for the debounce and runtime accumulators."
+}

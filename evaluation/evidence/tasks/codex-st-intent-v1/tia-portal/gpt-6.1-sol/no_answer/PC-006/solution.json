@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Uses Siemens TIA Portal V21 SCL as requested, replacing the benchmark's CODESYS dialect. Release timing uses ten synthetic 10 ms intervals following the command's OFF transition. Conflict is nonlatched and independent of Permit.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    previousRunLeft : BOOL := FALSE;\n    previousRunRight : BOOL := FALSE;\n    leftReleaseTicks : INT := 0;\n    rightReleaseTicks : INT := 0;\nEND_VAR\nVAR_TEMP\n    sampledLeft : BOOL;\n    sampledRight : BOOL;\n    sampledPermit : BOOL;\n    selectedRunLeft : BOOL;\n    selectedRunRight : BOOL;\nEND_VAR",
+      "implementation": "#sampledLeft := #Left;\n#sampledRight := #Right;\n#sampledPermit := #Permit;\n\nIF NOT #previousRunLeft THEN\n    IF #leftReleaseTicks > 0 THEN\n        #leftReleaseTicks := #leftReleaseTicks - 1;\n    END_IF;\nEND_IF;\n\nIF NOT #previousRunRight THEN\n    IF #rightReleaseTicks > 0 THEN\n        #rightReleaseTicks := #rightReleaseTicks - 1;\n    END_IF;\nEND_IF;\n\n#selectedRunLeft := FALSE;\n#selectedRunRight := FALSE;\n#Conflict := #sampledLeft AND #sampledRight;\n\nIF #sampledPermit AND NOT #Conflict THEN\n    IF #sampledLeft AND NOT #sampledRight THEN\n        IF NOT #previousRunRight AND (#rightReleaseTicks = 0) THEN\n            #selectedRunLeft := TRUE;\n        END_IF;\n    ELSIF #sampledRight AND NOT #sampledLeft THEN\n        IF NOT #previousRunLeft AND (#leftReleaseTicks = 0) THEN\n            #selectedRunRight := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF #previousRunLeft OR #selectedRunLeft THEN\n    #leftReleaseTicks := 10;\nEND_IF;\n\nIF #previousRunRight OR #selectedRunRight THEN\n    #rightReleaseTicks := 10;\nEND_IF;\n\n#RunLeft := #selectedRunLeft;\n#RunRight := #selectedRunRight;\n#previousRunLeft := #selectedRunLeft;\n#previousRunRight := #selectedRunRight;"
+    }
+  ],
+  "duts": []
+}

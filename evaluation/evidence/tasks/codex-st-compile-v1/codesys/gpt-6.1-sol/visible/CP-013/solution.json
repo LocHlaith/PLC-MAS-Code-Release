@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "notes": "The entry point name is derived from the task title.",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Office_HVAC_Multi_mode_Energy_Saving_Control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    localQualifiedScans : INT := 0;\nEND_VAR\nVAR CONSTANT\n    localFanDelayScans : INT := 3000; (* 30 seconds at 10 ms per scan *)\nEND_VAR",
+      "implementation": "IF OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3) THEN\n    IF localQualifiedScans < localFanDelayScans THEN\n        localQualifiedScans := localQualifiedScans + 1;\n    END_IF;\nELSE\n    localQualifiedScans := 0;\nEND_IF;\nSUPPLY_FAN_RUN := (localQualifiedScans = localFanDelayScans);\n\nIF HVAC_MODE_SELECTOR = 3 THEN\n    TEMP_SETPOINT_ADJUST := 4;\nELSIF OCCUPANCY_DETECTED THEN\n    TEMP_SETPOINT_ADJUST := 0;\nELSIF HVAC_MODE_SELECTOR = 0 THEN\n    IF ENERGY_SAVING_MODE THEN\n        TEMP_SETPOINT_ADJUST := 3;\n    ELSE\n        TEMP_SETPOINT_ADJUST := 2;\n    END_IF;\nELSIF HVAC_MODE_SELECTOR = 1 THEN\n    TEMP_SETPOINT_ADJUST := 1;\nELSE\n    (* Unoccupied Economy mode *)\n    TEMP_SETPOINT_ADJUST := 4;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

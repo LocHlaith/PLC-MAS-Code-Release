@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    StoredValues : ARRAY[1..5] OF LREAL;\n    PreviousSample : BOOL;\nEND_VAR\nVAR_TEMP\n    SortedValues : ARRAY[1..5] OF LREAL;\n    SwapValue : LREAL;\n    ActiveCount : INT;\n    Index : INT;\n    Position : INT;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Count := 0;\n    #Median := 0.0;\nELSE\n    #ActiveCount := USINT_TO_INT(#Count);\n    IF #Sample AND NOT #PreviousSample THEN\n        IF #ActiveCount < 5 THEN\n            #ActiveCount := #ActiveCount + 1;\n            #StoredValues[#ActiveCount] := #Value;\n            #Count := INT_TO_USINT(#ActiveCount);\n        ELSE\n            FOR #Index := 1 TO 4 DO\n                #StoredValues[#Index] := #StoredValues[#Index + 1];\n            END_FOR;\n            #StoredValues[5] := #Value;\n        END_IF;\n    END_IF;\n    #ActiveCount := USINT_TO_INT(#Count);\n    IF #ActiveCount = 0 THEN\n        #Median := 0.0;\n    ELSE\n        FOR #Index := 1 TO #ActiveCount DO\n            #SortedValues[#Index] := #StoredValues[#Index];\n        END_FOR;\n        FOR #Index := 1 TO #ActiveCount - 1 DO\n            FOR #Position := 1 TO #ActiveCount - #Index DO\n                IF #SortedValues[#Position] > #SortedValues[#Position + 1] THEN\n                    #SwapValue := #SortedValues[#Position];\n                    #SortedValues[#Position] := #SortedValues[#Position + 1];\n                    #SortedValues[#Position + 1] := #SwapValue;\n                END_IF;\n            END_FOR;\n        END_FOR;\n        CASE #ActiveCount OF\n            1:\n                #Median := #SortedValues[1];\n            2:\n                #Median := (#SortedValues[1] + #SortedValues[2]) / 2.0;\n            3:\n                #Median := #SortedValues[2];\n            4:\n                #Median := (#SortedValues[2] + #SortedValues[3]) / 2.0;\n            5:\n                #Median := #SortedValues[3];\n        ELSE\n            #Median := 0.0;\n        END_CASE;\n    END_IF;\nEND_IF;\n#PreviousSample := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

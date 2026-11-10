@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "No task ID was supplied; the entry name derives from the task title. Assumption: leading zeros are accepted through the declared 254-character capacity when all four segment values are valid; no 15-character cutoff is applied.",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing_with_Format_and_Range_Checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    ipText : String[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT := UDINT#0;\nEND_VAR\nVAR_TEMP\n    textLength : INT;\n    charIndex : INT;\n    separatorCount : INT;\n    currentChar : CHAR;\n    segmentValue : UDINT;\n    digitValue : UDINT;\n    addressValue : UDINT;\n    segmentHasDigit : BOOL;\n    formatValid : BOOL;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(#ipText);\n#charIndex := INT#0;\n#separatorCount := INT#0;\n#currentChar := CHAR#' ';\n#segmentValue := UDINT#0;\n#digitValue := UDINT#0;\n#addressValue := UDINT#0;\n#segmentHasDigit := FALSE;\n#formatValid := (#textLength > INT#0);\n\nFOR #charIndex := INT#1 TO #textLength DO\n    #currentChar := #ipText[#charIndex];\n\n    IF (#currentChar >= CHAR#'0') AND (#currentChar <= CHAR#'9') THEN\n        #digitValue := BYTE_TO_UDINT(CHAR_TO_BYTE(#currentChar)) - UDINT#48;\n\n        IF (#segmentValue > UDINT#25) OR ((#segmentValue = UDINT#25) AND (#digitValue > UDINT#5)) THEN\n            #formatValid := FALSE;\n            EXIT;\n        END_IF;\n\n        #segmentValue := (#segmentValue * UDINT#10) + #digitValue;\n        #segmentHasDigit := TRUE;\n\n    ELSIF #currentChar = CHAR#'.' THEN\n        IF (NOT #segmentHasDigit) OR (#separatorCount >= INT#3) THEN\n            #formatValid := FALSE;\n            EXIT;\n        END_IF;\n\n        #addressValue := (#addressValue * UDINT#256) + #segmentValue;\n        #separatorCount := #separatorCount + INT#1;\n        #segmentValue := UDINT#0;\n        #segmentHasDigit := FALSE;\n\n    ELSE\n        #formatValid := FALSE;\n        EXIT;\n    END_IF;\nEND_FOR;\n\nIF #formatValid AND (#separatorCount = INT#3) AND #segmentHasDigit THEN\n    #ipValue := (#addressValue * UDINT#256) + #segmentValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

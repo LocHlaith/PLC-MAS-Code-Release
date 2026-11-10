@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Uses Siemens TIA Portal V21 SCL instead of the benchmark's CODESYS dialect. Release timing uses ten exact 10 ms intervals following the OFF transition; both directions are initially ready. Conflict is nonlatched and independent of Permit. No libraries or system functions are required.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    previousRunLeft : BOOL := FALSE;\n    previousRunRight : BOOL := FALSE;\n    leftReleaseTicks : INT := 0;\n    rightReleaseTicks : INT := 0;\nEND_VAR\nVAR_TEMP\n    sampledLeft : BOOL;\n    sampledRight : BOOL;\n    sampledPermit : BOOL;\n    nextRunLeft : BOOL;\n    nextRunRight : BOOL;\nEND_VAR",
+      "implementation": "#sampledLeft := #Left;\n#sampledRight := #Right;\n#sampledPermit := #Permit;\n\n// Advance release intervals only for commands already OFF.\nIF (NOT #previousRunLeft) AND (#leftReleaseTicks > 0) THEN\n    #leftReleaseTicks := #leftReleaseTicks - 1;\nEND_IF;\nIF (NOT #previousRunRight) AND (#rightReleaseTicks > 0) THEN\n    #rightReleaseTicks := #rightReleaseTicks - 1;\nEND_IF;\n\n#nextRunLeft := FALSE;\n#nextRunRight := FALSE;\n#Conflict := #sampledLeft AND #sampledRight;\n\nIF #sampledPermit AND (NOT #Conflict) THEN\n    IF #sampledLeft THEN\n        IF (NOT #previousRunRight) AND (#rightReleaseTicks = 0) THEN\n            #nextRunLeft := TRUE;\n        END_IF;\n    ELSIF #sampledRight THEN\n        IF (NOT #previousRunLeft) AND (#leftReleaseTicks = 0) THEN\n            #nextRunRight := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\n// Hold ten ticks while ON and on the transition to OFF.\n// The first elapsed tick is counted on the following invocation.\nIF #nextRunLeft OR #previousRunLeft THEN\n    #leftReleaseTicks := 10;\nEND_IF;\nIF #nextRunRight OR #previousRunRight THEN\n    #rightReleaseTicks := 10;\nEND_IF;\n\n#RunLeft := #nextRunLeft;\n#RunRight := #nextRunRight;\n#previousRunLeft := #nextRunLeft;\n#previousRunRight := #nextRunRight;"
+    }
+  ],
+  "duts": []
+}

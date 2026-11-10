@@ -1,0 +1,189 @@
+{
+  "baseline_manifest": "evaluation/batches/codex-0.166.0-codesys-specification-visibility/manifest.json",
+  "baseline_manifest_sha256": "78aef6318ce42209aae43d96ac6e235ebc53b299e64f41129e76b9952ddbc13f",
+  "conditions": [
+    {
+      "id": "hidden-gpt-6.1-sol",
+      "first_compile_passes": 49,
+      "planned_tasks": 50
+    },
+    {
+      "id": "hidden-deepseek-v4-pro",
+      "first_compile_passes": 44,
+      "planned_tasks": 50
+    },
+    {
+      "id": "hidden-kimi-k3.1-pro",
+      "first_compile_passes": 46,
+      "planned_tasks": 50
+    },
+    {
+      "id": "visible-gpt-6.1-sol",
+      "first_compile_passes": 49,
+      "planned_tasks": 50
+    },
+    {
+      "id": "visible-deepseek-v4-pro",
+      "first_compile_passes": 45,
+      "planned_tasks": 50
+    },
+    {
+      "id": "visible-kimi-k3.1-pro",
+      "first_compile_passes": 48,
+      "planned_tasks": 50
+    }
+  ],
+  "categories": {
+    "descending_loop_syntax": 2,
+    "integer_division_syntax": 1,
+    "invalid_json": 1,
+    "missing_statement_terminator": 1,
+    "reserved_identifier": 5,
+    "shadowed_library_function": 2,
+    "string_case_label": 1,
+    "unsupported_variant_interface": 6
+  },
+  "failures": [
+    {
+      "condition": "hidden-gpt-6.1-sol",
+      "task_id": "CP-018",
+      "category": "unsupported_variant_interface",
+      "evidence": "evaluation/results/codex-0.166.0/gpt-6.1-sol/reasoning-max/formal-specification-hidden/codesys/generation/CP-018/result.json",
+      "evidence_sha256": "20fab927c3e19fe3c1eccc85c5f029ca7730bb4a8b3364ca63a075e8eba8ffe0"
+    },
+    {
+      "condition": "hidden-deepseek-v4-pro",
+      "task_id": "CP-009",
+      "category": "reserved_identifier",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-hidden/codesys/generation/CP-009/result.json",
+      "evidence_sha256": "b467649bcacf33765e4db6285d8b42c0822f31ea3c7716dfb57583a5888aed5a"
+    },
+    {
+      "condition": "hidden-deepseek-v4-pro",
+      "task_id": "CP-018",
+      "category": "unsupported_variant_interface",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-hidden/codesys/generation/CP-018/result.json",
+      "evidence_sha256": "d853810598f39fd0e9f2e8ace393114ad4655320a1a7402dbbfdf4fa2bf2c4d3"
+    },
+    {
+      "condition": "hidden-deepseek-v4-pro",
+      "task_id": "LP-006",
+      "category": "reserved_identifier",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-hidden/codesys/generation/LP-006/result.json",
+      "evidence_sha256": "6407a186a272a5c39ae54ab0b6ac67dd3ba497be578efe4501e49c2b7806d866"
+    },
+    {
+      "condition": "hidden-deepseek-v4-pro",
+      "task_id": "LP-012",
+      "category": "shadowed_library_function",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-hidden/codesys/generation/LP-012/result.json",
+      "evidence_sha256": "131464b6307bbe2a695934556530be1506b41809377b664eccd20cb38be7d2ec"
+    },
+    {
+      "condition": "hidden-deepseek-v4-pro",
+      "task_id": "PC-007",
+      "category": "missing_statement_terminator",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-hidden/codesys/generation/PC-007/result.json",
+      "evidence_sha256": "2b187d51ba6a751b33748c6e97b5595e91b99d99b4a8810719c2edb52cf827d1"
+    },
+    {
+      "condition": "hidden-deepseek-v4-pro",
+      "task_id": "PC-014",
+      "category": "integer_division_syntax",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-hidden/codesys/generation/PC-014/result.json",
+      "evidence_sha256": "32c0b8ad1b5b0bac121ef7b74d11618c6ba675c9df7a7735aa39589167ad7d84"
+    },
+    {
+      "condition": "hidden-kimi-k3.1-pro",
+      "task_id": "CP-014",
+      "category": "string_case_label",
+      "evidence": "evaluation/results/codex-0.166.0/kimi-k3.1-pro/reasoning-max/formal-specification-hidden/codesys/generation/CP-014/result.json",
+      "evidence_sha256": "c9516b55f4177e06acb436ce5ebea1591019363fac5cf6f94d648f87947e1645"
+    },
+    {
+      "condition": "hidden-kimi-k3.1-pro",
+      "task_id": "CP-018",
+      "category": "unsupported_variant_interface",
+      "evidence": "evaluation/results/codex-0.166.0/kimi-k3.1-pro/reasoning-max/formal-specification-hidden/codesys/generation/CP-018/result.json",
+      "evidence_sha256": "0bae8765249140ccc94734e1f48f82c361327f6b3580ce00903ef676531bf21b"
+    },
+    {
+      "condition": "hidden-kimi-k3.1-pro",
+      "task_id": "LP-002",
+      "category": "descending_loop_syntax",
+      "evidence": "evaluation/results/codex-0.166.0/kimi-k3.1-pro/reasoning-max/formal-specification-hidden/codesys/generation/LP-002/result.json",
+      "evidence_sha256": "516c4704c817003b8f05fdda9d159f7cd2e92d77f1bce005814c6968a2d593b4"
+    },
+    {
+      "condition": "hidden-kimi-k3.1-pro",
+      "task_id": "PC-015",
+      "category": "invalid_json",
+      "evidence": "evaluation/results/codex-0.166.0/kimi-k3.1-pro/reasoning-max/formal-specification-hidden/codesys/generation/PC-015/result.json",
+      "evidence_sha256": "ae7a583dbff5a508c8d6624d51c5ee325339d2f83518b9f584289ae692c09fc7"
+    },
+    {
+      "condition": "visible-gpt-6.1-sol",
+      "task_id": "CP-018",
+      "category": "unsupported_variant_interface",
+      "evidence": "evaluation/results/codex-0.166.0/gpt-6.1-sol/reasoning-max/formal-specification-visible/codesys/generation/CP-018/result.json",
+      "evidence_sha256": "06baea12562e5db9d580eb43637edb6fb450b4fa87cbcebfc5f666945bc6db18"
+    },
+    {
+      "condition": "visible-deepseek-v4-pro",
+      "task_id": "CP-014",
+      "category": "shadowed_library_function",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-visible/codesys/generation/CP-014/result.json",
+      "evidence_sha256": "ce66dc4e3008167999f972fd3006dab8bc8a2b0bdd8549147d7471aa111925e8"
+    },
+    {
+      "condition": "visible-deepseek-v4-pro",
+      "task_id": "CP-018",
+      "category": "unsupported_variant_interface",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-visible/codesys/generation/CP-018/result.json",
+      "evidence_sha256": "c06919894c11c133f087ec2c88437440bf4fe05003894e8a9fd7510364b5cf5b"
+    },
+    {
+      "condition": "visible-deepseek-v4-pro",
+      "task_id": "LP-012",
+      "category": "reserved_identifier",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-visible/codesys/generation/LP-012/result.json",
+      "evidence_sha256": "2e55b1017fa22d8194ead028ae8ed842bfbd17c9d958b3b4ed5056fdd76d34d2"
+    },
+    {
+      "condition": "visible-deepseek-v4-pro",
+      "task_id": "PC-006",
+      "category": "reserved_identifier",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-visible/codesys/generation/PC-006/result.json",
+      "evidence_sha256": "e129b4fbbb94dfa9df86c756ec2109966c1d4190f82d1259280e60b099a310da"
+    },
+    {
+      "condition": "visible-deepseek-v4-pro",
+      "task_id": "PC-007",
+      "category": "reserved_identifier",
+      "evidence": "evaluation/results/codex-0.166.0/deepseek-v4-pro/reasoning-high/formal-specification-visible/codesys/generation/PC-007/result.json",
+      "evidence_sha256": "afcf556a8ea5edf6fd893df48af0cd3b324c0bb6184cf1df51e6c2a51e05b0da"
+    },
+    {
+      "condition": "visible-kimi-k3.1-pro",
+      "task_id": "CP-018",
+      "category": "unsupported_variant_interface",
+      "evidence": "evaluation/results/codex-0.166.0/kimi-k3.1-pro/reasoning-max/formal-specification-visible/codesys/generation/CP-018/result.json",
+      "evidence_sha256": "ee1233cedfc61eaa8a5834d0b5f47d1c56cfe6e788ffccdf6b612083bf48be55"
+    },
+    {
+      "condition": "visible-kimi-k3.1-pro",
+      "task_id": "PC-007",
+      "category": "descending_loop_syntax",
+      "evidence": "evaluation/results/codex-0.166.0/kimi-k3.1-pro/reasoning-max/formal-specification-visible/codesys/generation/PC-007/result.json",
+      "evidence_sha256": "9975d3afa842ee3e76126a862c6ae5386e1a3b514614d16badbc4ab1833bdc2d"
+    }
+  ],
+  "input_comparison": {
+    "changed_public_questions": [],
+    "changed_visible_contracts": [
+      "CP-008",
+      "CP-009"
+    ]
+  },
+  "scope": "Initial active attempts only; diagnostic categories informed the context design. No candidate code is included."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4Parser",
+  "notes": "No platform incompatibilities identified. Leading zeros are treated as decimal per the convention (e.g. 010.0.0.1 is valid and equals 10.0.0.1).",
+  "pous": [
+    {
+      "name": "FB_IPv4Parser",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4Parser\nVAR_INPUT\n\tipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n\tipValue : UDINT;\nEND_VAR\nVAR\n\ti : INT;\n\tnLen : INT;\n\tch : INT;\n\tsegVal : INT;\n\tsegLen : INT;\n\tdots : INT;\n\tok : BOOL;\nEND_VAR",
+      "implementation": "ipValue := 0;\nok := TRUE;\nnLen := LEN(ipText);\nsegVal := 0;\nsegLen := 0;\ndots := 0;\n\nIF nLen = 0 THEN\n\tok := FALSE;\nELSE\n\tFOR i := 1 TO nLen BY 1 DO\n\t\tch := BYTE_TO_INT(ipText[i]);\n\t\tIF (ch >= 48) AND (ch <= 57) THEN\n\t\t\tsegLen := segLen + 1;\n\t\t\tIF segLen > 3 THEN\n\t\t\t\tok := FALSE;\n\t\t\t\tEXIT;\n\t\t\tEND_IF;\n\t\t\tsegVal := segVal * 10 + ch - 48;\n\t\t\tIF segVal > 255 THEN\n\t\t\t\tok := FALSE;\n\t\t\t\tEXIT;\n\t\t\tEND_IF;\n\t\tELSIF ch = 46 THEN\n\t\t\tIF segLen = 0 THEN\n\t\t\t\tok := FALSE;\n\t\t\t\tEXIT;\n\t\t\tEND_IF;\n\t\t\tipValue := ipValue * 256 + INT_TO_UDINT(segVal);\n\t\t\tsegVal := 0;\n\t\t\tsegLen := 0;\n\t\t\tdots := dots + 1;\n\t\t\tIF dots > 3 THEN\n\t\t\t\tok := FALSE;\n\t\t\t\tEXIT;\n\t\t\tEND_IF;\n\t\tELSE\n\t\t\tok := FALSE;\n\t\t\tEXIT;\n\t\tEND_IF;\n\tEND_FOR;\nEND_IF;\n\nIF ok THEN\n\tIF segLen = 0 THEN\n\t\tok := FALSE;\n\tELSE\n\t\tipValue := ipValue * 256 + INT_TO_UDINT(segVal);\n\t\tIF dots <> 3 THEN\n\t\t\tok := FALSE;\n\t\tEND_IF;\n\tEND_IF;\nEND_IF;\n\nIF NOT ok THEN\n\tipValue := 0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

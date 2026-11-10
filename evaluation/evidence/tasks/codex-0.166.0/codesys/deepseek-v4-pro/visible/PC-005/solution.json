@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_005\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    lastTick : BOOL;\n    i : USINT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    FOR i := 1 TO 20 DO\n        Data[i] := FALSE;\n    END_FOR\n    Frames := 0;\n    Finished := FALSE;\nELSE\n    IF Tick AND NOT lastTick AND (Frames < 4) THEN\n        Frames := Frames + 1;\n        FOR i := 1 TO 5 DO\n            Data[((Frames - 1) * 5) + i] := Signals[i];\n        END_FOR\n    END_IF\n    Finished := (Frames = 4);\nEND_IF\nlastTick := Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_slab_thickness_alarm_and_fault_history",
+  "notes": "A valid high fault on the first call or after signal recovery counts as a rising edge. The UINT counter wraps to zero after 65535. The history output is a value snapshot that the block refreshes from its internal records on every call.",
+  "pous": [
+    {
+      "name": "FB_slab_thickness_alarm_and_fault_history",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_slab_thickness_alarm_and_fault_history\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL := FALSE;\n    Slab_Fault_Counter : UINT := UINT#0;\n    Slab_Runtime_Accumulator : LTIME := LTIME#0ns;\n    Slab_Fault_History : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\nEND_VAR\nVAR\n    localPreviousValidFault : BOOL := FALSE;\n    localHoldRemaining : TIME := T#0ms;\n    localFaultHistory : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\n    localHistoryIndex : DINT;\nEND_VAR",
+      "implementation": "IF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    localHoldRemaining := T#0ms;\n    localPreviousValidFault := FALSE;\nELSE\n    IF THICKNESS_FAULT AND NOT localPreviousValidFault THEN\n        localHoldRemaining := T#500ms;\n        Slab_Fault_Counter := UDINT_TO_UINT(\n            (UINT_TO_UDINT(Slab_Fault_Counter) + UDINT#1) MOD UDINT#65536);\n\n        FOR localHistoryIndex := 4 TO 1 BY -1 DO\n            localFaultHistory[localHistoryIndex] := localFaultHistory[localHistoryIndex - 1];\n        END_FOR;\n        localFaultHistory[0] := FaultTimestamp;\n    ELSIF localHoldRemaining > CycleTime THEN\n        localHoldRemaining := localHoldRemaining - CycleTime;\n    ELSE\n        localHoldRemaining := T#0ms;\n    END_IF;\n\n    THICKNESS_ALARM := THICKNESS_FAULT OR (localHoldRemaining > T#0ms);\n    localPreviousValidFault := THICKNESS_FAULT;\n\n    IF CUTTING_RUN AND NOT THICKNESS_FAULT THEN\n        Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TIME_TO_LTIME(CycleTime);\n    END_IF;\nEND_IF;\n\nSlab_Fault_History := localFaultHistory;"
+    }
+  ],
+  "duts": []
+}

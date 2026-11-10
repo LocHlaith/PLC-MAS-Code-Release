@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Temperature : LReal;\n    OnLimit : LReal;\n    OffLimit : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Demand : Bool;\n    Error : Bool;\nEND_VAR",
+      "implementation": "#Error := #OnLimit <= #OffLimit;\nIF #Reset OR #Error THEN\n    #Demand := FALSE;\nELSIF #Temperature > #OnLimit THEN\n    #Demand := TRUE;\nELSIF #Temperature < #OffLimit THEN\n    #Demand := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No helper POUs, DUTs, or external libraries are required. Demand persistence between switching events relies on the retained output value of the function block across invocations; no unsupported features are used."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Pending requests are interpreted as current Demand OR Manual levels; withdrawn requests are not latched. Timing uses exact 10 ms invocation intervals.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR\n    localElapsedTicks : UINT := UINT#100;\n    localRequest : BOOL;\n    localPermit : BOOL;\n    localNextPump : BOOL;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\nlocalPermit := Permit;\n\n(* Advance the clock for the state held since the preceding call. *)\nIF Pump THEN\n    IF localElapsedTicks < UINT#200 THEN\n        localElapsedTicks := localElapsedTicks + UINT#1;\n    END_IF;\nELSE\n    IF localElapsedTicks < UINT#100 THEN\n        localElapsedTicks := localElapsedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\nIF NOT localPermit THEN\n    localNextPump := FALSE;\nELSIF Pump THEN\n    localNextPump := localRequest OR (localElapsedTicks < UINT#200);\nELSE\n    localNextPump := localRequest AND (localElapsedTicks >= UINT#100);\nEND_IF;\n\n(* The new state's elapsed duration starts at zero on its transition. *)\nIF localNextPump <> Pump THEN\n    localElapsedTicks := UINT#0;\n    IF localNextPump THEN\n        IF Starts < UINT#65535 THEN\n            Starts := Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;\n\nPump := localNextPump;"
+    }
+  ],
+  "duts": []
+}

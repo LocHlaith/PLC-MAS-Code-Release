@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_slab_thickness_alarm_and_fault_history",
+  "notes": "No entry-point name was supplied, so the POU is named FB_slab_thickness_alarm_and_fault_history from the task title. The answered clarification Q1 is applied: a new valid-fault occurrence is detected as a FALSE-to-TRUE edge of the conjunction THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT, so restoring validity while THICKNESS_FAULT remains TRUE records a new fault. No platform incompatibilities were identified.",
+  "pous": [
+    {
+      "name": "FB_slab_thickness_alarm_and_fault_history",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_slab_thickness_alarm_and_fault_history\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL := FALSE;\n    Slab_Fault_Counter : UINT := 0;\n    Slab_Runtime_Accumulator : LTIME := LTIME#0s;\n    Slab_Fault_History : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\nEND_VAR\nVAR\n    localPrevValidFault : BOOL := FALSE;\n    localValidFault : BOOL;\n    localRisingEdge : BOOL;\n    localHoldActive : BOOL := FALSE;\n    localHoldElapsed : TIME := T#0s;\nEND_VAR",
+      "implementation": "localValidFault := THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT;\n\nIF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    localHoldActive := FALSE;\n    localHoldElapsed := T#0s;\nELSE\n    IF localHoldActive THEN\n        localHoldElapsed := localHoldElapsed + CycleTime;\n        IF localHoldElapsed >= T#500ms THEN\n            localHoldActive := FALSE;\n            localHoldElapsed := T#0s;\n        END_IF;\n    END_IF;\n\n    localRisingEdge := localValidFault AND NOT localPrevValidFault;\n\n    IF localRisingEdge THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + 1;\n        Slab_Fault_History[4] := Slab_Fault_History[3];\n        Slab_Fault_History[3] := Slab_Fault_History[2];\n        Slab_Fault_History[2] := Slab_Fault_History[1];\n        Slab_Fault_History[1] := Slab_Fault_History[0];\n        Slab_Fault_History[0] := FaultTimestamp;\n        localHoldActive := TRUE;\n        localHoldElapsed := T#0s;\n    END_IF;\n\n    THICKNESS_ALARM := localValidFault OR localHoldActive;\n\n    IF CUTTING_RUN AND NOT THICKNESS_FAULT THEN\n        Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TIME_TO_LTIME(CycleTime);\n    END_IF;\nEND_IF;\n\nlocalPrevValidFault := localValidFault;"
+    }
+  ],
+  "duts": []
+}

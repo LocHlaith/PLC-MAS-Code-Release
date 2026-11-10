@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\nVERSION : 1.0\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LReal;\n    Maximum : LReal;\n    Valid : Bool;\nEND_VAR\nVAR\n    PreviousSample : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Minimum := LREAL#0.0;\n    #Maximum := LREAL#0.0;\n    #Valid := FALSE;\n    #PreviousSample := #Sample;\nELSE\n    IF #Sample AND NOT #PreviousSample THEN\n        IF #Valid THEN\n            IF #Value < #Minimum THEN\n                #Minimum := #Value;\n            END_IF;\n            IF #Value > #Maximum THEN\n                #Maximum := #Value;\n            END_IF;\n        ELSE\n            #Minimum := #Value;\n            #Maximum := #Value;\n            #Valid := TRUE;\n        END_IF;\n    END_IF;\n    #PreviousSample := #Sample;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority, clears both extrema and Valid, and synchronizes the Sample edge history so a held-high Sample is not recorded after reset. Otherwise, only a FALSE-to-TRUE Sample transition accepts Value. No unsupported features are used."
+}

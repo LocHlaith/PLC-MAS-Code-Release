@@ -1,0 +1,62 @@
+{
+  "task_id": "PC-013",
+  "collection": "process_control",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "50d32c0a8aa3c9f3bc6436d170d66777da57d0a2e996c4f00d9c0bb4901d55d8",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 45
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 12
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 12
+    }
+  ],
+  "assertions": 169,
+  "passed_assertions": 169,
+  "failed_assertions": []
+}

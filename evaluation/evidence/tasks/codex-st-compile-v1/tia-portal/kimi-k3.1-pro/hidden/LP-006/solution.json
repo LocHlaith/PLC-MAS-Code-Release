@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\nVERSION : 1.0\n   VAR_INPUT\n      Sample : Bool;\n      Value : LReal;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      Median : LReal;\n      Count : USInt;\n   END_VAR\n   VAR\n      SampleHistory : Array[1..5] of LReal;\n      PreviousSample : Bool;\n   END_VAR\n   VAR_TEMP\n      SortedValues : Array[1..5] of LReal;\n      OuterIndex : DInt;\n      InnerIndex : DInt;\n      SwapValue : LReal;\n   END_VAR",
+      "implementation": "IF #Reset THEN\n   #Count := USINT#0;\n   #Median := 0.0;\n   FOR #OuterIndex := 1 TO 5 DO\n      #SampleHistory[#OuterIndex] := 0.0;\n   END_FOR;\nELSE\n   IF #Sample AND NOT #PreviousSample THEN\n      IF #Count < USINT#5 THEN\n         #Count := DINT_TO_USINT(USINT_TO_DINT(#Count) + 1);\n         #SampleHistory[USINT_TO_DINT(#Count)] := #Value;\n      ELSE\n         FOR #OuterIndex := 1 TO 4 DO\n            #SampleHistory[#OuterIndex] := #SampleHistory[#OuterIndex + 1];\n         END_FOR;\n         #SampleHistory[5] := #Value;\n      END_IF;\n   END_IF;\n\n   IF #Count > USINT#0 THEN\n      FOR #OuterIndex := 1 TO USINT_TO_DINT(#Count) DO\n         #SortedValues[#OuterIndex] := #SampleHistory[#OuterIndex];\n      END_FOR;\n\n      FOR #OuterIndex := 1 TO USINT_TO_DINT(#Count) - 1 DO\n         FOR #InnerIndex := 1 TO USINT_TO_DINT(#Count) - #OuterIndex DO\n            IF #SortedValues[#InnerIndex] > #SortedValues[#InnerIndex + 1] THEN\n               #SwapValue := #SortedValues[#InnerIndex];\n               #SortedValues[#InnerIndex] := #SortedValues[#InnerIndex + 1];\n               #SortedValues[#InnerIndex + 1] := #SwapValue;\n            END_IF;\n         END_FOR;\n      END_FOR;\n\n      IF #Count = USINT#1 THEN\n         #Median := #SortedValues[1];\n      ELSIF #Count = USINT#2 THEN\n         #Median := (#SortedValues[1] + #SortedValues[2]) / 2.0;\n      ELSIF #Count = USINT#3 THEN\n         #Median := #SortedValues[2];\n      ELSIF #Count = USINT#4 THEN\n         #Median := (#SortedValues[2] + #SortedValues[3]) / 2.0;\n      ELSE\n         #Median := #SortedValues[3];\n      END_IF;\n   ELSE\n      #Median := 0.0;\n   END_IF;\nEND_IF;\n\n#PreviousSample := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a chronological five-sample buffer, rising-edge acceptance, reset priority, and a sorted temporary copy. Warm-up medians use all accepted samples; a full window replaces the oldest sample. The edge-history input follows Sample on every invocation, including reset invocations."
+}

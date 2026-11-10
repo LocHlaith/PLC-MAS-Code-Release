@@ -1,0 +1,105 @@
+{
+  "task_id": "CP-015",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "b256925e17da537ce4eb1d0f3d99bff7cb93e90148d6d6ae3837cdec2b86647f",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 20
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 25
+    }
+  ],
+  "assertions": 250,
+  "passed_assertions": 247,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 6,
+      "expression": "#subject1.valveDRun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0029",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[29]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[29]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 3,
+      "expression": "#subject2.valveCRun",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0043",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[43]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[43]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 3,
+      "expression": "#subject2.mixMotorRun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0045",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[45]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[45]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    }
+  ]
+}

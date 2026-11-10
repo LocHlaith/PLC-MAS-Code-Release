@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_010",
+  "pous": [
+    {
+      "name": "FB_LP_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_010\nVAR_INPUT\n\tStart : BOOL;\n\tPause : BOOL;\n\tReset : BOOL;\n\tPoints : ARRAY[0..3] OF LREAL;\n\tDurationTicks : ARRAY[1..3] OF UINT;\nEND_VAR\nVAR_OUTPUT\n\tValue : LREAL;\n\tBusy : BOOL;\n\tDone : BOOL;\n\tError : BOOL;\nEND_VAR\nVAR\n\tStartPrev : BOOL;\n\tEdge : BOOL;\n\tSegment : INT;\n\tTick : DINT;\n\tDurations : ARRAY[1..3] OF DINT;\n\tValid : BOOL;\nEND_VAR",
+      "implementation": "Edge := Start AND NOT StartPrev;\nIF Reset THEN\n\tValue := 0.0;\n\tBusy := FALSE;\n\tDone := FALSE;\n\tError := FALSE;\n\tSegment := 0;\n\tTick := 0;\nELSIF Edge AND NOT Busy THEN\n\tDurations[1] := UINT_TO_DINT(DurationTicks[1]);\n\tDurations[2] := UINT_TO_DINT(DurationTicks[2]);\n\tDurations[3] := UINT_TO_DINT(DurationTicks[3]);\n\tValid := (Points[0] >= -1000.0) AND (Points[0] <= 1000.0)\n\t\tAND (Points[1] >= -1000.0) AND (Points[1] <= 1000.0)\n\t\tAND (Points[2] >= -1000.0) AND (Points[2] <= 1000.0)\n\t\tAND (Points[3] >= -1000.0) AND (Points[3] <= 1000.0)\n\t\tAND (Durations[1] >= 1) AND (Durations[1] <= 60000)\n\t\tAND (Durations[2] >= 1) AND (Durations[2] <= 60000)\n\t\tAND (Durations[3] >= 1) AND (Durations[3] <= 60000);\n\tIF Valid THEN\n\t\tValue := Points[0];\n\t\tBusy := TRUE;\n\t\tDone := FALSE;\n\t\tError := FALSE;\n\t\tSegment := 0;\n\t\tTick := 0;\n\tELSE\n\t\tBusy := FALSE;\n\t\tDone := FALSE;\n\t\tError := TRUE;\n\tEND_IF;\nELSIF Busy AND NOT Pause THEN\n\tTick := Tick + 1;\n\tIF Tick >= Durations[Segment + 1] THEN\n\t\tValue := Points[Segment + 1];\n\t\tIF Segment >= 2 THEN\n\t\t\tBusy := FALSE;\n\t\t\tDone := TRUE;\n\t\tELSE\n\t\t\tSegment := Segment + 1;\n\t\t\tTick := 0;\n\t\tEND_IF;\n\tELSE\n\t\tValue := Points[Segment]\n\t\t\t+ (Points[Segment + 1] - Points[Segment])\n\t\t\t* (DINT_TO_LREAL(Tick) / DINT_TO_LREAL(Durations[Segment + 1]));\n\tEND_IF;\nEND_IF;\nStartPrev := Start;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

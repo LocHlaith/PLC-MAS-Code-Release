@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "task_count": 50,
+  "custom_task_count": 30,
+  "checks": [
+    "schema fields",
+    "stable unique IDs",
+    "source fingerprints and locators",
+    "public prompt preservation",
+    "generated-view byte equality",
+    "English prompt content",
+    "interface identifier uniqueness",
+    "exact prompt uniqueness",
+    "PDF character-inventory reconciliation",
+    "local Markdown link targets",
+    "per-task LTL syntax and predicate dictionaries",
+    "curated numbered-requirement references",
+    "manual test procedures and counts",
+    "evaluation prompt hashes",
+    "public export allowlist and private-context separation",
+    "per-task interpretation records"
+  ],
+  "specification_count": 50,
+  "property_count": 245,
+  "test_case_count": 500,
+  "errors": [],
+  "most_similar_pairs": [
+    {
+      "left": "PC-007",
+      "right": "PC-011",
+      "token_jaccard": 0.3885
+    },
+    {
+      "left": "PC-011",
+      "right": "PC-012",
+      "token_jaccard": 0.3439
+    },
+    {
+      "left": "PC-007",
+      "right": "PC-012",
+      "token_jaccard": 0.3286
+    },
+    {
+      "left": "LP-005",
+      "right": "PC-004",
+      "token_jaccard": 0.3115
+    },
+    {
+      "left": "PC-002",
+      "right": "PC-009",
+      "token_jaccard": 0.304
+    },
+    {
+      "left": "LP-005",
+      "right": "LP-006",
+      "token_jaccard": 0.3025
+    },
+    {
+      "left": "LP-008",
+      "right": "LP-013",
+      "token_jaccard": 0.2951
+    },
+    {
+      "left": "PC-008",
+      "right": "PC-015",
+      "token_jaccard": 0.2903
+    },
+    {
+      "left": "LP-002",
+      "right": "LP-015",
+      "token_jaccard": 0.283
+    },
+    {
+      "left": "PC-002",
+      "right": "PC-015",
+      "token_jaccard": 0.2815
+    },
+    {
+      "left": "PC-002",
+      "right": "PC-003",
+      "token_jaccard": 0.2784
+    },
+    {
+      "left": "PC-009",
+      "right": "PC-015",
+      "token_jaccard": 0.2781
+    },
+    {
+      "left": "LP-008",
+      "right": "LP-011",
+      "token_jaccard": 0.2703
+    },
+    {
+      "left": "LP-006",
+      "right": "PC-005",
+      "token_jaccard": 0.2672
+    },
+    {
+      "left": "LP-006",
+      "right": "LP-009",
+      "token_jaccard": 0.2643
+    }
+  ],
+  "limits": [
+    "No compilation, execution or formal verification was performed.",
+    "Lexical uniqueness does not establish semantic independence or absence of pretraining exposure.",
+    "Manual test cases are designs and have not been executed against ST.",
+    "LTL syntax and coverage checks do not prove predicate correctness, satisfiability or controller correctness."
+  ]
+}

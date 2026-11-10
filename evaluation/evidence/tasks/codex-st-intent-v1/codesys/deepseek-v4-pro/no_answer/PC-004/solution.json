@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_004\nVAR_INPUT\n    Sample : BOOL;\n    LatencyMs : DINT;\n    NodeOK : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UINT;\n    MinLatencyMs : DINT;\n    MaxLatencyMs : DINT;\n    HaveValid : BOOL;\nEND_VAR\nVAR\n    localSampleHistory : BOOL;\n    localSampleRising : BOOL;\n    localErrorCount : UINT;\n    localMinLatencyMs : DINT;\n    localMaxLatencyMs : DINT;\n    localHaveValid : BOOL;\nEND_VAR",
+      "implementation": "localSampleRising := Sample AND NOT localSampleHistory;\nlocalSampleHistory := Sample;\n\nIF Reset THEN\n    localErrorCount := 0;\n    localMinLatencyMs := 0;\n    localMaxLatencyMs := 0;\n    localHaveValid := FALSE;\nELSIF localSampleRising THEN\n    IF NodeOK AND (LatencyMs >= 1) AND (LatencyMs <= 60000) THEN\n        IF NOT localHaveValid THEN\n            localMinLatencyMs := LatencyMs;\n            localMaxLatencyMs := LatencyMs;\n            localHaveValid := TRUE;\n        ELSE\n            IF LatencyMs < localMinLatencyMs THEN\n                localMinLatencyMs := LatencyMs;\n            END_IF;\n            IF LatencyMs > localMaxLatencyMs THEN\n                localMaxLatencyMs := LatencyMs;\n            END_IF;\n        END_IF;\n    ELSE\n        IF localErrorCount < 65535 THEN\n            localErrorCount := localErrorCount + 1;\n        END_IF;\n    END_IF;\nEND_IF;\n\nErrorCount := localErrorCount;\nMinLatencyMs := localMinLatencyMs;\nMaxLatencyMs := localMaxLatencyMs;\nHaveValid := localHaveValid;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes precedence when it coincides with a Sample rising edge in the same call: the statistics are cleared and the coincident observation is discarded (clarification Q1 was unavailable, so the default assumption was kept). No platform incompatibilities identified."
+}

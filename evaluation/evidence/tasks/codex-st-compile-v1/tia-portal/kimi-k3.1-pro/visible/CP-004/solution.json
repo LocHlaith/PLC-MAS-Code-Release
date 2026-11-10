@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_CP_004",
+  "pous": [
+    {
+      "name": "FB_CP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_CP_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    DebounceElapsed : TIME;\nEND_VAR\nVAR_TEMP\n    CycleTimeLong : LTIME;\nEND_VAR",
+      "implementation": "#CycleTimeLong := TIME_TO_LTIME(#CycleTime);\n\nIF (NOT #VISCOSITY_OK) OR (NOT #PASTE_E_STOP_NC) THEN\n    #DebounceElapsed := T#0ms;\nELSIF #DebounceElapsed >= #DebounceTime THEN\n    #DebounceElapsed := #DebounceTime;\nELSIF #CycleTime >= (#DebounceTime - #DebounceElapsed) THEN\n    #DebounceElapsed := #DebounceTime;\nELSE\n    #DebounceElapsed := #DebounceElapsed + #CycleTime;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND #VISCOSITY_OK AND (#DebounceElapsed >= #DebounceTime);\n\nIF #VFD_RUN THEN\n    IF #PUMP_RUNTIME_ACC >= (LTIME#106751d_23h_47m_16s_854ms_775us_807ns - #CycleTimeLong) THEN\n        #PUMP_RUNTIME_ACC := LTIME#106751d_23h_47m_16s_854ms_775us_807ns;\n    ELSE\n        #PUMP_RUNTIME_ACC := #PUMP_RUNTIME_ACC + #CycleTimeLong;\n    END_IF;\nEND_IF;\n\n#PUMP_MAINT_DUE := #PUMP_RUNTIME_ACC >= LTIME#500h;"
+    }
+  ],
+  "duts": [],
+  "notes": "Fresh-instance default values provide the required power-up initialization. Debounce timing includes the current invocation interval, resets immediately for an invalid viscosity signal or emergency stop, and remains capped at DebounceTime. Runtime accumulates only during active run commands and saturates at LTIME maximum. Maintenance indication is derived solely from accumulated runtime and does not affect operation. No external libraries or unsupported features are required."
+}

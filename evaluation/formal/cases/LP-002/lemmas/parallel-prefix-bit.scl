@@ -1,0 +1,71 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT g0 : BOOL; g1 : BOOL; g2 : BOOL; g3 : BOOL; g4 : BOOL; g5 : BOOL; g6 : BOOL; g7 : BOOL; g8 : BOOL; g9 : BOOL; g10 : BOOL; g11 : BOOL; g12 : BOOL; g13 : BOOL; g14 : BOOL; g15 : BOOL; END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR_TEMP x1_0 : BOOL; x1_1 : BOOL; x1_2 : BOOL; x1_3 : BOOL; x1_4 : BOOL; x1_5 : BOOL; x1_6 : BOOL; x1_7 : BOOL; x1_8 : BOOL; x1_9 : BOOL; x1_10 : BOOL; x1_11 : BOOL; x1_12 : BOOL; x1_13 : BOOL; x1_14 : BOOL; x1_15 : BOOL; x2_0 : BOOL; x2_1 : BOOL; x2_2 : BOOL; x2_3 : BOOL; x2_4 : BOOL; x2_5 : BOOL; x2_6 : BOOL; x2_7 : BOOL; x2_8 : BOOL; x2_9 : BOOL; x2_10 : BOOL; x2_11 : BOOL; x2_12 : BOOL; x2_13 : BOOL; x2_14 : BOOL; x2_15 : BOOL; x4_0 : BOOL; x4_1 : BOOL; x4_2 : BOOL; x4_3 : BOOL; x4_4 : BOOL; x4_5 : BOOL; x4_6 : BOOL; x4_7 : BOOL; x4_8 : BOOL; x4_9 : BOOL; x4_10 : BOOL; x4_11 : BOOL; x4_12 : BOOL; x4_13 : BOOL; x4_14 : BOOL; x4_15 : BOOL; x8_0 : BOOL; x8_1 : BOOL; x8_2 : BOOL; x8_3 : BOOL; x8_4 : BOOL; x8_5 : BOOL; x8_6 : BOOL; x8_7 : BOOL; x8_8 : BOOL; x8_9 : BOOL; x8_10 : BOOL; x8_11 : BOOL; x8_12 : BOOL; x8_13 : BOOL; x8_14 : BOOL; x8_15 : BOOL; END_VAR
+BEGIN
+#x1_0 := #g0 XOR #g1;
+#x1_1 := #g1 XOR #g2;
+#x1_2 := #g2 XOR #g3;
+#x1_3 := #g3 XOR #g4;
+#x1_4 := #g4 XOR #g5;
+#x1_5 := #g5 XOR #g6;
+#x1_6 := #g6 XOR #g7;
+#x1_7 := #g7 XOR #g8;
+#x1_8 := #g8 XOR #g9;
+#x1_9 := #g9 XOR #g10;
+#x1_10 := #g10 XOR #g11;
+#x1_11 := #g11 XOR #g12;
+#x1_12 := #g12 XOR #g13;
+#x1_13 := #g13 XOR #g14;
+#x1_14 := #g14 XOR #g15;
+#x1_15 := #g15 XOR FALSE;
+#x2_0 := #x1_0 XOR #x1_2;
+#x2_1 := #x1_1 XOR #x1_3;
+#x2_2 := #x1_2 XOR #x1_4;
+#x2_3 := #x1_3 XOR #x1_5;
+#x2_4 := #x1_4 XOR #x1_6;
+#x2_5 := #x1_5 XOR #x1_7;
+#x2_6 := #x1_6 XOR #x1_8;
+#x2_7 := #x1_7 XOR #x1_9;
+#x2_8 := #x1_8 XOR #x1_10;
+#x2_9 := #x1_9 XOR #x1_11;
+#x2_10 := #x1_10 XOR #x1_12;
+#x2_11 := #x1_11 XOR #x1_13;
+#x2_12 := #x1_12 XOR #x1_14;
+#x2_13 := #x1_13 XOR #x1_15;
+#x2_14 := #x1_14 XOR FALSE;
+#x2_15 := #x1_15 XOR FALSE;
+#x4_0 := #x2_0 XOR #x2_4;
+#x4_1 := #x2_1 XOR #x2_5;
+#x4_2 := #x2_2 XOR #x2_6;
+#x4_3 := #x2_3 XOR #x2_7;
+#x4_4 := #x2_4 XOR #x2_8;
+#x4_5 := #x2_5 XOR #x2_9;
+#x4_6 := #x2_6 XOR #x2_10;
+#x4_7 := #x2_7 XOR #x2_11;
+#x4_8 := #x2_8 XOR #x2_12;
+#x4_9 := #x2_9 XOR #x2_13;
+#x4_10 := #x2_10 XOR #x2_14;
+#x4_11 := #x2_11 XOR #x2_15;
+#x4_12 := #x2_12 XOR FALSE;
+#x4_13 := #x2_13 XOR FALSE;
+#x4_14 := #x2_14 XOR FALSE;
+#x4_15 := #x2_15 XOR FALSE;
+#x8_0 := #x4_0 XOR #x4_8;
+#x8_1 := #x4_1 XOR #x4_9;
+#x8_2 := #x4_2 XOR #x4_10;
+#x8_3 := #x4_3 XOR #x4_11;
+#x8_4 := #x4_4 XOR #x4_12;
+#x8_5 := #x4_5 XOR #x4_13;
+#x8_6 := #x4_6 XOR #x4_14;
+#x8_7 := #x4_7 XOR #x4_15;
+#x8_8 := #x4_8 XOR FALSE;
+#x8_9 := #x4_9 XOR FALSE;
+#x8_10 := #x4_10 XOR FALSE;
+#x8_11 := #x4_11 XOR FALSE;
+#x8_12 := #x4_12 XOR FALSE;
+#x8_13 := #x4_13 XOR FALSE;
+#x8_14 := #x4_14 XOR FALSE;
+#x8_15 := #x4_15 XOR FALSE;
+#fv_ok := #x8_0 = (#g0 XOR #g1 XOR #g2 XOR #g3 XOR #g4 XOR #g5 XOR #g6 XOR #g7 XOR #g8 XOR #g9 XOR #g10 XOR #g11 XOR #g12 XOR #g13 XOR #g14 XOR #g15);
+END_FUNCTION_BLOCK

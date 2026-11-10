@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_004",
+  "notes": "Reset is treated as a held level: while Reset is TRUE the latched demand is forced FALSE on every call, so a temperature above OnLimit cannot re-set demand until Reset drops. This follows the task text since clarification Q1 returned no answer. Threshold tests use strict inequalities, so Temperature exactly equal to OnLimit or OffLimit holds the current decision. Error is recomputed from the current OnLimit and OffLimit on every call.",
+  "pous": [
+    {
+      "name": "FB_LP_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_004\nVAR_INPUT\n    Temperature : LREAL;\n    OnLimit : LREAL;\n    OffLimit : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Demand : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localDemand : BOOL := FALSE;\nEND_VAR",
+      "implementation": "Error := NOT (OnLimit > OffLimit);\n\nIF Error THEN\n    localDemand := FALSE;\nELSIF Reset THEN\n    localDemand := FALSE;\nELSIF Temperature > OnLimit THEN\n    localDemand := TRUE;\nELSIF Temperature < OffLimit THEN\n    localDemand := FALSE;\nEND_IF;\n\nDemand := localDemand;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "notes": "Uses the specified 10 ms invocation interval: 500 consecutive qualifying calls complete the start delay. The UINT cycle count wraps to zero after 65535.",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Aeration_Blower_Delayed_Start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    uiStartDelayTicks : UINT := UINT#0;\n    xPreviousRun : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF DO_LOW AND AERATION_E_STOP_NC THEN\n    IF uiStartDelayTicks < UINT#500 THEN\n        uiStartDelayTicks := uiStartDelayTicks + UINT#1;\n    END_IF;\n    BLOWER_RUN := uiStartDelayTicks >= UINT#500;\nELSE\n    uiStartDelayTicks := UINT#0;\n    BLOWER_RUN := FALSE;\nEND_IF;\n\nIF BLOWER_RUN AND NOT xPreviousRun THEN\n    IF AERATION_BLOWER_CYCLE_COUNT = UINT#65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := UINT#0;\n    ELSE\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\n\nxPreviousRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": []
+}

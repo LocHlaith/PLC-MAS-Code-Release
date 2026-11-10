@@ -1,0 +1,20 @@
+{
+  "kind": "source-induction",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06"
+  ],
+  "harness_sha256": "3837e096ab1418b9fb6db84c981dfe5b54531bf1a21dbf5fb6ca0074b69010bd",
+  "reviewed_source_sha256": "31ac33856f1f24677e4b7fb78f6f9eb0609bdf4e529fa6c807b7ca90927059f1",
+  "evaluation_prompt_sha256": "a73cf2392cde64a34b588241de751ac03b414718ddf5305f01c0ad3fdc7cbcbe",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free. Debounce temporary value<=21 and open-time value<=3000, after which the alarm branch stops further increments.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "14a496a3d36a0f88898b6bd7dafdc63ef020ef092565355e7caa66daac065378"
+}

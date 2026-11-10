@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "No task ID was supplied; the entry name is derived from the task title. Assumption: leading-zero representations are accepted through the declared 254-character capacity when all four segments satisfy the format and range requirements; no separate 15-character limit is imposed.",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_ipv4_parsing_with_format_and_range_checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ipText : String[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDInt;\nEND_VAR\nVAR_TEMP\n    textLength : Int;\n    characterIndex : Int;\n    periodCount : Int;\n    segmentValue : UDInt;\n    assembledAddress : UDInt;\n    digitValue : UDInt;\n    currentCharacter : Char;\n    segmentHasDigit : Bool;\n    formatValid : Bool;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(#ipText);\n#characterIndex := INT#0;\n#periodCount := INT#0;\n#segmentValue := UDINT#0;\n#assembledAddress := UDINT#0;\n#digitValue := UDINT#0;\n#currentCharacter := CHAR#'0';\n#segmentHasDigit := FALSE;\n#formatValid := #textLength > INT#0;\n\nIF #formatValid THEN\n    FOR #characterIndex := INT#1 TO #textLength DO\n        #currentCharacter := #ipText[#characterIndex];\n\n        IF (#currentCharacter >= CHAR#'0') AND (#currentCharacter <= CHAR#'9') THEN\n            #digitValue := BYTE_TO_UDINT(CHAR_TO_BYTE(#currentCharacter)) - UDINT#48;\n\n            IF (#segmentValue > UDINT#25) OR ((#segmentValue = UDINT#25) AND (#digitValue > UDINT#5)) THEN\n                #formatValid := FALSE;\n                EXIT;\n            END_IF;\n\n            #segmentValue := (#segmentValue * UDINT#10) + #digitValue;\n            #segmentHasDigit := TRUE;\n\n        ELSIF #currentCharacter = CHAR#'.' THEN\n            IF (NOT #segmentHasDigit) OR (#periodCount >= INT#3) THEN\n                #formatValid := FALSE;\n                EXIT;\n            END_IF;\n\n            #assembledAddress := (#assembledAddress * UDINT#256) + #segmentValue;\n            #periodCount := #periodCount + INT#1;\n            #segmentValue := UDINT#0;\n            #segmentHasDigit := FALSE;\n\n        ELSE\n            #formatValid := FALSE;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF #formatValid AND (#periodCount = INT#3) AND #segmentHasDigit THEN\n    #ipValue := (#assembledAddress * UDINT#256) + #segmentValue;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

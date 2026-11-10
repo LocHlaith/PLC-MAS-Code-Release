@@ -1,0 +1,319 @@
+{
+  "status": "pass",
+  "tasks": 50,
+  "cases": 500,
+  "assertions": 5425,
+  "errors": [],
+  "coverage": [
+    {
+      "task_id": "CP-001",
+      "cases": 10,
+      "scans": 100,
+      "assertions": 300
+    },
+    {
+      "task_id": "CP-002",
+      "cases": 10,
+      "scans": 33,
+      "assertions": 217
+    },
+    {
+      "task_id": "CP-003",
+      "cases": 10,
+      "scans": 28,
+      "assertions": 107
+    },
+    {
+      "task_id": "CP-004",
+      "cases": 10,
+      "scans": 605,
+      "assertions": 80
+    },
+    {
+      "task_id": "CP-005",
+      "cases": 10,
+      "scans": 5047,
+      "assertions": 72
+    },
+    {
+      "task_id": "CP-006",
+      "cases": 10,
+      "scans": 8260,
+      "assertions": 68
+    },
+    {
+      "task_id": "CP-007",
+      "cases": 10,
+      "scans": 43,
+      "assertions": 180
+    },
+    {
+      "task_id": "CP-008",
+      "cases": 10,
+      "scans": 15,
+      "assertions": 56
+    },
+    {
+      "task_id": "CP-009",
+      "cases": 10,
+      "scans": 45,
+      "assertions": 115
+    },
+    {
+      "task_id": "CP-010",
+      "cases": 10,
+      "scans": 3214,
+      "assertions": 71
+    },
+    {
+      "task_id": "CP-011",
+      "cases": 10,
+      "scans": 78,
+      "assertions": 91
+    },
+    {
+      "task_id": "CP-012",
+      "cases": 10,
+      "scans": 611,
+      "assertions": 97
+    },
+    {
+      "task_id": "CP-013",
+      "cases": 10,
+      "scans": 30016,
+      "assertions": 64
+    },
+    {
+      "task_id": "CP-014",
+      "cases": 10,
+      "scans": 23,
+      "assertions": 23
+    },
+    {
+      "task_id": "CP-015",
+      "cases": 10,
+      "scans": 62,
+      "assertions": 250
+    },
+    {
+      "task_id": "CP-016",
+      "cases": 10,
+      "scans": 106,
+      "assertions": 146
+    },
+    {
+      "task_id": "CP-017",
+      "cases": 10,
+      "scans": 55,
+      "assertions": 108
+    },
+    {
+      "task_id": "CP-018",
+      "cases": 10,
+      "scans": 211,
+      "assertions": 237
+    },
+    {
+      "task_id": "CP-019",
+      "cases": 10,
+      "scans": 42,
+      "assertions": 141
+    },
+    {
+      "task_id": "CP-020",
+      "cases": 10,
+      "scans": 107,
+      "assertions": 164
+    },
+    {
+      "task_id": "LP-001",
+      "cases": 10,
+      "scans": 18,
+      "assertions": 36
+    },
+    {
+      "task_id": "LP-002",
+      "cases": 10,
+      "scans": 19,
+      "assertions": 38
+    },
+    {
+      "task_id": "LP-003",
+      "cases": 10,
+      "scans": 21,
+      "assertions": 42
+    },
+    {
+      "task_id": "LP-004",
+      "cases": 10,
+      "scans": 24,
+      "assertions": 45
+    },
+    {
+      "task_id": "LP-005",
+      "cases": 10,
+      "scans": 74,
+      "assertions": 113
+    },
+    {
+      "task_id": "LP-006",
+      "cases": 10,
+      "scans": 105,
+      "assertions": 108
+    },
+    {
+      "task_id": "LP-007",
+      "cases": 10,
+      "scans": 41,
+      "assertions": 29
+    },
+    {
+      "task_id": "LP-008",
+      "cases": 10,
+      "scans": 27,
+      "assertions": 63
+    },
+    {
+      "task_id": "LP-009",
+      "cases": 10,
+      "scans": 44,
+      "assertions": 63
+    },
+    {
+      "task_id": "LP-010",
+      "cases": 10,
+      "scans": 41,
+      "assertions": 88
+    },
+    {
+      "task_id": "LP-011",
+      "cases": 10,
+      "scans": 27,
+      "assertions": 51
+    },
+    {
+      "task_id": "LP-012",
+      "cases": 10,
+      "scans": 22,
+      "assertions": 44
+    },
+    {
+      "task_id": "LP-013",
+      "cases": 10,
+      "scans": 26,
+      "assertions": 164
+    },
+    {
+      "task_id": "LP-014",
+      "cases": 10,
+      "scans": 12,
+      "assertions": 36
+    },
+    {
+      "task_id": "LP-015",
+      "cases": 10,
+      "scans": 20,
+      "assertions": 40
+    },
+    {
+      "task_id": "PC-001",
+      "cases": 10,
+      "scans": 19,
+      "assertions": 80
+    },
+    {
+      "task_id": "PC-002",
+      "cases": 10,
+      "scans": 44,
+      "assertions": 41
+    },
+    {
+      "task_id": "PC-003",
+      "cases": 10,
+      "scans": 112,
+      "assertions": 141
+    },
+    {
+      "task_id": "PC-004",
+      "cases": 10,
+      "scans": 68,
+      "assertions": 85
+    },
+    {
+      "task_id": "PC-005",
+      "cases": 10,
+      "scans": 150,
+      "assertions": 488
+    },
+    {
+      "task_id": "PC-006",
+      "cases": 10,
+      "scans": 120,
+      "assertions": 77
+    },
+    {
+      "task_id": "PC-007",
+      "cases": 10,
+      "scans": 119,
+      "assertions": 184
+    },
+    {
+      "task_id": "PC-008",
+      "cases": 10,
+      "scans": 2129,
+      "assertions": 85
+    },
+    {
+      "task_id": "PC-009",
+      "cases": 10,
+      "scans": 15307,
+      "assertions": 95
+    },
+    {
+      "task_id": "PC-010",
+      "cases": 10,
+      "scans": 1426,
+      "assertions": 66
+    },
+    {
+      "task_id": "PC-011",
+      "cases": 10,
+      "scans": 147,
+      "assertions": 109
+    },
+    {
+      "task_id": "PC-012",
+      "cases": 10,
+      "scans": 155,
+      "assertions": 108
+    },
+    {
+      "task_id": "PC-013",
+      "cases": 10,
+      "scans": 45,
+      "assertions": 169
+    },
+    {
+      "task_id": "PC-014",
+      "cases": 10,
+      "scans": 1165,
+      "assertions": 72
+    },
+    {
+      "task_id": "PC-015",
+      "cases": 10,
+      "scans": 427,
+      "assertions": 78
+    }
+  ],
+  "method": "Replay every authored checkpoint against independent task-predicate recurrences; exact rational arithmetic for CP-008 and CP-009.",
+  "scope": "Offline expectation consistency. Native compilation, generic VARIANT binding and exhaustive input coverage are separate checks.",
+  "files": {
+    "evaluation/case_oracles.py": "cc1598c28cada7e0a8b307d1349004d0253f3924fc19758557dfb31576368db2",
+    "evaluation/test_functional.py": "a09d85e9a7e7bce56213f5c6fac79cee6009cd4409cde3ac8f48e41a22dfc146",
+    "evaluation/functional_cases.py": "e76f3668c6cb1100d610afdf584af4285181863ad95f4784c6c254e35b8b0388",
+    "datasets/curation/additional_cases.py": "38c0e77c8a96ae1e2dfdfb15c43c5674155bed21d953230cb5a7ab5f79f429b7",
+    "datasets/curation/formal_specs.py": "7ebf05e38733b3c1a2e364fd352116c8daa8be67be229ee167308a25640e0018",
+    "datasets/curation/formal_errata.py": "eb4925835efae05637c39fa2ae3a920afea67003e837aafba090feac123753c7"
+  }
+}

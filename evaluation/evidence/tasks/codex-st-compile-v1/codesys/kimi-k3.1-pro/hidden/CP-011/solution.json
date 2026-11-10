@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Automated_Production_Line_Control",
+  "pous": [
+    {
+      "name": "FB_Automated_Production_Line_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Automated_Production_Line_Control\nVAR_INPUT\n    Mode : BOOL;\n    ForwardButton : BOOL;\n    ReverseButton : BOOL;\n    SensorA : BOOL;\n    SensorB : BOOL;\n    SensorC : BOOL;\n    ButtonA : BOOL;\n    ButtonB : BOOL;\n    ButtonC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    MotorForward : BOOL;\n    MotorReverse : BOOL;\n    CompletionLight : BOOL;\nEND_VAR\nVAR\n    localAutoState : USINT := 0;\n    localComplete : BOOL := FALSE;\nEND_VAR",
+      "implementation": "MotorForward := FALSE;\nMotorReverse := FALSE;\nCompletionLight := localComplete AND SensorC;\n\nIF localComplete AND NOT SensorC THEN\n    localComplete := FALSE;\n    CompletionLight := FALSE;\n    localAutoState := 0;\nEND_IF;\n\nIF Mode THEN\n    CASE localAutoState OF\n        0:\n            IF SensorA AND ButtonA THEN\n                MotorForward := TRUE;\n                localAutoState := 1;\n            END_IF;\n        1:\n            IF SensorB THEN\n                localAutoState := 2;\n            ELSE\n                MotorForward := TRUE;\n            END_IF;\n        2:\n            IF SensorB AND ButtonB THEN\n                MotorForward := TRUE;\n                localAutoState := 3;\n            END_IF;\n        3:\n            IF SensorC THEN\n                localAutoState := 4;\n            ELSE\n                MotorForward := TRUE;\n            END_IF;\n        4:\n            IF NOT SensorC THEN\n                localAutoState := 0;\n            ELSIF ButtonC THEN\n                localComplete := TRUE;\n                CompletionLight := TRUE;\n                localAutoState := 5;\n            END_IF;\n        5:\n            CompletionLight := localComplete AND SensorC;\n        ELSE\n            localAutoState := 0;\n            localComplete := FALSE;\n            CompletionLight := FALSE;\n    END_CASE;\nELSE\n    MotorForward := ForwardButton AND NOT ReverseButton;\n    MotorReverse := ReverseButton AND NOT ForwardButton;\n\n    IF localComplete THEN\n        localAutoState := 5;\n    ELSE\n        localAutoState := 0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Automatic operation uses a latched workstation sequence. Entering manual mode cancels an unfinished automatic sequence, and simultaneous manual forward and reverse commands switch both motor outputs off. Once completed, the indication remains on until SensorC becomes FALSE, including during manual operation."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "notes": "Reset takes priority over sampling. Sample edge history is updated on every invocation. No unsupported features.",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL := 0.0;\n    Count : USINT := 0;\nEND_VAR\nVAR\n    PreviousSample : BOOL := FALSE;\n    History : ARRAY[1..5] OF LREAL;\nEND_VAR\nVAR_TEMP\n    SampleRise : BOOL;\n    SortCopy : ARRAY[1..5] OF LREAL;\n    ActiveCount : INT;\n    I : INT;\n    J : INT;\n    SwapValue : LREAL;\nEND_VAR",
+      "implementation": "#SampleRise := #Sample AND NOT #PreviousSample;\n#PreviousSample := #Sample;\n\nIF #Reset THEN\n    #Count := USINT#0;\n    #Median := LREAL#0.0;\n    FOR #I := 1 TO 5 DO\n        #History[#I] := LREAL#0.0;\n    END_FOR;\nELSIF #SampleRise THEN\n    IF #Count < USINT#5 THEN\n        #Count := #Count + USINT#1;\n    ELSE\n        // Discard the oldest sample and preserve acquisition order.\n        FOR #I := 1 TO 4 DO\n            #History[#I] := #History[#I + 1];\n        END_FOR;\n    END_IF;\n\n    #ActiveCount := USINT_TO_INT(#Count);\n    #History[#ActiveCount] := #Value;\n\n    // Sort a temporary copy, leaving chronological history intact.\n    FOR #I := 1 TO #ActiveCount DO\n        #SortCopy[#I] := #History[#I];\n    END_FOR;\n\n    FOR #I := 1 TO (#ActiveCount - 1) DO\n        FOR #J := (#I + 1) TO #ActiveCount DO\n            IF #SortCopy[#J] < #SortCopy[#I] THEN\n                #SwapValue := #SortCopy[#I];\n                #SortCopy[#I] := #SortCopy[#J];\n                #SortCopy[#J] := #SwapValue;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    CASE #ActiveCount OF\n        1:\n            #Median := #SortCopy[1];\n        2:\n            #Median := (#SortCopy[1] + #SortCopy[2]) / LREAL#2.0;\n        3:\n            #Median := #SortCopy[2];\n        4:\n            #Median := (#SortCopy[2] + #SortCopy[3]) / LREAL#2.0;\n        5:\n            #Median := #SortCopy[3];\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

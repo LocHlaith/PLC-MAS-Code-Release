@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_003\"\nVERSION : 0.1\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "IF #Band < LREAL#0.0 THEN\n    #Error := TRUE;\n    #Correction := LREAL#0.0;\nELSE\n    #Error := FALSE;\n    IF #Command > #Band THEN\n        #Correction := #Command - #Band;\n    ELSIF #Command < -#Band THEN\n        #Correction := #Command + #Band;\n    ELSE\n        #Correction := LREAL#0.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented the requested CODESYS V3 FUNCTION_BLOCK contract as a TIA Portal V21 S7-1500 SCL FUNCTION_BLOCK. The public interface and LREAL/BOOL types are preserved exactly. The block is stateless: outputs are recomputed each 10 ms call from the sampled inputs. Band < 0 dominates and sets Error TRUE with Correction 0.0; otherwise the inclusive deadband maps in-band commands to 0.0 and applies only the portion beyond each edge. No helper POUs, DUTs, or libraries are required."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Alarm_Handling",
+  "notes": "No entry name was supplied, so the block is named FB_Alarm_Handling. Error conditions return early and leave the alarm outputs at their previous values. When no error is active, error is FALSE and status is W#16#0.",
+  "pous": [
+    {
+      "name": "FB_Alarm_Handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Alarm_Handling\"\nVERSION : '1.0'\nVAR_INPUT\n    Value : Real;\n    hiLevel : Real;\n    loLevel : Real;\n    hystWindow : Real;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : Bool;\n    loAlarm : Bool;\n    error : Bool;\n    status : Word;\nEND_VAR",
+      "implementation": "IF #loLevel >= #hiLevel THEN\n    #error := TRUE;\n    #status := W#16#8001;\n    RETURN;\nEND_IF;\n\nIF #hystWindow >= (#hiLevel - #loLevel) THEN\n    #error := TRUE;\n    #status := W#16#8002;\n    RETURN;\nEND_IF;\n\n#error := FALSE;\n#status := W#16#0;\n\nIF #Value > #hiLevel THEN\n    #hiAlarm := TRUE;\nELSIF #Value < (#hiLevel - #hystWindow) THEN\n    #hiAlarm := FALSE;\nEND_IF;\n\nIF #Value < #loLevel THEN\n    #loAlarm := TRUE;\nELSIF #Value > (#loLevel + #hystWindow) THEN\n    #loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

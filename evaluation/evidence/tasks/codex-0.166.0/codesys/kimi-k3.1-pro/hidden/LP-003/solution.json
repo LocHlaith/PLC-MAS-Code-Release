@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_003\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL;\n    Error : BOOL;\nEND_VAR",
+      "implementation": "IF Band < 0.0 THEN\n    Error := TRUE;\n    Correction := 0.0;\nELSE\n    Error := FALSE;\n    IF Command > Band THEN\n        Correction := Command - Band;\n    ELSIF Command < -Band THEN\n        Correction := Command + Band;\n    ELSE\n        Correction := 0.0;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified."
+}

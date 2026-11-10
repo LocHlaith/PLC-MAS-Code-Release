@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_012",
+  "pous": [
+    {
+      "name": "FB_PC_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_012\nVAR_INPUT\n\tEnqueue : BOOL;\n\tDispatch : BOOL;\n\tJobId : UINT;\n\tPriority : USINT;\n\tReset : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tCount : USINT;\n\tDispatchedId : UINT;\n\tStatus : WORD;\nEND_VAR\nVAR\n\tqIds : ARRAY[0..3] OF UINT;\n\tqPrio : ARRAY[0..3] OF USINT;\n\tqLen : INT;\n\tprevEnqueue : BOOL;\n\tprevDispatch : BOOL;\n\te : BOOL;\n\td : BOOL;\n\ti : INT;\n\tj : INT;\n\tminPrio : USINT;\n\tminIdx : INT;\n\tdup : BOOL;\nEND_VAR",
+      "implementation": "e := Enqueue AND NOT prevEnqueue;\nd := Dispatch AND NOT prevDispatch;\n\nDispatchedId := 0;\nStatus := 0;\n\nIF Reset THEN\n\tqLen := 0;\nELSE\n\tIF e AND d THEN\n\t\tStatus := 16#8003;\n\tELSIF e THEN\n\t\tIF JobId = 0 THEN\n\t\t\tStatus := 16#8004;\n\t\tELSE\n\t\t\tdup := FALSE;\n\t\t\tFOR i := 0 TO qLen - 1 DO\n\t\t\t\tIF qIds[i] = JobId THEN\n\t\t\t\t\tdup := TRUE;\n\t\t\t\tEND_IF;\n\t\t\tEND_FOR;\n\n\t\t\tIF dup THEN\n\t\t\t\tStatus := 16#8004;\n\t\t\tELSIF qLen >= 4 THEN\n\t\t\t\tStatus := 16#8001;\n\t\t\tELSE\n\t\t\t\tqIds[qLen] := JobId;\n\t\t\t\tqPrio[qLen] := Priority;\n\t\t\t\tqLen := qLen + 1;\n\t\t\tEND_IF;\n\t\tEND_IF;\n\tELSIF d THEN\n\t\tIF qLen = 0 THEN\n\t\t\tStatus := 16#8002;\n\t\tELSE\n\t\t\tminPrio := qPrio[0];\n\t\t\tminIdx := 0;\n\t\t\tFOR i := 1 TO qLen - 1 DO\n\t\t\t\tIF qPrio[i] < minPrio THEN\n\t\t\t\t\tminPrio := qPrio[i];\n\t\t\t\t\tminIdx := i;\n\t\t\t\tEND_IF;\n\t\t\tEND_FOR;\n\n\t\t\tDispatchedId := qIds[minIdx];\n\n\t\t\tFOR j := minIdx TO qLen - 2 DO\n\t\t\t\tqIds[j] := qIds[j + 1];\n\t\t\t\tqPrio[j] := qPrio[j + 1];\n\t\t\tEND_FOR;\n\n\t\t\tqLen := qLen - 1;\n\t\tEND_IF;\n\tEND_IF;\nEND_IF;\n\nCount := INT_TO_USINT(qLen);\n\nprevEnqueue := Enqueue;\nprevDispatch := Dispatch;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented in CODESYS V3.5 Structured Text using only Standard library constructs and the IEC built-in INT_TO_USINT. No platform-specific dependencies."
+}

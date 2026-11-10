@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 385.453,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 9062,
+          "cached_input_tokens": 5632,
+          "output_tokens": 4713
+        },
+        "process": {
+          "elapsed_seconds": 189.187
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "c8932904406431d4d9ad2fa94dd618a33c96df782d98ba6695d83fa4ce20aacd"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "c8932904406431d4d9ad2fa94dd618a33c96df782d98ba6695d83fa4ce20aacd",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.407
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 9842,
+          "cached_input_tokens": 5632,
+          "output_tokens": 832
+        },
+        "process": {
+          "elapsed_seconds": 30.125
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "5f545b234b561ac225fdf9f80185a74beaa92ef5d554950892bdb66ced0325b6"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "5f545b234b561ac225fdf9f80185a74beaa92ef5d554950892bdb66ced0325b6",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.582
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 9861,
+          "cached_input_tokens": 5632,
+          "output_tokens": 1766
+        },
+        "process": {
+          "elapsed_seconds": 60.891
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "3e7e3bdc106bf1e1e83498461a6f34106ff2d2607367995612ceb963be04370f"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "3e7e3bdc106bf1e1e83498461a6f34106ff2d2607367995612ceb963be04370f",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 17.385
+      }
+    }
+  ]
+}

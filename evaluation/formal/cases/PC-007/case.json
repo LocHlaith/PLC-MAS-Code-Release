@@ -1,0 +1,23 @@
+{
+  "task_id": "PC-007",
+  "entry_point": "FB_PC_007",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/PC-007/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "6eeea58720a25f985bc46ad53c853551da04261d4f275f9c973adecbe0faef1c",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Use explicit descending store selection and ascending retrieval selection for the nine fixed slots; preserve conflict and frame rules."
+  ],
+  "reference_sha256": "fac8ae85f6d3fa599183344eec26ab9c0b8560f3c606e97eaa6f4c033b0311b7",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    Sample : Bool;\n    LatencyMs : DInt;\n    NodeOK : Bool;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    ErrorCount : UInt;\n    MinLatencyMs : DInt;\n    MaxLatencyMs : DInt;\n    HaveValid : Bool;\nEND_VAR\nVAR\n    prevSample : Bool;\nEND_VAR\nVAR_TEMP\n    risingEdge : Bool;\nEND_VAR",
+      "implementation": "#risingEdge := #Sample AND NOT #prevSample;\n#prevSample := #Sample;\n\nIF #Reset THEN\n    #ErrorCount := 0;\n    #MinLatencyMs := 0;\n    #MaxLatencyMs := 0;\n    #HaveValid := FALSE;\nELSIF #risingEdge THEN\n    IF #NodeOK AND (#LatencyMs >= 1) AND (#LatencyMs <= 60000) THEN\n        IF #HaveValid THEN\n            IF #LatencyMs < #MinLatencyMs THEN\n                #MinLatencyMs := #LatencyMs;\n            END_IF;\n            IF #LatencyMs > #MaxLatencyMs THEN\n                #MaxLatencyMs := #LatencyMs;\n            END_IF;\n        ELSE\n            #MinLatencyMs := #LatencyMs;\n            #MaxLatencyMs := #LatencyMs;\n            #HaveValid := TRUE;\n        END_IF;\n    ELSE\n        IF #ErrorCount < 65535 THEN\n            #ErrorCount := #ErrorCount + 1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes precedence over a concurrent rising-edge Sample, so an observation seen on the same invocation as Reset is not recorded. The edge history variable prevSample is intentionally not cleared by Reset, which prevents a Sample held high across Reset from producing a spurious additional rising edge. ErrorCount saturates at 65535. No unsupported library, system, hardware, network, or file features are required."
+}

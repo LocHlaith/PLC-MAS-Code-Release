@@ -1,0 +1,17 @@
+{
+  "task_id": "CP-009",
+  "verdict": "PROVED",
+  "native_result": "all_lemmas_satisfied",
+  "lemmas": [
+    {
+      "name": "window-control-and-mean-bit",
+      "verdict": "PROVED",
+      "native_result": "Unknown",
+      "result_sha256": "c58a71e6e3869a64acb4593f6f974eda4cfee5551e16d886f05edb1cb007256a"
+    }
+  ],
+  "reason": "All explicit native lemmas and the pinned complete-source composition argument passed",
+  "candidate_sha256": "186a9e781ccebb7b5af2f7ab671b1fb91f3dfcc8fa5f90eeb3dd29a5a25aed90",
+  "task_sha256": "069f7acecd3efc71d0734479017f505818abe0fa325724a57694c9232333c5b6",
+  "plan_sha256": "cae78483a61cf829b40f69c9bb35b6ee9df6251a8423524703863eb11b340b75"
+}

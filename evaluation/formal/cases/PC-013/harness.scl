@@ -1,0 +1,45 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Request : ARRAY[1..4] OF BOOL;
+    Release : BOOL;
+    Enable : BOOL;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+fv_p05 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_013";
+fv_first : BOOL := TRUE;
+fv_pre_Owner : USINT;
+fv_last : USINT := 4;
+fv_owner : USINT;
+fv_history_Release : BOOL := FALSE;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((#fv_candidate.Owner = 0) AND (NOT #fv_candidate.Grant[1])) AND (((NOT #fv_candidate.Grant[2])) AND ((NOT #fv_candidate.Grant[3]) AND (NOT #fv_candidate.Grant[4]))));
+#fv_pre_Owner := #fv_candidate.Owner;
+#fv_owner := 0; IF #Reset THEN #fv_last := 4; ELSIF NOT #Enable THEN IF #fv_pre_Owner > 0 THEN #fv_last := #fv_pre_Owner; END_IF; ELSIF #fv_pre_Owner > 0 THEN #fv_last := #fv_pre_Owner; IF (((NOT (#fv_pre_Owner = 1)) OR (#Request[1])) AND ((NOT (#fv_pre_Owner = 2)) OR (#Request[2]))) AND ((((NOT (#fv_pre_Owner = 3)) OR (#Request[3]))) AND (((NOT (#fv_pre_Owner = 4)) OR (#Request[4])) AND (NOT ((#Release) AND (NOT #fv_history_Release))))) THEN #fv_owner := #fv_pre_Owner; END_IF; ELSE IF #fv_last = 1 THEN IF #Request[2] THEN #fv_owner := 2; ELSIF #Request[3] THEN #fv_owner := 3; ELSIF #Request[4] THEN #fv_owner := 4; ELSIF #Request[1] THEN #fv_owner := 1; END_IF; ELSIF #fv_last = 2 THEN IF #Request[3] THEN #fv_owner := 3; ELSIF #Request[4] THEN #fv_owner := 4; ELSIF #Request[1] THEN #fv_owner := 1; ELSIF #Request[2] THEN #fv_owner := 2; END_IF; ELSIF #fv_last = 3 THEN IF #Request[4] THEN #fv_owner := 4; ELSIF #Request[1] THEN #fv_owner := 1; ELSIF #Request[2] THEN #fv_owner := 2; ELSIF #Request[3] THEN #fv_owner := 3; END_IF; ELSIF #fv_last = 4 THEN IF #Request[1] THEN #fv_owner := 1; ELSIF #Request[2] THEN #fv_owner := 2; ELSIF #Request[3] THEN #fv_owner := 3; ELSIF #Request[4] THEN #fv_owner := 4; END_IF; END_IF; IF #fv_owner > 0 THEN #fv_last := #fv_owner; END_IF; END_IF;
+#fv_candidate.Request[1] := #Request[1];
+#fv_candidate.Request[2] := #Request[2];
+#fv_candidate.Request[3] := #Request[3];
+#fv_candidate.Request[4] := #Request[4];
+#fv_candidate.Release := #Release;
+#fv_candidate.Enable := #Enable;
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := (NOT (#Reset)) OR (#fv_candidate.Owner = #fv_owner);
+#fv_p02 := (NOT ((NOT #Reset) AND (NOT #Enable))) OR (#fv_candidate.Owner = #fv_owner);
+#fv_p03 := (NOT (((NOT #Reset)) AND ((#Enable) AND (#fv_pre_Owner > 0)))) OR (#fv_candidate.Owner = #fv_owner);
+#fv_p04 := (NOT (((NOT #Reset)) AND ((#Enable) AND (#fv_pre_Owner = 0)))) OR (#fv_candidate.Owner = #fv_owner);
+#fv_p05 := ((#fv_candidate.Owner <= 4) AND (#fv_candidate.Grant[1] = (#fv_candidate.Owner = 1))) AND (((#fv_candidate.Grant[2] = (#fv_candidate.Owner = 2))) AND ((#fv_candidate.Grant[3] = (#fv_candidate.Owner = 3)) AND (#fv_candidate.Grant[4] = (#fv_candidate.Owner = 4))));
+#fv_ok := (((#fv_p00)) AND ((#fv_p01) AND (#fv_p02))) AND (((#fv_p03)) AND ((#fv_p04) AND (#fv_p05)));
+#fv_history_Release := #Release;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,58 @@
+{
+  "id": "CP-003",
+  "collection": "course_public",
+  "prompt": "# Alarm Handling\n\n- **Difficulty:** Easy (easy)\n\n## Requirements\n\nIn industrial automation systems, monitoring the status of equipment is crucial. When equipment parameters exceed the normal range, the system needs to issue an alarm. To avoid frequent triggering of alarms due to minor fluctuations in parameters, an alarm management system with hysteresis function needs to be implemented.\nWhen Value is greater than hiLevel, trigger high alarm hiAlarm.\nWhen Value is less than hiLevel-hystWindow, exit high alarm hiAlarm.\nWhen Value is less than loLevel, trigger low alarm loAlarm.\nWhen Value is greater than loLevel+hystWindow, exit low alarm loAlarm.\nIf loLevel is greater than or equal to hiLevel, output error error=true, status=16#8001, and exit the program\nIf the hysteresis window value hystWindow is greater than or equal to the deviation range between hiLevel and loLevel, output error error=true, status=16#8002\n\n## Interface Definition\n\n| Direction | Variable/Field | Data Type | Description |\n| --- | --- | --- | --- |\n| Input | `Value` | `REAL` | Input value |\n| Input | `hiLevel` | `REAL` | High limit alarm value |\n| Input | `loLevel` | `REAL` | Low limit alarm value |\n| Input | `hystWindow` | `REAL` | Hysteresis window |\n| Output | `hiAlarm` | `BOOL` | High limit alarm |\n| Output | `loAlarm` | `BOOL` | Low limit alarm |\n| Output | `error` | `BOOL` | FALSE: No error occurred;<br>TRUE: Error occurred during execution of FB |\n| Output | `status` | `WORD` | Status code |",
+  "prompt_sha256": "ccb1513ab827f1d243e41c19bba03685566884e82c44631fb7e7e89e155e1ec5",
+  "entry_point": null,
+  "interface": null,
+  "evaluation_prompt_sha256": "aa1c03b96940d994a7e2cd35e853ec5a130de4a47781aa8850fe35f5937fee25",
+  "formal_specification": {
+    "version": "2.0",
+    "semantics": "predicate-ltl-scan-v1",
+    "conventions": "Evaluation convention: finite REAL inputs; hystWindow>=0 is an environmental assumption. Invalid configuration preserves alarm outputs; status resets to zero when valid. Error 8001 takes priority over 8002. Negative hysteresis is outside the evaluation domain because the source assigns no behavior to it.",
+    "properties": [
+      {
+        "id": "P00",
+        "name": "Initialization",
+        "formula": "initial",
+        "predicate": "initial",
+        "definition": "pre(hiAlarm)=pre(loAlarm)=FALSE; previous error FALSE/status zero.",
+        "covers": "Initialization"
+      },
+      {
+        "id": "P01",
+        "name": "Status priority",
+        "formula": "G(p01)",
+        "predicate": "p01",
+        "definition": "status=16#8001 if loLevel>=hiLevel else 16#8002 if hystWindow>=hiLevel-loLevel else 0; error <-> status<>0.",
+        "covers": "Parameter errors"
+      },
+      {
+        "id": "P02",
+        "name": "Invalid hold",
+        "formula": "G(p02)",
+        "predicate": "p02",
+        "definition": "error -> hold(hiAlarm,loAlarm).",
+        "covers": "Invalid configuration convention"
+      },
+      {
+        "id": "P03",
+        "name": "High alarm",
+        "formula": "G(p03)",
+        "predicate": "p03",
+        "definition": "NOT error -> hiAlarm=(TRUE if Value>hiLevel else FALSE if Value<hiLevel-hystWindow else pre(hiAlarm)).",
+        "covers": "High alarm hysteresis"
+      },
+      {
+        "id": "P04",
+        "name": "Low alarm",
+        "formula": "G(p04)",
+        "predicate": "p04",
+        "definition": "NOT error -> loAlarm=(TRUE if Value<loLevel else FALSE if Value>loLevel+hystWindow else pre(loAlarm)).",
+        "covers": "Low alarm hysteresis"
+      }
+    ],
+    "contract": "initial & G(p01) & G(p02) & G(p03) & G(p04)",
+    "semantics_sha256": "4876579f0dd79f8c84ac6f7328f6e0be69818f481eaf64da04447204c0410d27"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_office_hvac_multi_mode_energy_saving_control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL;\n    TEMP_SETPOINT_ADJUST : INT;\nEND_VAR\nVAR\n    localDelayCounter : INT;\n    localFanCondition : BOOL;\n    localRawAdjust : INT;\nEND_VAR",
+      "implementation": "localFanCondition := OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3);\n\nIF localFanCondition THEN\n    IF localDelayCounter < 3000 THEN\n        localDelayCounter := localDelayCounter + 1;\n    END_IF;\n    SUPPLY_FAN_RUN := localDelayCounter >= 3000;\nELSE\n    localDelayCounter := 0;\n    SUPPLY_FAN_RUN := FALSE;\nEND_IF;\n\nCASE HVAC_MODE_SELECTOR OF\n    0:\n        IF OCCUPANCY_DETECTED THEN\n            localRawAdjust := 0;\n        ELSIF ENERGY_SAVING_MODE THEN\n            localRawAdjust := 3;\n        ELSE\n            localRawAdjust := 2;\n        END_IF;\n    1:\n        IF OCCUPANCY_DETECTED THEN\n            localRawAdjust := 0;\n        ELSE\n            localRawAdjust := 1;\n        END_IF;\n    2:\n        IF OCCUPANCY_DETECTED THEN\n            localRawAdjust := 0;\n        ELSE\n            localRawAdjust := 4;\n        END_IF;\n    3:\n        localRawAdjust := 4;\n    ELSE\n        localRawAdjust := 0;\nEND_CASE;\n\nIF localRawAdjust < -4 THEN\n    localRawAdjust := -4;\nELSIF localRawAdjust > 4 THEN\n    localRawAdjust := 4;\nEND_IF;\n\nTEMP_SETPOINT_ADJUST := localRawAdjust;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. The entry-point name is derived from the task title slug because no explicit task ID or POU name was supplied. The 30-second delay is counted as 3000 consecutive 10 ms qualifying calls, with the counter capped at 3000. ENERGY_SAVING_MODE is evaluated only when HVAC_MODE_SELECTOR is 0 (Auto), and the \u00b14 \u00b0C clamp is applied defensively."
+}

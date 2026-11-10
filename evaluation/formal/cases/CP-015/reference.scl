@@ -1,0 +1,113 @@
+FUNCTION_BLOCK "FB_material_proportioning_process_control"
+VERSION : '1.0'
+
+VAR_INPUT
+    estop : BOOL;
+    opeMode : BOOL;
+    valveAStart : BOOL;
+    valveBStart : BOOL;
+    valveCStart : BOOL;
+    valveDStart : BOOL;
+    mixMotorStart : BOOL;
+    autoStart : BOOL;
+    processMode : BOOL;
+    levelSensor : INT;
+    mixMotorComplete : BOOL;
+END_VAR
+
+VAR_OUTPUT
+    valveARun : BOOL;
+    valveBRun : BOOL;
+    valveCRun : BOOL;
+    valveDRun : BOOL;
+    mixMotorRun : BOOL;
+END_VAR
+
+VAR_TEMP
+    changedOpeMode : BOOL;
+    riseAutoStart : BOOL;
+    riseValveA : BOOL;
+    riseValveB : BOOL;
+    riseValveC : BOOL;
+    riseValveD : BOOL;
+    riseMixMotor : BOOL;
+    qNext : INT;
+END_VAR
+
+VAR
+    q : INT;
+    modeLatch : BOOL;
+    prevOpeMode : BOOL;
+    prevValveAStart : BOOL;
+    prevValveBStart : BOOL;
+    prevValveCStart : BOOL;
+    prevValveDStart : BOOL;
+    prevMixMotorStart : BOOL;
+    prevAutoStart : BOOL;
+    notFirst : BOOL;
+END_VAR
+BEGIN
+// Rising-edge detection for operator controls (consumed in every mode).
+#changedOpeMode := #notFirst AND (#opeMode <> #prevOpeMode);
+#riseAutoStart := #autoStart AND NOT #prevAutoStart;
+#riseValveA := #valveAStart AND NOT #prevValveAStart;
+#riseValveB := #valveBStart AND NOT #prevValveBStart;
+#riseValveC := #valveCStart AND NOT #prevValveCStart;
+#riseValveD := #valveDStart AND NOT #prevValveDStart;
+#riseMixMotor := #mixMotorStart AND NOT #prevMixMotorStart;
+
+IF (NOT #estop) OR #changedOpeMode THEN
+    // Emergency stop or mode change: abort, clear state and commands.
+    #q := 0;
+    #modeLatch := FALSE;
+    #valveARun := FALSE;
+    #valveBRun := FALSE;
+    #valveCRun := FALSE;
+    #valveDRun := FALSE;
+    #mixMotorRun := FALSE;
+ELSIF NOT #opeMode THEN
+    // Manual mode: toggle each actuator on a rising button edge.
+    #q := 0;
+    #valveARun := #valveARun XOR #riseValveA;
+    #valveBRun := #valveBRun XOR #riseValveB;
+    #valveCRun := #valveCRun XOR #riseValveC;
+    #valveDRun := #valveDRun XOR #riseValveD;
+    #mixMotorRun := #mixMotorRun XOR #riseMixMotor;
+ELSE
+    // Automatic mode: keep terminal draining until abort or a new start edge.
+    #qNext := #q;
+    IF ((#q = 0) OR (#q = 5)) AND #riseAutoStart THEN
+        #qNext := 1;
+        #modeLatch := #processMode;
+    ELSIF (#q = 1) AND (#levelSensor >= 50) THEN
+        #qNext := 2;
+    ELSIF (#q = 2) AND (#levelSensor >= 80) THEN
+        IF #modeLatch THEN
+            #qNext := 3;
+        ELSE
+            #qNext := 4;
+        END_IF;
+    ELSIF (#q = 3) AND (#levelSensor >= 100) THEN
+        #qNext := 4;
+    ELSIF (#q = 4) AND #mixMotorComplete THEN
+        #qNext := 5;
+    END_IF;
+    #q := #qNext;
+
+    #valveARun := (#q = 1);
+    #valveBRun := (#q = 2);
+    #valveCRun := (#q = 3);
+    #mixMotorRun := (#q = 4);
+    #valveDRun := (#q = 5);
+END_IF;
+
+// Remember previous inputs for the next scan.
+#prevOpeMode := #opeMode;
+#prevValveAStart := #valveAStart;
+#prevValveBStart := #valveBStart;
+#prevValveCStart := #valveCStart;
+#prevValveDStart := #valveDStart;
+#prevMixMotorStart := #mixMotorStart;
+#prevAutoStart := #autoStart;
+#notFirst := TRUE;
+END_FUNCTION_BLOCK

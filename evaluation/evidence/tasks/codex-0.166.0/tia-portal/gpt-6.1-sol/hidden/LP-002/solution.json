@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    ShiftedGray : WORD;\n    BinaryValue : WORD;\n    BitIndex : INT;\nEND_VAR",
+      "implementation": "#Position := UINT#0;\n#Error := TRUE;\n\nIF (#Width >= USINT#1) AND (#Width <= USINT#16) THEN\n    #ShiftedGray := #Gray;\n    #BinaryValue := WORD#16#0000;\n\n    FOR #BitIndex := 1 TO USINT_TO_INT(#Width) DO\n        #BinaryValue := #BinaryValue XOR #ShiftedGray;\n        #ShiftedGray := SHR(IN := #ShiftedGray, N := 1);\n    END_FOR;\n\n    // Any remaining bits lie outside the selected width.\n    IF #ShiftedGray = WORD#16#0000 THEN\n        #Position := WORD_TO_UINT(#BinaryValue);\n        #Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

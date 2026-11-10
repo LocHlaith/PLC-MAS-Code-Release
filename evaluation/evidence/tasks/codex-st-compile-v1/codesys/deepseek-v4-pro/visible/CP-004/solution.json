@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    localDebounceAcc : LTIME;\n    localDebounceLimit : LTIME;\n    localCycleLtime : LTIME;\n    localCandidate : LTIME;\nEND_VAR\nVAR CONSTANT\n    localLtimeMax : LTIME := LTIME#106751d23h47m16s854ms775us807ns;\nEND_VAR",
+      "implementation": "localDebounceLimit := TIME_TO_LTIME(DebounceTime);\nlocalCycleLtime := TIME_TO_LTIME(CycleTime);\n\nIF (NOT VISCOSITY_OK) OR (NOT PASTE_E_STOP_NC) THEN\n    localDebounceAcc := LTIME#0ns;\nELSE\n    localCandidate := localDebounceAcc + localCycleLtime;\n    IF localCandidate >= localDebounceLimit THEN\n        localDebounceAcc := localDebounceLimit;\n    ELSE\n        localDebounceAcc := localCandidate;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND VISCOSITY_OK AND (localDebounceAcc >= localDebounceLimit);\n\nIF VFD_RUN THEN\n    IF PUMP_RUNTIME_ACC <= localLtimeMax - localCycleLtime THEN\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + localCycleLtime;\n    ELSE\n        PUMP_RUNTIME_ACC := localLtimeMax;\n    END_IF;\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LTIME#500h;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Debounce timing and enabled-runtime accumulation are kept in LTIME; CycleTime is converted via TIME_TO_LTIME and runtime accumulation saturates at LTIME_MAX."
+}

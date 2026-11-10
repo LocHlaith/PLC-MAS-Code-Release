@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB\"\nVERSION : 0.1\n\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\n\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\n\nVAR\n    heaterRunMs : DINT;\n    cooldownMs : DINT;\n    prevHeater : BOOL;\nEND_VAR\n\nVAR_TEMP\n    heaterCmd : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\nIF #OverheatProtection THEN\n    #cooldownMs := #cooldownMs + DINT#10;\n    IF #cooldownMs >= DINT#3000 THEN\n        #OverheatProtection := FALSE;\n    END_IF;\nEND_IF;\n\nIF #prevHeater THEN\n    #heaterRunMs := #heaterRunMs + DINT#10;\nEND_IF;\n\nIF #heaterRunMs > DINT#5000 THEN\n    #OverheatProtection := TRUE;\n    #cooldownMs := DINT#0;\n    #heaterCmd := FALSE;\nEND_IF;\n\nIF (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0) THEN\n    #heaterCmd := FALSE;\nELSIF #OverheatProtection THEN\n    #heaterCmd := FALSE;\nELSIF #TemperatureSensorInput < #SetTemperature THEN\n    #heaterCmd := TRUE;\nELSE\n    #heaterCmd := FALSE;\nEND_IF;\n\nIF NOT #heaterCmd THEN\n    #heaterRunMs := DINT#0;\nEND_IF;\n\n#prevHeater := #heaterCmd;\n#HeaterOutput := #heaterCmd;\n#HeaterStatus := #heaterCmd;"
+    }
+  ],
+  "duts": [],
+  "notes": "Assumptions: the analog input is supplied directly as TemperatureSensorInput (REAL), so no hardware analog-input call or scaling is performed. Exact equality of actual and set temperature turns the heater OFF because the requirements define only strict lower and strict higher conditions. Overheat triggers only when the accumulated continuous run strictly exceeds 5000 ms; the 3 s cooldown clears once it reaches 3000 ms. If the continuous run crosses 5 s in the same call the temperature first rises above the setpoint, the protection latch is applied before the normal OFF (plan default). A sensor fault only forces the heater OFF and does not reset the overheat latch. Timing uses DINT millisecond counters advanced by 10 per call. No compilation or behavioral testing was performed in this environment."
+}

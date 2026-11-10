@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\n\nVERSION : 0.1\nVAR_INPUT\n    Automatic : Bool;\n    ModeCode : USInt;\n    Reset : Bool;\nEND_VAR\n\nVAR_OUTPUT\n    Green : Bool;\n    Red : Bool;\n    Yellow : Bool;\n    Error : Bool;\nEND_VAR\n\nVAR\n    prevAutomatic : Bool := FALSE;\n    prevModeCode : USInt := 0;\n    h : Bool := FALSE;\n    p : Int := 0;\nEND_VAR\n\nVAR_TEMP\n    period : Int;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Green := FALSE;\n    #Red := FALSE;\n    #Yellow := FALSE;\n    #Error := FALSE;\n    #h := FALSE;\n    #p := 0;\nELSIF (NOT #Automatic) AND (#ModeCode > 3) THEN\n    #Green := FALSE;\n    #Red := FALSE;\n    #Yellow := FALSE;\n    #Error := TRUE;\n    #h := FALSE;\n    #p := 0;\nELSE\n    #Error := FALSE;\n    IF #Automatic THEN\n        #period := 300;\n    ELSIF #ModeCode = 0 THEN\n        #period := 1;\n    ELSIF #ModeCode = 1 THEN\n        #period := 200;\n    ELSE\n        #period := 100;\n    END_IF;\n    IF (NOT #h) OR (#Automatic <> #prevAutomatic) OR ((NOT #Automatic) AND (#ModeCode <> #prevModeCode)) THEN\n        #p := 0;\n    ELSE\n        #p := (#p + 1) MOD #period;\n    END_IF;\n    #h := TRUE;\n    IF #Automatic THEN\n        #Green := (#p < 100);\n        #Red := (#p >= 100) AND (#p < 200);\n        #Yellow := (#p >= 200);\n    ELSE\n        IF #ModeCode = 0 THEN\n            #Green := FALSE;\n            #Red := FALSE;\n            #Yellow := FALSE;\n        ELSIF #ModeCode = 1 THEN\n            #Green := TRUE;\n            #Red := (#p >= 100);\n            #Yellow := FALSE;\n        ELSIF #ModeCode = 2 THEN\n            #Green := FALSE;\n            #Red := TRUE;\n            #Yellow := (#p >= 50);\n        ELSE\n            #Green := (#p >= 50);\n            #Red := FALSE;\n            #Yellow := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n#prevAutomatic := #Automatic;\n#prevModeCode := #ModeCode;"
+    }
+  ],
+  "duts": [],
+  "notes": "Translated CODESYS V3 ST to TIA Portal V21 SCL for S7-1500 (CPU 1511-1 PN V2.9). USINT is expressed as TIA's USInt (8-bit unsigned) and BOOL as Bool; all signal names, directions and behavior are preserved. Persistent phase/history/previous-input state is held in static VAR and survives between the 10 ms invocations; the scratch period value is VAR_TEMP. No OSCAT/LGF, system functions, hardware addresses, or network access are used; no unsupported features were identified. Timing assumes the caller invokes the block exactly once per 10 ms tick."
+}

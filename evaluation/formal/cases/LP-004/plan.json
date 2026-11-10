@@ -1,0 +1,20 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "reviewed_source_sha256": "baba0f23b956c0967fb4cfd7d6909afa6ecc75ee0d67fcf8a0d87523c38be7fd",
+  "evaluation_prompt_sha256": "832641c1f656fdbf0c842e1dc686c0d93e130d77b084fec09de153e48dd709ef",
+  "proof_sha256": "55719090ed9295b08a07d92ef85b9d44203c13a782473cf0e9cf325530156616",
+  "lemmas": [
+    {
+      "file": "control-and-copy-bit.scl",
+      "sha256": "4e8c9eb0e8648f995cf208e970e97f39f6e918b9501bea56fa11db83daf8c571",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Loop-free source and finite IEEE ordering helper; exact copy projection and complete arithmetic bound."
+}

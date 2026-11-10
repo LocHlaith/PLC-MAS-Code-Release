@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    SelectedDifferences : UDINT;\n    BitIndex : INT;\nEND_VAR",
+      "implementation": "#SelectedDifferences := DWORD_TO_UDINT((#Actual XOR #Expected) AND #Mask);\n#MismatchCount := USINT#0;\nFOR #BitIndex := 0 TO 31 DO\n    IF (#SelectedDifferences MOD UDINT#2) = UDINT#1 THEN\n        #MismatchCount := #MismatchCount + USINT#1;\n    END_IF;\n    #SelectedDifferences := #SelectedDifferences / UDINT#2;\nEND_FOR;\n#Match := #MismatchCount = USINT#0;"
+    }
+  ],
+  "duts": [],
+  "notes": "All 32 selected bit positions are examined on every invocation. No retained state or external libraries are required. When Mask selects no bits, Match is TRUE and MismatchCount is zero."
+}

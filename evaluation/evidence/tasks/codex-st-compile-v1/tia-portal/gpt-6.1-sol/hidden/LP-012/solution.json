@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "Parsing is independent on every invocation. No external libraries or timing state are required.",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Text : String[16];\nEND_VAR\nVAR_OUTPUT\n    Value : Int;\n    Error : Bool;\nEND_VAR\nVAR_TEMP\n    textLength : Int;\n    firstDigit : Int;\n    positionIndex : Int;\n    isNegative : Bool;\n    currentCharacter : Char;\n    digitValue : DInt;\n    magnitude : DInt;\n    finalDigitLimit : DInt;\nEND_VAR",
+      "implementation": "#Value := INT#0;\n#Error := TRUE;\n#textLength := LEN(#Text);\n\nIF #textLength = 0 THEN\n    RETURN;\nEND_IF;\n\n#firstDigit := 1;\n#isNegative := FALSE;\n#finalDigitLimit := DINT#7;\n\nIF #Text[1] = '-' THEN\n    #isNegative := TRUE;\n    #finalDigitLimit := DINT#8;\n    #firstDigit := 2;\nELSIF #Text[1] = '+' THEN\n    #firstDigit := 2;\nEND_IF;\n\nIF #firstDigit > #textLength THEN\n    RETURN;\nEND_IF;\n\n#magnitude := DINT#0;\nFOR #positionIndex := #firstDigit TO #textLength DO\n    #currentCharacter := #Text[#positionIndex];\n    IF (#currentCharacter < '0') OR (#currentCharacter > '9') THEN\n        RETURN;\n    END_IF;\n\n    #digitValue := BYTE_TO_DINT(CHAR_TO_BYTE(#currentCharacter)) - DINT#48;\n\n    // Reject overflow before multiplying or adding.\n    IF (#magnitude > DINT#3276) OR\n       ((#magnitude = DINT#3276) AND (#digitValue > #finalDigitLimit)) THEN\n        RETURN;\n    END_IF;\n\n    #magnitude := #magnitude * DINT#10 + #digitValue;\nEND_FOR;\n\nIF #isNegative THEN\n    #magnitude := -#magnitude;\nEND_IF;\n\n#Value := DINT_TO_INT(#magnitude);\n#Error := FALSE;"
+    }
+  ],
+  "duts": []
+}

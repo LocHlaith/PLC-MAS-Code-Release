@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4_Parsing\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localLength : INT;\n    localIndex : INT;\n    localSegment : INT;\n    localDigitCount : INT;\n    localSegmentValue : UDINT;\n    localAddress : UDINT;\n    localByte : BYTE;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\nlocalAddress := UDINT#0;\nlocalSegmentValue := UDINT#0;\nlocalLength := Standard.LEN(ipText);\nlocalSegment := 1;\nlocalDigitCount := 0;\nlocalValid := TRUE;\n\nIF (localLength < 7) OR (localLength > 15) THEN\n    localValid := FALSE;\nELSE\n    FOR localIndex := 0 TO localLength - 1 DO\n        localByte := ipText[localIndex];\n\n        IF localByte = BYTE#46 THEN\n            IF (localDigitCount = 0) OR (localSegment >= 4) OR (localSegmentValue > UDINT#255) THEN\n                localValid := FALSE;\n            ELSE\n                localAddress := localAddress * UDINT#256 + localSegmentValue;\n                localSegment := localSegment + 1;\n                localSegmentValue := UDINT#0;\n                localDigitCount := 0;\n            END_IF;\n        ELSIF (localByte >= BYTE#48) AND (localByte <= BYTE#57) THEN\n            localDigitCount := localDigitCount + 1;\n            IF localDigitCount > 3 THEN\n                localValid := FALSE;\n            ELSE\n                localSegmentValue := localSegmentValue * UDINT#10 + BYTE_TO_UDINT(localByte) - UDINT#48;\n                IF localSegmentValue > UDINT#255 THEN\n                    localValid := FALSE;\n                END_IF;\n            END_IF;\n        ELSE\n            localValid := FALSE;\n        END_IF;\n\n        IF NOT localValid THEN\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF localValid THEN\n    IF (localSegment <> 4) OR (localDigitCount = 0) OR (localSegmentValue > UDINT#255) THEN\n        localValid := FALSE;\n    ELSE\n        localAddress := localAddress * UDINT#256 + localSegmentValue;\n        ipValue := localAddress;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless parser enforcing exactly four segments of one to three ASCII digits, leading zeros included, with values from 0 through 255. No platform-specific dependencies or known platform incompatibilities."
+}

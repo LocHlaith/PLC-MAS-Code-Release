@@ -1,0 +1,4 @@
+interface:
+  display_name: "PLC Intent and Integrated Verification"
+  short_description: "Verify PLC candidates with local and web tools"
+  default_prompt: "Use $codex-st-formal-v1 to generate or accept the compiled PLC candidate, run both the local PLCverif skill and the website verification skill against the same fixed contract, and return their unified evidence and assessment."

@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\nVERSION : 0.1\n   VAR_INPUT\n      mode : BOOL;\n      start : BOOL;\n      stop : BOOL;\n   END_VAR\n\n   VAR_IN_OUT\n      pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\n   END_VAR\n\n   VAR_TEMP\n      pumpIndex : INT;\n      compareIndex : INT;\n      priorityRank : INT;\n   END_VAR",
+      "implementation": "IF #stop THEN\n   FOR #pumpIndex := 1 TO 5 DO\n      #pumpGroup[#pumpIndex].RunComd := FALSE;\n   END_FOR;\nELSIF #start THEN\n   IF #mode THEN\n      FOR #pumpIndex := 1 TO 5 DO\n         #priorityRank := 1;\n         FOR #compareIndex := 1 TO 5 DO\n            IF (#pumpGroup[#compareIndex].priority > #pumpGroup[#pumpIndex].priority)\n               OR ((#pumpGroup[#compareIndex].priority = #pumpGroup[#pumpIndex].priority)\n                  AND (#compareIndex < #pumpIndex)) THEN\n               #priorityRank := #priorityRank + 1;\n            END_IF;\n         END_FOR;\n\n         IF #priorityRank <= 3 THEN\n            #pumpGroup[#pumpIndex].RunComd := TRUE;\n         ELSE\n            #pumpGroup[#pumpIndex].RunComd := FALSE;\n         END_IF;\n      END_FOR;\n   ELSE\n      FOR #pumpIndex := 1 TO 5 DO\n         #pumpGroup[#pumpIndex].RunComd := #pumpGroup[#pumpIndex].selection;\n      END_FOR;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\n   STRUCT\n      priority : INT;\n      selection : BOOL;\n      RunComd : BOOL;\n   END_STRUCT;\nEND_TYPE"
+    }
+  ],
+  "notes": "Stop has priority over start. RunComd values remain unchanged when neither button is active. A start request applies the current manual selections or automatically runs the three highest-priority pumps. Equal automatic-mode priorities are resolved deterministically in favor of the lower array index. Only RunComd is written; priority and selection are read-only."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    Value : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= 0.0) OR (UpPerSecond > 10000.0) OR (DownPerSecond <= 0.0) OR (DownPerSecond > 10000.0);\n\nIF Reset THEN\n    Value := 0.0;\nELSIF Enable AND NOT Error THEN\n    IF Target > Value THEN\n        Value := Value + UpPerSecond * 0.01;\n        IF Value > Target THEN\n            Value := Target;\n        END_IF;\n    ELSIF Target < Value THEN\n        Value := Value - DownPerSecond * 0.01;\n        IF Value < Target THEN\n            Value := Target;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF Value < 0.0 THEN\n    Value := 0.0;\nELSIF Value > 100.0 THEN\n    Value := 100.0;\nEND_IF;\n\nOutputValue := Value;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is level-triggered: while Reset is TRUE the output returns to zero, overriding freeze conditions. A rate is invalid (Error = TRUE) when it is less than or equal to zero or greater than 10000 percent per second; while invalid or disabled the current value is held. Per 10 ms invocation the step is rate * 0.01 percent, implementing a linear slew with no acceleration profile, bounded to 0..100 percent."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "A drop scan starts the off interval at zero. The opposite direction is first eligible ten calls later. A permitted same-direction restart can be immediate if the opposite command is already qualified. Conflict follows the sampled button levels independently of Permit.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR CONSTANT\n    localReleaseTicks : UINT := UINT#10;\nEND_VAR\nVAR\n    localInitialized : BOOL;\n    localLeftOffTicks : UINT;\n    localRightOffTicks : UINT;\nEND_VAR",
+      "implementation": "IF NOT localInitialized THEN\n    (* Both directions are ready at startup. *)\n    localLeftOffTicks := localReleaseTicks;\n    localRightOffTicks := localReleaseTicks;\n    localInitialized := TRUE;\nELSE\n    (* Count completed off intervals using the previous commands. *)\n    IF RunLeft THEN\n        localLeftOffTicks := UINT#0;\n    ELSIF localLeftOffTicks < localReleaseTicks THEN\n        localLeftOffTicks := localLeftOffTicks + UINT#1;\n    END_IF;\n\n    IF RunRight THEN\n        localRightOffTicks := UINT#0;\n    ELSIF localRightOffTicks < localReleaseTicks THEN\n        localRightOffTicks := localRightOffTicks + UINT#1;\n    END_IF;\nEND_IF;\n\nConflict := Left AND Right;\nRunLeft := Permit AND Left AND NOT Conflict AND (localRightOffTicks = localReleaseTicks);\nRunRight := Permit AND Right AND NOT Conflict AND (localLeftOffTicks = localReleaseTicks);\n\n(* Energizing a contactor clears its accumulated off time. *)\nIF RunLeft THEN\n    localLeftOffTicks := UINT#0;\nEND_IF;\nIF RunRight THEN\n    localRightOffTicks := UINT#0;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

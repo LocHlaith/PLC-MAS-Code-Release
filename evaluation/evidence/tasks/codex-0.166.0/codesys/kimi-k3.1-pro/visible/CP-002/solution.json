@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Dual_Word_Edge_Detection\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "risingBits := value AND NOT previousValue;\nfallingBits := previousValue AND NOT value;\n\nhasChanged := value <> previousValue;\nhasRisingEdges := risingBits <> DWORD#0;\nhasFallingEdges := fallingBits <> DWORD#0;\n\nnoOfRisingBits := 0;\nnoOfFallingBits := 0;\n\nFOR bitIndex := 0 TO 31 DO\n    IF (risingBits AND SHL(DWORD#1, bitIndex)) <> DWORD#0 THEN\n        noOfRisingBits := noOfRisingBits + 1;\n    END_IF;\n\n    IF (fallingBits AND SHL(DWORD#1, bitIndex)) <> DWORD#0 THEN\n        noOfFallingBits := noOfFallingBits + 1;\n    END_IF;\nEND_FOR;\n\npreviousValue := value;"
+    }
+  ],
+  "duts": [],
+  "notes": "The retained input history and all outputs use their default zero/FALSE initialization, so the first invocation compares the input against DWORD#0. All 32 bits are evaluated on every invocation."
+}

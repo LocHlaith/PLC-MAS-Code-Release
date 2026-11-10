@@ -1,0 +1,189 @@
+{
+  "task_id": "CP-017",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "105ebc2775c9dc69064d1832588a4b95f3d4bd1ec4464e86433cb6cf8ef0a3b9",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 28
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 6
+    }
+  ],
+  "assertions": 108,
+  "passed_assertions": 99,
+  "failed_assertions": [
+    {
+      "case_id": "T03",
+      "tick": 24,
+      "expression": "#subject3.recipeDeleted",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0052",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[52]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[52]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T03",
+      "tick": 24,
+      "expression": "#subject3.recipeQueryResult.recipeID",
+      "expected": "7",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0055",
+      "actual_type": "Int",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[55]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[55]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T03",
+      "tick": 24,
+      "expression": "#local3_recipes[7].recipeID",
+      "expected": "7",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0056",
+      "actual_type": "Int",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[56]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[56]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T05",
+      "tick": 1,
+      "expression": "#subject5.error",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0065",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[65]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[65]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 1,
+      "expression": "#subject5.status",
+      "expected": "32770",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0066",
+      "actual_type": "Word",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[66]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[66]",
+      "executed": true,
+      "passed": false,
+      "actual": "16#0000"
+    },
+    {
+      "case_id": "T05",
+      "tick": 1,
+      "expression": "#subject5.recipeAdded",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0067",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[67]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[67]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 3,
+      "expression": "#subject10.recipeDeleted",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0105",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[105]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[105]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 3,
+      "expression": "#subject10.recipeQueryResult.recipeID",
+      "expected": "-7",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0107",
+      "actual_type": "Int",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[107]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[107]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    },
+    {
+      "case_id": "T10",
+      "tick": 3,
+      "expression": "#local10_recipes[1].recipeID",
+      "expected": "-7",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0108",
+      "actual_type": "Int",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[108]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[108]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    }
+  ]
+}

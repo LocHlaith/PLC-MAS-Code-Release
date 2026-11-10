@@ -1,0 +1,67 @@
+{
+  "snapshot_date": "2026-10-28",
+  "sources": [
+    {
+      "id": "autoplc_oscat",
+      "path": "sources/autoplc/oscat.jsonl",
+      "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/oscat.jsonl",
+      "revision": "be641cad8d3f8780497e0b540787b322d7b9ce53",
+      "sha256": "e3f84a298aa599b3dfbde98d1493ccb0231a5c3332d2f9fc69ed2efcd2756450",
+      "records": 718,
+      "accessed": "2026-10-28",
+      "role": "Source snapshot, not an evaluation collection"
+    },
+    {
+      "id": "autoplc_lgf",
+      "path": "sources/autoplc/lgf.jsonl",
+      "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/lgf.jsonl",
+      "revision": "be641cad8d3f8780497e0b540787b322d7b9ce53",
+      "sha256": "e8c8dffd353cec6560046dd44c79596e89e477bcde4e6d50ad7e2ac3aac5e996",
+      "records": 151,
+      "accessed": "2026-10-28",
+      "role": "Source snapshot, not an evaluation collection"
+    },
+    {
+      "id": "autoplc_competition",
+      "path": "sources/autoplc/competition.jsonl",
+      "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/competition.jsonl",
+      "revision": "be641cad8d3f8780497e0b540787b322d7b9ce53",
+      "sha256": "6239bf96ca58273de8309838bb338076ccb9e7efacdeec5c6bf0df73b4219c1c",
+      "records": 45,
+      "accessed": "2026-10-28",
+      "role": "Source snapshot, not an evaluation collection"
+    },
+    {
+      "id": "autoplc_agents4plc",
+      "path": "sources/autoplc/agents4plc.jsonl",
+      "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/data/benchmarks/agents4plc.jsonl",
+      "revision": "be641cad8d3f8780497e0b540787b322d7b9ce53",
+      "sha256": "47a0540f6fff66000ef1344dcd816ded53eb3b0bd58fbf925575c5be2b506097",
+      "records": 23,
+      "accessed": "2026-10-28",
+      "role": "Source snapshot, not an evaluation collection"
+    },
+    {
+      "id": "course_json",
+      "path": "大作业题库.json",
+      "sha256": "05170ae18c1ec7c316d8334a84b6ecd48de322c8236735d519b50f72f2d8d362",
+      "role": "Supplied original",
+      "accessed": "2026-10-28"
+    },
+    {
+      "id": "course_pdf",
+      "path": "大作业题库.pdf",
+      "sha256": "2c69ce26107e158aea4a9f1bd2efad272b994a9d5207f5e2b20500fdef6e2100",
+      "role": "Supplied original",
+      "accessed": "2026-10-28"
+    },
+    {
+      "id": "autoplc_license",
+      "path": "sources/autoplc/LICENSE",
+      "url": "https://github.com/cangkui/AutoPLC/blob/be641cad8d3f8780497e0b540787b322d7b9ce53/LICENSE",
+      "sha256": "d754ee36a8426b74e1462ab3f89f34394afdd446bf3fa62502193d79caed5654",
+      "accessed": "2026-10-28",
+      "role": "Upstream repository license notice"
+    }
+  ]
+}

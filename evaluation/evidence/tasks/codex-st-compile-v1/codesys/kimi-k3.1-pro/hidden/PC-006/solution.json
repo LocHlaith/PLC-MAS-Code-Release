@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    localLeftOffTime : DINT := 100;\n    localRightOffTime : DINT := 100;\nEND_VAR",
+      "implementation": "Conflict := Left AND Right;\n\nIF RunLeft THEN\n    localLeftOffTime := 0;\nELSIF localLeftOffTime < 100 THEN\n    localLeftOffTime := localLeftOffTime + 10;\nEND_IF;\n\nIF RunRight THEN\n    localRightOffTime := 0;\nELSIF localRightOffTime < 100 THEN\n    localRightOffTime := localRightOffTime + 10;\nEND_IF;\n\nRunLeft := FALSE;\nRunRight := FALSE;\n\nIF Permit AND NOT Conflict THEN\n    IF Left AND (localRightOffTime >= 100) THEN\n        RunLeft := TRUE;\n    ELSIF Right AND (localLeftOffTime >= 100) THEN\n        RunRight := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Off-time counters use the fixed 10 ms invocation interval and saturate at 100 ms. They start at 100 ms so a fresh instance is ready for either direction."
+}

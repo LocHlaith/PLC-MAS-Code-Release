@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_002\"\nVERSION : 0.1\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    wInt : INT;\n    mask : WORD;\n    unusedMask : WORD;\n    tmp : WORD;\n    tmpGray : WORD;\n    shiftMask : WORD;\n    i : INT;\nEND_VAR",
+      "implementation": "#wInt := USINT_TO_INT(#Width);\n\nIF (#wInt < 1) OR (#wInt > 16) THEN\n    #Position := UINT#0;\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#mask := WORD#16#0000;\nFOR #i := 0 TO (#wInt - 1) DO\n    #mask := SHL(IN := #mask, N := 1) OR WORD#16#0001;\nEND_FOR;\n\n#unusedMask := #mask XOR WORD#16#FFFF;\n\nIF (#Gray AND #unusedMask) <> WORD#16#0000 THEN\n    #Position := UINT#0;\n    #Error := TRUE;\n    RETURN;\nEND_IF;\n\n#tmpGray := #Gray AND #mask;\n#tmp := #tmpGray;\n#shiftMask := SHR(IN := #tmpGray, N := 1);\n\nWHILE #shiftMask <> WORD#16#0000 DO\n    #tmp := #tmp XOR #shiftMask;\n    #shiftMask := SHR(IN := #shiftMask, N := 1);\nEND_WHILE;\n\n#Position := WORD_TO_UINT(#tmp);\n#Error := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements a 1..16 bit reflected-binary (Gray) decoder for S7-1500 SCL using only standard SCL built-ins (USINT_TO_INT, SHL, SHR, WORD_TO_UINT) and bitwise operators. Unsupported widths and any set bit above the active width drive Error TRUE with Position 0; a valid reading decodes to unsigned binary and clears Error. No CODESYS/OSCAT/LGF or hardware-dependent calls are used."
+}

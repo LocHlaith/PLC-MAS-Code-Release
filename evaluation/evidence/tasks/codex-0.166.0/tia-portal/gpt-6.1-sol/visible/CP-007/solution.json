@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "notes": "No task ID was supplied, so a descriptive entry-point name is used. Start is rising-edge triggered; stop dominates. Commands are reevaluated every invocation, with priority ties favoring lower indices. No timing logic is required.",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR\n    enabled : BOOL := FALSE;\n    previousStart : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    j : INT;\n    higherPriorityCount : INT;\nEND_VAR",
+      "implementation": "IF #stop THEN\n    #enabled := FALSE;\nELSIF #start AND NOT #previousStart THEN\n    #enabled := TRUE;\nEND_IF;\n\n// Update edge history on every invocation, including while stopped.\n#previousStart := #start;\n\nFOR #i := 1 TO 5 DO\n    IF NOT #enabled THEN\n        #pumpGroup[#i].RunComd := FALSE;\n    ELSIF NOT #mode THEN\n        #pumpGroup[#i].RunComd := #pumpGroup[#i].selection;\n    ELSE\n        // Count pumps ranked ahead by priority, then by index.\n        #higherPriorityCount := 0;\n        FOR #j := 1 TO 5 DO\n            IF (#pumpGroup[#j].priority > #pumpGroup[#i].priority)\n                OR ((#pumpGroup[#j].priority = #pumpGroup[#i].priority)\n                    AND (#j < #i)) THEN\n                #higherPriorityCount := #higherPriorityCount + 1;\n            END_IF;\n        END_FOR;\n        #pumpGroup[#i].RunComd := (#higherPriorityCount < 3);\n    END_IF;\nEND_FOR;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 1.0\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT;\nEND_TYPE"
+    }
+  ]
+}

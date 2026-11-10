@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_automated_filling_line_control",
+  "notes": "The entry-point name is derived from the task title. Each call can advance the sequence once, on a rising edge of the input for the current stage. A new cycle requires a bottle sensor rising edge while idle.",
+  "pous": [
+    {
+      "name": "FB_automated_filling_line_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_automated_filling_line_control\nVAR_INPUT\n    bottleSensor : BOOL;\n    cleaningConfirmButton : BOOL;\n    fillingConfirmButton : BOOL;\n    cappingConfirmButton : BOOL;\n    packingConfirmButton : BOOL;\n    finishedButton : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump_Motor : BOOL;\n    Filling_Valve : BOOL;\n    Capping_Machine : BOOL;\n    Packing_Machine : BOOL;\n    Completion_Light : BOOL;\nEND_VAR\nVAR\n    localStage : E_FillingLineStage := E_FillingLineStage.Idle;\n    localBottleRise : R_TRIG;\n    localCleaningRise : R_TRIG;\n    localFillingRise : R_TRIG;\n    localCappingRise : R_TRIG;\n    localPackingRise : R_TRIG;\n    localFinishedRise : R_TRIG;\nEND_VAR",
+      "implementation": "localBottleRise(CLK := bottleSensor);\nlocalCleaningRise(CLK := cleaningConfirmButton);\nlocalFillingRise(CLK := fillingConfirmButton);\nlocalCappingRise(CLK := cappingConfirmButton);\nlocalPackingRise(CLK := packingConfirmButton);\nlocalFinishedRise(CLK := finishedButton);\n\nCASE localStage OF\n    E_FillingLineStage.Idle:\n        IF localBottleRise.Q THEN\n            localStage := E_FillingLineStage.Cleaning;\n        END_IF;\n    E_FillingLineStage.Cleaning:\n        IF localCleaningRise.Q THEN\n            localStage := E_FillingLineStage.Filling;\n        END_IF;\n    E_FillingLineStage.Filling:\n        IF localFillingRise.Q THEN\n            localStage := E_FillingLineStage.Capping;\n        END_IF;\n    E_FillingLineStage.Capping:\n        IF localCappingRise.Q THEN\n            localStage := E_FillingLineStage.Packing;\n        END_IF;\n    E_FillingLineStage.Packing:\n        IF localPackingRise.Q THEN\n            localStage := E_FillingLineStage.AwaitPickup;\n        END_IF;\n    E_FillingLineStage.AwaitPickup:\n        IF localFinishedRise.Q THEN\n            localStage := E_FillingLineStage.Idle;\n        END_IF;\nEND_CASE;\n\nPump_Motor := (localStage = E_FillingLineStage.Cleaning);\nFilling_Valve := (localStage = E_FillingLineStage.Filling);\nCapping_Machine := (localStage = E_FillingLineStage.Capping);\nPacking_Machine := (localStage = E_FillingLineStage.Packing);\nCompletion_Light := (localStage = E_FillingLineStage.AwaitPickup);"
+    }
+  ],
+  "duts": [
+    {
+      "name": "E_FillingLineStage",
+      "declaration": "TYPE E_FillingLineStage :\n(\n    Idle := 0,\n    Cleaning := 1,\n    Filling := 2,\n    Capping := 3,\n    Packing := 4,\n    AwaitPickup := 5\n);\nEND_TYPE"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Uses TIA Portal V21 SCL per the platform directive. Assumptions: Reset overrides disable and invalid-rate freezing; targets outside 0..100 are saturated. Error reflects both rates on every call, including reset and disable. Each invocation contributes exactly one 10 ms step.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    demandState : LREAL := LREAL#0.0;\nEND_VAR\nVAR_TEMP\n    sampledTarget : LREAL;\n    sampledUpRate : LREAL;\n    sampledDownRate : LREAL;\n    sampledEnable : BOOL;\n    sampledReset : BOOL;\n    ratesValid : BOOL;\n    boundedTarget : LREAL;\n    distanceToTarget : LREAL;\n    perCallAllowance : LREAL;\nEND_VAR",
+      "implementation": "#sampledTarget := #Target;\n#sampledUpRate := #UpPerSecond;\n#sampledDownRate := #DownPerSecond;\n#sampledEnable := #Enable;\n#sampledReset := #Reset;\n\n#ratesValid := (#sampledUpRate > LREAL#0.0)\n    AND (#sampledUpRate <= LREAL#10000.0)\n    AND (#sampledDownRate > LREAL#0.0)\n    AND (#sampledDownRate <= LREAL#10000.0);\n#Error := NOT #ratesValid;\n\nIF #sampledTarget < LREAL#0.0 THEN\n    #boundedTarget := LREAL#0.0;\nELSIF #sampledTarget > LREAL#100.0 THEN\n    #boundedTarget := LREAL#100.0;\nELSE\n    #boundedTarget := #sampledTarget;\nEND_IF;\n\nIF #sampledReset THEN\n    #demandState := LREAL#0.0;\nELSIF #sampledEnable AND #ratesValid THEN\n    IF #boundedTarget > #demandState THEN\n        #distanceToTarget := #boundedTarget - #demandState;\n        #perCallAllowance := #sampledUpRate / LREAL#100.0;\n        IF #distanceToTarget <= #perCallAllowance THEN\n            #demandState := #boundedTarget;\n        ELSE\n            #demandState := #demandState + #perCallAllowance;\n        END_IF;\n    ELSIF #boundedTarget < #demandState THEN\n        #distanceToTarget := #demandState - #boundedTarget;\n        #perCallAllowance := #sampledDownRate / LREAL#100.0;\n        IF #distanceToTarget <= #perCallAllowance THEN\n            #demandState := #boundedTarget;\n        ELSE\n            #demandState := #demandState - #perCallAllowance;\n        END_IF;\n    END_IF;\nEND_IF;\n\n#OutputValue := #demandState;"
+    }
+  ],
+  "duts": []
+}

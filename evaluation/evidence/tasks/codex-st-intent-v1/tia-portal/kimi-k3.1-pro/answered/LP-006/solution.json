@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    Window : ARRAY[0..4] OF LREAL;\n    NextSlot : INT;\n    PreviousSample : BOOL;\nEND_VAR\nVAR_TEMP\n    SortedValues : ARRAY[0..4] OF LREAL;\n    OuterIndex : INT;\n    InnerIndex : INT;\n    ActiveCount : INT;\n    SwapValue : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Count := USINT#0;\n    #Median := LREAL#0.0;\n    #NextSlot := 0;\n    FOR #OuterIndex := 0 TO 4 DO\n        #Window[#OuterIndex] := LREAL#0.0;\n    END_FOR;\nELSIF #Sample AND NOT #PreviousSample THEN\n    #Window[#NextSlot] := #Value;\n    #NextSlot := #NextSlot + 1;\n    IF #NextSlot >= 5 THEN\n        #NextSlot := 0;\n    END_IF;\n\n    #ActiveCount := USINT_TO_INT(#Count);\n    IF #ActiveCount < 5 THEN\n        #ActiveCount := #ActiveCount + 1;\n        #Count := INT_TO_USINT(#ActiveCount);\n    END_IF;\n\n    FOR #OuterIndex := 0 TO 4 DO\n        #SortedValues[#OuterIndex] := LREAL#0.0;\n    END_FOR;\n    FOR #OuterIndex := 0 TO #ActiveCount - 1 DO\n        #SortedValues[#OuterIndex] := #Window[#OuterIndex];\n    END_FOR;\n\n    FOR #OuterIndex := 1 TO #ActiveCount - 1 DO\n        FOR #InnerIndex := #ActiveCount - 1 TO #OuterIndex BY -1 DO\n            IF #SortedValues[#InnerIndex - 1] > #SortedValues[#InnerIndex] THEN\n                #SwapValue := #SortedValues[#InnerIndex - 1];\n                #SortedValues[#InnerIndex - 1] := #SortedValues[#InnerIndex];\n                #SortedValues[#InnerIndex] := #SwapValue;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    IF (#ActiveCount MOD 2) = 1 THEN\n        #Median := #SortedValues[#ActiveCount / 2];\n    ELSE\n        #Median := (#SortedValues[(#ActiveCount / 2) - 1] + #SortedValues[#ActiveCount / 2]) / LREAL#2.0;\n    END_IF;\nEND_IF;\n\n#PreviousSample := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses a five-entry circular buffer for chronological replacement. Reset has priority over sampling, clears the window and outputs, and input edge history tracks Sample on every invocation. The median is updated when a rising edge accepts a sample; even-sized windows use the arithmetic mean of the two middle values."
+}

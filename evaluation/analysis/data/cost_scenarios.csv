@@ -1,0 +1,37 @@
+condition_id,scenario,usd,scope,usage_calls,calls
+codex-0.166.0/codesys/gpt-6.1-sol/hidden,standard input/output subtotal,2.1723356000000003,retained allocated input/output subtotal,52,52
+codex-0.166.0/tia-portal/gpt-6.1-sol/hidden,standard input/output subtotal,2.7902308,retained allocated input/output subtotal,50,50
+codex-0.166.0/codesys/gpt-6.1-sol/visible,standard input/output subtotal,2.0985527999999998,retained allocated input/output subtotal,52,52
+codex-0.166.0/tia-portal/gpt-6.1-sol/visible,standard input/output subtotal,2.4604572,retained allocated input/output subtotal,50,50
+codex-st-compile-v1/codesys/gpt-6.1-sol/hidden,standard input/output subtotal,2.660044,retained allocated input/output subtotal,52,52
+codex-st-compile-v1/tia-portal/gpt-6.1-sol/hidden,standard input/output subtotal,2.8347048,retained allocated input/output subtotal,50,50
+codex-st-compile-v1/codesys/gpt-6.1-sol/visible,standard input/output subtotal,2.700966,retained allocated input/output subtotal,52,52
+codex-st-compile-v1/tia-portal/gpt-6.1-sol/visible,standard input/output subtotal,2.554642,retained allocated input/output subtotal,50,50
+codex-st-intent-v1/codesys/gpt-6.1-sol/no_answer,standard input/output subtotal,10.9388836,retained allocated input/output subtotal,98,98
+codex-st-intent-v1/tia-portal/gpt-6.1-sol/no_answer,standard input/output subtotal,12.7403148,retained allocated input/output subtotal,100,100
+codex-st-intent-v1/codesys/gpt-6.1-sol/answered,standard input/output subtotal,10.6396676,retained allocated input/output subtotal,99,99
+codex-st-intent-v1/tia-portal/gpt-6.1-sol/answered,standard input/output subtotal,12.6775024,retained allocated input/output subtotal,100,100
+codex-0.166.0/codesys/deepseek-v4-pro/hidden,off-peak,1.2757594079999999,retained allocated input/output subtotal,58,58
+codex-0.166.0/codesys/deepseek-v4-pro/hidden,peak,2.5515188159999997,retained allocated input/output subtotal,58,58
+codex-0.166.0/tia-portal/deepseek-v4-pro/hidden,off-peak,1.712401592,retained allocated input/output subtotal,57,57
+codex-0.166.0/tia-portal/deepseek-v4-pro/hidden,peak,3.424803184,retained allocated input/output subtotal,57,57
+codex-0.166.0/codesys/deepseek-v4-pro/visible,off-peak,1.137242172,retained allocated input/output subtotal,57,57
+codex-0.166.0/codesys/deepseek-v4-pro/visible,peak,2.274484344,retained allocated input/output subtotal,57,57
+codex-0.166.0/tia-portal/deepseek-v4-pro/visible,off-peak,1.54402798,retained allocated input/output subtotal,55,55
+codex-0.166.0/tia-portal/deepseek-v4-pro/visible,peak,3.08805596,retained allocated input/output subtotal,55,55
+codex-st-compile-v1/codesys/deepseek-v4-pro/hidden,off-peak,0.9465129080000001,retained allocated input/output subtotal,53,54
+codex-st-compile-v1/codesys/deepseek-v4-pro/hidden,peak,1.8930258160000002,retained allocated input/output subtotal,53,54
+codex-st-compile-v1/tia-portal/deepseek-v4-pro/hidden,off-peak,1.7582104319999998,retained allocated input/output subtotal,53,53
+codex-st-compile-v1/tia-portal/deepseek-v4-pro/hidden,peak,3.5164208639999996,retained allocated input/output subtotal,53,53
+codex-st-compile-v1/codesys/deepseek-v4-pro/visible,off-peak,1.032228472,retained allocated input/output subtotal,52,52
+codex-st-compile-v1/codesys/deepseek-v4-pro/visible,peak,2.064456944,retained allocated input/output subtotal,52,52
+codex-st-compile-v1/tia-portal/deepseek-v4-pro/visible,off-peak,1.6906569239999998,retained allocated input/output subtotal,54,54
+codex-st-compile-v1/tia-portal/deepseek-v4-pro/visible,peak,3.3813138479999996,retained allocated input/output subtotal,54,54
+codex-st-intent-v1/codesys/deepseek-v4-pro/no_answer,off-peak,3.1654270120000003,retained allocated input/output subtotal,99,99
+codex-st-intent-v1/codesys/deepseek-v4-pro/no_answer,peak,6.330854024000001,retained allocated input/output subtotal,99,99
+codex-st-intent-v1/tia-portal/deepseek-v4-pro/no_answer,off-peak,3.769385708,retained allocated input/output subtotal,104,104
+codex-st-intent-v1/tia-portal/deepseek-v4-pro/no_answer,peak,7.538771416,retained allocated input/output subtotal,104,104
+codex-st-intent-v1/codesys/deepseek-v4-pro/answered,off-peak,3.2436964560000003,retained allocated input/output subtotal,98,98
+codex-st-intent-v1/codesys/deepseek-v4-pro/answered,peak,6.487392912000001,retained allocated input/output subtotal,98,98
+codex-st-intent-v1/tia-portal/deepseek-v4-pro/answered,off-peak,3.9381041039999998,retained allocated input/output subtotal,105,105
+codex-st-intent-v1/tia-portal/deepseek-v4-pro/answered,peak,7.8762082079999995,retained allocated input/output subtotal,105,105

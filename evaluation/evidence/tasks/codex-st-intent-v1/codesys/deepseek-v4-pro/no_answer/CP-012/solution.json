@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_SlabThicknessAlarm",
+  "pous": [
+    {
+      "name": "FB_SlabThicknessAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_SlabThicknessAlarm\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL := FALSE;\n    Slab_Fault_Counter : UINT := 0;\n    Slab_Runtime_Accumulator : LTIME := LTIME#0s;\n    Slab_Fault_History : ARRAY[0..4] OF DINT := [0, 0, 0, 0, 0];\nEND_VAR\nVAR\n    localHoldElapsed : TIME := T#0ms;\n    localHoldActive : BOOL := FALSE;\n    localPreviousFault : BOOL := FALSE;\nEND_VAR",
+      "implementation": "IF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    localHoldElapsed := T#0ms;\n    localHoldActive := FALSE;\nELSE\n    IF localHoldActive THEN\n        localHoldElapsed := localHoldElapsed + CycleTime;\n        IF localHoldElapsed >= T#500ms THEN\n            localHoldActive := FALSE;\n            localHoldElapsed := T#0ms;\n        END_IF;\n    END_IF;\n\n    IF THICKNESS_FAULT AND NOT localPreviousFault THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + UINT#1;\n        Slab_Fault_History[4] := Slab_Fault_History[3];\n        Slab_Fault_History[3] := Slab_Fault_History[2];\n        Slab_Fault_History[2] := Slab_Fault_History[1];\n        Slab_Fault_History[1] := Slab_Fault_History[0];\n        Slab_Fault_History[0] := FaultTimestamp;\n        localHoldElapsed := T#0ms;\n        localHoldActive := TRUE;\n    END_IF;\n\n    THICKNESS_ALARM := THICKNESS_FAULT OR localHoldActive;\n\n    IF CUTTING_RUN AND NOT THICKNESS_FAULT THEN\n        Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TIME_TO_LTIME(CycleTime);\n    END_IF;\nEND_IF;\n\nlocalPreviousFault := THICKNESS_FAULT;"
+    }
+  ],
+  "duts": [],
+  "notes": "No POU name is specified in the source, so FB_SlabThicknessAlarm is adopted as the function block and entry point. Q1 was not answered, so a THICKNESS_SIGNAL_VALID FALSE-to-TRUE transition while THICKNESS_FAULT is already TRUE does not create a new fault occurrence (no counter, history, or hold); the alarm still follows the valid fault level. The 500 ms hold and runtime accumulation both use the supplied CycleTime, releasing at >= T#500ms. Uses only Standard IEC conversions (TIME_TO_LTIME)."
+}

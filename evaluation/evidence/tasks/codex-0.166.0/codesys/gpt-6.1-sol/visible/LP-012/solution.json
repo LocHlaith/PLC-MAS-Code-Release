@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_012\nVAR_INPUT\n    Text : STRING(16);\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR\n    textLength : INT;\n    position : INT;\n    currentByte : BYTE;\n    negative : BOOL;\n    valid : BOOL;\n    magnitude : DINT;\n    digit : DINT;\n    magnitudeLimit : DINT;\nEND_VAR",
+      "implementation": "Value := INT#0;\nError := TRUE;\ntextLength := LEN(Text);\nposition := 1;\nnegative := FALSE;\nmagnitude := DINT#0;\nmagnitudeLimit := DINT#32767;\nvalid := textLength > 0;\n\nIF valid THEN\n    IF Text[1] = BYTE#16#2D THEN\n        negative := TRUE;\n        magnitudeLimit := DINT#32768;\n        position := 2;\n    ELSIF Text[1] = BYTE#16#2B THEN\n        position := 2;\n    END_IF;\n\n    IF position > textLength THEN\n        valid := FALSE;\n    END_IF;\nEND_IF;\n\nWHILE valid AND (position <= textLength) DO\n    currentByte := Text[position];\n    IF (currentByte < BYTE#16#30) OR (currentByte > BYTE#16#39) THEN\n        valid := FALSE;\n    ELSE\n        digit := BYTE_TO_DINT(currentByte) - DINT#48;\n        (* Check the range before multiplication and addition. *)\n        IF magnitude > ((magnitudeLimit - digit) / DINT#10) THEN\n            valid := FALSE;\n        ELSE\n            magnitude := magnitude * DINT#10 + digit;\n        END_IF;\n    END_IF;\n    position := position + 1;\nEND_WHILE;\n\nIF valid THEN\n    IF negative THEN\n        Value := DINT_TO_INT(-magnitude);\n    ELSE\n        Value := DINT_TO_INT(magnitude);\n    END_IF;\n    Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

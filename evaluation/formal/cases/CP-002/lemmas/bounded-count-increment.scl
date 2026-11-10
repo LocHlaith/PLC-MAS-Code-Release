@@ -1,0 +1,9 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT count : USINT; selected : BOOL; END_VAR
+VAR_OUTPUT fv_ok : BOOL; END_VAR
+VAR_TEMP updated : USINT; END_VAR
+BEGIN
+#updated := #count;
+IF #selected THEN #updated := #updated + 1; END_IF;
+#fv_ok := (#count > 31) OR ((#selected AND #updated > #count AND #updated <= 32) OR (NOT #selected AND #updated = #count));
+END_FUNCTION_BLOCK

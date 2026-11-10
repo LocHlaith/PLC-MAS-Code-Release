@@ -1,0 +1,22 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "reviewed_source_sha256": "ed004b98b138ebaf532095368f401cd11afb806e5a94eb5d04e0aabd656f8ce0",
+  "evaluation_prompt_sha256": "adc98b3f1f9f4a5d752465223363ad04583a3008a5bfadcb1ca7dd1608e822cf",
+  "proof_sha256": "66622011985c5137003d873099b5b9ca9b87bb596dc7ed92e212e1a319ede8a8",
+  "termination_argument": "Exact IEEE ordering; four gap checks, five knot checks, four interpolation checks, all bounded; denominator>=0.001 modulo bounded rounding.",
+  "lemmas": [
+    {
+      "file": "eleven-order-types-and-output-bit.scl",
+      "sha256": "597739b87892fa9b3def41abcc1a62a93d7c55a98ecf7e4fb37c60062759a404",
+      "timeout": 30
+    }
+  ]
+}

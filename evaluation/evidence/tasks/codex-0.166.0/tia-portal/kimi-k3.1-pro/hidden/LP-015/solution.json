@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : 0.1\n   VAR_INPUT\n      Packed : WORD;\n   END_VAR\n\n   VAR_OUTPUT\n      BatchNumber : UINT;\n      Error : BOOL;\n   END_VAR\n\n   VAR_TEMP\n      PackedValue : UINT;\n      ThousandsDigit : UINT;\n      HundredsDigit : UINT;\n      TensDigit : UINT;\n      UnitsDigit : UINT;\n   END_VAR",
+      "implementation": "#PackedValue := WORD_TO_UINT(#Packed);\n#ThousandsDigit := #PackedValue / 4096;\n#HundredsDigit := (#PackedValue / 256) MOD 16;\n#TensDigit := (#PackedValue / 16) MOD 16;\n#UnitsDigit := #PackedValue MOD 16;\n\nIF (#ThousandsDigit > 9) OR (#HundredsDigit > 9) OR (#TensDigit > 9) OR (#UnitsDigit > 9) THEN\n   #BatchNumber := 0;\n   #Error := TRUE;\nELSE\n   #BatchNumber := (#ThousandsDigit * 1000) + (#HundredsDigit * 100) + (#TensDigit * 10) + #UnitsDigit;\n   #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. The block is stateless and validates all four BCD nibbles on every invocation."
+}

@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Recipe_Management_System",
+  "pous": [
+    {
+      "name": "FB_Recipe_Management_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Recipe_Management_System\nVAR_INPUT\n    addRecipe : BOOL;\n    deleteRecipe : BOOL;\n    modifyRecipe : BOOL;\n    queryRecipe : BOOL;\n    recipeIn : ST_Recipe;\nEND_VAR\nVAR_OUTPUT\n    recipeAdded : BOOL;\n    recipeDeleted : BOOL;\n    recipeModified : BOOL;\n    recipeQueryResult : ST_Recipe;\n    error : BOOL;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    recipe : ARRAY[1..10] OF ST_Recipe;\nEND_VAR\nVAR\n    previousAddRecipe : BOOL;\n    previousDeleteRecipe : BOOL;\n    previousModifyRecipe : BOOL;\n    previousQueryRecipe : BOOL;\n    operation : INT;\n    matchIndex : INT;\n    emptyIndex : INT;\n    index : INT;\nEND_VAR",
+      "implementation": "recipeAdded := FALSE;\nrecipeDeleted := FALSE;\nrecipeModified := FALSE;\nerror := FALSE;\nstatus := 16#0000;\n\noperation := 0;\nIF queryRecipe AND NOT previousQueryRecipe THEN\n    operation := 1;\nELSIF addRecipe AND NOT previousAddRecipe THEN\n    operation := 2;\nELSIF deleteRecipe AND NOT previousDeleteRecipe THEN\n    operation := 3;\nELSIF modifyRecipe AND NOT previousModifyRecipe THEN\n    operation := 4;\nEND_IF;\n\nmatchIndex := 0;\nemptyIndex := 0;\nFOR index := 1 TO 10 DO\n    IF (matchIndex = 0) AND (recipe[index].recipeID <> 0) AND (recipe[index].recipeID = recipeIn.recipeID) THEN\n        matchIndex := index;\n    END_IF;\n    IF (emptyIndex = 0) AND (recipe[index].recipeID = 0) THEN\n        emptyIndex := index;\n    END_IF;\nEND_FOR;\n\nCASE operation OF\n    1:\n        IF matchIndex <> 0 THEN\n            recipeQueryResult := recipe[matchIndex];\n        ELSE\n            status := 16#8001;\n        END_IF;\n    2:\n        IF (recipeIn.recipeID = 0) OR (matchIndex <> 0) THEN\n            status := 16#8002;\n        ELSIF emptyIndex = 0 THEN\n            status := 16#8003;\n        ELSE\n            recipe[emptyIndex] := recipeIn;\n        END_IF;\n    3:\n        IF matchIndex = 0 THEN\n            status := 16#8004;\n        ELSE\n            recipe[matchIndex].recipeID := 0;\n        END_IF;\n    4:\n        IF matchIndex = 0 THEN\n            status := 16#8005;\n        ELSE\n            recipe[matchIndex] := recipeIn;\n        END_IF;\nEND_CASE;\n\nerror := status <> 16#0000;\nrecipeAdded := (operation = 2) AND NOT error;\nrecipeDeleted := (operation = 3) AND NOT error;\nrecipeModified := (operation = 4) AND NOT error;\n\npreviousAddRecipe := addRecipe;\npreviousDeleteRecipe := deleteRecipe;\npreviousModifyRecipe := modifyRecipe;\npreviousQueryRecipe := queryRecipe;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Recipe",
+      "declaration": "TYPE ST_Recipe :\nSTRUCT\n    recipeID : INT;\n    ingredientType : INT;\n    ingredientRatio : REAL;\n    productionTemperature : REAL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "Requests are rising-edge triggered with priority query, add, delete, then modify. All request edge histories are updated every invocation. No platform incompatibilities identified."
+}

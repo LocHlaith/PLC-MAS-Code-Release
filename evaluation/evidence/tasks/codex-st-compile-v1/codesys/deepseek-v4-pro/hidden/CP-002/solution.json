@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_dual_word_edge_detection",
+  "pous": [
+    {
+      "name": "FB_dual_word_edge_detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_dual_word_edge_detection\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    localPrevValue : DWORD;\n    localChanged : DWORD;\n    localIndex : INT;\n    localCount : USINT;\nEND_VAR",
+      "implementation": "localChanged := value XOR localPrevValue;\nhasChanged := localChanged <> DWORD#0;\nrisingBits := value AND (NOT localPrevValue);\nfallingBits := localPrevValue AND (NOT value);\n\nlocalCount := 0;\nFOR localIndex := 0 TO 31 DO\n    IF (risingBits AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        localCount := localCount + 1;\n    END_IF;\nEND_FOR;\nnoOfRisingBits := localCount;\n\nlocalCount := 0;\nFOR localIndex := 0 TO 31 DO\n    IF (fallingBits AND SHL(DWORD#1, localIndex)) <> DWORD#0 THEN\n        localCount := localCount + 1;\n    END_IF;\nEND_FOR;\nnoOfFallingBits := localCount;\n\nhasRisingEdges := noOfRisingBits > USINT#0;\nhasFallingEdges := noOfFallingBits > USINT#0;\n\nlocalPrevValue := value;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_008",
+  "pous": [
+    {
+      "name": "FB_PC_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_008\"\nVERSION : 0.1\nVAR_INPUT\n   Start : Bool;\n   PartPresent : Bool;\n   Destination : USInt;\n   AtStation : Array[1..3] of Bool;\n   Unloaded : Array[1..3] of Bool;\n   Permit : Bool;\n   Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n   Conveyor : Bool;\n   Unload : Array[1..3] of Bool;\n   Delivered : Array[1..3] of UInt;\n   State : USInt;\n   Fault : Bool;\nEND_VAR\nVAR\n   prevStart : Bool;\n   st : USInt;\n   d : Int;\n   t : Int;\n   u : Int;\n   cnt : Array[1..3] of UInt;\nEND_VAR\nVAR_TEMP\n   i : Int;\n   rise : Bool;\nEND_VAR",
+      "implementation": "#rise := #Start AND NOT #prevStart;\n\nIF #Reset THEN\n    #st := 0;\n    #d := 0;\n    #t := 0;\n    #u := 0;\n    FOR #i := 1 TO 3 DO\n        #cnt[#i] := 0;\n    END_FOR;\nELSIF NOT #Permit THEN\n    #st := 3;\nELSE\n    IF #st = 0 THEN\n        IF #rise THEN\n            IF #PartPresent AND (#Destination >= 1) AND (#Destination <= 3) THEN\n                #st := 1;\n                #d := USINT_TO_INT(#Destination);\n                #t := 0;\n                #u := 0;\n            ELSE\n                #st := 3;\n            END_IF;\n        ELSE\n            #st := 0;\n        END_IF;\n    ELSIF #st = 1 THEN\n        IF #AtStation[#d] THEN\n            #st := 2;\n            #u := 0;\n        ELSE\n            #t := #t + 1;\n            IF #t >= 500 THEN\n                #st := 3;\n            ELSE\n                #st := 1;\n            END_IF;\n        END_IF;\n    ELSIF #st = 2 THEN\n        IF #Unloaded[#d] THEN\n            #st := 0;\n            IF #cnt[#d] < UINT#65535 THEN\n                #cnt[#d] := #cnt[#d] + 1;\n            END_IF;\n        ELSE\n            #u := #u + 1;\n            IF #u >= 200 THEN\n                #st := 3;\n            ELSE\n                #st := 2;\n            END_IF;\n        END_IF;\n    ELSE\n        #st := 3;\n    END_IF;\nEND_IF;\n\n#State := #st;\n#Fault := (#st = 3);\n#Conveyor := (#st = 1);\nFOR #i := 1 TO 3 DO\n    #Unload[#i] := (#st = 2) AND (#i = #d);\n    #Delivered[#i] := #cnt[#i];\nEND_FOR;\n\n#prevStart := #Start;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Uses the 10 ms scan semantics: 500 ticks for the 5 s travel deadline and 200 ticks for the 2 s unload deadline."
+}

@@ -1,0 +1,76 @@
+{
+  "task_id": "CP-018",
+  "status": "failed",
+  "elapsed_seconds": 885.439,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 11645,
+          "cached_input_tokens": 7168,
+          "output_tokens": 31445
+        },
+        "process": {
+          "elapsed_seconds": 290.519
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "bca70bf2165d5268cd66353c4f28b96b27a29ebb1319920cc711bf401191d459"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "bca70bf2165d5268cd66353c4f28b96b27a29ebb1319920cc711bf401191d459",
+        "warning_count": 0,
+        "error_count": 20,
+        "elapsed_seconds": 28.1082349
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 14111,
+          "cached_input_tokens": 7168,
+          "output_tokens": 32648
+        },
+        "process": {
+          "elapsed_seconds": 307.567
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "f05d01b9bbfb86ffbe4a21794b009672e3984e122bda6097839800de36696989"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "f05d01b9bbfb86ffbe4a21794b009672e3984e122bda6097839800de36696989",
+        "warning_count": 1,
+        "error_count": 6,
+        "elapsed_seconds": 39.2222396
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 13219,
+          "cached_input_tokens": 7168,
+          "output_tokens": 20324
+        },
+        "process": {
+          "elapsed_seconds": 187.744
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "d8a7868948bc10357f41e6430704a86d238da328920c49122cf866cb82e3065e"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "d8a7868948bc10357f41e6430704a86d238da328920c49122cf866cb82e3065e",
+        "warning_count": 1,
+        "error_count": 8,
+        "elapsed_seconds": 31.7836368
+      }
+    }
+  ]
+}

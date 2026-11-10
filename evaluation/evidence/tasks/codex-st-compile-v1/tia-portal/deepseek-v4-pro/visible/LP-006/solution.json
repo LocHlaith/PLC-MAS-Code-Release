@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    History : ARRAY[0..4] OF LREAL;\n    HistCount : INT;\n    PrevSample : BOOL;\nEND_VAR\nVAR_TEMP\n    Tmp : ARRAY[0..4] OF LREAL;\n    Rise : BOOL;\n    I : INT;\n    J : INT;\n    Key : LREAL;\nEND_VAR",
+      "implementation": "#Rise := #Sample AND (NOT #PrevSample);\n#PrevSample := #Sample;\n\nIF #Reset THEN\n    #HistCount := 0;\n    #Count := 0;\n    #Median := 0.0;\n    FOR #I := 0 TO 4 DO\n        #History[#I] := 0.0;\n    END_FOR;\nELSE\n    IF #Rise THEN\n        IF #HistCount < 5 THEN\n            #History[#HistCount] := #Value;\n            #HistCount := #HistCount + 1;\n        ELSE\n            FOR #I := 0 TO 3 DO\n                #History[#I] := #History[#I + 1];\n            END_FOR;\n            #History[4] := #Value;\n        END_IF;\n    END_IF;\n\n    #Count := INT_TO_USINT(#HistCount);\n\n    IF #HistCount = 0 THEN\n        #Median := 0.0;\n    ELSE\n        FOR #I := 0 TO #HistCount - 1 DO\n            #Tmp[#I] := #History[#I];\n        END_FOR;\n\n        FOR #I := 0 TO #HistCount - 2 DO\n            FOR #J := 0 TO #HistCount - 2 - #I DO\n                IF #Tmp[#J] > #Tmp[#J + 1] THEN\n                    #Key := #Tmp[#J];\n                    #Tmp[#J] := #Tmp[#J + 1];\n                    #Tmp[#J + 1] := #Key;\n                END_IF;\n            END_FOR;\n        END_FOR;\n\n        CASE #HistCount OF\n            1: #Median := #Tmp[0];\n            2: #Median := (#Tmp[0] + #Tmp[1]) / 2.0;\n            3: #Median := #Tmp[1];\n            4: #Median := (#Tmp[1] + #Tmp[2]) / 2.0;\n            5: #Median := #Tmp[2];\n        END_CASE;\n    END_IF;\nEND_IF;\n"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the five-sample rolling median window using a fixed LREAL chronological buffer. A rising edge on Sample accepts one value per invocation; Reset has priority and clears both the window and outputs. The median is computed from a sorted copy of the active window, averaging the two central entries for even counts. No interface narrowing or unsupported features."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR CONSTANT\n    c_LTIME_MAX : LTIME := LTIME#106751d23h47m16s854ms775us807ns;\n    c_MAINT_THRESHOLD : LTIME := LTIME#500h;\nEND_VAR\nVAR\n    DebounceAcc : LTIME;\nEND_VAR",
+      "implementation": "(* Debounce: reset when the viscosity signal is invalid or the e-stop is open;\n   otherwise accumulate the elapsed valid interval, capped at DebounceTime. *)\nIF NOT VISCOSITY_OK OR NOT PASTE_E_STOP_NC THEN\n    DebounceAcc := LTIME#0s;\nELSE\n    DebounceAcc := DebounceAcc + TIME_TO_LTIME(CycleTime);\n    IF DebounceAcc > TIME_TO_LTIME(DebounceTime) THEN\n        DebounceAcc := TIME_TO_LTIME(DebounceTime);\n    END_IF;\nEND_IF;\n\n(* Run command: only with a healthy viscosity signal, no e-stop, and completed debounce. *)\nVFD_RUN := PASTE_E_STOP_NC AND VISCOSITY_OK AND (DebounceAcc >= TIME_TO_LTIME(DebounceTime));\n\n(* Accumulate runtime while running, saturating at the LTIME maximum. *)\nIF VFD_RUN THEN\n    IF PUMP_RUNTIME_ACC > c_LTIME_MAX - TIME_TO_LTIME(CycleTime) THEN\n        PUMP_RUNTIME_ACC := c_LTIME_MAX;\n    ELSE\n        PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + TIME_TO_LTIME(CycleTime);\n    END_IF;\nEND_IF;\n\n(* Informational maintenance indication. *)\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= c_MAINT_THRESHOLD;"
+    }
+  ],
+  "duts": [],
+  "notes": "Entry point name derived from the task title because no explicit task ID was supplied. LTIME is used for the debounce accumulator and runtime accumulator to avoid TIME overflow and to implement saturation at the LTIME maximum as required by the specification. TIME_TO_LTIME performs the widening conversions from the positive TIME inputs. The 500-hour maintenance threshold is expressed as LTIME#500h and remains informational only. No platform incompatibilities identified for CODESYS V3.5 SP22."
+}

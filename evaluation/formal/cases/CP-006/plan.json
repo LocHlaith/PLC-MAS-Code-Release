@@ -1,0 +1,19 @@
+{
+  "kind": "source-induction",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "harness_sha256": "d242bbee21b29092453b7ea3af862659923a12e735831da19f18ca855ae6966e",
+  "reviewed_source_sha256": "d6d37176006dc8298477add3feeae549b56e24a2cc0013bd626c5d9ab1400749",
+  "evaluation_prompt_sha256": "b049fccafe529633e11aea9e70589396ca5077e241b095679336dd0ff5e277bc",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free; capped timer and counter additions cannot overflow.",
+  "observer_definitions": {
+    "P01": "Independent demand timer, capped at 500 calls."
+  },
+  "missing_obligations": [],
+  "proof_sha256": "c1cd6891f1ddafba64ed31758240f48d0e305a0e45d6cf19d5241d7ef998e0b7"
+}

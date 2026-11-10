@@ -1,0 +1,19 @@
+{
+  "kind": "whole-program-invariant",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "harness_sha256": "e13c1120ae3022dd88f3e14c5967a989f2b8ac88cb0247409029be3b939f3ab8",
+  "reviewed_source_sha256": "3e99f2412191ab3221566e2a3200624030397e21b2158464d16a0bda85f71f8c",
+  "evaluation_prompt_sha256": "5f265a56a810609f78df1d35791d5f5689620de3fcbc2f82926ba61ecc4b6cef",
+  "native_semantics_complete": true,
+  "termination_argument": "Loop-free finite fixed-size word/control operations.",
+  "observer_definitions": {},
+  "missing_obligations": [],
+  "proof_sha256": "ea6e732a336a1b9a8a5b34ae37be3cf4ad0088edbc2653a614065571f3a9cfe6"
+}

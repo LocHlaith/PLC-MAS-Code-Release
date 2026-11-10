@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_008",
+  "pous": [
+    {
+      "name": "FB_LP_008",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_008\"\nVAR_INPUT\n    Data : ARRAY[0..31] OF BYTE;\n    Length : USINT;\nEND_VAR\nVAR_OUTPUT\n    Checksum : WORD;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    crc : WORD;\n    i : INT;\n    bit : INT;\nEND_VAR",
+      "implementation": "IF Length > 32 THEN\n    Error := TRUE;\n    Checksum := 16#0000;\nELSE\n    Error := FALSE;\n    crc := 16#FFFF;\n    IF Length > 0 THEN\n        FOR i := 0 TO (USINT_TO_INT(Length) - 1) DO\n            crc := crc XOR SHL(IN := BYTE_TO_WORD(Data[i]), N := 8);\n            FOR bit := 0 TO 7 DO\n                IF (crc AND 16#8000) <> 16#0000 THEN\n                    crc := (SHL(IN := crc, N := 1) AND 16#FFFF) XOR 16#1021;\n                ELSE\n                    crc := SHL(IN := crc, N := 1) AND 16#FFFF;\n                END_IF;\n            END_FOR;\n        END_FOR;\n    END_IF;\n    Checksum := crc;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

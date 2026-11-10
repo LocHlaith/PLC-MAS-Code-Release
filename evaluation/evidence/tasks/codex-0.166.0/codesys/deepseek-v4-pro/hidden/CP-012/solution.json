@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Slab_Thickness_Alarm_and_Fault_History",
+  "pous": [
+    {
+      "name": "FB_Slab_Thickness_Alarm_and_Fault_History",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Slab_Thickness_Alarm_and_Fault_History\nVAR_INPUT\n    THICKNESS_FAULT : BOOL;\n    THICKNESS_SIGNAL_VALID : BOOL;\n    CUTTING_RUN : BOOL;\n    FaultTimestamp : DINT;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    THICKNESS_ALARM : BOOL;\n    Slab_Fault_Counter : UINT;\n    Slab_Runtime_Accumulator : LTIME;\n    Slab_Fault_History : ARRAY[0..4] OF DINT;\nEND_VAR\nVAR\n    FaultValid : BOOL;\n    FaultValidPrev : BOOL := FALSE;\n    FaultRising : BOOL;\n    AlarmHolding : BOOL := FALSE;\n    AlarmHoldTimer : TIME := T#0MS;\n    i : INT;\nEND_VAR",
+      "implementation": "FaultValid := THICKNESS_SIGNAL_VALID AND THICKNESS_FAULT;\n\nIF NOT THICKNESS_SIGNAL_VALID THEN\n    THICKNESS_ALARM := FALSE;\n    AlarmHolding := FALSE;\n    AlarmHoldTimer := T#0MS;\n    FaultValidPrev := FALSE;\nELSE\n    FaultRising := FaultValid AND NOT FaultValidPrev;\n\n    IF FaultRising THEN\n        Slab_Fault_Counter := Slab_Fault_Counter + 1;\n        FOR i := 4 TO 1 BY -1 DO\n            Slab_Fault_History[i] := Slab_Fault_History[i - 1];\n        END_FOR;\n        Slab_Fault_History[0] := FaultTimestamp;\n        AlarmHolding := TRUE;\n        AlarmHoldTimer := T#0MS;\n    END_IF;\n\n    IF AlarmHolding AND NOT FaultRising THEN\n        AlarmHoldTimer := AlarmHoldTimer + CycleTime;\n        IF AlarmHoldTimer >= T#500MS THEN\n            AlarmHolding := FALSE;\n        END_IF;\n    END_IF;\n\n    THICKNESS_ALARM := FaultValid OR AlarmHolding;\n    FaultValidPrev := FaultValid;\nEND_IF;\n\nIF CUTTING_RUN AND THICKNESS_SIGNAL_VALID AND NOT THICKNESS_FAULT THEN\n    Slab_Runtime_Accumulator := Slab_Runtime_Accumulator + TIME_TO_LTIME(CycleTime);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. Alarm hold timing and runtime accumulation are driven by the supplied CycleTime. LTIME accumulation uses TIME_TO_LTIME, available in CODESYS V3.5."
+}

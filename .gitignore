@@ -1,0 +1,7 @@
+# Credentials are supplied locally; native compilation outputs are disposable.
+/secrets/*-api-key.txt
+__pycache__/
+*.pyc
+*.compileinfo
+*.bootinfo
+*.app

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\nVERSION : 0.1\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    bInit : BOOL := FALSE;\n    iLastMode : USINT := 0;\n    iPhase : DINT := 0;\nEND_VAR\nVAR_TEMP\n    iNorm : USINT;\n    iMode : USINT;\n    bNew : BOOL;\n    bBlink : BOOL;\nEND_VAR",
+      "implementation": "#iNorm := 5;\nIF #Automatic THEN\n    #iNorm := 0;\nELSE\n    IF #ModeCode = 0 THEN\n        #iNorm := 1;\n    ELSIF #ModeCode = 1 THEN\n        #iNorm := 2;\n    ELSIF #ModeCode = 2 THEN\n        #iNorm := 3;\n    ELSIF #ModeCode = 3 THEN\n        #iNorm := 4;\n    END_IF;\nEND_IF;\n\n#Error := (NOT #Automatic) AND (#ModeCode > 3);\n\nIF #Reset THEN\n    #iMode := 6;\nELSE\n    #iMode := #iNorm;\nEND_IF;\n\n#bNew := (NOT #bInit) OR (#iMode <> #iLastMode);\n\nIF #bNew THEN\n    #bInit := TRUE;\n    #iLastMode := #iMode;\n    #iPhase := 0;\nELSE\n    #iPhase := #iPhase + 1;\n    IF #iMode = 0 THEN\n        IF #iPhase >= 300 THEN\n            #iPhase := 0;\n        END_IF;\n    ELSIF #iMode = 1 THEN\n        #iPhase := 0;\n    ELSIF #iMode = 2 THEN\n        IF #iPhase >= 200 THEN\n            #iPhase := 0;\n        END_IF;\n    ELSIF (#iMode = 3) OR (#iMode = 4) THEN\n        IF #iPhase >= 100 THEN\n            #iPhase := 0;\n        END_IF;\n    ELSE\n        #iPhase := 0;\n    END_IF;\nEND_IF;\n\n#Green := FALSE;\n#Red := FALSE;\n#Yellow := FALSE;\n\nIF #iMode = 0 THEN\n    IF #iPhase < 100 THEN\n        #Green := TRUE;\n    ELSIF #iPhase < 200 THEN\n        #Red := TRUE;\n    ELSE\n        #Yellow := TRUE;\n    END_IF;\nELSIF #iMode = 2 THEN\n    #Green := TRUE;\n    #bBlink := #iPhase >= 100;\n    #Red := #bBlink;\nELSIF #iMode = 3 THEN\n    #Red := TRUE;\n    #bBlink := #iPhase >= 50;\n    #Yellow := #bBlink;\nELSIF #iMode = 4 THEN\n    #Yellow := TRUE;\n    #bBlink := #iPhase >= 50;\n    #Green := #bBlink;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset is treated as an active-high level that forces Green, Red, and Yellow off and holds the phase timer at zero; Error reflects ModeCode validity whenever Automatic is FALSE, including while Reset is active. No unsupported platform features are used."
+}

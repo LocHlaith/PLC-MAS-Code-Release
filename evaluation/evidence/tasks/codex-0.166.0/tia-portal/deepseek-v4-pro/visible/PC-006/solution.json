@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'false' }\nVERSION : 0.1\nVAR_INPUT\n  Left : Bool;\n  Right : Bool;\n  Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n  RunLeft : Bool;\n  RunRight : Bool;\n  Conflict : Bool;\nEND_VAR\nVAR\n  LastRunLeft : Bool := FALSE;\n  LastRunRight : Bool := FALSE;\n  OffTimeL : Int := 10;\n  OffTimeR : Int := 10;\nEND_VAR",
+      "implementation": "IF NOT #LastRunLeft THEN\n  #OffTimeL := #OffTimeL + 1;\n  IF #OffTimeL > 10 THEN\n    #OffTimeL := 10;\n  END_IF;\nELSE\n  #OffTimeL := 0;\nEND_IF;\n\nIF NOT #LastRunRight THEN\n  #OffTimeR := #OffTimeR + 1;\n  IF #OffTimeR > 10 THEN\n    #OffTimeR := 10;\n  END_IF;\nELSE\n  #OffTimeR := 0;\nEND_IF;\n\n#RunLeft := #Permit AND #Left AND NOT #Right AND (#OffTimeR >= 10);\n#RunRight := #Permit AND #Right AND NOT #Left AND (#OffTimeL >= 10);\n#Conflict := #Left AND #Right;\n\n#LastRunLeft := #RunLeft;\n#LastRunRight := #RunRight;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements the 10 ms scan contract directly. Off-time counters l and r are saturated at 10 ticks, initialized to 10 so the drive is ready on a fresh instance. Counter values are updated from the previous contactor commands and used in the same scan for the new commands, matching the specification. No DUTs, helper functions, or unsupported library/system features are required."
+}

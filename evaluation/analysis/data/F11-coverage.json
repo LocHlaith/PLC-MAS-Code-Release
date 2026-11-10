@@ -1,0 +1,56 @@
+[
+  {
+    "harness": "codex-0.166.0",
+    "platform": "codesys",
+    "passed": 2664,
+    "planned": 3000,
+    "assessed": 2920,
+    "planned_rate": 88.8,
+    "conditional_rate": 91.23287671232876
+  },
+  {
+    "harness": "codex-0.166.0",
+    "platform": "tia-portal",
+    "passed": 2792,
+    "planned": 3000,
+    "assessed": 2970,
+    "planned_rate": 93.06666666666666,
+    "conditional_rate": 94.006734006734
+  },
+  {
+    "harness": "codex-st-compile-v1",
+    "platform": "codesys",
+    "passed": 2759,
+    "planned": 3000,
+    "assessed": 2930,
+    "planned_rate": 91.96666666666667,
+    "conditional_rate": 94.16382252559727
+  },
+  {
+    "harness": "codex-st-compile-v1",
+    "platform": "tia-portal",
+    "passed": 2794,
+    "planned": 3000,
+    "assessed": 2990,
+    "planned_rate": 93.13333333333334,
+    "conditional_rate": 93.4448160535117
+  },
+  {
+    "harness": "codex-st-intent-v1",
+    "platform": "codesys",
+    "passed": 2670,
+    "planned": 3000,
+    "assessed": 2940,
+    "planned_rate": 89.0,
+    "conditional_rate": 90.81632653061224
+  },
+  {
+    "harness": "codex-st-intent-v1",
+    "platform": "tia-portal",
+    "passed": 2700,
+    "planned": 3000,
+    "assessed": 2990,
+    "planned_rate": 90.0,
+    "conditional_rate": 90.3010033444816
+  }
+]

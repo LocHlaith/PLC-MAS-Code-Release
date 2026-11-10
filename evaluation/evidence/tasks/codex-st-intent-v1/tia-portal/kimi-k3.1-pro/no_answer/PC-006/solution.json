@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Left : Bool;\n    Right : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : Bool := FALSE;\n    RunRight : Bool := FALSE;\n    Conflict : Bool := FALSE;\nEND_VAR\nVAR\n    LeftOffTicks : Int := 10;\n    RightOffTicks : Int := 10;\nEND_VAR",
+      "implementation": "#Conflict := #Left AND #Right;\n\nIF #RunLeft THEN\n    #LeftOffTicks := 0;\nELSIF #LeftOffTicks < 10 THEN\n    #LeftOffTicks := #LeftOffTicks + 1;\nEND_IF;\n\nIF #RunRight THEN\n    #RightOffTicks := 0;\nELSIF #RightOffTicks < 10 THEN\n    #RightOffTicks := #RightOffTicks + 1;\nEND_IF;\n\n#RunLeft := FALSE;\n#RunRight := FALSE;\n\nIF #Permit AND NOT #Conflict THEN\n    IF #Left AND NOT #Right AND (#RightOffTicks >= 10) THEN\n        #RunLeft := TRUE;\n    ELSIF #Right AND NOT #Left AND (#LeftOffTicks >= 10) THEN\n        #RunRight := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented for the configured Siemens TIA Portal V21 S7-1500 target rather than as literal CODESYS V3 source, while preserving the requested public interface and behavior. Each off-duration counter represents exact 10 ms ticks and saturates at 10. Both counters start at 10 so a fresh instance is immediately ready for either direction. A command removal invocation establishes zero elapsed off time; subsequent invocations advance the counter, including during Permit loss and conflicts. Conflict reflects the current simultaneous request levels and is not latched. No external libraries or system functions are used. Compilation and behavioral validation remain with the external harness."
+}

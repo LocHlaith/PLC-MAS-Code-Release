@@ -1,0 +1,44 @@
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    ch : CHAR;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR_TEMP
+    valid : BOOL;
+    digit : DINT;
+    code : INT;
+END_VAR
+BEGIN
+#valid := TRUE;
+        IF #ch = '0' THEN
+            #digit := DINT#0;
+        ELSIF #ch = '1' THEN
+            #digit := DINT#1;
+        ELSIF #ch = '2' THEN
+            #digit := DINT#2;
+        ELSIF #ch = '3' THEN
+            #digit := DINT#3;
+        ELSIF #ch = '4' THEN
+            #digit := DINT#4;
+        ELSIF #ch = '5' THEN
+            #digit := DINT#5;
+        ELSIF #ch = '6' THEN
+            #digit := DINT#6;
+        ELSIF #ch = '7' THEN
+            #digit := DINT#7;
+        ELSIF #ch = '8' THEN
+            #digit := DINT#8;
+        ELSIF #ch = '9' THEN
+            #digit := DINT#9;
+        ELSE
+            #valid := FALSE;
+            #digit := DINT#0;
+        END_IF;
+#code := BYTE_TO_INT(CHAR_TO_BYTE(#ch));
+#fv_ok := (#valid = (#code >= 48 AND #code <= 57)) AND
+    (NOT #valid OR #digit = INT_TO_DINT(#code - 48)) AND
+    (#valid OR #digit = 0) AND
+    ((#ch = '+') = (#code = 43)) AND ((#ch = '-') = (#code = 45));
+END_FUNCTION_BLOCK

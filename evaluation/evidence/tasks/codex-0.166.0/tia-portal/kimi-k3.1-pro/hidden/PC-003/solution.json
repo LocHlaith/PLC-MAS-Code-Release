@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_003",
+  "pous": [
+    {
+      "name": "FB_PC_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_003\"\nVERSION : 0.1\n   VAR_INPUT\n      Advance : Bool;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      Green : Bool;\n      Red : Bool;\n      Yellow : Bool;\n      Pattern : USInt;\n   END_VAR\n   VAR\n      lastAdvance : Bool;\n   END_VAR\n   VAR_TEMP\n      advanceRising : Bool;\n   END_VAR",
+      "implementation": "#advanceRising := #Advance AND NOT #lastAdvance;\n#lastAdvance := #Advance;\n\nIF #Reset THEN\n    #Pattern := 0;\nELSIF #advanceRising THEN\n    IF #Pattern >= 4 THEN\n        #Pattern := 0;\n    ELSE\n        #Pattern := #Pattern + 1;\n    END_IF;\nEND_IF;\n\n#Green := FALSE;\n#Red := FALSE;\n#Yellow := FALSE;\n\nCASE #Pattern OF\n    1:\n        #Green := TRUE;\n    2:\n        #Red := TRUE;\n    3:\n        #Yellow := TRUE;\n    4:\n        #Green := TRUE;\n        #Red := TRUE;\n        #Yellow := TRUE;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over Advance. The Advance edge history is updated every invocation, including calls where Reset is active. Default instance initialization provides the initial all-off state and FALSE edge history. No unsupported features are used."
+}

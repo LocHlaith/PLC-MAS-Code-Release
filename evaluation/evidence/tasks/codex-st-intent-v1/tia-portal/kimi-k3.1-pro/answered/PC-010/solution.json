@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\nVERSION : 0.1\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL;\n    Starts : UINT;\nEND_VAR\nVAR\n    RunTicks : UINT;\n    StoppedTicks : UINT;\n    Initialized : BOOL;\nEND_VAR",
+      "implementation": "IF NOT #Initialized THEN\n    #Initialized := TRUE;\n    #Pump := FALSE;\n    #Starts := UINT#0;\n    #RunTicks := UINT#0;\n    #StoppedTicks := UINT#100;\nEND_IF;\n\nIF #Pump THEN\n    IF #RunTicks < UINT#200 THEN\n        #RunTicks := #RunTicks + UINT#1;\n    END_IF;\nELSE\n    IF #StoppedTicks < UINT#100 THEN\n        #StoppedTicks := #StoppedTicks + UINT#1;\n    END_IF;\nEND_IF;\n\nIF NOT #Permit THEN\n    IF #Pump THEN\n        #Pump := FALSE;\n        #RunTicks := UINT#0;\n        #StoppedTicks := UINT#0;\n    END_IF;\nELSIF #Pump THEN\n    IF (#RunTicks >= UINT#200) AND NOT (#Demand OR #Manual) THEN\n        #Pump := FALSE;\n        #RunTicks := UINT#0;\n        #StoppedTicks := UINT#0;\n    END_IF;\nELSE\n    IF (#StoppedTicks >= UINT#100) AND (#Demand OR #Manual) THEN\n        #Pump := TRUE;\n        #RunTicks := UINT#0;\n        #StoppedTicks := UINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks: 200 ticks for minimum running time and 100 ticks for minimum stopped time. A fresh instance is immediately ready to start. Stopped-time accumulation continues without permission, Permit loss stops the pump immediately, and Starts saturates at 65535. No unsupported features or external libraries are required."
+}

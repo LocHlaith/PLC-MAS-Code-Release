@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_OfficeHVAC_Control",
+  "pous": [
+    {
+      "name": "FB_OfficeHVAC_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_OfficeHVAC_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n   OCCUPANCY_DETECTED : Bool;\n   ENERGY_SAVING_MODE : Bool;\n   HVAC_MODE_SELECTOR : Int;\nEND_VAR\nVAR_OUTPUT\n   SUPPLY_FAN_RUN : Bool;\n   TEMP_SETPOINT_ADJUST : Int;\nEND_VAR\nVAR\n   delayCounter : Int;\nEND_VAR",
+      "implementation": "IF #OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3) THEN\n    IF #delayCounter < 3000 THEN\n        #delayCounter := #delayCounter + 1;\n    END_IF;\n    #SUPPLY_FAN_RUN := (#delayCounter = 3000);\nELSE\n    #delayCounter := 0;\n    #SUPPLY_FAN_RUN := FALSE;\nEND_IF;\n\nIF #HVAC_MODE_SELECTOR = 3 THEN\n    #TEMP_SETPOINT_ADJUST := 4;\nELSIF #OCCUPANCY_DETECTED THEN\n    #TEMP_SETPOINT_ADJUST := 0;\nELSIF #HVAC_MODE_SELECTOR = 0 THEN\n    IF #ENERGY_SAVING_MODE THEN\n        #TEMP_SETPOINT_ADJUST := 3;\n    ELSE\n        #TEMP_SETPOINT_ADJUST := 2;\n    END_IF;\nELSIF #HVAC_MODE_SELECTOR = 1 THEN\n    #TEMP_SETPOINT_ADJUST := 1;\nELSE\n    #TEMP_SETPOINT_ADJUST := 4;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "30 s start delay implemented as a 3000-tick counter at the 10 ms scan period, stored in a persistent VAR; it resets on occupancy loss or Night mode and is not reset by mode changes among 0,1,2. Energy-saving selection affects Auto mode only. No DUTs or helper POUs are required."
+}

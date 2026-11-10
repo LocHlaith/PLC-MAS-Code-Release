@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Tick : Bool;\n      Signals : Array[1..5] of Bool;\n      Reset : Bool;\n   END_VAR\n   VAR_OUTPUT\n      Data : Array[1..20] of Bool;\n      Frames : USInt;\n      Finished : Bool;\n   END_VAR\n   VAR\n      TickPrevious : Bool;\n   END_VAR\n   VAR_TEMP\n      Index : Int;\n   END_VAR",
+      "implementation": "IF #Reset THEN\n   FOR #Index := 1 TO 20 DO\n      #Data[#Index] := FALSE;\n   END_FOR;\n   #Frames := 0;\n   #Finished := FALSE;\nELSE\n   IF #Tick AND NOT #TickPrevious AND (#Frames < 4) THEN\n      FOR #Index := 1 TO 5 DO\n         #Data[(5 * USINT_TO_INT(#Frames)) + #Index] := #Signals[#Index];\n      END_FOR;\n      #Frames := #Frames + 1;\n   END_IF;\n   #Finished := (#Frames = 4);\nEND_IF;\n#TickPrevious := #Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority over capture. Tick history is updated on every invocation, including Reset, so an edge consumed during Reset is not replayed. Completed recordings remain unchanged until Reset. The explicit USINT_TO_INT conversion is used for the Data index calculation. No unsupported features are used."
+}

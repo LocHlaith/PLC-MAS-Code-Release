@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "notes": "Uses the requested TIA Portal V21 SCL format in place of the benchmark's CODESYS format. Both outputs are recomputed on every invocation; no timing state or external dependencies are required.",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_001\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR_TEMP\n    differenceVector : DWORD;\n    bitIndex : INT;\n    mismatchAccumulator : USINT;\nEND_VAR",
+      "implementation": "#differenceVector := (#Actual XOR #Expected) AND #Mask;\n#mismatchAccumulator := USINT#0;\n\nFOR #bitIndex := INT#0 TO INT#31 DO\n    IF (#differenceVector AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #mismatchAccumulator := #mismatchAccumulator + USINT#1;\n    END_IF;\n    #differenceVector := SHR(IN := #differenceVector, N := 1);\nEND_FOR;\n\n#MismatchCount := #mismatchAccumulator;\n#Match := (#mismatchAccumulator = USINT#0);"
+    }
+  ],
+  "duts": []
+}

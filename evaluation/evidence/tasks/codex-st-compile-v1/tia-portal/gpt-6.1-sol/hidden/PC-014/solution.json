@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Timing uses exact 10 ms scan counts. Each new indication starts at elapsed time zero. Reset clears Error and restarts the indication on release. Automatic mode ignores ModeCode. No external helpers are required.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    hasSelection : BOOL := FALSE;\n    lastIndication : USINT := USINT#0;\n    phaseTicks : UINT := UINT#0;\nEND_VAR\nVAR_TEMP\n    indicationNow : USINT;\n    cycleLengthTicks : UINT;\nEND_VAR",
+      "implementation": "#Green := FALSE;\n#Red := FALSE;\n#Yellow := FALSE;\n#Error := FALSE;\n\nIF #Reset THEN\n    #hasSelection := FALSE;\n    #lastIndication := USINT#0;\n    #phaseTicks := UINT#0;\nELSE\n    IF #Automatic THEN\n        #indicationNow := USINT#4;\n    ELSIF #ModeCode <= USINT#3 THEN\n        #indicationNow := #ModeCode;\n    ELSE\n        #indicationNow := USINT#5;\n    END_IF;\n\n    CASE #indicationNow OF\n        USINT#1:\n            #cycleLengthTicks := UINT#200;\n        USINT#2, USINT#3:\n            #cycleLengthTicks := UINT#100;\n        USINT#4:\n            #cycleLengthTicks := UINT#300;\n        ELSE\n            #cycleLengthTicks := UINT#1;\n    END_CASE;\n\n    IF (NOT #hasSelection) OR (#indicationNow <> #lastIndication) THEN\n        #phaseTicks := UINT#0;\n        #lastIndication := #indicationNow;\n        #hasSelection := TRUE;\n    ELSE\n        #phaseTicks := #phaseTicks + UINT#1;\n        IF #phaseTicks >= #cycleLengthTicks THEN\n            #phaseTicks := UINT#0;\n        END_IF;\n    END_IF;\n\n    CASE #indicationNow OF\n        USINT#0:\n            #Green := FALSE;\n        USINT#1:\n            #Green := TRUE;\n            #Red := (#phaseTicks >= UINT#100);\n        USINT#2:\n            #Red := TRUE;\n            #Yellow := (#phaseTicks >= UINT#50);\n        USINT#3:\n            #Yellow := TRUE;\n            #Green := (#phaseTicks >= UINT#50);\n        USINT#4:\n            IF #phaseTicks < UINT#100 THEN\n                #Green := TRUE;\n            ELSIF #phaseTicks < UINT#200 THEN\n                #Red := TRUE;\n            ELSE\n                #Yellow := TRUE;\n            END_IF;\n        ELSE\n            #Error := TRUE;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_office_hvac_multi_mode_energy_saving_control",
+  "notes": "The entry-point name is derived from the task title. The fan enables on the 3,000th consecutive qualifying call at the specified 10 ms cycle.",
+  "pous": [
+    {
+      "name": "FB_office_hvac_multi_mode_energy_saving_control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_office_hvac_multi_mode_energy_saving_control\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR CONSTANT\n    localFanStartDelayTicks : INT := 3000; (* 30 seconds at 10 ms per call. *)\nEND_VAR\nVAR\n    localFanQualifiedTicks : INT := 0;\nEND_VAR",
+      "implementation": "IF OCCUPANCY_DETECTED AND (HVAC_MODE_SELECTOR <> 3) THEN\n    IF localFanQualifiedTicks < localFanStartDelayTicks THEN\n        localFanQualifiedTicks := localFanQualifiedTicks + 1;\n    END_IF;\nELSE\n    localFanQualifiedTicks := 0;\nEND_IF;\nSUPPLY_FAN_RUN := (localFanQualifiedTicks = localFanStartDelayTicks);\n\nIF HVAC_MODE_SELECTOR = 3 THEN\n    TEMP_SETPOINT_ADJUST := 4;\nELSIF OCCUPANCY_DETECTED THEN\n    TEMP_SETPOINT_ADJUST := 0;\nELSE\n    CASE HVAC_MODE_SELECTOR OF\n        0:\n            IF ENERGY_SAVING_MODE THEN\n                TEMP_SETPOINT_ADJUST := 3;\n            ELSE\n                TEMP_SETPOINT_ADJUST := 2;\n            END_IF;\n        1:\n            TEMP_SETPOINT_ADJUST := 1;\n        2:\n            TEMP_SETPOINT_ADJUST := 4;\n    ELSE\n        TEMP_SETPOINT_ADJUST := 0;\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

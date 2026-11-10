@@ -1,0 +1,23 @@
+{
+  "task_id": "CP-011",
+  "entry_point": "FB_AutomatedProductionLine",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-011/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "5bab6632b1977351643f9dd6b96b98365d698b2e0ccd606f4c46effd4afbee19",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Require fresh station acknowledgment edges, consuming ButtonA/ButtonB/ButtonC on every call including travel, manual operation and mode changes, under the revised upstream contract."
+  ],
+  "reference_sha256": "a6d708eaabfed8f664204bd49a7120c7a081d9a61dcca194a731f72d8a3c927b",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "CP-020",
+  "entry_point": "FB_Production_Control",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/CP-020/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "fe40bb4416d249cdf15c1ff71a38ce4cb73bd62d3704efc1374bf40f88309ef9",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [],
+  "reference_sha256": "e7b5554fe8f4813aa0583148fed3e760569a1057c106cad3ca4076c5d391d636",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

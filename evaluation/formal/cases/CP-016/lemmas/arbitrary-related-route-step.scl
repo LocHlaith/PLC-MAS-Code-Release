@@ -1,0 +1,199 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION USINT_TO_INT : INT
+VAR_INPUT in : USINT; END_VAR
+BEGIN
+//#BUILTIN
+END_FUNCTION
+FUNCTION_BLOCK FV_RouteControl
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    fv_firstTarget : INT;
+    fv_currentTarget : INT;
+    fv_nextTarget : INT;
+    sensor1 : BOOL;
+    sensor2 : BOOL;
+    sensor3 : BOOL;
+    sensor4 : BOOL;
+    sensor5 : BOOL;
+    station1Start : BOOL;
+    station2Complete : BOOL;
+    station3Complete : BOOL;
+    station4Complete : BOOL;
+END_VAR
+VAR_OUTPUT
+    conveyorLeft : BOOL;
+    conveyorRight : BOOL;
+END_VAR
+VAR
+    q : INT := 0;
+    pos : INT := 1;
+    j : INT := 0;
+    prevStation1Start : BOOL := FALSE;
+    prevStation2Complete : BOOL := FALSE;
+    prevStation3Complete : BOOL := FALSE;
+    prevStation4Complete : BOOL := FALSE;
+END_VAR
+VAR_TEMP
+    fv_target : INT;
+    target : INT;
+    sensorAt : BOOL;
+    completeRise : BOOL;
+    riseStart : BOOL;
+    rise2 : BOOL;
+    rise3 : BOOL;
+    rise4 : BOOL;
+END_VAR
+BEGIN
+#fv_target := #fv_currentTarget;
+#riseStart := #station1Start AND NOT #prevStation1Start;
+#rise2 := #station2Complete AND NOT #prevStation2Complete;
+#rise3 := #station3Complete AND NOT #prevStation3Complete;
+#rise4 := #station4Complete AND NOT #prevStation4Complete;
+
+IF #q = 0 THEN
+    IF #sensor1 AND #riseStart THEN
+        #fv_target := #fv_firstTarget;
+        #j := 1;
+        #pos := 1;
+        #q := 1;
+    END_IF;
+ELSIF #q = 1 THEN
+    #target := #fv_target;
+    #sensorAt := FALSE;
+    IF #target = 1 THEN
+        #sensorAt := #sensor1;
+    ELSIF #target = 2 THEN
+        #sensorAt := #sensor2;
+    ELSIF #target = 3 THEN
+        #sensorAt := #sensor3;
+    ELSIF #target = 4 THEN
+        #sensorAt := #sensor4;
+    ELSIF #target = 5 THEN
+        #sensorAt := #sensor5;
+    END_IF;
+    IF #sensorAt OR (#pos = #target) THEN
+        #pos := #target;
+        IF #target = 5 THEN
+            #q := 0;
+        ELSE
+            #q := 2;
+        END_IF;
+    END_IF;
+ELSIF #q = 2 THEN
+    #completeRise := FALSE;
+    IF #pos = 2 THEN
+        #completeRise := #rise2;
+    ELSIF #pos = 3 THEN
+        #completeRise := #rise3;
+    ELSIF #pos = 4 THEN
+        #completeRise := #rise4;
+    END_IF;
+    IF #completeRise THEN
+        #j := #j + 1;
+        #fv_target := #fv_nextTarget;
+        IF #fv_target = #pos THEN
+            #q := 2;
+        ELSE
+            #q := 1;
+        END_IF;
+    END_IF;
+END_IF;
+
+#prevStation1Start := #station1Start;
+#prevStation2Complete := #station2Complete;
+#prevStation3Complete := #station3Complete;
+#prevStation4Complete := #station4Complete;
+
+#conveyorLeft := FALSE;
+#conveyorRight := FALSE;
+IF #q = 1 THEN
+    IF #fv_target < #pos THEN
+        #conveyorLeft := TRUE;
+    END_IF;
+    IF #fv_target > #pos THEN
+        #conveyorRight := TRUE;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+ oldQ : USINT;
+ oldPos : USINT;
+ oldIndex : USINT;
+ firstTarget : USINT;
+ currentTarget : USINT;
+ nextTarget : USINT;
+ prevStart : BOOL;
+ prev2 : BOOL;
+ prev3 : BOOL;
+ prev4 : BOOL;
+ sensor1 : BOOL;
+ sensor2 : BOOL;
+ sensor3 : BOOL;
+ sensor4 : BOOL;
+ sensor5 : BOOL;
+ station1Start : BOOL;
+ station2Complete : BOOL;
+ station3Complete : BOOL;
+ station4Complete : BOOL;
+END_VAR
+VAR_OUTPUT
+ fv_ok : BOOL;
+END_VAR
+VAR
+ subject : FV_RouteControl;
+END_VAR
+VAR_TEMP
+ domain : BOOL;
+ q : INT;
+ pos : INT;
+ idx : INT;
+ target : INT;
+ arrived : BOOL;
+ completed : BOOL;
+END_VAR
+BEGIN
+#domain := #oldQ <= 2 AND #oldPos >= 1 AND #oldPos <= 5 AND #oldIndex <= 8 AND
+ #firstTarget >= 2 AND #firstTarget <= 5 AND #currentTarget >= 2 AND #currentTarget <= 5 AND #nextTarget >= 2 AND #nextTarget <= 5 AND
+ (#oldQ = 0 OR #oldIndex >= 1) AND
+ (#oldQ <> 2 OR (#oldPos >= 2 AND #oldPos <= 4 AND #oldIndex <= 7 AND #currentTarget = #oldPos));
+#q := USINT_TO_INT(#oldQ); #pos := USINT_TO_INT(#oldPos); #idx := USINT_TO_INT(#oldIndex);
+#target := USINT_TO_INT(#currentTarget);
+#arrived := (#currentTarget = 2 AND #sensor2) OR (#currentTarget = 3 AND #sensor3) OR (#currentTarget = 4 AND #sensor4) OR (#currentTarget = 5 AND #sensor5);
+#completed := (#oldPos = 2 AND #station2Complete AND NOT #prev2) OR (#oldPos = 3 AND #station3Complete AND NOT #prev3) OR (#oldPos = 4 AND #station4Complete AND NOT #prev4);
+CASE #oldQ OF
+0:
+ IF #sensor1 AND #station1Start AND NOT #prevStart THEN
+  #q := 1; #pos := 1; #idx := 1; #target := USINT_TO_INT(#firstTarget);
+ END_IF;
+1:
+ IF #arrived OR #oldPos = #currentTarget THEN
+  #pos := USINT_TO_INT(#currentTarget);
+  IF #currentTarget = 5 THEN #q := 0; ELSE #q := 2; END_IF;
+ END_IF;
+2:
+ IF #completed THEN
+  #idx := #idx + 1; #target := USINT_TO_INT(#nextTarget);
+  IF #nextTarget = #oldPos THEN #q := 2; ELSE #q := 1; END_IF;
+ END_IF;
+END_CASE;
+#subject.q := USINT_TO_INT(#oldQ); #subject.pos := USINT_TO_INT(#oldPos); #subject.j := USINT_TO_INT(#oldIndex);
+#subject.prevStation1Start := #prevStart; #subject.prevStation2Complete := #prev2; #subject.prevStation3Complete := #prev3; #subject.prevStation4Complete := #prev4;
+#subject.fv_firstTarget := USINT_TO_INT(#firstTarget); #subject.fv_currentTarget := USINT_TO_INT(#currentTarget); #subject.fv_nextTarget := USINT_TO_INT(#nextTarget);
+#subject.sensor1 := #sensor1;
+#subject.sensor2 := #sensor2;
+#subject.sensor3 := #sensor3;
+#subject.sensor4 := #sensor4;
+#subject.sensor5 := #sensor5;
+#subject.station1Start := #station1Start;
+#subject.station2Complete := #station2Complete;
+#subject.station3Complete := #station3Complete;
+#subject.station4Complete := #station4Complete;
+#subject();
+#fv_ok := NOT #domain OR (#subject.q = #q AND #subject.pos = #pos AND #subject.j = #idx AND
+ #subject.conveyorLeft = (#q = 1 AND #target < #pos) AND #subject.conveyorRight = (#q = 1 AND #target > #pos) AND
+ NOT (#subject.conveyorLeft AND #subject.conveyorRight) AND
+ #subject.prevStation1Start = #station1Start AND #subject.prevStation2Complete = #station2Complete AND #subject.prevStation3Complete = #station3Complete AND #subject.prevStation4Complete = #station4Complete);
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+  "pous": [
+    {
+      "name": "FB_Jam_Pump_Debouncing_and_Runtime_Maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Jam_Pump_Debouncing_and_Runtime_Maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL := FALSE;\n    PUMP_MAINT_DUE : BOOL := FALSE;\n    PUMP_RUNTIME_ACC : LTIME := LTIME#0NS;\nEND_VAR\nVAR\n    ViscosityValid : BOOL := FALSE;\n    DebounceElapsed : LTIME := LTIME#0NS;\nEND_VAR",
+      "implementation": "IF NOT PASTE_E_STOP_NC OR NOT VISCOSITY_OK THEN\n    ViscosityValid := FALSE;\n    DebounceElapsed := LTIME#0NS;\nELSIF NOT ViscosityValid THEN\n    DebounceElapsed := DebounceElapsed + TO_LTIME(CycleTime);\n    IF DebounceElapsed >= TO_LTIME(DebounceTime) THEN\n        ViscosityValid := TRUE;\n    END_IF;\nEND_IF;\n\nVFD_RUN := PASTE_E_STOP_NC AND ViscosityValid;\n\nIF VFD_RUN THEN\n    PUMP_RUNTIME_ACC := PUMP_RUNTIME_ACC + TO_LTIME(CycleTime);\nEND_IF;\n\nPUMP_MAINT_DUE := PUMP_RUNTIME_ACC >= LTIME#500H;"
+    }
+  ],
+  "duts": [],
+  "notes": "Debounce and runtime timing use the supplied CycleTime. No platform incompatibilities identified."
+}

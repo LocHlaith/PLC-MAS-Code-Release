@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_004",
+  "pous": [
+    {
+      "name": "FB_PC_004",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_004\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Sample : Bool;\n      LatencyMs : DInt;\n      NodeOK : Bool;\n      Reset : Bool;\n   END_VAR\n\n   VAR_OUTPUT\n      ErrorCount : UInt;\n      MinLatencyMs : DInt;\n      MaxLatencyMs : DInt;\n      HaveValid : Bool;\n   END_VAR\n\n   VAR\n      PreviousSample : Bool;\n   END_VAR",
+      "implementation": "IF #Reset THEN\n   #ErrorCount := UINT#0;\n   #MinLatencyMs := DINT#0;\n   #MaxLatencyMs := DINT#0;\n   #HaveValid := FALSE;\nELSIF #Sample AND NOT #PreviousSample THEN\n   IF #NodeOK AND (#LatencyMs >= DINT#1) AND (#LatencyMs <= DINT#60000) THEN\n      IF #HaveValid THEN\n         IF #LatencyMs < #MinLatencyMs THEN\n            #MinLatencyMs := #LatencyMs;\n         END_IF;\n         IF #LatencyMs > #MaxLatencyMs THEN\n            #MaxLatencyMs := #LatencyMs;\n         END_IF;\n      ELSE\n         #MinLatencyMs := #LatencyMs;\n         #MaxLatencyMs := #LatencyMs;\n         #HaveValid := TRUE;\n      END_IF;\n   ELSE\n      IF #ErrorCount < UINT#65535 THEN\n         #ErrorCount := #ErrorCount + UINT#1;\n      END_IF;\n   END_IF;\nEND_IF;\n\n#PreviousSample := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority and clears all outputs. Sample edge history is updated on every invocation, including reset invocations. No unsupported features are required."
+}

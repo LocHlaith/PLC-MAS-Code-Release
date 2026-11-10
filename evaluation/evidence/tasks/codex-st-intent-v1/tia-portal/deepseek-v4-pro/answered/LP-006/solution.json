@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_006\"\nVERSION : '1.0'\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Median : LReal;\n    Count : USInt;\nEND_VAR\nVAR\n    history : Array[1..5] of LReal;\n    windowLen : Int;\n    edgeMem : Bool;\nEND_VAR\nVAR_TEMP\n    scratch : Array[1..5] of LReal;\n    i : Int;\n    j : Int;\n    mid : Int;\n    tmp : LReal;\nEND_VAR",
+      "implementation": "#Median := LREAL#0.0;\nIF #Reset THEN\n    #windowLen := 0;\n    #edgeMem := #Sample;\nELSE\n    IF #Sample AND NOT #edgeMem THEN\n        IF #windowLen < 5 THEN\n            #windowLen := #windowLen + 1;\n            #history[#windowLen] := #Value;\n        ELSE\n            FOR #i := 1 TO 4 DO\n                #history[#i] := #history[#i + 1];\n            END_FOR;\n            #history[5] := #Value;\n        END_IF;\n    END_IF;\n    #edgeMem := #Sample;\n    IF #windowLen > 0 THEN\n        FOR #i := 1 TO #windowLen DO\n            #scratch[#i] := #history[#i];\n        END_FOR;\n        FOR #i := 1 TO #windowLen - 1 DO\n            FOR #j := #i + 1 TO #windowLen DO\n                IF #scratch[#i] > #scratch[#j] THEN\n                    #tmp := #scratch[#i];\n                    #scratch[#i] := #scratch[#j];\n                    #scratch[#j] := #tmp;\n                END_IF;\n            END_FOR;\n        END_FOR;\n        IF (#windowLen MOD 2) = 1 THEN\n            #mid := (#windowLen + 1) / 2;\n            #Median := #scratch[#mid];\n        ELSE\n            #mid := #windowLen / 2;\n            #Median := (#scratch[#mid] + #scratch[#mid + 1]) / LREAL#2.0;\n        END_IF;\n    END_IF;\nEND_IF;\n#Count := INT_TO_USINT(#windowLen);"
+    }
+  ],
+  "duts": [],
+  "notes": "No external libraries or unsupported features. Even-sized warm-up medians use the mean of the two middle samples; Reset also re-syncs the rising-edge latch so a held Sample is not accepted immediately after Reset. Integer division uses the / operator as required by Siemens SCL."
+}

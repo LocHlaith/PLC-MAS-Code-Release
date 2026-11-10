@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localThousands : WORD;\n    localHundreds : WORD;\n    localTens : WORD;\n    localUnits : WORD;\n    localValue : UDINT;\nEND_VAR",
+      "implementation": "localThousands := (SHR(Packed, 12)) AND WORD#16#000F;\nlocalHundreds := (SHR(Packed, 8)) AND WORD#16#000F;\nlocalTens := (SHR(Packed, 4)) AND WORD#16#000F;\nlocalUnits := Packed AND WORD#16#000F;\n\nIF (localThousands <= WORD#16#0009) AND (localHundreds <= WORD#16#0009) AND (localTens <= WORD#16#0009) AND (localUnits <= WORD#16#0009) THEN\n    localValue := WORD_TO_UDINT(localThousands) * UDINT#1000\n                + WORD_TO_UDINT(localHundreds) * UDINT#100\n                + WORD_TO_UDINT(localTens) * UDINT#10\n                + WORD_TO_UDINT(localUnits);\n    BatchNumber := UDINT_TO_UINT(localValue);\n    Error := FALSE;\nELSE\n    BatchNumber := 0;\n    Error := TRUE;\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Packed-BCD decoder implemented with only IEC operators and standard numeric data types. All four nibbles are validated; any nibble greater than nine forces BatchNumber to 0 and sets Error. No external libraries or hardware access are required."
+}

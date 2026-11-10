@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    RequestedValue : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= 0.0) OR (UpPerSecond > 10000.0) OR\n    (DownPerSecond <= 0.0) OR (DownPerSecond > 10000.0);\n\nIF Reset THEN\n    OutputValue := 0.0;\nELSIF Enable AND NOT Error THEN\n    IF Target < 0.0 THEN\n        RequestedValue := 0.0;\n    ELSIF Target > 100.0 THEN\n        RequestedValue := 100.0;\n    ELSE\n        RequestedValue := Target;\n    END_IF;\n\n    IF OutputValue < RequestedValue THEN\n        OutputValue := OutputValue + (UpPerSecond * 0.01);\n        IF OutputValue > RequestedValue THEN\n            OutputValue := RequestedValue;\n        END_IF;\n    ELSIF OutputValue > RequestedValue THEN\n        OutputValue := OutputValue - (DownPerSecond * 0.01);\n        IF OutputValue < RequestedValue THEN\n            OutputValue := RequestedValue;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation intervals for rate conversion. Reset has priority over enable and rate validation; disable or invalid rates freeze the output."
+}

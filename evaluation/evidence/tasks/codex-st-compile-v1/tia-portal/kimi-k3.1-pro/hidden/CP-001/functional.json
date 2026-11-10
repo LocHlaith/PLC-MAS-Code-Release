@@ -1,0 +1,231 @@
+{
+  "task_id": "CP-001",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "42b5497f7a5cc90bd4f10fc5028d942ab738d4e841c5c0ff9f7571b9a8ccf28f",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 15
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 20
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 25
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 35
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 40
+    }
+  ],
+  "assertions": 300,
+  "passed_assertions": 288,
+  "failed_assertions": [
+    {
+      "case_id": "T02",
+      "tick": 3,
+      "expression": "#subject2.Pump_Motor",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0041",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[41]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[41]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 3,
+      "expression": "#subject2.Filling_Valve",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0042",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[42]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[42]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T04",
+      "tick": 8,
+      "expression": "#subject4.Filling_Valve",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0097",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[97]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[97]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T04",
+      "tick": 8,
+      "expression": "#subject4.Capping_Machine",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0098",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[98]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[98]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 10,
+      "expression": "#subject5.Capping_Machine",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0123",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[123]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[123]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 10,
+      "expression": "#subject5.Packing_Machine",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0124",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[124]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[124]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 12,
+      "expression": "#subject6.Packing_Machine",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0154",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[154]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[154]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 12,
+      "expression": "#subject6.Completion_Light",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0155",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[155]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[155]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 14,
+      "expression": "#subject7.Filling_Valve",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0187",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[187]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[187]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 14,
+      "expression": "#subject7.Completion_Light",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0190",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[190]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[190]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 13,
+      "expression": "#subject9.Pump_Motor",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0256",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[256]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[256]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 13,
+      "expression": "#subject9.Filling_Valve",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0257",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[257]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[257]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    }
+  ]
+}

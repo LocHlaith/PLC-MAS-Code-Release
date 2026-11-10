@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+  "pous": [
+    {
+      "name": "FB_Office_HVAC_Multi_mode_Energy_Saving_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Office_HVAC_Multi_mode_Energy_Saving_Control\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    OCCUPANCY_DETECTED : BOOL;\n    ENERGY_SAVING_MODE : BOOL;\n    HVAC_MODE_SELECTOR : INT;\nEND_VAR\nVAR_OUTPUT\n    SUPPLY_FAN_RUN : BOOL := FALSE;\n    TEMP_SETPOINT_ADJUST : INT := 0;\nEND_VAR\nVAR\n    OccupancyDelayTicks : INT := 0;\nEND_VAR",
+      "implementation": "IF #OCCUPANCY_DETECTED AND (#HVAC_MODE_SELECTOR <> 3) THEN\n    IF #OccupancyDelayTicks < 3000 THEN\n        #OccupancyDelayTicks := #OccupancyDelayTicks + 1;\n    END_IF;\nELSE\n    #OccupancyDelayTicks := 0;\nEND_IF;\n\n#SUPPLY_FAN_RUN := (#OccupancyDelayTicks = 3000);\n\nCASE #HVAC_MODE_SELECTOR OF\n    0:\n        IF #OCCUPANCY_DETECTED THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSIF #ENERGY_SAVING_MODE THEN\n            #TEMP_SETPOINT_ADJUST := 3;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 2;\n        END_IF;\n    1:\n        IF #OCCUPANCY_DETECTED THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 1;\n        END_IF;\n    2:\n        IF #OCCUPANCY_DETECTED THEN\n            #TEMP_SETPOINT_ADJUST := 0;\n        ELSE\n            #TEMP_SETPOINT_ADJUST := 4;\n        END_IF;\n    3:\n        #TEMP_SETPOINT_ADJUST := 4;\nELSE\n    #TEMP_SETPOINT_ADJUST := 4;\nEND_CASE;"
+    }
+  ],
+  "duts": [],
+  "notes": "The fan delay uses exact 10 ms invocation ticks. Each qualifying call increments a saturating counter, and the fan starts when the counter reaches 3000 (30 seconds). Losing occupancy or selecting Night mode immediately resets the counter and stops the fan. Mode changes among Auto, Comfort, and Economy do not reset timing. Outputs and retained timing state have zero/FALSE initial values. No unsupported features are required."
+}

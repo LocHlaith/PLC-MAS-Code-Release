@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_013",
+  "notes": "",
+  "pous": [
+    {
+      "name": "FB_PC_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_013\nVAR_INPUT\n    Request : ARRAY[1..4] OF BOOL;\n    Release : BOOL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Owner : USINT := USINT#0;\n    Grant : ARRAY[1..4] OF BOOL;\nEND_VAR\nVAR\n    localLastOwner : DINT := 4;\n    localPreviousRelease : BOOL := FALSE;\n    localReleaseRise : BOOL;\n    localCandidate : DINT;\n    localSearchStep : DINT;\n    localStation : DINT;\nEND_VAR",
+      "implementation": "localReleaseRise := Release AND NOT localPreviousRelease;\nlocalPreviousRelease := Release;\n\nIF Reset THEN\n    Owner := USINT#0;\n    localLastOwner := 4;\nELSIF NOT Enable THEN\n    Owner := USINT#0;\nELSIF Owner <> USINT#0 THEN\n    IF localReleaseRise OR NOT Request[USINT_TO_DINT(Owner)] THEN\n        Owner := USINT#0;\n    END_IF;\nELSE\n    localCandidate := localLastOwner;\n    FOR localSearchStep := 1 TO 4 DO\n        localCandidate := (localCandidate MOD 4) + 1;\n        IF Request[localCandidate] THEN\n            Owner := DINT_TO_USINT(localCandidate);\n            localLastOwner := localCandidate;\n            EXIT;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nFOR localStation := 1 TO 4 DO\n    Grant[localStation] := (Owner = DINT_TO_USINT(localStation));\nEND_FOR;"
+    }
+  ],
+  "duts": []
+}

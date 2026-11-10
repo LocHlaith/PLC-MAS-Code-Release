@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_013\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Values : Array[0..15] of Int;\n      Count : USInt;\n   END_VAR\n   VAR_OUTPUT\n      Bins : Array[0..3] of USInt;\n      Outside : USInt;\n      Error : Bool;\n   END_VAR\n   VAR_TEMP\n      SampleIndex : Int;\n   END_VAR",
+      "implementation": "#Bins[0] := USINT#0;\n#Bins[1] := USINT#0;\n#Bins[2] := USINT#0;\n#Bins[3] := USINT#0;\n#Outside := USINT#0;\n\nIF #Count > USINT#16 THEN\n   #Error := TRUE;\nELSE\n   #Error := FALSE;\n   IF #Count > USINT#0 THEN\n      FOR #SampleIndex := INT#0 TO USINT_TO_INT(#Count) - INT#1 BY INT#1 DO\n         IF (#Values[#SampleIndex] < INT#0) OR (#Values[#SampleIndex] > INT#40) THEN\n            #Outside := #Outside + USINT#1;\n         ELSIF #Values[#SampleIndex] < INT#10 THEN\n            #Bins[0] := #Bins[0] + USINT#1;\n         ELSIF #Values[#SampleIndex] < INT#20 THEN\n            #Bins[1] := #Bins[1] + USINT#1;\n         ELSIF #Values[#SampleIndex] < INT#30 THEN\n            #Bins[2] := #Bins[2] + USINT#1;\n         ELSE\n            #Bins[3] := #Bins[3] + USINT#1;\n         END_IF;\n      END_FOR;\n   END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "The clarification on source dialect was unavailable, so Siemens SCL external-source syntax is used as required by the configured TIA Portal V21 and S7-1500 platform, notwithstanding the original CODESYS V3 wording. The public interface is unchanged. Every invocation produces a fresh summary; Count above 16 is rejected before Values is accessed. No external libraries or system functions are required."
+}

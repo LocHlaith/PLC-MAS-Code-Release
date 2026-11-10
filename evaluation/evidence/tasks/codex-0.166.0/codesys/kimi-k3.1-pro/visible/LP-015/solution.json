@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_015\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    Digit0 : UINT;\n    Digit1 : UINT;\n    Digit2 : UINT;\n    Digit3 : UINT;\nEND_VAR",
+      "implementation": "Digit0 := WORD_TO_UINT(Packed AND 16#000F);\nDigit1 := WORD_TO_UINT(SHR(Packed, 4) AND 16#000F);\nDigit2 := WORD_TO_UINT(SHR(Packed, 8) AND 16#000F);\nDigit3 := WORD_TO_UINT(SHR(Packed, 12) AND 16#000F);\n\nError := (Digit0 > 9) OR (Digit1 > 9) OR (Digit2 > 9) OR (Digit3 > 9);\n\nIF Error THEN\n    BatchNumber := 0;\nELSE\n    BatchNumber := Digit0 + (Digit1 * 10) + (Digit2 * 100) + (Digit3 * 1000);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless implementation; all four packed-BCD nibbles are validated on every invocation."
+}

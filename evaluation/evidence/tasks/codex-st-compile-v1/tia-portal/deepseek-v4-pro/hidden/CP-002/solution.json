@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Dual_Word_Edge_Detection\"\nVERSION : '1.0'\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    prevValue : DWORD := DWORD#16#0000_0000;\nEND_VAR\nVAR_TEMP\n    risingTemp : DWORD;\n    fallingTemp : DWORD;\n    bitMask : DWORD;\n    bitIndex : INT;\n    increment : USINT;\nEND_VAR",
+      "implementation": "#risingTemp := #value AND NOT #prevValue;\n#fallingTemp := #prevValue AND NOT #value;\n#hasChanged := #value <> #prevValue;\n#risingBits := #risingTemp;\n#fallingBits := #fallingTemp;\n#hasRisingEdges := #risingTemp <> DWORD#16#0000_0000;\n#hasFallingEdges := #fallingTemp <> DWORD#16#0000_0000;\n#noOfRisingBits := 0;\n#noOfFallingBits := 0;\n#bitMask := DWORD#16#0000_0001;\n#increment := 1;\nFOR #bitIndex := 0 TO 31 DO\n    IF (#risingTemp AND #bitMask) <> DWORD#16#0000_0000 THEN\n        #noOfRisingBits := #noOfRisingBits + #increment;\n    END_IF;\n    IF (#fallingTemp AND #bitMask) <> DWORD#16#0000_0000 THEN\n        #noOfFallingBits := #noOfFallingBits + #increment;\n    END_IF;\n    #bitMask := SHL(IN := #bitMask, N := 1);\nEND_FOR;\n#prevValue := #value;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements per-bit change, rising-edge and falling-edge detection for a DWORD input sampled each call. A fresh instance starts with a zero previous-value register, so first-call TRUE bits are reported as rising edges per the FALSE initial history rule. Bit counting is performed by masking and shifting; no external or library POUs are required."
+}

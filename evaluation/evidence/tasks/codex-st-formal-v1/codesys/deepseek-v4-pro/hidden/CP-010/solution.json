@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    heaterOn : BOOL;\n    overheatActive : BOOL;\n    runTicks : INT;\n    coolTicks : INT;\n    sensorFault : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nsensorFault := (TemperatureSensorInput < 0.0) OR (TemperatureSensorInput > 100.0);\n\nIF overheatActive THEN\n    heaterOn := FALSE;\n    runTicks := 0;\n    coolTicks := coolTicks + 1;\n    IF coolTicks >= 300 THEN\n        overheatActive := FALSE;\n        coolTicks := 0;\n    END_IF;\nEND_IF;\n\nIF NOT overheatActive THEN\n    IF sensorFault THEN\n        heaterOn := FALSE;\n        runTicks := 0;\n    ELSE\n        IF TemperatureSensorInput < SetTemperature THEN\n            IF heaterOn THEN\n                runTicks := runTicks + 1;\n            ELSE\n                runTicks := 0;\n            END_IF;\n            heaterOn := TRUE;\n            IF runTicks > 500 THEN\n                overheatActive := TRUE;\n                heaterOn := FALSE;\n                runTicks := 0;\n                coolTicks := 0;\n            END_IF;\n        ELSIF TemperatureSensorInput > SetTemperature THEN\n            heaterOn := FALSE;\n            runTicks := 0;\n        ELSE\n            IF heaterOn THEN\n                runTicks := runTicks + 1;\n                IF runTicks > 500 THEN\n                    overheatActive := TRUE;\n                    heaterOn := FALSE;\n                    runTicks := 0;\n                    coolTicks := 0;\n                END_IF;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;\n\nHeaterStatus := heaterOn;\nOverheatProtection := overheatActive;\nHeaterOutput := heaterOn;"
+    }
+  ],
+  "duts": [],
+  "notes": "Timing uses the fixed 10 ms invocation because no CycleTime is exposed. Overheat triggers strictly after 5 s (on the 501st consecutive heater-on tick) and protection lifts at 3 s (300 ticks). At exact setpoint equality the heater holds its previous state, and a sensor fault during cooldown does not shorten the 3 s wait; both follow the strongest engineering reading of the unanswered clarification questions. Fault bounds are strict, so 0.0 and 100.0 are valid sensor values."
+}

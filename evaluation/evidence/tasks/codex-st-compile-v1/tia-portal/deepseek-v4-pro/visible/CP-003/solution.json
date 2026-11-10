@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Alarm_Handling",
+  "pous": [
+    {
+      "name": "FB_Alarm_Handling",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Alarm_Handling\"\nVERSION : 0.1\nVAR_INPUT\n    Value : REAL;\n    hiLevel : REAL;\n    loLevel : REAL;\n    hystWindow : REAL;\nEND_VAR\nVAR_OUTPUT\n    hiAlarm : BOOL;\n    loAlarm : BOOL;\n    error : BOOL;\n    status : WORD;\nEND_VAR\n",
+      "implementation": "IF #loLevel >= #hiLevel THEN\n    #error := TRUE;\n    #status := W#16#8001;\n    RETURN;\nELSIF #hystWindow >= (#hiLevel - #loLevel) THEN\n    #error := TRUE;\n    #status := W#16#8002;\n    RETURN;\nELSE\n    #error := FALSE;\n    #status := W#16#0;\nEND_IF;\n\nIF #Value > #hiLevel THEN\n    #hiAlarm := TRUE;\nELSIF #Value < (#hiLevel - #hystWindow) THEN\n    #hiAlarm := FALSE;\nEND_IF;\n\nIF #Value < #loLevel THEN\n    #loAlarm := TRUE;\nELSIF #Value > (#loLevel + #hystWindow) THEN\n    #loAlarm := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Negative hysteresis is outside the evaluation domain per the supplied convention (hystWindow >= 0). Error 16#8001 takes priority over 16#8002; while error is set the alarm outputs hold their previous values. No CODESYS/OSCAT/LGF library calls are used."
+}

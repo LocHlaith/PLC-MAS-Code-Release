@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Dual_Word_Edge_Detection\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n    value : DWord;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : Bool;\n    hasRisingEdges : Bool;\n    risingBits : DWord;\n    noOfRisingBits : USInt;\n    hasFallingEdges : Bool;\n    fallingBits : DWord;\n    noOfFallingBits : USInt;\nEND_VAR\nVAR\n    lastValue : DWord;\nEND_VAR\nVAR_TEMP\n    tempRising : DWord;\n    tempFalling : DWord;\n    bitCount : USInt;\n    i : Int;\nEND_VAR",
+      "implementation": "#risingBits := (NOT #lastValue) AND #value;\n#fallingBits := #lastValue AND (NOT #value);\n#hasChanged := #lastValue <> #value;\n#hasRisingEdges := #risingBits <> DWORD#16#00000000;\n#hasFallingEdges := #fallingBits <> DWORD#16#00000000;\n\n#tempRising := #risingBits;\n#tempFalling := #fallingBits;\n\n#bitCount := USINT#0;\nFOR #i := 0 TO 31 DO\n    IF (#tempRising AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #bitCount := #bitCount + USINT#1;\n    END_IF;\n    #tempRising := SHR(IN := #tempRising, N := 1);\nEND_FOR;\n#noOfRisingBits := #bitCount;\n\n#bitCount := USINT#0;\nFOR #i := 0 TO 31 DO\n    IF (#tempFalling AND DWORD#16#00000001) <> DWORD#16#00000000 THEN\n        #bitCount := #bitCount + USINT#1;\n    END_IF;\n    #tempFalling := SHR(IN := #tempFalling, N := 1);\nEND_FOR;\n#noOfFallingBits := #bitCount;\n\n#lastValue := #value;"
+    }
+  ],
+  "duts": [],
+  "notes": "No CODESYS/OSCAT/LGF dependencies are used. Rising and falling edge bit streams are derived from the retained previous input value, and bit counts are computed with an inline SHR loop. lastValue is a VAR declared DWord, so it initializes to zero on a fresh instance, matching the initial-FALSE edge history requirement."
+}

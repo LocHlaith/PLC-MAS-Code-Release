@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    ValidHistory : BOOL;\n    Phase : INT;\n    Period : INT;\n    PreviousAutomatic : BOOL;\n    PreviousModeCode : USINT;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    Error := FALSE;\n    ValidHistory := FALSE;\n    Phase := 0;\nELSIF (NOT Automatic) AND (ModeCode > 3) THEN\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n    Error := TRUE;\n    ValidHistory := FALSE;\n    Phase := 0;\nELSE\n    Error := FALSE;\n\n    IF Automatic THEN\n        Period := 300;\n    ELSE\n        CASE ModeCode OF\n            0:\n                Period := 1;\n            1:\n                Period := 200;\n            2, 3:\n                Period := 100;\n        END_CASE;\n    END_IF;\n\n    IF (NOT ValidHistory)\n        OR (Automatic <> PreviousAutomatic)\n        OR ((NOT Automatic) AND (ModeCode <> PreviousModeCode)) THEN\n        Phase := 0;\n    ELSE\n        Phase := (Phase + 1) MOD Period;\n    END_IF;\n\n    ValidHistory := TRUE;\n    Green := FALSE;\n    Red := FALSE;\n    Yellow := FALSE;\n\n    IF Automatic THEN\n        IF Phase < 100 THEN\n            Green := TRUE;\n        ELSIF Phase < 200 THEN\n            Red := TRUE;\n        ELSE\n            Yellow := TRUE;\n        END_IF;\n    ELSE\n        CASE ModeCode OF\n            1:\n                Green := TRUE;\n                Red := Phase >= 100;\n            2:\n                Red := TRUE;\n                Yellow := Phase >= 50;\n            3:\n                Yellow := TRUE;\n                Green := Phase >= 50;\n        END_CASE;\n    END_IF;\nEND_IF;\n\nPreviousAutomatic := Automatic;\nPreviousModeCode := ModeCode;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms invocation ticks and IEC Structured Text only. No known platform incompatibilities."
+}

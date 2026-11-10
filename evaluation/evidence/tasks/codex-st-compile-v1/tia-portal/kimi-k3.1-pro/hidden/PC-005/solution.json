@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\nVERSION : 0.1\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    PreviousTick : BOOL;\nEND_VAR\nVAR_TEMP\n    ChannelIndex : INT;\n    FrameBase : INT;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    FOR #ChannelIndex := 1 TO 20 DO\n        #Data[#ChannelIndex] := FALSE;\n    END_FOR;\n    #Frames := 0;\n    #Finished := FALSE;\nELSE\n    IF #Tick AND NOT #PreviousTick AND (#Frames < 4) THEN\n        CASE #Frames OF\n            0:\n                #FrameBase := 0;\n            1:\n                #FrameBase := 5;\n            2:\n                #FrameBase := 10;\n        ELSE\n            #FrameBase := 15;\n        END_CASE;\n        FOR #ChannelIndex := 1 TO 5 DO\n            #Data[#FrameBase + #ChannelIndex] := #Signals[#ChannelIndex];\n        END_FOR;\n        #Frames := #Frames + 1;\n        IF #Frames = 4 THEN\n            #Finished := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n#PreviousTick := #Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset takes priority over capture. Tick edge history is updated on every invocation, including reset calls. Completed recordings remain unchanged until Reset."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "Uses trapezoidal integration over consecutive accepted samples at the fixed 10 ms invocation interval: 0.005 * (previous accepted flow + current flow). Reset, disabled acquisition, invalid flow, and overflow break continuity. A rejected or overflowing interval leaves Volume unchanged.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    PreviousAcceptedFlow : LREAL;\n    HasPreviousAcceptedFlow : BOOL;\nEND_VAR\nVAR_TEMP\n    CandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := 0.0;\n    #Error := FALSE;\n    #HasPreviousAcceptedFlow := FALSE;\n    #PreviousAcceptedFlow := 0.0;\nELSIF NOT #Enable THEN\n    #Error := FALSE;\n    #HasPreviousAcceptedFlow := FALSE;\n    #PreviousAcceptedFlow := 0.0;\nELSIF (#Flow < 0.0) OR (#Flow > 1000.0) THEN\n    #Error := TRUE;\n    #HasPreviousAcceptedFlow := FALSE;\n    #PreviousAcceptedFlow := 0.0;\nELSIF NOT #HasPreviousAcceptedFlow THEN\n    #Error := FALSE;\n    #HasPreviousAcceptedFlow := TRUE;\n    #PreviousAcceptedFlow := #Flow;\nELSE\n    #CandidateVolume := #Volume + 0.005 * (#PreviousAcceptedFlow + #Flow);\n    IF #CandidateVolume > 1.0E9 THEN\n        #Error := TRUE;\n        #HasPreviousAcceptedFlow := FALSE;\n        #PreviousAcceptedFlow := 0.0;\n    ELSE\n        #Volume := #CandidateVolume;\n        #Error := FALSE;\n        #HasPreviousAcceptedFlow := TRUE;\n        #PreviousAcceptedFlow := #Flow;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

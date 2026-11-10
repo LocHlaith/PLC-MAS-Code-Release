@@ -1,0 +1,58 @@
+FUNCTION_BLOCK "FB_LP_004"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '1.0'
+VAR_INPUT
+    Temperature : BOOL;
+    OnLimit : BOOL;
+    OffLimit : BOOL;
+    Reset : BOOL;
+    invalid : BOOL;
+    above : BOOL;
+    below : BOOL;
+END_VAR
+VAR_OUTPUT
+    Demand : BOOL;
+    Error : BOOL;
+END_VAR
+BEGIN
+#Error := (#invalid);
+
+IF #Reset OR #Error THEN
+    #Demand := FALSE;
+ELSE
+    IF #above THEN
+        #Demand := TRUE;
+    ELSE
+        IF #below THEN
+            #Demand := FALSE;
+        END_IF;
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Reset : BOOL; invalid : BOOL; above : BOOL; below : BOOL;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_LP_004";
+    expected : BOOL;
+    first : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    initialized : BOOL;
+END_VAR
+BEGIN
+#initialized := NOT #first OR NOT #subject.Demand;
+IF #Reset OR #invalid THEN #expected := FALSE;
+ELSIF #above THEN #expected := TRUE;
+ELSIF #below THEN #expected := FALSE;
+END_IF;
+#subject.Reset := #Reset; #subject.invalid := #invalid; #subject.above := #above; #subject.below := #below;
+#subject();
+#fv_ok := #initialized AND #subject.Error = #invalid AND #subject.Demand = #expected;
+#first := FALSE;
+END_FUNCTION_BLOCK

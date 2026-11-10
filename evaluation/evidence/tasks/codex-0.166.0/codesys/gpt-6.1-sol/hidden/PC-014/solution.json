@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_014",
+  "notes": "Timing uses exact 10 ms invocation ticks. Reset blanks all lamps and restarts the indication on release. Error reflects an invalid manual code even during Reset.",
+  "pous": [
+    {
+      "name": "FB_PC_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_014\nVAR_INPUT\n    Automatic : BOOL;\n    ModeCode : USINT;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Green : BOOL;\n    Red : BOOL;\n    Yellow : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR\n    Initialized : BOOL := FALSE;\n    LastAutomatic : BOOL := FALSE;\n    LastModeCode : USINT := USINT#0;\n    PhaseTicks : UINT := UINT#0;\n    PeriodTicks : UINT := UINT#1;\nEND_VAR",
+      "implementation": "Green := FALSE;\nRed := FALSE;\nYellow := FALSE;\nError := (NOT Automatic) AND (ModeCode > USINT#3);\n\nIF Reset THEN\n    PhaseTicks := UINT#0;\n    Initialized := FALSE;\nELSE\n    IF Automatic THEN\n        PeriodTicks := UINT#300;\n    ELSE\n        CASE ModeCode OF\n            USINT#1:\n                PeriodTicks := UINT#200;\n            USINT#2, USINT#3:\n                PeriodTicks := UINT#100;\n        ELSE\n            PeriodTicks := UINT#1;\n        END_CASE;\n    END_IF;\n\n    (* Start a selection at elapsed time zero. Manual code changes\n       have no effect on the running automatic sequence. *)\n    IF (NOT Initialized)\n        OR (Automatic <> LastAutomatic)\n        OR ((NOT Automatic) AND (ModeCode <> LastModeCode)) THEN\n        PhaseTicks := UINT#0;\n    ELSE\n        PhaseTicks := PhaseTicks + UINT#1;\n        IF PhaseTicks >= PeriodTicks THEN\n            PhaseTicks := UINT#0;\n        END_IF;\n    END_IF;\n\n    Initialized := TRUE;\n    LastAutomatic := Automatic;\n    LastModeCode := ModeCode;\n\n    IF Automatic THEN\n        IF PhaseTicks < UINT#100 THEN\n            Green := TRUE;\n        ELSIF PhaseTicks < UINT#200 THEN\n            Red := TRUE;\n        ELSE\n            Yellow := TRUE;\n        END_IF;\n    ELSE\n        CASE ModeCode OF\n            USINT#1:\n                Green := TRUE;\n                Red := PhaseTicks >= UINT#100;\n            USINT#2:\n                Red := TRUE;\n                Yellow := PhaseTicks >= UINT#50;\n            USINT#3:\n                Yellow := TRUE;\n                Green := PhaseTicks >= UINT#50;\n        END_CASE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

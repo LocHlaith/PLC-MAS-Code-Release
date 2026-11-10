@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_PumpSwitchingControl",
+  "notes": "Q3 (answered): stop is treated as a dominant level that withdraws the run latch, while a start rising edge enables it; a continuously held start does not re-trigger operation. Q1 and Q2 were unavailable, so automatic-mode ties at the cutoff break toward the lower pump index and the stop level dominates any conflicting start. No explicit task ID or entry-point name was supplied, so the POU is named FB_PumpSwitchingControl. The implementation uses only IEC Standard operators and the self-declared ST_Pump DUT; no platform incompatibilities are known.",
+  "pous": [
+    {
+      "name": "FB_PumpSwitchingControl",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PumpSwitchingControl\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF ST_Pump;\nEND_VAR\nVAR\n    lastStart : BOOL;\n    running : BOOL;\n    localSel : ARRAY[1..5] OF BOOL;\n    localIndex : INT;\n    localRound : INT;\n    localBestIdx : INT;\n    localBestPrio : INT;\nEND_VAR\n",
+      "implementation": "running := ((start AND NOT lastStart) OR running) AND NOT stop;\n\nIF mode THEN\n    FOR localIndex := 1 TO 5 DO\n        localSel[localIndex] := FALSE;\n    END_FOR\n    FOR localRound := 1 TO 3 DO\n        localBestIdx := 0;\n        localBestPrio := -32768;\n        FOR localIndex := 1 TO 5 DO\n            IF NOT localSel[localIndex] THEN\n                IF (pumpGroup[localIndex].priority > localBestPrio) OR (localBestIdx = 0) THEN\n                    localBestPrio := pumpGroup[localIndex].priority;\n                    localBestIdx := localIndex;\n                END_IF\n            END_IF\n        END_FOR\n        localSel[localBestIdx] := TRUE;\n    END_FOR\nELSE\n    FOR localIndex := 1 TO 5 DO\n        localSel[localIndex] := pumpGroup[localIndex].selection;\n    END_FOR\nEND_IF\n\nFOR localIndex := 1 TO 5 DO\n    pumpGroup[localIndex].RunComd := running AND localSel[localIndex];\nEND_FOR\n\nlastStart := start;\n"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE ST_Pump :\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE\n"
+    }
+  ]
+}

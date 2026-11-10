@@ -1,0 +1,4 @@
+interface:
+  display_name: "PLCModelChecker Web Check"
+  short_description: "Check PLC candidates on the teacher's website"
+  default_prompt: "Use $plcmodelchecker-web to submit the supplied PLC program and fixed task properties to https://verify.agents4ics.com/, inspect the returned results, and save the exact inputs and web evidence."

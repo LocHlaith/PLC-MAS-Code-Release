@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_010\"\nVERSION : '0.1'\nVAR_INPUT\n    Demand : Bool;\n    Manual : Bool;\n    Permit : Bool;\nEND_VAR\nVAR_OUTPUT\n    Pump : Bool;\n    Starts : UInt;\nEND_VAR\nVAR\n    runTimer : UDInt := 0;\n    stopTimer : UDInt := 1000;\nEND_VAR\nVAR_TEMP\n    request : Bool;\nEND_VAR",
+      "implementation": "#request := #Demand OR #Manual;\nIF #Pump THEN\n    #runTimer := #runTimer + UDINT#10;\n    IF #runTimer > UDINT#2000 THEN\n        #runTimer := UDINT#2000;\n    END_IF;\n    IF NOT #Permit THEN\n        #Pump := FALSE;\n        #stopTimer := UDINT#0;\n    ELSIF NOT #request THEN\n        IF #runTimer >= UDINT#2000 THEN\n            #Pump := FALSE;\n            #stopTimer := UDINT#0;\n        END_IF;\n    END_IF;\nELSE\n    #stopTimer := #stopTimer + UDINT#10;\n    IF #stopTimer > UDINT#1000 THEN\n        #stopTimer := UDINT#1000;\n    END_IF;\n    IF #request AND #Permit AND (#stopTimer >= UDINT#1000) THEN\n        #Pump := TRUE;\n        #runTimer := UDINT#0;\n        IF #Starts < UINT#65535 THEN\n            #Starts := #Starts + UINT#1;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implements FB_PC_010 in TIA SCL for the 10 ms scan. Request is Demand OR Manual. Minimum run (2000 ms) and stopped (1000 ms) periods are counted in 10 ms ticks from the corresponding output transition; Permit loss stops the pump immediately, elapsed stopped time accrues without permission, and Starts saturates at 65535."
+}

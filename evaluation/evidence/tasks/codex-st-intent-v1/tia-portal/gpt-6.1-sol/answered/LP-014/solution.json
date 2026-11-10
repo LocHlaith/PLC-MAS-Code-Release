@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "notes": "Uses the configured TIA Portal V21 SCL dialect in place of CODESYS packaging. Table validation and all outputs are recomputed on every 10 ms invocation. No libraries or helpers are required.",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL := LREAL#0.0;\n    Clamped : BOOL := FALSE;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    coordinateIndex : INT;\n    segmentIndex : INT;\n    validTable : BOOL;\n    exactKnotFound : BOOL;\n    intervalWidth : LREAL;\n    upperWeight : LREAL;\nEND_VAR",
+      "implementation": "#validTable := TRUE;\n\nFOR #coordinateIndex := 0 TO 4 DO\n    IF (#X[#coordinateIndex] < LREAL#-1000000.0)\n        OR (#X[#coordinateIndex] > LREAL#1000000.0)\n        OR (#Y[#coordinateIndex] < LREAL#-1000000.0)\n        OR (#Y[#coordinateIndex] > LREAL#1000000.0) THEN\n        #validTable := FALSE;\n    END_IF;\nEND_FOR;\n\nIF #validTable THEN\n    FOR #segmentIndex := 0 TO 3 DO\n        #intervalWidth := #X[#segmentIndex + 1] - #X[#segmentIndex];\n        IF #intervalWidth < LREAL#0.001 THEN\n            #validTable := FALSE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\n#Value := LREAL#0.0;\n#Clamped := FALSE;\n#Error := NOT #validTable;\n\nIF #validTable THEN\n    IF #InputValue < #X[0] THEN\n        #Value := #Y[0];\n        #Clamped := TRUE;\n    ELSIF #InputValue > #X[4] THEN\n        #Value := #Y[4];\n        #Clamped := TRUE;\n    ELSE\n        #exactKnotFound := FALSE;\n        FOR #coordinateIndex := 0 TO 4 DO\n            IF #InputValue = #X[#coordinateIndex] THEN\n                #Value := #Y[#coordinateIndex];\n                #exactKnotFound := TRUE;\n                EXIT;\n            END_IF;\n        END_FOR;\n\n        IF NOT #exactKnotFound THEN\n            FOR #segmentIndex := 0 TO 3 DO\n                IF (#InputValue > #X[#segmentIndex])\n                    AND (#InputValue < #X[#segmentIndex + 1]) THEN\n                    #intervalWidth := #X[#segmentIndex + 1] - #X[#segmentIndex];\n                    #upperWeight := (#InputValue - #X[#segmentIndex]) / #intervalWidth;\n                    #Value := (LREAL#1.0 - #upperWeight) * #Y[#segmentIndex]\n                        + #upperWeight * #Y[#segmentIndex + 1];\n                    EXIT;\n                END_IF;\n            END_FOR;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

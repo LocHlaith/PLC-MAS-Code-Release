@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Aeration_Blower_Delayed_Start\"\nVERSION : 0.1\n   VAR_INPUT\n      DO_LOW : BOOL;\n      AERATION_E_STOP_NC : BOOL;\n   END_VAR\n   VAR_OUTPUT\n      BLOWER_RUN : BOOL;\n      AERATION_BLOWER_CYCLE_COUNT : UINT;\n   END_VAR\n   VAR\n      QualifiedTicks : UINT;\n      PreviousBlowerRun : BOOL;\n   END_VAR\n   VAR_TEMP\n      QualificationActive : BOOL;\n      NextBlowerRun : BOOL;\n   END_VAR",
+      "implementation": "#QualificationActive := #DO_LOW AND #AERATION_E_STOP_NC;\n#NextBlowerRun := FALSE;\n\nIF NOT #QualificationActive THEN\n   #QualifiedTicks := UINT#0;\nELSE\n   IF #PreviousBlowerRun THEN\n      #NextBlowerRun := TRUE;\n      #QualifiedTicks := UINT#500;\n   ELSE\n      IF #QualifiedTicks < UINT#500 THEN\n         #QualifiedTicks := #QualifiedTicks + UINT#1;\n      END_IF;\n      IF #QualifiedTicks >= UINT#500 THEN\n         #NextBlowerRun := TRUE;\n      END_IF;\n   END_IF;\nEND_IF;\n\nIF #NextBlowerRun AND NOT #PreviousBlowerRun THEN\n   #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\nEND_IF;\n\n#BLOWER_RUN := #NextBlowerRun;\n#PreviousBlowerRun := #BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "The fallback entry-point name is derived from the task title according to the platform naming rule, replacing the planner's provisional unprefixed name. The 5-second delay is 500 consecutive qualified 10 ms invocations, with the first qualified invocation contributing one tick. Fresh-instance FALSE and zero defaults initialize the outputs and internal state. Emergency-stop or demand loss has priority, clears the delay, and retains the cycle count. No external libraries or unsupported features are required."
+}

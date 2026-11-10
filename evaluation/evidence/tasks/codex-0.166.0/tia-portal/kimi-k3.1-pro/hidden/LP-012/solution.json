@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\nVERSION : 0.1\n   VAR_INPUT\n      Text : STRING[16];\n   END_VAR\n\n   VAR_OUTPUT\n      Value : INT;\n      Error : BOOL;\n   END_VAR\n\n   VAR_TEMP\n      TextLength : INT;\n      Position : INT;\n      IsNegative : BOOL;\n      Magnitude : DINT;\n      DigitValue : DINT;\n      RangeLimit : DINT;\n      CurrentChar : CHAR;\n   END_VAR",
+      "implementation": "#Value := 0;\n#Error := TRUE;\n#TextLength := LEN(IN := #Text);\n\nIF #TextLength = 0 THEN\n    RETURN;\nEND_IF;\n\n#Position := 1;\n#IsNegative := FALSE;\n\nIF (#Text[1] = '+') OR (#Text[1] = '-') THEN\n    #IsNegative := #Text[1] = '-';\n    #Position := 2;\nEND_IF;\n\nIF #Position > #TextLength THEN\n    RETURN;\nEND_IF;\n\n#RangeLimit := 32767;\nIF #IsNegative THEN\n    #RangeLimit := 32768;\nEND_IF;\n\n#Magnitude := 0;\n\nWHILE #Position <= #TextLength DO\n    #CurrentChar := #Text[#Position];\n\n    IF (#CurrentChar < '0') OR (#CurrentChar > '9') THEN\n        RETURN;\n    END_IF;\n\n    #DigitValue := BYTE_TO_DINT(CHAR_TO_BYTE(#CurrentChar)) - 48;\n\n    IF (#Magnitude > 3276) OR\n       ((#Magnitude = 3276) AND (#DigitValue > (#RangeLimit - 32760))) THEN\n        RETURN;\n    END_IF;\n\n    #Magnitude := (#Magnitude * 10) + #DigitValue;\n    #Position := #Position + 1;\nEND_WHILE;\n\nIF #IsNegative THEN\n    #Value := DINT_TO_INT(-#Magnitude);\nELSE\n    #Value := DINT_TO_INT(#Magnitude);\nEND_IF;\n\n#Error := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. Standard SCL string length, character access, and explicit conversion built-ins are used. Range checks occur before each accumulation, preventing arithmetic overflow even for 16-character entries."
+}

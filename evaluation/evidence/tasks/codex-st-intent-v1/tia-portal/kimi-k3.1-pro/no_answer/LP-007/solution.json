@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_007\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Target : LREAL;\n      UpPerSecond : LREAL;\n      DownPerSecond : LREAL;\n      Enable : BOOL;\n      Reset : BOOL;\n   END_VAR\n\n   VAR_OUTPUT\n      OutputValue : LREAL;\n      Error : BOOL;\n   END_VAR\n\n   VAR\n      CurrentDemand : LREAL := LREAL#0.0;\n   END_VAR\n\n   VAR_TEMP\n      LimitedTarget : LREAL;\n      RateStep : LREAL;\n   END_VAR",
+      "implementation": "#Error := (#UpPerSecond <= LREAL#0.0)\n   OR (#UpPerSecond > LREAL#10000.0)\n   OR (#DownPerSecond <= LREAL#0.0)\n   OR (#DownPerSecond > LREAL#10000.0);\n\nIF #Reset THEN\n   #CurrentDemand := LREAL#0.0;\nELSIF #Enable AND NOT #Error THEN\n   IF #Target < LREAL#0.0 THEN\n      #LimitedTarget := LREAL#0.0;\n   ELSIF #Target > LREAL#100.0 THEN\n      #LimitedTarget := LREAL#100.0;\n   ELSE\n      #LimitedTarget := #Target;\n   END_IF;\n\n   IF #CurrentDemand < #LimitedTarget THEN\n      #RateStep := #UpPerSecond * LREAL#0.01;\n      IF (#LimitedTarget - #CurrentDemand) <= #RateStep THEN\n         #CurrentDemand := #LimitedTarget;\n      ELSE\n         #CurrentDemand := #CurrentDemand + #RateStep;\n      END_IF;\n   ELSIF #CurrentDemand > #LimitedTarget THEN\n      #RateStep := #DownPerSecond * LREAL#0.01;\n      IF (#CurrentDemand - #LimitedTarget) <= #RateStep THEN\n         #CurrentDemand := #LimitedTarget;\n      ELSE\n         #CurrentDemand := #CurrentDemand - #RateStep;\n      END_IF;\n   END_IF;\nEND_IF;\n\n#OutputValue := #CurrentDemand;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses Siemens TIA Portal V21 SCL for the configured S7-1500 target instead of the original CODESYS dialect. Because reset-priority clarification was unavailable, Reset is assumed to override disable and invalid-rate freezing; Error still reports current rate validity during Reset. Each eligible invocation advances by the selected rate multiplied by exactly 0.01 seconds. Target is clamped to 0..100 without setting Error. No external libraries, system functions, or additional public parameters are used. Compilation and behavioral testing are not claimed."
+}

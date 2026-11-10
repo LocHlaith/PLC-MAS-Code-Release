@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB",
+  "notes": "Assumes valid temperature equality retains the previous heater state. A completed heating interval exceeding 5 s triggers protection even when a simultaneous sample requests shutdown. With the specified 10 ms calls, heating trips at 5.01 s and protection clears after 3.00 s. The caller supplies the analog temperature value; physical channel mapping and scaling are unspecified.",
+  "pous": [
+    {
+      "name": "FB",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL := REAL#0.0;\n    SetTempDisplay : REAL := REAL#0.0;\n    HeaterStatus : BOOL := FALSE;\n    OverheatProtection : BOOL := FALSE;\n    HeaterOutput : BOOL := FALSE;\nEND_VAR\nVAR\n    (* Phases: 0 = Ready, 1 = Heating, 2 = Cooling. *)\n    localPhase : UINT := UINT#0;\n    localElapsedTicks : UINT := UINT#0;\n    localSensorFault : BOOL := FALSE;\nEND_VAR",
+      "implementation": "(* Sample both inputs once and refresh the displays on every call. *)\nCurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\nlocalSensorFault := (CurrentTemperature < REAL#0.0) OR\n                    (CurrentTemperature > REAL#100.0);\n\n(* Account for the preceding 10 ms interval in its active phase. *)\nCASE localPhase OF\n    UINT#0:\n        localElapsedTicks := UINT#0;\n\n    UINT#1:\n        IF localElapsedTicks < UINT#501 THEN\n            localElapsedTicks := localElapsedTicks + UINT#1;\n        END_IF;\n        IF localElapsedTicks > UINT#500 THEN\n            localPhase := UINT#2;\n            localElapsedTicks := UINT#0;\n        END_IF;\n\n    UINT#2:\n        IF localElapsedTicks < UINT#300 THEN\n            localElapsedTicks := localElapsedTicks + UINT#1;\n        END_IF;\n        IF localElapsedTicks >= UINT#300 THEN\n            localPhase := UINT#0;\n            localElapsedTicks := UINT#0;\n        END_IF;\nEND_CASE;\n\n(* Cooling inhibits heating. Otherwise apply the sampled temperature rules. *)\nIF localPhase <> UINT#2 THEN\n    IF localSensorFault THEN\n        localPhase := UINT#0;\n        localElapsedTicks := UINT#0;\n    ELSIF CurrentTemperature < SetTempDisplay THEN\n        IF localPhase <> UINT#1 THEN\n            localElapsedTicks := UINT#0;\n        END_IF;\n        localPhase := UINT#1;\n    ELSIF CurrentTemperature > SetTempDisplay THEN\n        localPhase := UINT#0;\n        localElapsedTicks := UINT#0;\n    END_IF;\n    (* At valid equality, retain the selected heater state. *)\nEND_IF;\n\nHeaterOutput := (localPhase = UINT#1);\nHeaterStatus := HeaterOutput;\nOverheatProtection := (localPhase = UINT#2);"
+    }
+  ],
+  "duts": []
+}

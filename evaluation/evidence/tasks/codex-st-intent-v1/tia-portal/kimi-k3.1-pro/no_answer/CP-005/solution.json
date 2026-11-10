@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+  "pous": [
+    {
+      "name": "FB_Weld_Gap_Alarm_and_Startup_Inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Weld_Gap_Alarm_and_Startup_Inhibition\"\nVERSION : 1.0\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    PowerUpTickCount : DINT;\n    GapTickCount : LINT;\nEND_VAR\nVAR_TEMP\n    StartupActive : BOOL;\n    DebounceMilliseconds : LINT;\n    RequiredGapTicks : LINT;\nEND_VAR",
+      "implementation": "#StartupActive := (#PowerUpTickCount < 500);\nIF #StartupActive THEN\n    #PowerUpTickCount := #PowerUpTickCount + 1;\nEND_IF;\n\n#Weld_Soft_Start_Active := #StartupActive;\n#Operator_Alert := FALSE;\n\nIF NOT #Weld_E_Stop_NC THEN\n    #GapTickCount := 0;\nELSIF #StartupActive THEN\n    #GapTickCount := 0;\nELSIF NOT #Gap_Exceeded THEN\n    #GapTickCount := 0;\nELSE\n    IF #GapTickCount < LINT#214748365 THEN\n        #GapTickCount := #GapTickCount + 1;\n    END_IF;\n\n    #DebounceMilliseconds := TIME_TO_DINT(#DebounceTime);\n    #RequiredGapTicks := #DebounceMilliseconds / 10;\n    IF (#DebounceMilliseconds MOD 10) <> 0 THEN\n        #RequiredGapTicks := #RequiredGapTicks + 1;\n    END_IF;\n\n    #Operator_Alert := (#GapTickCount >= #RequiredGapTicks);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses exact 10 ms synthetic ticks. Calls 1 through 500 are inhibited; call 501 ends inhibition and performs the first normal monitoring sample. The power-up epoch continues during emergency-stop calls. Because no clarification answers were available, Weld_Soft_Start_Active remains determined solely by the unexpired 5-second power-up window, while an emergency stop forces Operator_Alert FALSE and clears all debounce qualification, including previously completed qualification. After release, a continuously TRUE gap therefore requires full requalification without a new rising edge. DebounceTime is evaluated live on each normal sample and converted to a ceiling count of 10 ms ticks using widened integer arithmetic; the tick counter saturates above the largest positive TIME threshold. Nonpositive DebounceTime values are outside the stated precondition."
+}

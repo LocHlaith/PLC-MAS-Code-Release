@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_AerationBlowerDelayedStart",
+  "notes": "Uses 500 consecutive qualifying 10 ms invocations, including the current invocation, for the 5-second delay. The start count saturates at 65535.",
+  "pous": [
+    {
+      "name": "FB_AerationBlowerDelayedStart",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_AerationBlowerDelayedStart\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    localQualifyingSamples : UINT := UINT#0;\n    localPreviousRun : BOOL := FALSE;\n    localSampledDemand : BOOL := FALSE;\n    localSampledStopInactive : BOOL := FALSE;\nEND_VAR",
+      "implementation": "localSampledDemand := DO_LOW;\nlocalSampledStopInactive := AERATION_E_STOP_NC;\n\nIF localSampledDemand AND localSampledStopInactive THEN\n    IF localQualifyingSamples < UINT#500 THEN\n        localQualifyingSamples := localQualifyingSamples + UINT#1;\n    END_IF;\nELSE\n    localQualifyingSamples := UINT#0;\nEND_IF;\n\nBLOWER_RUN := (localQualifyingSamples = UINT#500);\n\nIF BLOWER_RUN AND NOT localPreviousRun THEN\n    IF AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        AERATION_BLOWER_CYCLE_COUNT := AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\n\nlocalPreviousRun := BLOWER_RUN;"
+    }
+  ],
+  "duts": []
+}

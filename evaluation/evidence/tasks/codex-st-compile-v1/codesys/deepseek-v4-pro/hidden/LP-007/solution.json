@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "No platform incompatibilities. Reset has priority over Enable and an invalid rate; Error is recomputed from both rate inputs on every call. The ramp is linear, clamps to the target, and keeps the output within 0..100 percent.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    localValue : LREAL := LREAL#0.0;\n    localUpStep : LREAL;\n    localDownStep : LREAL;\n    localUpValid : BOOL;\n    localDownValid : BOOL;\nEND_VAR\nVAR CONSTANT\n    localCycleSeconds : LREAL := LREAL#0.01;\n    localMaxRate : LREAL := LREAL#10000.0;\n    localMinOutput : LREAL := LREAL#0.0;\n    localMaxOutput : LREAL := LREAL#100.0;\nEND_VAR",
+      "implementation": "localUpValid := (UpPerSecond > LREAL#0.0) AND (UpPerSecond <= localMaxRate);\nlocalDownValid := (DownPerSecond > LREAL#0.0) AND (DownPerSecond <= localMaxRate);\nError := NOT localUpValid OR NOT localDownValid;\n\nlocalUpStep := UpPerSecond * localCycleSeconds;\nlocalDownStep := DownPerSecond * localCycleSeconds;\n\nIF Reset THEN\n    localValue := localMinOutput;\nELSIF Enable AND localUpValid AND localDownValid THEN\n    IF Target > localValue THEN\n        localValue := localValue + localUpStep;\n        IF localValue > Target THEN\n            localValue := Target;\n        END_IF;\n        IF localValue > localMaxOutput THEN\n            localValue := localMaxOutput;\n        END_IF;\n    ELSIF Target < localValue THEN\n        localValue := localValue - localDownStep;\n        IF localValue < Target THEN\n            localValue := Target;\n        END_IF;\n        IF localValue < localMinOutput THEN\n            localValue := localMinOutput;\n        END_IF;\n    END_IF;\nEND_IF;\n\nOutputValue := localValue;"
+    }
+  ],
+  "duts": []
+}

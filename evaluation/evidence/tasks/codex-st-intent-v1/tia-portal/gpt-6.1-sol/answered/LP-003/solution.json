@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_003",
+  "notes": "Uses Siemens TIA Portal V21 SCL as requested, replacing the original CODESYS format. Both outputs are recomputed on every 10 ms invocation. No external dependencies are required.",
+  "pous": [
+    {
+      "name": "FB_LP_003",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_003\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Command : LREAL;\n    Band : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Correction : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    sampledCommand : LREAL;\n    sampledBand : LREAL;\nEND_VAR",
+      "implementation": "#sampledCommand := #Command;\n#sampledBand := #Band;\n\n#Correction := LREAL#0.0;\n#Error := FALSE;\n\nIF #sampledBand < LREAL#0.0 THEN\n    #Error := TRUE;\nELSIF #sampledCommand > #sampledBand THEN\n    #Correction := #sampledCommand - #sampledBand;\nELSIF #sampledCommand < (-#sampledBand) THEN\n    #Correction := #sampledCommand + #sampledBand;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

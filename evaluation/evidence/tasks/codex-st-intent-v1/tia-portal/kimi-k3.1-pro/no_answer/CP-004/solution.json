@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_jam_pump_debouncing_and_runtime_maintenance\"\nVERSION : 0.1\n   VAR_INPUT\n      VISCOSITY_OK : BOOL;\n      PASTE_E_STOP_NC : BOOL;\n      DebounceTime : TIME;\n      CycleTime : TIME;\n   END_VAR\n\n   VAR_OUTPUT\n      VFD_RUN : BOOL := FALSE;\n      PUMP_MAINT_DUE : BOOL := FALSE;\n      PUMP_RUNTIME_ACC : LTIME := LTIME#0ns;\n   END_VAR\n\n   VAR\n      ViscosityValid : BOOL := FALSE;\n      DebounceElapsed : LTIME := LTIME#0ns;\n      PreviousRun : BOOL := FALSE;\n   END_VAR\n\n   VAR_TEMP\n      SampledViscosityOK : BOOL;\n      SampledEStopPermit : BOOL;\n      DebounceDuration : LTIME;\n      CycleDuration : LTIME;\n   END_VAR",
+      "implementation": "#SampledViscosityOK := #VISCOSITY_OK;\n#SampledEStopPermit := #PASTE_E_STOP_NC;\n#DebounceDuration := TIME_TO_LTIME(#DebounceTime);\n#CycleDuration := TIME_TO_LTIME(#CycleTime);\n\nIF #PreviousRun THEN\n   #PUMP_RUNTIME_ACC := #PUMP_RUNTIME_ACC + #CycleDuration;\nEND_IF;\n\nIF #PUMP_RUNTIME_ACC >= LTIME#500h THEN\n   #PUMP_MAINT_DUE := TRUE;\nEND_IF;\n\nIF NOT #SampledViscosityOK THEN\n   #ViscosityValid := FALSE;\n   #DebounceElapsed := LTIME#0ns;\nELSIF NOT #SampledEStopPermit THEN\n   IF NOT #ViscosityValid THEN\n      #DebounceElapsed := LTIME#0ns;\n   END_IF;\nELSE\n   IF NOT #ViscosityValid THEN\n      #DebounceElapsed := #DebounceElapsed + #CycleDuration;\n      IF #DebounceElapsed >= #DebounceDuration THEN\n         #ViscosityValid := TRUE;\n      END_IF;\n   END_IF;\nEND_IF;\n\n#VFD_RUN := #SampledEStopPermit AND #ViscosityValid;\n#PreviousRun := #VFD_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Runtime accounting uses the previous call's VFD_RUN state: a start-transition call adds nothing, and a stop-transition call adds the final elapsed CycleTime. During an emergency stop with VISCOSITY_OK still TRUE, completed viscosity validity is preserved, while incomplete debounce progress is cleared and qualification remains inhibited until release. These assumptions follow the implementation plan because both clarifications were unavailable. Fresh-instance start values initialize the outputs and internal history. The plan's provisional JamPumpControl name was replaced according to the supplied no-entry-name rule, using the task-title slug because no separate task ID was provided. No external libraries or unsupported features are required. No compilation or behavioral test success is claimed."
+}

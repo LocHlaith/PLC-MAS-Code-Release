@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_006",
+  "pous": [
+    {
+      "name": "FB_LP_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_006\nVAR_INPUT\n    Sample : BOOL;\n    Value : LREAL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Median : LREAL;\n    Count : USINT;\nEND_VAR\nVAR\n    sampleHistory : ARRAY [0..4] OF LREAL;\n    sortedValues : ARRAY [0..4] OF LREAL;\n    previousSample : BOOL;\n    sampleRisingEdge : BOOL;\n    writePosition : INT;\n    activeCount : INT;\n    localIndex : INT;\n    localInner : INT;\n    temporaryValue : LREAL;\nEND_VAR",
+      "implementation": "sampleRisingEdge := Sample AND NOT previousSample;\npreviousSample := Sample;\n\nIF Reset THEN\n    Count := USINT#0;\n    Median := LREAL#0.0;\n    writePosition := 0;\n\n    FOR localIndex := 0 TO 4 DO\n        sampleHistory[localIndex] := LREAL#0.0;\n        sortedValues[localIndex] := LREAL#0.0;\n    END_FOR;\nELSIF sampleRisingEdge THEN\n    sampleHistory[writePosition] := Value;\n    writePosition := writePosition + 1;\n\n    IF writePosition = 5 THEN\n        writePosition := 0;\n    END_IF;\n\n    IF Count < USINT#5 THEN\n        Count := Count + USINT#1;\n    END_IF;\n\n    activeCount := USINT_TO_INT(Count);\n\n    FOR localIndex := 0 TO activeCount - 1 DO\n        sortedValues[localIndex] := sampleHistory[localIndex];\n    END_FOR;\n\n    FOR localIndex := 0 TO activeCount - 2 DO\n        FOR localInner := 0 TO activeCount - 2 - localIndex DO\n            IF sortedValues[localInner] > sortedValues[localInner + 1] THEN\n                temporaryValue := sortedValues[localInner];\n                sortedValues[localInner] := sortedValues[localInner + 1];\n                sortedValues[localInner + 1] := temporaryValue;\n            END_IF;\n        END_FOR;\n    END_FOR;\n\n    CASE activeCount OF\n        1:\n            Median := sortedValues[0];\n        2:\n            Median := (sortedValues[0] + sortedValues[1]) / LREAL#2.0;\n        3:\n            Median := sortedValues[1];\n        4:\n            Median := (sortedValues[1] + sortedValues[2]) / LREAL#2.0;\n        5:\n            Median := sortedValues[2];\n    END_CASE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No clarification answer was available for simultaneous Reset and Sample rising edges. The implementation assumes Reset dominates: Value is discarded, Count and Median are cleared, and the edge is consumed by updating previousSample. Sample history is updated on every invocation, including Reset calls. A circular acquisition buffer preserves oldest-sample replacement order, while median sorting operates only on a copy. No platform incompatibilities are identified for the stated CODESYS V3.5 environment."
+}

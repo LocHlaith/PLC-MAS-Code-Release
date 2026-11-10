@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\nVERSION : '0.1'\nVAR_INPUT\n    Bytes : Array[0..3] of Byte;\n    LittleEndian : Bool;\nEND_VAR\nVAR_OUTPUT\n    Value : DWord;\nEND_VAR",
+      "implementation": "IF #LittleEndian THEN\n    #Value := BYTE_TO_DWORD(#Bytes[0])\n              OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 8)\n              OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 16)\n              OR SHL(IN := BYTE_TO_DWORD(#Bytes[3]), N := 24);\nELSE\n    #Value := SHL(IN := BYTE_TO_DWORD(#Bytes[0]), N := 24)\n              OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := 16)\n              OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := 8)\n              OR BYTE_TO_DWORD(#Bytes[3]);\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Stateless byte-assembly FB. Uses standard SCL byte-to-DWORD conversions, SHL, and bitwise OR; no libraries or hardware access are required. Inputs are read-only and the caller owns the receive buffer. The host is expected to supply BEGIN and END_FUNCTION_BLOCK."
+}

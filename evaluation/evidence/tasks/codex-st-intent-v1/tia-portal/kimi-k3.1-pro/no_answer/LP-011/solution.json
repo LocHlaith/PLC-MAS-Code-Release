@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\nVERSION : 0.1\nVAR_INPUT\n    Bytes : Array[0..3] of Byte;\n    LittleEndian : Bool;\nEND_VAR\nVAR_OUTPUT\n    Value : DWord;\nEND_VAR\nVAR_TEMP\n    AssembledValue : DWord;\nEND_VAR",
+      "implementation": "#AssembledValue := DWORD#16#00000000;\nIF #LittleEndian THEN\n    #AssembledValue := #AssembledValue OR BYTE_TO_DWORD(#Bytes[0]);\n    #AssembledValue := #AssembledValue OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := UINT#8);\n    #AssembledValue := #AssembledValue OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := UINT#16);\n    #AssembledValue := #AssembledValue OR SHL(IN := BYTE_TO_DWORD(#Bytes[3]), N := UINT#24);\nELSE\n    #AssembledValue := #AssembledValue OR SHL(IN := BYTE_TO_DWORD(#Bytes[0]), N := UINT#24);\n    #AssembledValue := #AssembledValue OR SHL(IN := BYTE_TO_DWORD(#Bytes[1]), N := UINT#16);\n    #AssembledValue := #AssembledValue OR SHL(IN := BYTE_TO_DWORD(#Bytes[2]), N := UINT#8);\n    #AssembledValue := #AssembledValue OR BYTE_TO_DWORD(#Bytes[3]);\nEND_IF;\n#Value := #AssembledValue;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a Siemens TIA Portal V21 SCL function block for the configured S7-1500. The output is recomputed on every invocation from the current inputs; no persistent assembly state, timers, external libraries, or helper blocks are used. Each BYTE is widened to DWORD before shifting. The caller-owned Bytes array is read only."
+}

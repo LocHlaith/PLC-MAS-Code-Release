@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "Uses the prescribed 10 ms interval. Reset has priority and clears integration history.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousAcceptedFlow : LREAL := LREAL#0.0;\n    HasPreviousSample : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    CandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := LREAL#0.0;\n    #Error := FALSE;\n    #PreviousAcceptedFlow := LREAL#0.0;\n    #HasPreviousSample := FALSE;\nELSIF NOT #Enable THEN\n    #Error := FALSE;\n    #HasPreviousSample := FALSE;\nELSIF (#Flow < LREAL#0.0) OR (#Flow > LREAL#1000.0) THEN\n    #Error := TRUE;\n    #HasPreviousSample := FALSE;\nELSE\n    #Error := FALSE;\n    IF #HasPreviousSample THEN\n        // Trapezoidal area: sum of endpoint flows times half of 0.010 s.\n        #CandidateVolume := #Volume + ((#PreviousAcceptedFlow + #Flow) * LREAL#0.005);\n        IF #CandidateVolume > LREAL#1.0E9 THEN\n            #Error := TRUE;\n            #HasPreviousSample := FALSE;\n        ELSE\n            #Volume := #CandidateVolume;\n            #PreviousAcceptedFlow := #Flow;\n        END_IF;\n    ELSE\n        #PreviousAcceptedFlow := #Flow;\n        #HasPreviousSample := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_TemperatureControl",
+  "pous": [
+    {
+      "name": "FB_TemperatureControl",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_TemperatureControl\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    tHeaterOn : TIME;\n    tProtection : TIME;\n    bHeaterOn : BOOL;\n    bOverheat : BOOL;\nEND_VAR\nVAR_TEMP\n    bSensorFault : BOOL;\nEND_VAR",
+      "implementation": "#CurrentTemperature := #TemperatureSensorInput;\n#SetTempDisplay := #SetTemperature;\n\n#bSensorFault := (#TemperatureSensorInput < 0.0) OR (#TemperatureSensorInput > 100.0);\n\nIF #bOverheat THEN\n    #tHeaterOn := T#0MS;\n    #tProtection := #tProtection + T#10MS;\n    IF #tProtection >= T#3S THEN\n        #bOverheat := FALSE;\n        #tProtection := T#0MS;\n    END_IF;\n    #bHeaterOn := FALSE;\nELSE\n    #tProtection := T#0MS;\n    IF #bSensorFault THEN\n        #bHeaterOn := FALSE;\n        #tHeaterOn := T#0MS;\n    ELSIF #TemperatureSensorInput < #SetTemperature THEN\n        #bHeaterOn := TRUE;\n        #tHeaterOn := #tHeaterOn + T#10MS;\n    ELSIF #TemperatureSensorInput > #SetTemperature THEN\n        #bHeaterOn := FALSE;\n        #tHeaterOn := T#0MS;\n    ELSE\n        IF #bHeaterOn THEN\n            #tHeaterOn := #tHeaterOn + T#10MS;\n        ELSE\n            #tHeaterOn := T#0MS;\n        END_IF;\n    END_IF;\n\n    IF #bHeaterOn AND (#tHeaterOn > T#5S) THEN\n        #bOverheat := TRUE;\n        #bHeaterOn := FALSE;\n        #tHeaterOn := T#0MS;\n        #tProtection := T#0MS;\n    END_IF;\nEND_IF;\n\n#HeaterOutput := #bHeaterOn;\n#HeaterStatus := #bHeaterOn;\n#OverheatProtection := #bOverheat;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features. At equal temperature the heater retains its previous state; a sensor fault forces the heater off and resets the continuous-run timer."
+}

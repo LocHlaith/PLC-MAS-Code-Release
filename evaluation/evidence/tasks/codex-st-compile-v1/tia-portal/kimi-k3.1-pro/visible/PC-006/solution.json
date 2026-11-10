@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      Left : Bool;\n      Right : Bool;\n      Permit : Bool;\n   END_VAR\n\n   VAR_OUTPUT\n      RunLeft : Bool;\n      RunRight : Bool;\n      Conflict : Bool;\n   END_VAR\n\n   VAR\n      leftOffTicks : Int := 10;\n      rightOffTicks : Int := 10;\n   END_VAR",
+      "implementation": "IF #RunLeft THEN\n   #leftOffTicks := 0;\nELSE\n   IF #leftOffTicks < 10 THEN\n      #leftOffTicks := #leftOffTicks + 1;\n   END_IF;\nEND_IF;\n\nIF #RunRight THEN\n   #rightOffTicks := 0;\nELSE\n   IF #rightOffTicks < 10 THEN\n      #rightOffTicks := #rightOffTicks + 1;\n   END_IF;\nEND_IF;\n\n#Conflict := #Left AND #Right;\n\n#RunLeft := #Permit AND #Left AND NOT #Right AND (#rightOffTicks >= 10);\n#RunRight := #Permit AND #Right AND NOT #Left AND (#leftOffTicks >= 10);"
+    }
+  ],
+  "duts": [],
+  "notes": "Persistent counters measure the preceding command's off-time in exact 10 ms invocation ticks and saturate at 10 ticks (100 ms). They continue advancing while Permit is FALSE. Initial counter values of 10 allow either direction immediately from a fresh instance."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    Tick : BOOL;\n    Signals : ARRAY[1..5] OF BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Data : ARRAY[1..20] OF BOOL;\n    Frames : USINT;\n    Finished : BOOL;\nEND_VAR\nVAR\n    PreviousTick : BOOL;\nEND_VAR\nVAR_TEMP\n    SampledTick : BOOL;\n    SampledReset : BOOL;\n    SampledSignals : ARRAY[1..5] OF BOOL;\n    TickRising : BOOL;\n    FrameOffset : INT;\n    ChannelIndex : INT;\n    DataIndex : INT;\nEND_VAR",
+      "implementation": "#SampledTick := #Tick;\n#SampledReset := #Reset;\nFOR #ChannelIndex := 1 TO 5 DO\n    #SampledSignals[#ChannelIndex] := #Signals[#ChannelIndex];\nEND_FOR;\n\n#TickRising := #SampledTick AND NOT #PreviousTick;\n#PreviousTick := #SampledTick;\n\nIF #SampledReset THEN\n    FOR #DataIndex := 1 TO 20 DO\n        #Data[#DataIndex] := FALSE;\n    END_FOR;\n    #Frames := 0;\n    #Finished := FALSE;\nELSIF NOT #Finished AND #TickRising AND (#Frames < 4) THEN\n    #FrameOffset := USINT_TO_INT(#Frames) * 5;\n    FOR #ChannelIndex := 1 TO 5 DO\n        #Data[#FrameOffset + #ChannelIndex] := #SampledSignals[#ChannelIndex];\n    END_FOR;\n    #Frames := #Frames + 1;\n    IF #Frames = 4 THEN\n        #Finished := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented for TIA Portal V21 SCL. Reset is assumed to dominate a simultaneous Tick rising edge and suppress acquisition for that invocation. Raw Tick history updates on every invocation, including Reset and completed calls, so a Tick held TRUE through Reset does not create another rising edge. Fresh-instance defaults provide cleared Data, Frames = 0, Finished = FALSE, and FALSE Tick history."
+}

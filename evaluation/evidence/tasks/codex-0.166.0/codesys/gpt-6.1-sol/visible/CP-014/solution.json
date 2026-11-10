@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4Parser",
+  "notes": "No task ID was supplied; the entry point is named FB_IPv4Parser.",
+  "pous": [
+    {
+      "name": "FB_IPv4Parser",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_IPv4Parser\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    textLength : INT;\n    position : INT;\n    segmentCount : INT;\n    digitCount : INT;\n    segmentValue : UDINT;\n    assembledValue : UDINT;\n    currentChar : STRING(1);\n    valid : BOOL;\nEND_VAR",
+      "implementation": "ipValue := UDINT#0;\ntextLength := LEN(ipText);\nsegmentCount := 1;\ndigitCount := 0;\nsegmentValue := UDINT#0;\nassembledValue := UDINT#0;\nvalid := (textLength >= 7) AND (textLength <= 15);\n\nIF valid THEN\n    FOR position := 1 TO textLength DO\n        currentChar := MID(ipText, 1, position);\n\n        IF (currentChar >= '0') AND (currentChar <= '9') THEN\n            digitCount := digitCount + 1;\n            IF digitCount > 3 THEN\n                valid := FALSE;\n                EXIT;\n            END_IF;\n\n            segmentValue := segmentValue * UDINT#10 + STRING_TO_UDINT(currentChar);\n            IF segmentValue > UDINT#255 THEN\n                valid := FALSE;\n                EXIT;\n            END_IF;\n\n        ELSIF currentChar = '.' THEN\n            IF (digitCount = 0) OR (segmentCount >= 4) THEN\n                valid := FALSE;\n                EXIT;\n            END_IF;\n\n            assembledValue := assembledValue * UDINT#256 + segmentValue;\n            segmentCount := segmentCount + 1;\n            segmentValue := UDINT#0;\n            digitCount := 0;\n\n        ELSE\n            valid := FALSE;\n            EXIT;\n        END_IF;\n    END_FOR;\n\n    IF valid AND (segmentCount = 4) AND (digitCount > 0) THEN\n        ipValue := assembledValue * UDINT#256 + segmentValue;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

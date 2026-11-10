@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_MovingAverage",
+  "pous": [
+    {
+      "name": "FB_MovingAverage",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_MovingAverage\"\nVERSION : '1.0'\nVAR_INPUT\n    cyclicExecution : Bool;\n    trigger : Bool;\n    value : LReal;\n    windowSize : Int;\n    reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    average : LReal;\n    windowSizeReached : Bool;\n    error : Bool;\n    status : Word;\nEND_VAR\nVAR\n    buffer : Array[0..99] of LReal;\n    sum : LReal;\n    count : Int;\n    writeIndex : Int;\n    prevTrigger : Bool;\nEND_VAR\nVAR_TEMP\n    sampleRequest : Bool;\nEND_VAR",
+      "implementation": "IF (#windowSize < 1) OR (#windowSize > 100) THEN\n    #error := TRUE;\n    #status := W#16#8200;\n    #prevTrigger := #trigger;\nELSE\n    #error := FALSE;\n    #status := W#16#0000;\n    IF #reset THEN\n        #count := 0;\n        #writeIndex := 0;\n        #sum := 0.0;\n        #average := 0.0;\n        #windowSizeReached := FALSE;\n        #prevTrigger := #trigger;\n    ELSE\n        #sampleRequest := FALSE;\n        IF #cyclicExecution THEN\n            #sampleRequest := TRUE;\n        ELSIF (#trigger = TRUE) AND (#prevTrigger = FALSE) THEN\n            #sampleRequest := TRUE;\n        END_IF;\n        #prevTrigger := #trigger;\n        IF #sampleRequest THEN\n            IF #count < #windowSize THEN\n                #buffer[#writeIndex] := #value;\n                #sum := #sum + #value;\n                #count := #count + 1;\n                #writeIndex := #writeIndex + 1;\n                IF #writeIndex >= #windowSize THEN\n                    #writeIndex := 0;\n                END_IF;\n            ELSE\n                #sum := #sum - #buffer[#writeIndex] + #value;\n                #buffer[#writeIndex] := #value;\n                #writeIndex := (#writeIndex + 1) MOD #windowSize;\n            END_IF;\n            #average := #sum / INT_TO_LREAL(#count);\n            IF #count >= #windowSize THEN\n                #windowSizeReached := TRUE;\n            ELSE\n                #windowSizeReached := FALSE;\n            END_IF;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Assumptions: no entry name or task ID was supplied, so the block is named FB_MovingAverage. windowSize validation takes precedence over reset and sampling, so an invalid window reports error TRUE and status W#16#8200 while skipping both reset and sampling. Reset is applied before sampling, suppresses a same-call sample, and drives average to 0.0. Trigger history is refreshed on every call; trigger-based sampling uses a FALSE-to-TRUE edge and is ignored while cyclicExecution is TRUE. The internal count is widened to LREAL via INT_TO_LREAL before division."
+}

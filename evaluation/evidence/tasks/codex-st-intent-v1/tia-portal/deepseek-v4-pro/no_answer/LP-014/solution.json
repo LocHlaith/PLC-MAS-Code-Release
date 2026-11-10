@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_014",
+  "pous": [
+    {
+      "name": "FB_LP_014",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_014\"\nVERSION : 0.1\nVAR_INPUT\n    InputValue : LREAL;\n    X : ARRAY[0..4] OF LREAL;\n    Y : ARRAY[0..4] OF LREAL;\nEND_VAR\nVAR_OUTPUT\n    Value : LREAL;\n    Clamped : BOOL;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    i : INT;\n    ratio : LREAL;\nEND_VAR",
+      "implementation": "#Value := 0.0;\n#Clamped := FALSE;\n#Error := FALSE;\n\nFOR #i := 0 TO 4 DO\n    IF NOT ((#X[#i] >= -1.0E6) AND (#X[#i] <= 1.0E6)) THEN\n        #Error := TRUE;\n    END_IF;\n    IF NOT ((#Y[#i] >= -1.0E6) AND (#Y[#i] <= 1.0E6)) THEN\n        #Error := TRUE;\n    END_IF;\nEND_FOR;\n\nIF NOT #Error THEN\n    FOR #i := 0 TO 3 DO\n        IF (#X[#i + 1] - #X[#i]) < 0.001 THEN\n            #Error := TRUE;\n        END_IF;\n    END_FOR;\nEND_IF;\n\nIF #Error THEN\n    #Value := 0.0;\n    #Clamped := FALSE;\n    RETURN;\nEND_IF;\n\nIF #InputValue < #X[0] THEN\n    #Value := #Y[0];\n    #Clamped := TRUE;\nELSIF #InputValue > #X[4] THEN\n    #Value := #Y[4];\n    #Clamped := TRUE;\nELSE\n    #Clamped := FALSE;\n    FOR #i := 0 TO 3 DO\n        IF (#InputValue >= #X[#i]) AND (#InputValue <= #X[#i + 1]) THEN\n            #ratio := (#InputValue - #X[#i]) / (#X[#i + 1] - #X[#i]);\n            #Value := #Y[#i] + #ratio * (#Y[#i + 1] - #Y[#i]);\n        END_IF;\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as an SCL FUNCTION_BLOCK for TIA Portal V21/S7-1500 while preserving the requested public signature and directions. Table-coordinate finiteness is validated through the [-1.0E6, 1.0E6] magnitude check: NaN fails the range comparisons and infinities exceed the bound, so no IS_FINITE-style helper is required. Clamped uses strict endpoint comparisons, so equality at X[0] or X[4] interpolates with Clamped FALSE. No external libraries or unsupported features are used."
+}

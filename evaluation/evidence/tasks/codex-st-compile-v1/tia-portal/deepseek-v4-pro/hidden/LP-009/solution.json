@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\nVERSION : 0.1\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    lastFlow : LREAL;\n    hasLast : BOOL;\nEND_VAR\nVAR_TEMP\n    deltaVolume : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := 0.0;\n    #Error := FALSE;\n    #lastFlow := 0.0;\n    #hasLast := FALSE;\nELSIF #Enable THEN\n    IF (#Flow < 0.0) OR (#Flow > 1000.0) THEN\n        #Error := TRUE;\n        #hasLast := FALSE;\n    ELSIF #hasLast THEN\n        #deltaVolume := ((#lastFlow + #Flow) / 2.0) * 0.01;\n        IF (#Volume + #deltaVolume) > 1000000000.0 THEN\n            #Error := TRUE;\n            #hasLast := FALSE;\n        ELSE\n            #Volume := #Volume + #deltaVolume;\n            #Error := FALSE;\n            #lastFlow := #Flow;\n        END_IF;\n    ELSE\n        #lastFlow := #Flow;\n        #hasLast := TRUE;\n        #Error := FALSE;\n    END_IF;\nELSE\n    #Error := FALSE;\n    #hasLast := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Trapezoidal integration uses the 10 ms cycle, so each accepted interval contributes ((previous + current) / 2) * 0.01 litres. Reset clears the total, integration history and Error. A disabled call, an out-of-range enabled sample, or an interval that would exceed 1.0E9 litres breaks continuity without changing the accumulated volume. No external libraries or unsupported features are used."
+}

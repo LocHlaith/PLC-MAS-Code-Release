@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_006\"\nVERSION : 0.1\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL;\n    RunRight : BOOL;\n    Conflict : BOOL;\nEND_VAR\nVAR\n    LeftOffTicks : INT := 10;\n    RightOffTicks : INT := 10;\nEND_VAR\nVAR_TEMP\n    SampledLeft : BOOL;\n    SampledRight : BOOL;\n    SampledPermit : BOOL;\n    NextRunLeft : BOOL;\n    NextRunRight : BOOL;\nEND_VAR",
+      "implementation": "#SampledLeft := #Left;\n#SampledRight := #Right;\n#SampledPermit := #Permit;\n\n#Conflict := #SampledLeft AND #SampledRight;\n#NextRunLeft := FALSE;\n#NextRunRight := FALSE;\n\nIF #RunLeft THEN\n    #LeftOffTicks := 0;\nELSIF #LeftOffTicks < 10 THEN\n    #LeftOffTicks := #LeftOffTicks + 1;\nEND_IF;\n\nIF #RunRight THEN\n    #RightOffTicks := 0;\nELSIF #RightOffTicks < 10 THEN\n    #RightOffTicks := #RightOffTicks + 1;\nEND_IF;\n\nIF #SampledPermit AND NOT (#SampledLeft AND #SampledRight) THEN\n    IF #SampledLeft AND NOT #SampledRight THEN\n        IF #RightOffTicks >= 10 THEN\n            #NextRunLeft := TRUE;\n        END_IF;\n    ELSIF #SampledRight AND NOT #SampledLeft THEN\n        IF #LeftOffTicks >= 10 THEN\n            #NextRunRight := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n\nIF #RunLeft OR #NextRunLeft THEN\n    #LeftOffTicks := 0;\nEND_IF;\n\nIF #RunRight OR #NextRunRight THEN\n    #RightOffTicks := 0;\nEND_IF;\n\n#RunLeft := #NextRunLeft;\n#RunRight := #NextRunRight;"
+    }
+  ],
+  "duts": [],
+  "notes": "Packaging follows the specified TIA Portal V21 SCL target rather than literal CODESYS V3 source; the public names, directions, types, and intended behavior are preserved. Each release interval uses exact 10 ms invocation ticks and saturates at 10 ticks. The counters start at 10 so a fresh instance is immediately ready for either direction, while output Boolean storage starts FALSE. A command-removal call sets that command's off duration to zero; subsequent off calls advance it, including during Permit loss and conflicts. No external libraries or system functions are used."
+}

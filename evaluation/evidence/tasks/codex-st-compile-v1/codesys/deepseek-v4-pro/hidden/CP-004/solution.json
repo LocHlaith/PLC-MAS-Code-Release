@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_jam_pump_debouncing_and_runtime_maintenance",
+  "pous": [
+    {
+      "name": "FB_jam_pump_debouncing_and_runtime_maintenance",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_jam_pump_debouncing_and_runtime_maintenance\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    localDebounceElapsed : TIME;\n    localViscosityValid : BOOL;\n    localAccumRuntime : LTIME;\nEND_VAR",
+      "implementation": "localViscosityValid := FALSE;\nIF PASTE_E_STOP_NC THEN\n    IF VISCOSITY_OK THEN\n        localDebounceElapsed := localDebounceElapsed + CycleTime;\n    ELSE\n        localDebounceElapsed := T#0s;\n    END_IF;\n    localViscosityValid := localDebounceElapsed >= DebounceTime;\nELSE\n    localDebounceElapsed := T#0s;\nEND_IF;\nVFD_RUN := PASTE_E_STOP_NC AND localViscosityValid;\nIF VFD_RUN THEN\n    localAccumRuntime := localAccumRuntime + TIME_TO_LTIME(CycleTime);\nEND_IF;\nPUMP_RUNTIME_ACC := localAccumRuntime;\nPUMP_MAINT_DUE := localAccumRuntime >= LTIME#500h;"
+    }
+  ],
+  "duts": [],
+  "notes": ""
+}

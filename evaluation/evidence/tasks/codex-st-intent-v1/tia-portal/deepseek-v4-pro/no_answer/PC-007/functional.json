@@ -1,0 +1,77 @@
+{
+  "task_id": "PC-007",
+  "collection": "process_control",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "14dba6ac6f3019906959bc37537febd2cd3d5468b0b1b168a16fd86b5ca7ac8e",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 43
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "fail",
+      "assertions": 12
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 14
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 16
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "assertions": 18
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "assertions": 20
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "assertions": 22
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "assertions": 24
+    }
+  ],
+  "assertions": 184,
+  "passed_assertions": 183,
+  "failed_assertions": [
+    {
+      "case_id": "T03",
+      "tick": 1,
+      "expression": "#subject3.Free",
+      "expected": "9",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0050",
+      "actual_type": "USInt",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[50]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[50]",
+      "executed": true,
+      "passed": false,
+      "actual": "0"
+    }
+  ]
+}

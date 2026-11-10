@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_005",
+  "pous": [
+    {
+      "name": "FB_PC_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_PC_005\"\nVERSION : 0.1\n   VAR_INPUT\n      Tick : Bool;\n      Signals : Array[1..5] of Bool;\n      Reset : Bool;\n   END_VAR\n\n   VAR_OUTPUT\n      Data : Array[1..20] of Bool;\n      Frames : USInt;\n      Finished : Bool;\n   END_VAR\n\n   VAR\n      tickMemory : Bool;\n   END_VAR\n\n   VAR_TEMP\n      channel : Int;\n      dataIndex : Int;\n      frameOffset : Int;\n   END_VAR",
+      "implementation": "IF #Reset THEN\n   #Frames := 0;\n   #Finished := FALSE;\n\n   FOR #dataIndex := 1 TO 20 DO\n      #Data[#dataIndex] := FALSE;\n   END_FOR;\nELSE\n   IF #Tick AND NOT #tickMemory AND NOT #Finished THEN\n      #frameOffset := USINT_TO_INT(#Frames) * 5;\n\n      FOR #channel := 1 TO 5 DO\n         #Data[#frameOffset + #channel] := #Signals[#channel];\n      END_FOR;\n\n      #Frames := #Frames + USINT#1;\n\n      IF #Frames = 4 THEN\n         #Finished := TRUE;\n      END_IF;\n   END_IF;\nEND_IF;\n\n#tickMemory := #Tick;"
+    }
+  ],
+  "duts": [],
+  "notes": "Reset has priority and clears all frame data, the frame count, and completion status. Tick history is updated on every invocation so acquisition after Reset still requires a FALSE-to-TRUE Tick transition. Completed recordings remain unchanged until Reset. No unsupported features are used."
+}

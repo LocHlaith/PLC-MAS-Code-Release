@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_002",
+  "pous": [
+    {
+      "name": "FB_LP_002",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_002\nVAR_INPUT\n    Gray : WORD;\n    Width : USINT;\nEND_VAR\nVAR_OUTPUT\n    Position : UINT;\n    Error : BOOL;\nEND_VAR\nVAR\n    localMask : WORD;\n    localAcc : WORD;\n    localIndex : INT;\n    localShift : INT;\nEND_VAR",
+      "implementation": "IF (Width < USINT#1) OR (Width > USINT#16) THEN\n    Position := 0;\n    Error := TRUE;\nELSE\n    localShift := USINT_TO_INT(Width);\n    IF localShift < 16 THEN\n        localMask := SHL(WORD#16#FFFF, localShift);\n    ELSE\n        localMask := WORD#16#0000;\n    END_IF;\n    IF (Gray AND localMask) <> WORD#16#0000 THEN\n        Position := 0;\n        Error := TRUE;\n    ELSE\n        localAcc := Gray;\n        FOR localIndex := 1 TO 15 DO\n            localAcc := localAcc XOR SHR(Gray, localIndex);\n        END_FOR;\n        Position := WORD_TO_UINT(localAcc);\n        Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Decodes the least-significant Width bits of Gray as reflected binary code. Width 0 or greater than 16, or any set bit at positions Width through 15, yields Position 0 with Error TRUE. Valid readings fold Gray with Gray shifted right by 1 through 15 and clear Error. The 16-bit shift edge is avoided by treating Width equal to 16 as an all-zero unused-bit mask."
+}

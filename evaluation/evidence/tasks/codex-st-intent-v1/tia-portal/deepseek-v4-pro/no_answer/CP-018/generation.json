@@ -1,0 +1,88 @@
+{
+  "task_id": "CP-018",
+  "status": "compiled",
+  "elapsed_seconds": 1047.605,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "usage": {
+          "input_tokens": 15812,
+          "cached_input_tokens": 7168,
+          "output_tokens": 25612
+        },
+        "process": {
+          "elapsed_seconds": 280.849
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "f3625f8b51b7562e694f5c6c71b99254bc167fe4deddf1151d24801a182d9675"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "f3625f8b51b7562e694f5c6c71b99254bc167fe4deddf1151d24801a182d9675",
+        "warning_count": 0,
+        "error_count": 12,
+        "elapsed_seconds": 32.2045025
+      }
+    },
+    {
+      "attempt": 1,
+      "generation": {
+        "usage": {
+          "input_tokens": 17908,
+          "cached_input_tokens": 7168,
+          "output_tokens": 32221
+        },
+        "process": {
+          "elapsed_seconds": 350.835
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "7689fb4f37146881757ca0069a60e65c6a591e36a911fbfc81c78ea849b59ca4"
+      },
+      "compile": {
+        "status": "compile_error",
+        "solution_sha256": "7689fb4f37146881757ca0069a60e65c6a591e36a911fbfc81c78ea849b59ca4",
+        "warning_count": 0,
+        "error_count": 2,
+        "elapsed_seconds": 44.520769699999995
+      }
+    },
+    {
+      "attempt": 2,
+      "generation": {
+        "usage": {
+          "input_tokens": 17368,
+          "cached_input_tokens": 7168,
+          "output_tokens": 8898
+        },
+        "process": {
+          "elapsed_seconds": 101.103
+        },
+        "reused_from": false,
+        "status": "pass",
+        "solution_sha256": "f14574096ef9ee6339ee02f89fb854127f2f9273752c25025632f505343b2268"
+      },
+      "compile": {
+        "status": "pass",
+        "solution_sha256": "f14574096ef9ee6339ee02f89fb854127f2f9273752c25025632f505343b2268",
+        "warning_count": 0,
+        "error_count": 0,
+        "elapsed_seconds": 34.4377122
+      }
+    }
+  ],
+  "planning": {
+    "usage": {
+      "input_tokens": 12801,
+      "cached_input_tokens": 7808,
+      "output_tokens": 18929
+    },
+    "process": {
+      "elapsed_seconds": 198.918
+    },
+    "reused_from": false,
+    "status": "pass"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "entry_point": "FB_Multi_Pump_Switching_Control_System",
+  "pous": [
+    {
+      "name": "FB_Multi_Pump_Switching_Control_System",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Multi_Pump_Switching_Control_System\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    mode : BOOL;\n    start : BOOL;\n    stop : BOOL;\nEND_VAR\nVAR_IN_OUT\n    pumpGroup : ARRAY[1..5] OF \"ST_Pump\";\nEND_VAR\nVAR\n    enabled : BOOL := FALSE;\n    startPrev : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ena : BOOL;\n    riseStart : BOOL;\n    i : INT;\n    r : INT;\n    j : INT;\n    bestIdx : INT;\n    bestPrio : INT;\n    selected : ARRAY[1..5] OF BOOL;\nEND_VAR",
+      "implementation": "#riseStart := #start AND NOT #startPrev;\nIF #stop THEN\n    #enabled := FALSE;\nELSIF #riseStart THEN\n    #enabled := TRUE;\nEND_IF;\n#startPrev := #start;\n#ena := #enabled;\nIF NOT #mode THEN\n    FOR #i := 1 TO 5 BY 1 DO\n        #pumpGroup[#i].RunComd := #ena AND #pumpGroup[#i].selection;\n    END_FOR;\nELSE\n    FOR #i := 1 TO 5 BY 1 DO\n        #selected[#i] := FALSE;\n    END_FOR;\n    FOR #r := 1 TO 3 BY 1 DO\n        #bestIdx := 0;\n        #bestPrio := -32768;\n        FOR #j := 1 TO 5 BY 1 DO\n            IF NOT #selected[#j] THEN\n                IF #bestIdx = 0 THEN\n                    #bestIdx := #j;\n                    #bestPrio := #pumpGroup[#j].priority;\n                ELSE\n                    IF #pumpGroup[#j].priority > #bestPrio THEN\n                        #bestIdx := #j;\n                        #bestPrio := #pumpGroup[#j].priority;\n                    END_IF;\n                END_IF;\n            END_IF;\n        END_FOR;\n        IF #bestIdx <> 0 THEN\n            #selected[#bestIdx] := TRUE;\n        END_IF;\n    END_FOR;\n    FOR #i := 1 TO 5 BY 1 DO\n        #pumpGroup[#i].RunComd := #ena AND #selected[#i];\n    END_FOR;\nEND_IF;"
+    }
+  ],
+  "duts": [
+    {
+      "name": "ST_Pump",
+      "declaration": "TYPE \"ST_Pump\"\nVERSION : 0.1\nSTRUCT\n    priority : INT;\n    selection : BOOL;\n    RunComd : BOOL;\nEND_STRUCT\nEND_TYPE"
+    }
+  ],
+  "notes": "No unsupported features. Entry point was not named in the task, so it was derived from the task title. The enable latch uses a rising edge on start with a level-dominant stop. Priority ties in automatic mode favor lower indices. Only RunComd is written; priority and selection are preserved."
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_005",
+  "pous": [
+    {
+      "name": "FB_LP_005",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_005\"\nVERSION : 0.1\nVAR_INPUT\n    Sample : Bool;\n    Value : LReal;\n    Reset : Bool;\nEND_VAR\nVAR_OUTPUT\n    Minimum : LReal;\n    Maximum : LReal;\n    Valid : Bool;\nEND_VAR\nVAR\n    prevSample : Bool;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Minimum := LREAL#0.0;\n    #Maximum := LREAL#0.0;\n    #Valid := FALSE;\nELSIF #Sample AND NOT #prevSample THEN\n    IF NOT #Valid THEN\n        #Minimum := #Value;\n        #Maximum := #Value;\n        #Valid := TRUE;\n    ELSE\n        IF #Value < #Minimum THEN\n            #Minimum := #Value;\n        END_IF;\n        IF #Value > #Maximum THEN\n            #Maximum := #Value;\n        END_IF;\n    END_IF;\nEND_IF;\n#prevSample := #Sample;"
+    }
+  ],
+  "duts": [],
+  "notes": "Rising-edge sample gating with reset priority. The edge history is refreshed on every scan so a Sample that is already TRUE during Reset is not re-accepted after the reset."
+}

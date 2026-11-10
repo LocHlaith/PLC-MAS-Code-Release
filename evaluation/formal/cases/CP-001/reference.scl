@@ -1,0 +1,65 @@
+FUNCTION_BLOCK "FB_Filling_Line_Control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : '0.1'
+VAR_INPUT
+    bottleSensor : Bool;
+    cleaningConfirmButton : Bool;
+    fillingConfirmButton : Bool;
+    cappingConfirmButton : Bool;
+    packingConfirmButton : Bool;
+    finishedButton : Bool;
+END_VAR
+VAR_OUTPUT
+    Pump_Motor : Bool;
+    Filling_Valve : Bool;
+    Capping_Machine : Bool;
+    Packing_Machine : Bool;
+    Completion_Light : Bool;
+END_VAR
+VAR
+    q : Int;
+    wasCleaning : BOOL;
+    wasFilling : BOOL;
+    wasCapping : BOOL;
+    wasPacking : BOOL;
+    wasFinished : BOOL;
+END_VAR
+BEGIN
+IF #q = 0 THEN
+    IF #bottleSensor THEN
+        #q := 1;
+    END_IF;
+ELSIF #q = 1 THEN
+    IF #cleaningConfirmButton AND NOT #wasCleaning THEN
+        #q := 2;
+    END_IF;
+ELSIF #q = 2 THEN
+    IF #fillingConfirmButton AND NOT #wasFilling THEN
+        #q := 3;
+    END_IF;
+ELSIF #q = 3 THEN
+    IF #cappingConfirmButton AND NOT #wasCapping THEN
+        #q := 4;
+    END_IF;
+ELSIF #q = 4 THEN
+    IF #packingConfirmButton AND NOT #wasPacking THEN
+        #q := 5;
+    END_IF;
+ELSIF #q = 5 THEN
+    IF #finishedButton AND NOT #wasFinished THEN
+        #q := 0;
+    END_IF;
+END_IF;
+
+#Pump_Motor := (#q = 1);
+#Filling_Valve := (#q = 2);
+#Capping_Machine := (#q = 3);
+#Packing_Machine := (#q = 4);
+#Completion_Light := (#q = 5);
+// Consume every confirmation, including presses outside its active phase.
+#wasCleaning := #cleaningConfirmButton;
+#wasFilling := #fillingConfirmButton;
+#wasCapping := #cappingConfirmButton;
+#wasPacking := #packingConfirmButton;
+#wasFinished := #finishedButton;
+END_FUNCTION_BLOCK

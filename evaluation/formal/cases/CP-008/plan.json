@@ -1,0 +1,21 @@
+{
+  "kind": "decomposed",
+  "covered_properties": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "reviewed_source_sha256": "811646c86d9f0900eb4e7925c5958e30e7c7c57e785bd97f8b5bcb0706037f88",
+  "evaluation_prompt_sha256": "00cd8ff701e4ec956676e5e34e3cbd811dfe25712210200d397a6b3b347178b1",
+  "proof_sha256": "8580ff40b46f9536fc46bbe5a67366acb14c1a5034183a24b85d9c48423dfeab",
+  "lemmas": [
+    {
+      "file": "arbitrary-channel-and-output-bit.scl",
+      "sha256": "d3f53f9a5dd90f95e67bcfa3d3efa5ed6a69143ffed09bf479ff92ab3cfe0e34",
+      "timeout": 30
+    }
+  ],
+  "termination_argument": "Complete control/copy induction and full-domain IEEE arithmetic bounds; all source/helper loops have explicit finite ranks."
+}

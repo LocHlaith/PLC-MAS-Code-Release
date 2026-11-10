@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_009",
+  "pous": [
+    {
+      "name": "FB_PC_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_009\nVAR_INPUT\n    LowLevel : BOOL;\n    Leak : BOOL;\n    Acknowledge : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Valve : BOOL;\n    Alarm : BOOL;\n    Cause : USINT;\nEND_VAR\nVAR\n    localPreviousAcknowledge : BOOL;\n    localAcknowledgeRising : BOOL;\n    localLowLevelSamples : DINT;\n    localRefillTicks : DINT;\nEND_VAR",
+      "implementation": "localAcknowledgeRising := Acknowledge AND NOT localPreviousAcknowledge;\nlocalPreviousAcknowledge := Acknowledge;\n\nIF Leak THEN\n    Valve := FALSE;\n    Alarm := TRUE;\n    Cause := USINT#1;\n    localLowLevelSamples := 0;\n    localRefillTicks := 0;\nELSE\n    IF Alarm AND localAcknowledgeRising AND NOT LowLevel THEN\n        Alarm := FALSE;\n        Cause := USINT#0;\n        localLowLevelSamples := 0;\n        localRefillTicks := 0;\n    END_IF;\n\n    IF Alarm THEN\n        Valve := FALSE;\n        localLowLevelSamples := 0;\n        localRefillTicks := 0;\n    ELSIF NOT LowLevel THEN\n        Valve := FALSE;\n        localLowLevelSamples := 0;\n        localRefillTicks := 0;\n    ELSIF Valve THEN\n        localLowLevelSamples := 0;\n        localRefillTicks := localRefillTicks + 1;\n        IF localRefillTicks >= 3000 THEN\n            Valve := FALSE;\n            Alarm := TRUE;\n            Cause := USINT#2;\n            localRefillTicks := 0;\n        END_IF;\n    ELSE\n        localRefillTicks := 0;\n        IF localLowLevelSamples < 20 THEN\n            localLowLevelSamples := localLowLevelSamples + 1;\n        END_IF;\n        IF localLowLevelSamples >= 20 THEN\n            Valve := TRUE;\n            localLowLevelSamples := 0;\n            localRefillTicks := 0;\n        END_IF;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses 20 consecutive invocations for low-level qualification and 3000 subsequent 10 ms invocations for the refill timeout. Acknowledgment requires a rising edge while no leak is present and low-level demand is withdrawn. No platform incompatibilities identified."
+}

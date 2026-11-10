@@ -1,0 +1,175 @@
+{
+  "task_id": "CP-012",
+  "collection": "course_public",
+  "difficulty": "medium",
+  "status": "completed",
+  "solution_sha256": "458ed359a1f2f059efe4ba9c9de99fc4119cf4f24824dfedb73c9afeaf6f2464",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 11
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 10
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 10
+    }
+  ],
+  "assertions": 97,
+  "passed_assertions": 89,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 6,
+      "expression": "#subject1.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0009",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[9]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[9]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T04",
+      "tick": 501,
+      "expression": "#subject4.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0027",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[27]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[27]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 51,
+      "expression": "#subject5.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0038",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[38]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[38]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 9,
+      "expression": "#subject6.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0049",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[49]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[49]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 6,
+      "expression": "#subject7.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0060",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[60]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[60]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 3,
+      "expression": "#subject8.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0071",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[71]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[71]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 2,
+      "expression": "#subject9.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0081",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[81]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[81]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 2,
+      "expression": "#subject10.THICKNESS_ALARM",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0091",
+      "actual_type": "BOOL",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[91]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[91]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    }
+  ]
+}

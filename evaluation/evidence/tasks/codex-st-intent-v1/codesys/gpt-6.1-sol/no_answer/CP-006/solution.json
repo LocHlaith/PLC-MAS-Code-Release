@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_aeration_blower_delayed_start",
+  "notes": "The entry-point name is derived from the task title. Timing starts at zero on the first eligible call and reaches 5 seconds on the 501st consecutive eligible call. The assumed UINT overflow behavior is to wrap from 65535 to 0 on the next blower start.",
+  "pous": [
+    {
+      "name": "FB_aeration_blower_delayed_start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_aeration_blower_delayed_start\nVAR_INPUT\n    DO_LOW : BOOL;\n    AERATION_E_STOP_NC : BOOL;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : BOOL := FALSE;\n    AERATION_BLOWER_CYCLE_COUNT : UINT := UINT#0;\nEND_VAR\nVAR\n    localDelayStarted : BOOL := FALSE;\n    localElapsedTicks : UINT := UINT#0;\nEND_VAR\nVAR_TEMP\n    localPreviousRun : BOOL;\nEND_VAR\nVAR CONSTANT\n    localStartDelayTicks : UINT := UINT#500;\nEND_VAR",
+      "implementation": "localPreviousRun := BLOWER_RUN;\n\nIF NOT (DO_LOW AND AERATION_E_STOP_NC) THEN\n    localDelayStarted := FALSE;\n    localElapsedTicks := UINT#0;\nELSIF NOT localDelayStarted THEN\n    // The first eligible call starts timing at zero.\n    localDelayStarted := TRUE;\nELSIF localElapsedTicks < localStartDelayTicks THEN\n    localElapsedTicks := localElapsedTicks + UINT#1;\nEND_IF;\n\nBLOWER_RUN := localDelayStarted AND (localElapsedTicks >= localStartDelayTicks);\n\nIF BLOWER_RUN AND NOT localPreviousRun THEN\n    AERATION_BLOWER_CYCLE_COUNT := UDINT_TO_UINT(\n        (UINT_TO_UDINT(AERATION_BLOWER_CYCLE_COUNT) + UDINT#1) MOD UDINT#65536);\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

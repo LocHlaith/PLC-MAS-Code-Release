@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "notes": "Timing uses the specified exact 10 ms invocation interval.",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    LeftOffTicks : UINT := UINT#10;\n    RightOffTicks : UINT := UINT#10;\nEND_VAR",
+      "implementation": "(* Update off-time counters using the preceding invocation's commands. *)\nIF RunLeft THEN\n    LeftOffTicks := UINT#0;\nELSIF LeftOffTicks < UINT#10 THEN\n    LeftOffTicks := LeftOffTicks + UINT#1;\nEND_IF;\n\nIF RunRight THEN\n    RightOffTicks := UINT#0;\nELSIF RightOffTicks < UINT#10 THEN\n    RightOffTicks := RightOffTicks + UINT#1;\nEND_IF;\n\nConflict := Left AND Right;\n\nRunLeft := Permit AND Left AND NOT Right\n           AND (RightOffTicks >= UINT#10);\nRunRight := Permit AND Right AND NOT Left\n            AND (LeftOffTicks >= UINT#10);"
+    }
+  ],
+  "duts": []
+}

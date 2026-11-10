@@ -1,0 +1,13 @@
+{
+  "entry_point": "JamPumpDebounce",
+  "pous": [
+    {
+      "name": "JamPumpDebounce",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"JamPumpDebounce\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT \n      VISCOSITY_OK : Bool;\n      PASTE_E_STOP_NC : Bool;\n      DebounceTime : Time;\n      CycleTime : Time;\n   END_VAR\n\n   VAR_OUTPUT \n      VFD_RUN : Bool;\n      PUMP_MAINT_DUE : Bool;\n      PUMP_RUNTIME_ACC : LTime;\n   END_VAR\n\n   VAR \n      DebounceAcc : Time := T#0ms;\n      PriorEStop : Bool := FALSE;\n      PriorVFDRun : Bool := FALSE;\n      RuntimeAcc : LTime := LTIME#0s;\n      MaintLatched : Bool := FALSE;\n   END_VAR",
+      "implementation": "IF #VISCOSITY_OK THEN\n    IF #DebounceAcc < #DebounceTime THEN\n        IF #CycleTime >= #DebounceTime - #DebounceAcc THEN\n            #DebounceAcc := #DebounceTime;\n        ELSE\n            #DebounceAcc := #DebounceAcc + #CycleTime;\n        END_IF;\n    END_IF;\nELSE\n    #DebounceAcc := T#0ms;\nEND_IF;\n\n#VFD_RUN := #PASTE_E_STOP_NC AND (#DebounceAcc >= #DebounceTime);\n\nIF #PriorEStop AND NOT #PASTE_E_STOP_NC THEN\n    IF #DebounceAcc < #DebounceTime THEN\n        #DebounceAcc := T#0ms;\n    END_IF;\nEND_IF;\n\nIF #VFD_RUN AND #PriorVFDRun THEN\n    #RuntimeAcc := #RuntimeAcc + TIME_TO_LTIME(#CycleTime);\nEND_IF;\n\nIF #RuntimeAcc >= LTIME#500h THEN\n    #MaintLatched := TRUE;\nEND_IF;\n\n#PUMP_MAINT_DUE := #MaintLatched;\n#PUMP_RUNTIME_ACC := #RuntimeAcc;\n\n#PriorEStop := #PASTE_E_STOP_NC;\n#PriorVFDRun := #VFD_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a single SCL function block 'JamPumpDebounce' (no entry name was specified in the task). Debounce accumulation is saturating and uses TIME-only arithmetic so it cannot overflow the signed TIME range; a single FALSE VISCOSITY_OK resets it. Runtime uses TIME_TO_LTIME before adding to the LTIME accumulator, and maintenance latches at LTIME#500h. Q1 was unanswered, so the provisional one-shot interpretation is used: the PASTE_E_STOP_NC TRUE-to-FALSE edge clears the debounce only while it is still below DebounceTime, a completed condition survives, and the debounce keeps tracking VISCOSITY_OK while the stop is held. No external libraries are required."
+}

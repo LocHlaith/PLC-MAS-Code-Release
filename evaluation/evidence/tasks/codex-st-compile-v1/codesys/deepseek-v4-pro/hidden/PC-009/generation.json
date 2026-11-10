@@ -1,0 +1,18 @@
+{
+  "task_id": "PC-009",
+  "status": "infrastructure_error",
+  "elapsed_seconds": 900.594,
+  "attempts": [
+    {
+      "attempt": 0,
+      "generation": {
+        "process": {
+          "elapsed_seconds": 900.406
+        },
+        "reused_from": false,
+        "status": "generation_error"
+      },
+      "compile": {}
+    }
+  ]
+}

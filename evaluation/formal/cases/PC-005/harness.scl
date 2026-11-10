@@ -1,0 +1,60 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+Tick : Bool;
+    Signals : Array[1..5] of Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p03 : BOOL;
+fv_p04 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_PC_005";
+fv_first : BOOL := TRUE;
+fv_history_Tick : Bool := FALSE;
+fv_pre_Frames : USInt;
+fv_pre_Data : Array[1..20] of Bool;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR (((((NOT #fv_candidate.Data[1]) AND (NOT #fv_candidate.Data[2])) AND (((NOT #fv_candidate.Data[3])) AND ((NOT #fv_candidate.Data[4]) AND (NOT #fv_candidate.Data[5])))) AND ((((NOT #fv_candidate.Data[6])) AND ((NOT #fv_candidate.Data[7]) AND (NOT #fv_candidate.Data[8]))) AND (((NOT #fv_candidate.Data[9])) AND ((NOT #fv_candidate.Data[10]) AND (NOT #fv_candidate.Data[11]))))) AND ((((NOT #fv_candidate.Data[12]) AND (NOT #fv_candidate.Data[13])) AND (((NOT #fv_candidate.Data[14])) AND ((NOT #fv_candidate.Data[15]) AND (NOT #fv_candidate.Data[16])))) AND ((((NOT #fv_candidate.Data[17])) AND ((NOT #fv_candidate.Data[18]) AND (NOT #fv_candidate.Data[19]))) AND (((NOT #fv_candidate.Data[20])) AND ((#fv_candidate.Frames = 0) AND (NOT #fv_candidate.Finished))))));
+#fv_pre_Frames := #fv_candidate.Frames;
+#fv_pre_Data[6] := #fv_candidate.Data[6];
+#fv_pre_Data[7] := #fv_candidate.Data[7];
+#fv_pre_Data[8] := #fv_candidate.Data[8];
+#fv_pre_Data[9] := #fv_candidate.Data[9];
+#fv_pre_Data[10] := #fv_candidate.Data[10];
+#fv_pre_Data[11] := #fv_candidate.Data[11];
+#fv_pre_Data[12] := #fv_candidate.Data[12];
+#fv_pre_Data[13] := #fv_candidate.Data[13];
+#fv_pre_Data[14] := #fv_candidate.Data[14];
+#fv_pre_Data[15] := #fv_candidate.Data[15];
+#fv_pre_Data[16] := #fv_candidate.Data[16];
+#fv_pre_Data[17] := #fv_candidate.Data[17];
+#fv_pre_Data[18] := #fv_candidate.Data[18];
+#fv_pre_Data[19] := #fv_candidate.Data[19];
+#fv_pre_Data[20] := #fv_candidate.Data[20];
+#fv_pre_Data[1] := #fv_candidate.Data[1];
+#fv_pre_Data[2] := #fv_candidate.Data[2];
+#fv_pre_Data[3] := #fv_candidate.Data[3];
+#fv_pre_Data[4] := #fv_candidate.Data[4];
+#fv_pre_Data[5] := #fv_candidate.Data[5];
+#fv_candidate.Tick := #Tick;
+#fv_candidate.Signals[1] := #Signals[1];
+#fv_candidate.Signals[2] := #Signals[2];
+#fv_candidate.Signals[3] := #Signals[3];
+#fv_candidate.Signals[4] := #Signals[4];
+#fv_candidate.Signals[5] := #Signals[5];
+#fv_candidate.Reset := #Reset;
+#fv_candidate();
+#fv_p01 := (NOT (#Reset)) OR (((((NOT #fv_candidate.Data[1]) AND (NOT #fv_candidate.Data[2])) AND (((NOT #fv_candidate.Data[3])) AND ((NOT #fv_candidate.Data[4]) AND (NOT #fv_candidate.Data[5])))) AND ((((NOT #fv_candidate.Data[6])) AND ((NOT #fv_candidate.Data[7]) AND (NOT #fv_candidate.Data[8]))) AND (((NOT #fv_candidate.Data[9])) AND ((NOT #fv_candidate.Data[10]) AND (NOT #fv_candidate.Data[11]))))) AND ((((NOT #fv_candidate.Data[12]) AND (NOT #fv_candidate.Data[13])) AND (((NOT #fv_candidate.Data[14])) AND ((NOT #fv_candidate.Data[15]) AND (NOT #fv_candidate.Data[16])))) AND ((((NOT #fv_candidate.Data[17])) AND ((NOT #fv_candidate.Data[18]) AND (NOT #fv_candidate.Data[19]))) AND (((NOT #fv_candidate.Data[20])) AND ((#fv_candidate.Frames = 0) AND (NOT #fv_candidate.Finished))))));
+#fv_p02 := (NOT (((NOT #Reset)) AND (((#Tick) AND (NOT #fv_history_Tick)) AND (#fv_pre_Frames < 4)))) OR ((((NOT (#fv_pre_Frames = 0)) OR ((((((#fv_candidate.Data[1] = #Signals[1]) AND (#fv_candidate.Data[2] = #Signals[2])) AND (((#fv_candidate.Data[3] = #Signals[3])) AND ((#fv_candidate.Data[4] = #Signals[4]) AND (#fv_candidate.Data[5] = #Signals[5])))) AND (((#fv_candidate.Data[6] = #fv_pre_Data[6]) AND (#fv_candidate.Data[7] = #fv_pre_Data[7])) AND (((#fv_candidate.Data[8] = #fv_pre_Data[8])) AND ((#fv_candidate.Data[9] = #fv_pre_Data[9]) AND (#fv_candidate.Data[10] = #fv_pre_Data[10]))))) AND ((((#fv_candidate.Data[11] = #fv_pre_Data[11]) AND (#fv_candidate.Data[12] = #fv_pre_Data[12])) AND (((#fv_candidate.Data[13] = #fv_pre_Data[13])) AND ((#fv_candidate.Data[14] = #fv_pre_Data[14]) AND (#fv_candidate.Data[15] = #fv_pre_Data[15])))) AND (((#fv_candidate.Data[16] = #fv_pre_Data[16]) AND (#fv_candidate.Data[17] = #fv_pre_Data[17])) AND (((#fv_candidate.Data[18] = #fv_pre_Data[18])) AND ((#fv_candidate.Data[19] = #fv_pre_Data[19]) AND (#fv_candidate.Data[20] = #fv_pre_Data[20])))))) AND (#fv_candidate.Frames = 1))) AND ((NOT (#fv_pre_Frames = 1)) OR ((((((#fv_candidate.Data[1] = #fv_pre_Data[1]) AND (#fv_candidate.Data[2] = #fv_pre_Data[2])) AND (((#fv_candidate.Data[3] = #fv_pre_Data[3])) AND ((#fv_candidate.Data[4] = #fv_pre_Data[4]) AND (#fv_candidate.Data[5] = #fv_pre_Data[5])))) AND (((#fv_candidate.Data[6] = #Signals[1]) AND (#fv_candidate.Data[7] = #Signals[2])) AND (((#fv_candidate.Data[8] = #Signals[3])) AND ((#fv_candidate.Data[9] = #Signals[4]) AND (#fv_candidate.Data[10] = #Signals[5]))))) AND ((((#fv_candidate.Data[11] = #fv_pre_Data[11]) AND (#fv_candidate.Data[12] = #fv_pre_Data[12])) AND (((#fv_candidate.Data[13] = #fv_pre_Data[13])) AND ((#fv_candidate.Data[14] = #fv_pre_Data[14]) AND (#fv_candidate.Data[15] = #fv_pre_Data[15])))) AND (((#fv_candidate.Data[16] = #fv_pre_Data[16]) AND (#fv_candidate.Data[17] = #fv_pre_Data[17])) AND (((#fv_candidate.Data[18] = #fv_pre_Data[18])) AND ((#fv_candidate.Data[19] = #fv_pre_Data[19]) AND (#fv_candidate.Data[20] = #fv_pre_Data[20])))))) AND (#fv_candidate.Frames = 2)))) AND (((NOT (#fv_pre_Frames = 2)) OR ((((((#fv_candidate.Data[1] = #fv_pre_Data[1]) AND (#fv_candidate.Data[2] = #fv_pre_Data[2])) AND (((#fv_candidate.Data[3] = #fv_pre_Data[3])) AND ((#fv_candidate.Data[4] = #fv_pre_Data[4]) AND (#fv_candidate.Data[5] = #fv_pre_Data[5])))) AND (((#fv_candidate.Data[6] = #fv_pre_Data[6]) AND (#fv_candidate.Data[7] = #fv_pre_Data[7])) AND (((#fv_candidate.Data[8] = #fv_pre_Data[8])) AND ((#fv_candidate.Data[9] = #fv_pre_Data[9]) AND (#fv_candidate.Data[10] = #fv_pre_Data[10]))))) AND ((((#fv_candidate.Data[11] = #Signals[1]) AND (#fv_candidate.Data[12] = #Signals[2])) AND (((#fv_candidate.Data[13] = #Signals[3])) AND ((#fv_candidate.Data[14] = #Signals[4]) AND (#fv_candidate.Data[15] = #Signals[5])))) AND (((#fv_candidate.Data[16] = #fv_pre_Data[16]) AND (#fv_candidate.Data[17] = #fv_pre_Data[17])) AND (((#fv_candidate.Data[18] = #fv_pre_Data[18])) AND ((#fv_candidate.Data[19] = #fv_pre_Data[19]) AND (#fv_candidate.Data[20] = #fv_pre_Data[20])))))) AND (#fv_candidate.Frames = 3))) AND ((NOT (#fv_pre_Frames = 3)) OR ((((((#fv_candidate.Data[1] = #fv_pre_Data[1]) AND (#fv_candidate.Data[2] = #fv_pre_Data[2])) AND (((#fv_candidate.Data[3] = #fv_pre_Data[3])) AND ((#fv_candidate.Data[4] = #fv_pre_Data[4]) AND (#fv_candidate.Data[5] = #fv_pre_Data[5])))) AND (((#fv_candidate.Data[6] = #fv_pre_Data[6]) AND (#fv_candidate.Data[7] = #fv_pre_Data[7])) AND (((#fv_candidate.Data[8] = #fv_pre_Data[8])) AND ((#fv_candidate.Data[9] = #fv_pre_Data[9]) AND (#fv_candidate.Data[10] = #fv_pre_Data[10]))))) AND ((((#fv_candidate.Data[11] = #fv_pre_Data[11]) AND (#fv_candidate.Data[12] = #fv_pre_Data[12])) AND (((#fv_candidate.Data[13] = #fv_pre_Data[13])) AND ((#fv_candidate.Data[14] = #fv_pre_Data[14]) AND (#fv_candidate.Data[15] = #fv_pre_Data[15])))) AND (((#fv_candidate.Data[16] = #Signals[1]) AND (#fv_candidate.Data[17] = #Signals[2])) AND (((#fv_candidate.Data[18] = #Signals[3])) AND ((#fv_candidate.Data[19] = #Signals[4]) AND (#fv_candidate.Data[20] = #Signals[5])))))) AND (#fv_candidate.Frames = 4)))));
+#fv_p03 := (NOT ((NOT #Reset) AND (NOT ((#Tick) AND (NOT #fv_history_Tick)) OR #fv_pre_Frames = 4))) OR (((((#fv_candidate.Data[1] = #fv_pre_Data[1]) AND (#fv_candidate.Data[2] = #fv_pre_Data[2])) AND (((#fv_candidate.Data[3] = #fv_pre_Data[3])) AND ((#fv_candidate.Data[4] = #fv_pre_Data[4]) AND (#fv_candidate.Data[5] = #fv_pre_Data[5])))) AND (((#fv_candidate.Data[6] = #fv_pre_Data[6]) AND (#fv_candidate.Data[7] = #fv_pre_Data[7])) AND (((#fv_candidate.Data[8] = #fv_pre_Data[8])) AND ((#fv_candidate.Data[9] = #fv_pre_Data[9]) AND (#fv_candidate.Data[10] = #fv_pre_Data[10]))))) AND ((((#fv_candidate.Data[11] = #fv_pre_Data[11]) AND (#fv_candidate.Data[12] = #fv_pre_Data[12])) AND (((#fv_candidate.Data[13] = #fv_pre_Data[13])) AND ((#fv_candidate.Data[14] = #fv_pre_Data[14]) AND (#fv_candidate.Data[15] = #fv_pre_Data[15])))) AND ((((#fv_candidate.Data[16] = #fv_pre_Data[16])) AND ((#fv_candidate.Data[17] = #fv_pre_Data[17]) AND (#fv_candidate.Data[18] = #fv_pre_Data[18]))) AND (((#fv_candidate.Data[19] = #fv_pre_Data[19])) AND ((#fv_candidate.Data[20] = #fv_pre_Data[20]) AND (#fv_candidate.Frames = #fv_pre_Frames))))));
+#fv_p04 := (#fv_candidate.Finished = (#fv_candidate.Frames = 4)) AND (#fv_candidate.Frames <= 4);
+#fv_ok := ((#fv_p00) AND (#fv_p01)) AND (((#fv_p02)) AND ((#fv_p03) AND (#fv_p04)));
+#fv_history_Tick := #Tick;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

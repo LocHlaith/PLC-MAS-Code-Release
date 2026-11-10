@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_011",
+  "notes": "Implements the requested FB_LP_011 interface in S7-1500 SCL. Byte order selection uses SHL and BYTE_TO_DWORD bit-string conversions; no libraries or system functions are required. VAR_TEMP values are initialized before use.",
+  "pous": [
+    {
+      "name": "FB_LP_011",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_011\"\nVERSION : '0.1'\nVAR_INPUT\n    Bytes : ARRAY[0..3] OF BYTE;\n    LittleEndian : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Value : DWORD;\nEND_VAR\nVAR_TEMP\n    dw0 : DWORD;\n    dw1 : DWORD;\n    dw2 : DWORD;\n    dw3 : DWORD;\nEND_VAR",
+      "implementation": "#dw0 := BYTE_TO_DWORD(#Bytes[0]);\n#dw1 := BYTE_TO_DWORD(#Bytes[1]);\n#dw2 := BYTE_TO_DWORD(#Bytes[2]);\n#dw3 := BYTE_TO_DWORD(#Bytes[3]);\nIF #LittleEndian THEN\n    #Value := #dw0 OR SHL(IN := #dw1, N := 8) OR SHL(IN := #dw2, N := 16) OR SHL(IN := #dw3, N := 24);\nELSE\n    #Value := SHL(IN := #dw0, N := 24) OR SHL(IN := #dw1, N := 16) OR SHL(IN := #dw2, N := 8) OR #dw3;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

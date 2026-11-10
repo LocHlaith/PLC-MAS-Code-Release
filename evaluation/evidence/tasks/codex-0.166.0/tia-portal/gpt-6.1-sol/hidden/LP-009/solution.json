@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "Uses fixed 10 ms trapezoidal integration. Reset takes priority. No external dependencies.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousFlow : LREAL := LREAL#0.0;\n    HasPrevious : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    CandidateVolume : LREAL;\nEND_VAR",
+      "implementation": "#Error := FALSE;\n\nIF #Reset THEN\n    #Volume := LREAL#0.0;\n    #PreviousFlow := LREAL#0.0;\n    #HasPrevious := FALSE;\nELSIF NOT #Enable THEN\n    #HasPrevious := FALSE;\nELSIF (#Flow < LREAL#0.0) OR (#Flow > LREAL#1000.0) THEN\n    #Error := TRUE;\n    #HasPrevious := FALSE;\nELSIF #HasPrevious THEN\n    // Trapezoidal area: (previous + current) * 0.010 / 2.\n    #CandidateVolume := #Volume + (#PreviousFlow + #Flow) * LREAL#0.005;\n    IF #CandidateVolume > LREAL#1000000000.0 THEN\n        #Error := TRUE;\n        #HasPrevious := FALSE;\n    ELSE\n        #Volume := #CandidateVolume;\n        #PreviousFlow := #Flow;\n    END_IF;\nELSE\n    // First accepted sample establishes a new interval boundary.\n    #PreviousFlow := #Flow;\n    #HasPrevious := TRUE;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_006",
+  "pous": [
+    {
+      "name": "FB_PC_006",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_006\nVAR_INPUT\n    Left : BOOL;\n    Right : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    RunLeft : BOOL := FALSE;\n    RunRight : BOOL := FALSE;\n    Conflict : BOOL := FALSE;\nEND_VAR\nVAR\n    localLeftOffTicks : DINT := 10;\n    localRightOffTicks : DINT := 10;\nEND_VAR",
+      "implementation": "IF RunLeft THEN\n    localLeftOffTicks := 0;\nELSIF localLeftOffTicks < 10 THEN\n    localLeftOffTicks := localLeftOffTicks + 1;\nEND_IF;\n\nIF RunRight THEN\n    localRightOffTicks := 0;\nELSIF localRightOffTicks < 10 THEN\n    localRightOffTicks := localRightOffTicks + 1;\nEND_IF;\n\nConflict := Left AND Right;\n\nRunLeft := Permit AND Left AND NOT Right AND (localRightOffTicks >= 10);\nRunRight := Permit AND Right AND NOT Left AND (localLeftOffTicks >= 10);"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses the specified 10 ms invocation period. Each contactor off-time counter saturates at 10 ticks (100 ms) and continues advancing while Permit is FALSE."
+}

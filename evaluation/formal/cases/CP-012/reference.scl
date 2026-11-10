@@ -1,0 +1,89 @@
+FUNCTION_BLOCK "FB_SlabAlarmFaultHistory"
+VERSION : 0.1
+VAR_INPUT
+    THICKNESS_FAULT : BOOL;
+    THICKNESS_SIGNAL_VALID : BOOL;
+    CUTTING_RUN : BOOL;
+    FaultTimestamp : DINT;
+    CycleTime : TIME;
+END_VAR
+VAR_OUTPUT
+    THICKNESS_ALARM : BOOL;
+    Slab_Fault_Counter : UINT;
+    Slab_Runtime_Accumulator : LTIME;
+    Slab_Fault_History : ARRAY[0..4] OF DINT;
+END_VAR
+VAR
+    HoldActive : BOOL := FALSE;
+    HoldAge : TIME := T#0MS;
+    PrevFault : BOOL := FALSE;
+    FirstScan : BOOL := TRUE;
+END_VAR
+VAR_TEMP
+    CurrentFault : BOOL;
+    TmpTotal : LINT;
+    TmpInc : LINT;
+END_VAR
+BEGIN
+#CurrentFault := #THICKNESS_SIGNAL_VALID AND #THICKNESS_FAULT;
+
+IF #FirstScan THEN
+    #THICKNESS_ALARM := FALSE;
+    #Slab_Fault_Counter := 0;
+    #Slab_Runtime_Accumulator := LINT_TO_LTIME(LINT#0);
+    #Slab_Fault_History[0] := DINT#0;
+    #Slab_Fault_History[1] := DINT#0;
+    #Slab_Fault_History[2] := DINT#0;
+    #Slab_Fault_History[3] := DINT#0;
+    #Slab_Fault_History[4] := DINT#0;
+    #HoldActive := FALSE;
+    #HoldAge := T#0MS;
+    #PrevFault := FALSE;
+    #FirstScan := FALSE;
+END_IF;
+
+IF NOT #THICKNESS_SIGNAL_VALID THEN
+    #THICKNESS_ALARM := FALSE;
+    #HoldActive := FALSE;
+    #HoldAge := T#0MS;
+    #PrevFault := #CurrentFault;
+ELSIF #CurrentFault AND NOT #PrevFault THEN
+    #HoldAge := T#0MS;
+    #HoldActive := TRUE;
+    #THICKNESS_ALARM := TRUE;
+    IF #Slab_Fault_Counter < 65535 THEN
+        #Slab_Fault_Counter := #Slab_Fault_Counter + 1;
+    END_IF;
+    #Slab_Fault_History[4] := #Slab_Fault_History[3];
+    #Slab_Fault_History[3] := #Slab_Fault_History[2];
+    #Slab_Fault_History[2] := #Slab_Fault_History[1];
+    #Slab_Fault_History[1] := #Slab_Fault_History[0];
+    #Slab_Fault_History[0] := #FaultTimestamp;
+    #PrevFault := #CurrentFault;
+ELSE
+    IF #HoldAge >= T#500MS THEN
+        #HoldAge := T#500MS;
+    ELSIF #CycleTime >= T#500MS - #HoldAge THEN
+        #HoldAge := T#500MS;
+    ELSE
+        #HoldAge := #HoldAge + #CycleTime;
+    END_IF;
+    IF #CurrentFault OR (#HoldActive AND (#HoldAge < T#500MS)) THEN
+        #HoldActive := TRUE;
+    ELSE
+        #HoldActive := FALSE;
+    END_IF;
+    #THICKNESS_ALARM := #HoldActive;
+    #PrevFault := #CurrentFault;
+END_IF;
+
+IF #CUTTING_RUN AND #THICKNESS_SIGNAL_VALID AND NOT #THICKNESS_FAULT THEN
+    #TmpTotal := LTIME_TO_LINT(#Slab_Runtime_Accumulator);
+    #TmpInc := DINT_TO_LINT(TIME_TO_DINT(#CycleTime)) * LINT#1000000;
+    IF #TmpTotal > LINT#9223372036854775807 - #TmpInc THEN
+        #Slab_Runtime_Accumulator := LINT_TO_LTIME(LINT#9223372036854775807);
+    ELSE
+        #Slab_Runtime_Accumulator := LINT_TO_LTIME(#TmpTotal + #TmpInc);
+    END_IF;
+END_IF;
+END_FUNCTION_BLOCK

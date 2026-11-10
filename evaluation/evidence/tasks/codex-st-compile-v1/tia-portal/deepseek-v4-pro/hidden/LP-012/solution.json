@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_012",
+  "pous": [
+    {
+      "name": "FB_LP_012",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_012\"\nVERSION : 0.1\nVAR_INPUT\n    Text : STRING[16];\nEND_VAR\nVAR_OUTPUT\n    Value : INT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    len : INT;\n    idx : INT;\n    ch : CHAR;\n    negative : BOOL;\n    acc : DINT;\n    digit : DINT;\nEND_VAR",
+      "implementation": "#Value := 0;\n#Error := TRUE;\n#len := LEN(#Text);\nIF #len = 0 THEN\n    RETURN;\nEND_IF;\n#idx := 1;\n#acc := DINT#0;\n#negative := FALSE;\n#ch := #Text[1];\nIF #ch = '-' THEN\n    #negative := TRUE;\n    #idx := 2;\nELSIF #ch = '+' THEN\n    #idx := 2;\nEND_IF;\nIF #idx > #len THEN\n    RETURN;\nEND_IF;\nWHILE #idx <= #len DO\n    #ch := #Text[#idx];\n    IF #ch = '0' THEN\n        #digit := DINT#0;\n    ELSIF #ch = '1' THEN\n        #digit := DINT#1;\n    ELSIF #ch = '2' THEN\n        #digit := DINT#2;\n    ELSIF #ch = '3' THEN\n        #digit := DINT#3;\n    ELSIF #ch = '4' THEN\n        #digit := DINT#4;\n    ELSIF #ch = '5' THEN\n        #digit := DINT#5;\n    ELSIF #ch = '6' THEN\n        #digit := DINT#6;\n    ELSIF #ch = '7' THEN\n        #digit := DINT#7;\n    ELSIF #ch = '8' THEN\n        #digit := DINT#8;\n    ELSIF #ch = '9' THEN\n        #digit := DINT#9;\n    ELSE\n        RETURN;\n    END_IF;\n    IF #acc > DINT#3276 THEN\n        RETURN;\n    END_IF;\n    IF (#acc = DINT#3276) AND (#digit > DINT#8) THEN\n        RETURN;\n    END_IF;\n    #acc := #acc * DINT#10 + #digit;\n    #idx := #idx + 1;\nEND_WHILE;\nIF #negative THEN\n    #Value := DINT_TO_INT(-#acc);\nELSE\n    IF #acc > DINT#32767 THEN\n        RETURN;\n    END_IF;\n    #Value := DINT_TO_INT(#acc);\nEND_IF;\n#Error := FALSE;"
+    }
+  ],
+  "duts": [],
+  "notes": "STRING(16) from the requested interface is represented in TIA SCL as STRING[16]. Parsing is performed manually without arithmetic wraparound; no external libraries or unsupported features are used."
+}

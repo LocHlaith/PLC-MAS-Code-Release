@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_001",
+  "pous": [
+    {
+      "name": "FB_PC_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_001\nVAR_INPUT\n    ContactOK : ARRAY[1..3] OF BOOL;\n    Request : BOOL;\nEND_VAR\nVAR_OUTPUT\n    ActiveStop : ARRAY[1..3] OF BOOL;\n    Permit : BOOL;\n    RunCommand : BOOL;\n    FirstOpen : USINT;\nEND_VAR\nVAR\n    localIndex : DINT;\nEND_VAR",
+      "implementation": "FirstOpen := 0;\nFOR localIndex := 1 TO 3 BY 1 DO\n    ActiveStop[localIndex] := NOT ContactOK[localIndex];\n    IF (NOT ContactOK[localIndex]) AND (FirstOpen = 0) THEN\n        FirstOpen := DINT_TO_USINT(localIndex);\n    END_IF;\nEND_FOR;\n\nPermit := ContactOK[1] AND ContactOK[2] AND ContactOK[3];\nRunCommand := Request AND Permit;"
+    }
+  ],
+  "duts": [],
+  "notes": "No platform incompatibilities identified. FirstOpen remains zero when all three contact circuits are healthy."
+}

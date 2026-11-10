@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "Uses a fixed 10 ms interval per invocation. No external libraries or system functions are required.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_009\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL := LREAL#0.0;\n    Error : BOOL := FALSE;\nEND_VAR\nVAR\n    PreviousFlow : LREAL := LREAL#0.0;\n    HasPreviousSample : BOOL := FALSE;\nEND_VAR\nVAR_TEMP\n    ProposedVolume : LREAL;\nEND_VAR",
+      "implementation": "IF #Reset THEN\n    #Volume := LREAL#0.0;\n    #Error := FALSE;\n    #PreviousFlow := LREAL#0.0;\n    #HasPreviousSample := FALSE;\nELSIF NOT #Enable THEN\n    #Error := FALSE;\n    #HasPreviousSample := FALSE;\nELSIF (#Flow < LREAL#0.0) OR (#Flow > LREAL#1000.0) THEN\n    #Error := TRUE;\n    #HasPreviousSample := FALSE;\nELSIF NOT #HasPreviousSample THEN\n    #PreviousFlow := #Flow;\n    #HasPreviousSample := TRUE;\n    #Error := FALSE;\nELSE\n    #ProposedVolume := #Volume + LREAL#0.005 * (#PreviousFlow + #Flow);\n    IF #ProposedVolume > LREAL#1000000000.0 THEN\n        #Error := TRUE;\n        #HasPreviousSample := FALSE;\n    ELSE\n        #Volume := #ProposedVolume;\n        #PreviousFlow := #Flow;\n        #HasPreviousSample := TRUE;\n        #Error := FALSE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

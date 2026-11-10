@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+  "notes": "No task ID was supplied; the entry name is derived from the task title.",
+  "pous": [
+    {
+      "name": "FB_IPv4_Parsing_with_Format_and_Range_Checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_IPv4_Parsing_with_Format_and_Range_Checks\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    ipText : String[254];\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDInt;\nEND_VAR\nVAR_TEMP\n    textLength : Int;\n    characterIndex : Int;\n    characterByte : Byte;\n    segmentCount : Int;\n    digitCount : Int;\n    segmentValue : UDInt;\n    addressAccumulator : UDInt;\n    parseValid : Bool;\nEND_VAR",
+      "implementation": "#ipValue := UDINT#0;\n#textLength := LEN(#ipText);\n\nIF (#textLength >= 7) AND (#textLength <= 15) THEN\n    #parseValid := TRUE;\n    #segmentCount := 1;\n    #digitCount := 0;\n    #segmentValue := UDINT#0;\n    #addressAccumulator := UDINT#0;\n\n    FOR #characterIndex := 1 TO #textLength DO\n        #characterByte := CHAR_TO_BYTE(#ipText[#characterIndex]);\n\n        IF (#characterByte >= BYTE#16#30) AND (#characterByte <= BYTE#16#39) THEN\n            #digitCount := #digitCount + 1;\n            IF #digitCount > 3 THEN\n                #parseValid := FALSE;\n                EXIT;\n            END_IF;\n\n            #segmentValue := (#segmentValue * UDINT#10) + (BYTE_TO_UDINT(#characterByte) - UDINT#48);\n            IF #segmentValue > UDINT#255 THEN\n                #parseValid := FALSE;\n                EXIT;\n            END_IF;\n\n        ELSIF #characterByte = BYTE#16#2E THEN\n            IF (#digitCount = 0) OR (#segmentCount >= 4) THEN\n                #parseValid := FALSE;\n                EXIT;\n            END_IF;\n\n            #addressAccumulator := (#addressAccumulator * UDINT#256) + #segmentValue;\n            #segmentCount := #segmentCount + 1;\n            #segmentValue := UDINT#0;\n            #digitCount := 0;\n\n        ELSE\n            #parseValid := FALSE;\n            EXIT;\n        END_IF;\n    END_FOR;\n\n    IF #parseValid AND (#segmentCount = 4) AND (#digitCount > 0) THEN\n        #ipValue := (#addressAccumulator * UDINT#256) + #segmentValue;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

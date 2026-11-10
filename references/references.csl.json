@@ -1,0 +1,7029 @@
+[
+  {
+    "id": "agents4plc",
+    "type": "article-journal",
+    "title": "Agents4PLC: Automating Closed-Loop PLC Code Generation and Verification in Industrial Control Systems Using LLM-Based Agents",
+    "author": [
+      {
+        "family": "Liu",
+        "given": "Zihan"
+      },
+      {
+        "family": "Zeng",
+        "given": "Ruinan"
+      },
+      {
+        "family": "Wang",
+        "given": "Dongxia"
+      },
+      {
+        "family": "Peng",
+        "given": "Gengyun"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxia"
+      },
+      {
+        "family": "Liu",
+        "given": "Qiang"
+      },
+      {
+        "family": "Liu",
+        "given": "Peiyu"
+      },
+      {
+        "family": "Wang",
+        "given": "Wenhai"
+      },
+      {
+        "family": "Wang",
+        "given": "Jingyi"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/TSE.2026.3667895",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, MAS, verification",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1109/TSE.2026.3667895",
+    "container-title": "IEEE Transactions on Software Engineering",
+    "page": "1672-1687",
+    "volume": "52",
+    "issue": "5",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "id": "autoplc",
+    "type": "paper-conference",
+    "title": "AutoPLC: Generating Vendor-Aware Structured Text for Programmable Logic Controllers",
+    "author": [
+      {
+        "family": "Yang",
+        "given": "Donghao"
+      },
+      {
+        "family": "Wu",
+        "given": "Aolang"
+      },
+      {
+        "family": "Zhang",
+        "given": "Tianyi"
+      },
+      {
+        "family": "Zhang",
+        "given": "Li"
+      },
+      {
+        "family": "Lian",
+        "given": "Xiaoli"
+      },
+      {
+        "family": "Liu",
+        "given": "Fang"
+      },
+      {
+        "family": "Ren",
+        "given": "Yuming"
+      },
+      {
+        "family": "Tian",
+        "given": "Jiaji"
+      },
+      {
+        "family": "Che",
+        "given": "Xiaoyin"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/ASE63991.2025.00297",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, vendor-dialects, compiler-feedback",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1109/ASE63991.2025.00297",
+    "container-title": "2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+    "page": "3593-3604",
+    "publisher": "IEEE"
+  },
+  {
+    "id": "cyclebench",
+    "type": "article",
+    "title": "Compilation Is Not Correctness: Scan-by-Scan Evaluation of LLM-Generated PLC Programs",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Jinyun"
+      },
+      {
+        "family": "Hu",
+        "given": "Juntao"
+      },
+      {
+        "family": "Li",
+        "given": "Haochen"
+      },
+      {
+        "family": "Song",
+        "given": "Wentao"
+      },
+      {
+        "family": "Gu",
+        "given": "Ningbo"
+      },
+      {
+        "family": "Niu",
+        "given": "Jianwei"
+      },
+      {
+        "family": "Gao",
+        "given": "Qing"
+      },
+      {
+        "family": "Wang",
+        "given": "Rui"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2610.28675v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, scan-cycle, testing",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "llm4plc",
+    "type": "paper-conference",
+    "title": "LLM4PLC: Harnessing Large Language Models for Verifiable Programming of PLCs in Industrial Control Systems",
+    "author": [
+      {
+        "family": "Fakih",
+        "given": "Mohamad"
+      },
+      {
+        "family": "Dharmaji",
+        "given": "Rahul"
+      },
+      {
+        "family": "Moghaddas",
+        "given": "Yasamin"
+      },
+      {
+        "family": "Quiros",
+        "given": "Gustavo"
+      },
+      {
+        "family": "Ogundare",
+        "given": "Oluwatosin"
+      },
+      {
+        "family": "Al Faruque",
+        "given": "Mohammad Abdullah"
+      }
+    ],
+    "URL": "https://doi.org/10.1145/3639477.3639743",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, compiler-feedback, formal-methods",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1145/3639477.3639743",
+    "container-title": "Proceedings of the 46th International Conference on Software Engineering: Software Engineering in Practice",
+    "page": "192-203",
+    "publisher": "ACM"
+  },
+  {
+    "id": "plc_rag",
+    "type": "paper-conference",
+    "title": "LLM-based and Retrieval-Augmented Control Code Generation",
+    "author": [
+      {
+        "family": "Koziolek",
+        "given": "Heiko"
+      },
+      {
+        "family": "Grüner",
+        "given": "Sten"
+      },
+      {
+        "family": "Hark",
+        "given": "Rhaban"
+      },
+      {
+        "family": "Ashiwal",
+        "given": "Virendra"
+      },
+      {
+        "family": "Linsbauer",
+        "given": "Sofia"
+      },
+      {
+        "family": "Eskandani",
+        "given": "Nafise"
+      }
+    ],
+    "URL": "https://doi.org/10.1145/3643795.3648384",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, RAG, function-blocks",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1145/3643795.3648384",
+    "container-title": "Proceedings of the 1st International Workshop on Large Language Models for Code",
+    "page": "22-29",
+    "publisher": "ACM"
+  },
+  {
+    "id": "plcworld",
+    "type": "article",
+    "title": "PLCWorld: Benchmarking LLM-Generated PLC Programs in Closed-Loop Plant Simulation",
+    "author": [
+      {
+        "family": "Kim",
+        "given": "Yunji"
+      },
+      {
+        "family": "Lee",
+        "given": "Yunseok"
+      },
+      {
+        "family": "Seo",
+        "given": "Hyunwoo"
+      },
+      {
+        "family": "Choi",
+        "given": "Jaerim"
+      },
+      {
+        "family": "Lee",
+        "given": "Woojin"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2610.02982v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, simulation, closed-loop-evaluation",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "semaplc",
+    "type": "article",
+    "title": "SemaPLC: A Project-Grounded, Verification-Gated Agent Harness for PLC Code Generation",
+    "author": [
+      {
+        "family": "Tu",
+        "given": "Yanlun"
+      },
+      {
+        "family": "Wang",
+        "given": "Huacan"
+      },
+      {
+        "family": "Xie",
+        "given": "Jin"
+      },
+      {
+        "family": "Zhou",
+        "given": "Ziyue"
+      },
+      {
+        "family": "Zhou",
+        "given": "Jie"
+      },
+      {
+        "family": "Zhu",
+        "given": "Ningyan"
+      },
+      {
+        "family": "Chen",
+        "given": "Ge"
+      },
+      {
+        "family": "Chen",
+        "given": "Wangyi"
+      },
+      {
+        "family": "Zhou",
+        "given": "Tengfei"
+      },
+      {
+        "family": "Zhou",
+        "given": "Yifan"
+      },
+      {
+        "family": "Yang",
+        "given": "Dasheng"
+      },
+      {
+        "family": "Mou",
+        "given": "Xiaofeng"
+      },
+      {
+        "family": "Zhang",
+        "given": "Hui"
+      },
+      {
+        "family": "Xu",
+        "given": "Yi"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2608.18565v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, Harness, termination",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "spec2control",
+    "type": "paper-conference",
+    "title": "Spec2Control: Automating PLC/DCS Control-Logic Engineering from Natural Language Requirements with LLMs - A Multi-Plant Evaluation",
+    "author": [
+      {
+        "family": "Koziolek",
+        "given": "Heiko"
+      },
+      {
+        "family": "Braun",
+        "given": "Thilo"
+      },
+      {
+        "family": "Ashiwal",
+        "given": "Virendra"
+      },
+      {
+        "family": "Linsbauer",
+        "given": "Sofia"
+      },
+      {
+        "family": "Hansen",
+        "given": "Marthe Ahlgreen"
+      },
+      {
+        "family": "Grotterud",
+        "given": "Karoline"
+      }
+    ],
+    "URL": "https://doi.org/10.1145/3786583.3786897",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, requirements, industrial-context",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1145/3786583.3786897",
+    "container-title": "Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: Software Engineering in Practice",
+    "page": "566-577",
+    "publisher": "ACM"
+  },
+  {
+    "id": "vendor_aware_plc",
+    "type": "paper-conference",
+    "title": "Vendor-Aware Industrial Agents: RAG-Enhanced LLMs for Secure on-Premise PLC Code Generation",
+    "author": [
+      {
+        "family": "Kersting",
+        "given": "Joschka"
+      },
+      {
+        "family": "Rummel",
+        "given": "Michael"
+      },
+      {
+        "family": "Benndorf",
+        "given": "Gesa"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/ICIT64854.2026.11491098",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, RAG, vendor-dialects",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1109/ICIT64854.2026.11491098",
+    "container-title": "2026 IEEE International Conference on Industrial Technology (ICIT)",
+    "page": "1-7",
+    "publisher": "IEEE"
+  },
+  {
+    "id": "chatgpt_plc",
+    "type": "article",
+    "title": "ChatGPT for PLC/DCS Control Logic Generation",
+    "author": [
+      {
+        "family": "Koziolek",
+        "given": "Heiko"
+      },
+      {
+        "family": "Gruener",
+        "given": "Sten"
+      },
+      {
+        "family": "Ashiwal",
+        "given": "Virendra"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.15809v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, prompting, task-taxonomy",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "mpc_coder",
+    "type": "article-journal",
+    "title": "MPC-Coder: A Dual-Knowledge Enhanced Multi-Agent System with Closed-Loop Verification for PLC Code Generation",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Yinggang"
+      },
+      {
+        "family": "Xia",
+        "given": "Weiyi"
+      },
+      {
+        "family": "Zhao",
+        "given": "Ben"
+      },
+      {
+        "family": "Yuan",
+        "given": "Tongwen"
+      },
+      {
+        "family": "Yu",
+        "given": "Xianchuan"
+      }
+    ],
+    "URL": "https://doi.org/10.3390/sym18020248",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, MAS, RAG",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.3390/sym18020248",
+    "container-title": "Symmetry",
+    "page": "248",
+    "volume": "18",
+    "issue": "2",
+    "publisher": "MDPI AG"
+  },
+  {
+    "id": "plant_aware",
+    "type": "paper-conference",
+    "title": "From Code Generator to Engineering Companion: A Plant-Aware Agent for PLC Programming",
+    "author": [
+      {
+        "family": "Kersting",
+        "given": "Joschka"
+      },
+      {
+        "family": "Benndorf",
+        "given": "Gesa"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/ETFA68377.2026.11725227",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, project-context, tools",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1109/ETFA68377.2026.11725227",
+    "container-title": "2026 IEEE 31st International Conference on Emerging Technologies and Factory Automation (ETFA)",
+    "page": "1-4",
+    "publisher": "IEEE"
+  },
+  {
+    "id": "prompt_plc",
+    "type": "article-journal",
+    "title": "Benchmarking and validation of prompting techniques for AI-assisted industrial PLC programming",
+    "author": [
+      {
+        "family": "Adnyana",
+        "given": "Ketut"
+      },
+      {
+        "family": "Schwung",
+        "given": "Andreas"
+      }
+    ],
+    "URL": "https://doi.org/10.1016/j.mlwa.2025.100804",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, prompting, evaluation",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.mlwa.2025.100804",
+    "container-title": "Machine Learning with Applications",
+    "page": "100804",
+    "volume": "23",
+    "publisher": "Elsevier BV"
+  },
+  {
+    "id": "st_online_feedback",
+    "type": "article",
+    "title": "Training LLMs for Generating IEC 61131-3 Structured Text with Online Feedback",
+    "author": [
+      {
+        "family": "Haag",
+        "given": "Aaron"
+      },
+      {
+        "family": "Fuchs",
+        "given": "Bertram"
+      },
+      {
+        "family": "Kacan",
+        "given": "Altay"
+      },
+      {
+        "family": "Lohse",
+        "given": "Oliver"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2410.22159v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, training, feedback",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "graphic_plc",
+    "type": "paper-conference",
+    "title": "Exploring LLM Support for Generating IEC 61131-3 Graphic Language Programs",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Yimin"
+      },
+      {
+        "family": "de Sousa",
+        "given": "Mario"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/INDIN58382.2024.10774464",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, SFC, LD",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1109/INDIN58382.2024.10774464",
+    "container-title": "2024 IEEE 22nd International Conference on Industrial Informatics (INDIN)",
+    "page": "1-7",
+    "publisher": "IEEE"
+  },
+  {
+    "id": "ld_to_sfc",
+    "type": "paper-conference",
+    "title": "Converting IEC 61131-3 LD into SFC Using Large Language Model: Dataset and Testing",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Yimin"
+      },
+      {
+        "family": "De Sousa",
+        "given": "Mario"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/ETFA65518.2025.11205542",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, translation, datasets",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1109/ETFA65518.2025.11205542",
+    "container-title": "2025 IEEE 30th International Conference on Emerging Technologies and Factory Automation (ETFA)",
+    "page": "1-8",
+    "publisher": "IEEE"
+  },
+  {
+    "id": "pid_to_st",
+    "type": "article",
+    "title": "LLM-based Control Code Generation using Image Recognition",
+    "author": [
+      {
+        "family": "Koziolek",
+        "given": "Heiko"
+      },
+      {
+        "family": "Koziolek",
+        "given": "Anne"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2311.10401v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, PLC, PLC, multimodal, P&ID",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "react",
+    "type": "article",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "author": [
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Zhao",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Yu",
+        "given": "Dian"
+      },
+      {
+        "family": "Du",
+        "given": "Nan"
+      },
+      {
+        "family": "Shafran",
+        "given": "Izhak"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      },
+      {
+        "family": "Cao",
+        "given": "Yuan"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2210.03629v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, tool-use, feedback",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "reflexion",
+    "type": "article",
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "author": [
+      {
+        "family": "Shinn",
+        "given": "Noah"
+      },
+      {
+        "family": "Cassano",
+        "given": "Federico"
+      },
+      {
+        "family": "Berman",
+        "given": "Edward"
+      },
+      {
+        "family": "Gopinath",
+        "given": "Ashwin"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      },
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2303.11366v4",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, memory, repair",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "self_refine",
+    "type": "article",
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "author": [
+      {
+        "family": "Madaan",
+        "given": "Aman"
+      },
+      {
+        "family": "Tandon",
+        "given": "Niket"
+      },
+      {
+        "family": "Gupta",
+        "given": "Prakhar"
+      },
+      {
+        "family": "Hallinan",
+        "given": "Skyler"
+      },
+      {
+        "family": "Gao",
+        "given": "Luyu"
+      },
+      {
+        "family": "Wiegreffe",
+        "given": "Sarah"
+      },
+      {
+        "family": "Alon",
+        "given": "Uri"
+      },
+      {
+        "family": "Dziri",
+        "given": "Nouha"
+      },
+      {
+        "family": "Prabhumoye",
+        "given": "Shrimai"
+      },
+      {
+        "family": "Yang",
+        "given": "Yiming"
+      },
+      {
+        "family": "Gupta",
+        "given": "Shashank"
+      },
+      {
+        "family": "Majumder",
+        "given": "Bodhisattwa Prasad"
+      },
+      {
+        "family": "Hermann",
+        "given": "Katherine"
+      },
+      {
+        "family": "Welleck",
+        "given": "Sean"
+      },
+      {
+        "family": "Yazdanbakhsh",
+        "given": "Amir"
+      },
+      {
+        "family": "Clark",
+        "given": "Peter"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2303.17651v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, self-repair, self-evaluation",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "agent_survey",
+    "type": "article",
+    "title": "The Rise and Potential of Large Language Model Based Agents: A Survey",
+    "author": [
+      {
+        "family": "Xi",
+        "given": "Zhiheng"
+      },
+      {
+        "family": "Chen",
+        "given": "Wenxiang"
+      },
+      {
+        "family": "Guo",
+        "given": "Xin"
+      },
+      {
+        "family": "He",
+        "given": "Wei"
+      },
+      {
+        "family": "Ding",
+        "given": "Yiwen"
+      },
+      {
+        "family": "Hong",
+        "given": "Boyang"
+      },
+      {
+        "family": "Zhang",
+        "given": "Ming"
+      },
+      {
+        "family": "Wang",
+        "given": "Junzhe"
+      },
+      {
+        "family": "Jin",
+        "given": "Senjie"
+      },
+      {
+        "family": "Zhou",
+        "given": "Enyu"
+      },
+      {
+        "family": "Zheng",
+        "given": "Rui"
+      },
+      {
+        "family": "Fan",
+        "given": "Xiaoran"
+      },
+      {
+        "family": "Wang",
+        "given": "Xiao"
+      },
+      {
+        "family": "Xiong",
+        "given": "Limao"
+      },
+      {
+        "family": "Zhou",
+        "given": "Yuhao"
+      },
+      {
+        "family": "Wang",
+        "given": "Weiran"
+      },
+      {
+        "family": "Jiang",
+        "given": "Changhao"
+      },
+      {
+        "family": "Zou",
+        "given": "Yicheng"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiangyang"
+      },
+      {
+        "family": "Yin",
+        "given": "Zhangyue"
+      },
+      {
+        "family": "Dou",
+        "given": "Shihan"
+      },
+      {
+        "family": "Weng",
+        "given": "Rongxiang"
+      },
+      {
+        "family": "Cheng",
+        "given": "Wensen"
+      },
+      {
+        "family": "Zhang",
+        "given": "Qi"
+      },
+      {
+        "family": "Qin",
+        "given": "Wenjuan"
+      },
+      {
+        "family": "Zheng",
+        "given": "Yongyan"
+      },
+      {
+        "family": "Qiu",
+        "given": "Xipeng"
+      },
+      {
+        "family": "Huang",
+        "given": "Xuanjing"
+      },
+      {
+        "family": "Gui",
+        "given": "Tao"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2309.07864v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, survey",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "cot",
+    "type": "article",
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "author": [
+      {
+        "family": "Wei",
+        "given": "Jason"
+      },
+      {
+        "family": "Wang",
+        "given": "Xuezhi"
+      },
+      {
+        "family": "Schuurmans",
+        "given": "Dale"
+      },
+      {
+        "family": "Bosma",
+        "given": "Maarten"
+      },
+      {
+        "family": "Ichter",
+        "given": "Brian"
+      },
+      {
+        "family": "Xia",
+        "given": "Fei"
+      },
+      {
+        "family": "Chi",
+        "given": "Ed"
+      },
+      {
+        "family": "Le",
+        "given": "Quoc"
+      },
+      {
+        "family": "Zhou",
+        "given": "Denny"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2201.11903v6",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, prompting, reasoning",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "lats",
+    "type": "article",
+    "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
+    "author": [
+      {
+        "family": "Zhou",
+        "given": "Andy"
+      },
+      {
+        "family": "Yan",
+        "given": "Kai"
+      },
+      {
+        "family": "Shlapentokh-Rothman",
+        "given": "Michal"
+      },
+      {
+        "family": "Wang",
+        "given": "Haohan"
+      },
+      {
+        "family": "Wang",
+        "given": "Yu-Xiong"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2310.04406v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, search, feedback",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "least_to_most",
+    "type": "article",
+    "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+    "author": [
+      {
+        "family": "Zhou",
+        "given": "Denny"
+      },
+      {
+        "family": "Schärli",
+        "given": "Nathanael"
+      },
+      {
+        "family": "Hou",
+        "given": "Le"
+      },
+      {
+        "family": "Wei",
+        "given": "Jason"
+      },
+      {
+        "family": "Scales",
+        "given": "Nathan"
+      },
+      {
+        "family": "Wang",
+        "given": "Xuezhi"
+      },
+      {
+        "family": "Schuurmans",
+        "given": "Dale"
+      },
+      {
+        "family": "Cui",
+        "given": "Claire"
+      },
+      {
+        "family": "Bousquet",
+        "given": "Olivier"
+      },
+      {
+        "family": "Le",
+        "given": "Quoc"
+      },
+      {
+        "family": "Chi",
+        "given": "Ed"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2205.10625v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, planning, decomposition",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "llm_agent_survey",
+    "type": "article-journal",
+    "title": "A survey on large language model based autonomous agents",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Lei"
+      },
+      {
+        "family": "Ma",
+        "given": "Chen"
+      },
+      {
+        "family": "Feng",
+        "given": "Xueyang"
+      },
+      {
+        "family": "Zhang",
+        "given": "Zeyu"
+      },
+      {
+        "family": "Yang",
+        "given": "Hao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Jingsen"
+      },
+      {
+        "family": "Chen",
+        "given": "Zhiyuan"
+      },
+      {
+        "family": "Tang",
+        "given": "Jiakai"
+      },
+      {
+        "family": "Chen",
+        "given": "Xu"
+      },
+      {
+        "family": "Lin",
+        "given": "Yankai"
+      },
+      {
+        "family": "Zhao",
+        "given": "Wayne Xin"
+      },
+      {
+        "family": "Wei",
+        "given": "Zhewei"
+      },
+      {
+        "family": "Wen",
+        "given": "Jirong"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/s11704-024-40231-1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, survey, architecture",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1007/s11704-024-40231-1",
+    "container-title": "Frontiers of Computer Science",
+    "volume": "18",
+    "issue": "6",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "id": "llmcompiler",
+    "type": "article",
+    "title": "An LLM Compiler for Parallel Function Calling",
+    "author": [
+      {
+        "family": "Kim",
+        "given": "Sehoon"
+      },
+      {
+        "family": "Moon",
+        "given": "Suhong"
+      },
+      {
+        "family": "Tabrizi",
+        "given": "Ryan"
+      },
+      {
+        "family": "Lee",
+        "given": "Nicholas"
+      },
+      {
+        "family": "Mahoney",
+        "given": "Michael W."
+      },
+      {
+        "family": "Keutzer",
+        "given": "Kurt"
+      },
+      {
+        "family": "Gholami",
+        "given": "Amir"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2312.04511v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, tool-use, scheduling",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "memgpt",
+    "type": "article",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "author": [
+      {
+        "family": "Packer",
+        "given": "Charles"
+      },
+      {
+        "family": "Wooders",
+        "given": "Sarah"
+      },
+      {
+        "family": "Lin",
+        "given": "Kevin"
+      },
+      {
+        "family": "Fang",
+        "given": "Vivian"
+      },
+      {
+        "family": "Patil",
+        "given": "Shishir G."
+      },
+      {
+        "family": "Stoica",
+        "given": "Ion"
+      },
+      {
+        "family": "Gonzalez",
+        "given": "Joseph E."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2310.08560v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, context, memory",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "plan_solve",
+    "type": "article",
+    "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Lei"
+      },
+      {
+        "family": "Xu",
+        "given": "Wanyu"
+      },
+      {
+        "family": "Lan",
+        "given": "Yihuai"
+      },
+      {
+        "family": "Hu",
+        "given": "Zhiqiang"
+      },
+      {
+        "family": "Lan",
+        "given": "Yunshi"
+      },
+      {
+        "family": "Lee",
+        "given": "Roy Ka-Wei"
+      },
+      {
+        "family": "Lim",
+        "given": "Ee-Peng"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.04091v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, planning, prompting",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "self_consistency",
+    "type": "article",
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Xuezhi"
+      },
+      {
+        "family": "Wei",
+        "given": "Jason"
+      },
+      {
+        "family": "Schuurmans",
+        "given": "Dale"
+      },
+      {
+        "family": "Le",
+        "given": "Quoc"
+      },
+      {
+        "family": "Chi",
+        "given": "Ed"
+      },
+      {
+        "family": "Narang",
+        "given": "Sharan"
+      },
+      {
+        "family": "Chowdhery",
+        "given": "Aakanksha"
+      },
+      {
+        "family": "Zhou",
+        "given": "Denny"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2203.11171v4",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, sampling, voting",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "toolformer",
+    "type": "article",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "author": [
+      {
+        "family": "Schick",
+        "given": "Timo"
+      },
+      {
+        "family": "Dwivedi-Yu",
+        "given": "Jane"
+      },
+      {
+        "family": "Dessì",
+        "given": "Roberto"
+      },
+      {
+        "family": "Raileanu",
+        "given": "Roberta"
+      },
+      {
+        "family": "Lomeli",
+        "given": "Maria"
+      },
+      {
+        "family": "Zettlemoyer",
+        "given": "Luke"
+      },
+      {
+        "family": "Cancedda",
+        "given": "Nicola"
+      },
+      {
+        "family": "Scialom",
+        "given": "Thomas"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2302.04761v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, tool-use, training",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "tree_of_thoughts",
+    "type": "article",
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "author": [
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Yu",
+        "given": "Dian"
+      },
+      {
+        "family": "Zhao",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Shafran",
+        "given": "Izhak"
+      },
+      {
+        "family": "Griffiths",
+        "given": "Thomas L."
+      },
+      {
+        "family": "Cao",
+        "given": "Yuan"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.10601v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, planning, search",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "generative_agents",
+    "type": "article",
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "author": [
+      {
+        "family": "Park",
+        "given": "Joon Sung"
+      },
+      {
+        "family": "O'Brien",
+        "given": "Joseph C."
+      },
+      {
+        "family": "Cai",
+        "given": "Carrie J."
+      },
+      {
+        "family": "Morris",
+        "given": "Meredith Ringel"
+      },
+      {
+        "family": "Liang",
+        "given": "Percy"
+      },
+      {
+        "family": "Bernstein",
+        "given": "Michael S."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2304.03442v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, memory, simulation",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "voyager",
+    "type": "article",
+    "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Guanzhi"
+      },
+      {
+        "family": "Xie",
+        "given": "Yuqi"
+      },
+      {
+        "family": "Jiang",
+        "given": "Yunfan"
+      },
+      {
+        "family": "Mandlekar",
+        "given": "Ajay"
+      },
+      {
+        "family": "Xiao",
+        "given": "Chaowei"
+      },
+      {
+        "family": "Zhu",
+        "given": "Yuke"
+      },
+      {
+        "family": "Fan",
+        "given": "Linxi"
+      },
+      {
+        "family": "Anandkumar",
+        "given": "Anima"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.16291v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, AGENT, Agent, skills, memory",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "autogen",
+    "type": "article",
+    "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Qingyun"
+      },
+      {
+        "family": "Bansal",
+        "given": "Gagan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Jieyu"
+      },
+      {
+        "family": "Wu",
+        "given": "Yiran"
+      },
+      {
+        "family": "Li",
+        "given": "Beibin"
+      },
+      {
+        "family": "Zhu",
+        "given": "Erkang"
+      },
+      {
+        "family": "Jiang",
+        "given": "Li"
+      },
+      {
+        "family": "Zhang",
+        "given": "Xiaoyun"
+      },
+      {
+        "family": "Zhang",
+        "given": "Shaokun"
+      },
+      {
+        "family": "Liu",
+        "given": "Jiale"
+      },
+      {
+        "family": "Awadallah",
+        "given": "Ahmed Hassan"
+      },
+      {
+        "family": "White",
+        "given": "Ryen W"
+      },
+      {
+        "family": "Burger",
+        "given": "Doug"
+      },
+      {
+        "family": "Wang",
+        "given": "Chi"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2308.08155v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, framework, communication",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "mas_failures",
+    "type": "article",
+    "title": "Why Do Multi-Agent LLM Systems Fail?",
+    "author": [
+      {
+        "family": "Cemri",
+        "given": "Mert"
+      },
+      {
+        "family": "Pan",
+        "given": "Melissa Z."
+      },
+      {
+        "family": "Yang",
+        "given": "Shuyi"
+      },
+      {
+        "family": "Agrawal",
+        "given": "Lakshya A."
+      },
+      {
+        "family": "Chopra",
+        "given": "Bhavya"
+      },
+      {
+        "family": "Tiwari",
+        "given": "Rishabh"
+      },
+      {
+        "family": "Keutzer",
+        "given": "Kurt"
+      },
+      {
+        "family": "Parameswaran",
+        "given": "Aditya"
+      },
+      {
+        "family": "Klein",
+        "given": "Dan"
+      },
+      {
+        "family": "Ramchandran",
+        "given": "Kannan"
+      },
+      {
+        "family": "Zaharia",
+        "given": "Matei"
+      },
+      {
+        "family": "Gonzalez",
+        "given": "Joseph E."
+      },
+      {
+        "family": "Stoica",
+        "given": "Ion"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2503.13657v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, failure-analysis, evaluation",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "metagpt",
+    "type": "article",
+    "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+    "author": [
+      {
+        "family": "Hong",
+        "given": "Sirui"
+      },
+      {
+        "family": "Zhuge",
+        "given": "Mingchen"
+      },
+      {
+        "family": "Chen",
+        "given": "Jiaqi"
+      },
+      {
+        "family": "Zheng",
+        "given": "Xiawu"
+      },
+      {
+        "family": "Cheng",
+        "given": "Yuheng"
+      },
+      {
+        "family": "Zhang",
+        "given": "Ceyao"
+      },
+      {
+        "family": "Wang",
+        "given": "Jinlin"
+      },
+      {
+        "family": "Wang",
+        "given": "Zili"
+      },
+      {
+        "family": "Yau",
+        "given": "Steven Ka Shing"
+      },
+      {
+        "family": "Lin",
+        "given": "Zijuan"
+      },
+      {
+        "family": "Zhou",
+        "given": "Liyang"
+      },
+      {
+        "family": "Ran",
+        "given": "Chenyu"
+      },
+      {
+        "family": "Xiao",
+        "given": "Lingfeng"
+      },
+      {
+        "family": "Wu",
+        "given": "Chenglin"
+      },
+      {
+        "family": "Schmidhuber",
+        "given": "Jürgen"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2308.00352v7",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, software-engineering, workflow",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "aflow",
+    "type": "article",
+    "title": "AFlow: Automating Agentic Workflow Generation",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Jiayi"
+      },
+      {
+        "family": "Xiang",
+        "given": "Jinyu"
+      },
+      {
+        "family": "Yu",
+        "given": "Zhaoyang"
+      },
+      {
+        "family": "Teng",
+        "given": "Fengwei"
+      },
+      {
+        "family": "Chen",
+        "given": "Xionghui"
+      },
+      {
+        "family": "Chen",
+        "given": "Jiaqi"
+      },
+      {
+        "family": "Zhuge",
+        "given": "Mingchen"
+      },
+      {
+        "family": "Cheng",
+        "given": "Xin"
+      },
+      {
+        "family": "Hong",
+        "given": "Sirui"
+      },
+      {
+        "family": "Wang",
+        "given": "Jinlin"
+      },
+      {
+        "family": "Zheng",
+        "given": "Bingnan"
+      },
+      {
+        "family": "Liu",
+        "given": "Bang"
+      },
+      {
+        "family": "Luo",
+        "given": "Yuyu"
+      },
+      {
+        "family": "Wu",
+        "given": "Chenglin"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2410.10762v4",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, workflow-search, optimization",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "agentscope",
+    "type": "article",
+    "title": "AgentScope: A Flexible yet Robust Multi-Agent Platform",
+    "author": [
+      {
+        "family": "Gao",
+        "given": "Dawei"
+      },
+      {
+        "family": "Li",
+        "given": "Zitao"
+      },
+      {
+        "family": "Pan",
+        "given": "Xuchen"
+      },
+      {
+        "family": "Kuang",
+        "given": "Weirui"
+      },
+      {
+        "family": "Ma",
+        "given": "Zhijian"
+      },
+      {
+        "family": "Qian",
+        "given": "Bingchen"
+      },
+      {
+        "family": "Wei",
+        "given": "Fei"
+      },
+      {
+        "family": "Zhang",
+        "given": "Wenhao"
+      },
+      {
+        "family": "Xie",
+        "given": "Yuexiang"
+      },
+      {
+        "family": "Chen",
+        "given": "Daoyuan"
+      },
+      {
+        "family": "Yao",
+        "given": "Liuyi"
+      },
+      {
+        "family": "Peng",
+        "given": "Hongyi"
+      },
+      {
+        "family": "Zhang",
+        "given": "Zeyu"
+      },
+      {
+        "family": "Zhu",
+        "given": "Lin"
+      },
+      {
+        "family": "Cheng",
+        "given": "Chen"
+      },
+      {
+        "family": "Shi",
+        "given": "Hongzhu"
+      },
+      {
+        "family": "Li",
+        "given": "Yaliang"
+      },
+      {
+        "family": "Ding",
+        "given": "Bolin"
+      },
+      {
+        "family": "Zhou",
+        "given": "Jingren"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2402.14034v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, framework, fault-tolerance",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "agentverse",
+    "type": "article",
+    "title": "AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Weize"
+      },
+      {
+        "family": "Su",
+        "given": "Yusheng"
+      },
+      {
+        "family": "Zuo",
+        "given": "Jingwei"
+      },
+      {
+        "family": "Yang",
+        "given": "Cheng"
+      },
+      {
+        "family": "Yuan",
+        "given": "Chenfei"
+      },
+      {
+        "family": "Chan",
+        "given": "Chi-Min"
+      },
+      {
+        "family": "Yu",
+        "given": "Heyang"
+      },
+      {
+        "family": "Lu",
+        "given": "Yaxi"
+      },
+      {
+        "family": "Hung",
+        "given": "Yi-Hsin"
+      },
+      {
+        "family": "Qian",
+        "given": "Chen"
+      },
+      {
+        "family": "Qin",
+        "given": "Yujia"
+      },
+      {
+        "family": "Cong",
+        "given": "Xin"
+      },
+      {
+        "family": "Xie",
+        "given": "Ruobing"
+      },
+      {
+        "family": "Liu",
+        "given": "Zhiyuan"
+      },
+      {
+        "family": "Sun",
+        "given": "Maosong"
+      },
+      {
+        "family": "Zhou",
+        "given": "Jie"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2308.10848v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, collaboration, roles",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "camel",
+    "type": "article",
+    "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Guohao"
+      },
+      {
+        "family": "Hammoud",
+        "given": "Hasan Abed Al Kader"
+      },
+      {
+        "family": "Itani",
+        "given": "Hani"
+      },
+      {
+        "family": "Khizbullin",
+        "given": "Dmitrii"
+      },
+      {
+        "family": "Ghanem",
+        "given": "Bernard"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2303.17760v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, roles, communication",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "chatdev",
+    "type": "article",
+    "title": "ChatDev: Communicative Agents for Software Development",
+    "author": [
+      {
+        "family": "Qian",
+        "given": "Chen"
+      },
+      {
+        "family": "Liu",
+        "given": "Wei"
+      },
+      {
+        "family": "Liu",
+        "given": "Hongzhang"
+      },
+      {
+        "family": "Chen",
+        "given": "Nuo"
+      },
+      {
+        "family": "Dang",
+        "given": "Yufan"
+      },
+      {
+        "family": "Li",
+        "given": "Jiahao"
+      },
+      {
+        "family": "Yang",
+        "given": "Cheng"
+      },
+      {
+        "family": "Chen",
+        "given": "Weize"
+      },
+      {
+        "family": "Su",
+        "given": "Yusheng"
+      },
+      {
+        "family": "Cong",
+        "given": "Xin"
+      },
+      {
+        "family": "Xu",
+        "given": "Juyuan"
+      },
+      {
+        "family": "Li",
+        "given": "Dahai"
+      },
+      {
+        "family": "Liu",
+        "given": "Zhiyuan"
+      },
+      {
+        "family": "Sun",
+        "given": "Maosong"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2307.07924v5",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, software-engineering, communication",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "debate",
+    "type": "article",
+    "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+    "author": [
+      {
+        "family": "Du",
+        "given": "Yilun"
+      },
+      {
+        "family": "Li",
+        "given": "Shuang"
+      },
+      {
+        "family": "Torralba",
+        "given": "Antonio"
+      },
+      {
+        "family": "Tenenbaum",
+        "given": "Joshua B."
+      },
+      {
+        "family": "Mordatch",
+        "given": "Igor"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.14325v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, debate, review",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "magis",
+    "type": "article",
+    "title": "MAGIS: LLM-Based Multi-Agent Framework for GitHub Issue Resolution",
+    "author": [
+      {
+        "family": "Tao",
+        "given": "Wei"
+      },
+      {
+        "family": "Zhou",
+        "given": "Yucheng"
+      },
+      {
+        "family": "Wang",
+        "given": "Yanlin"
+      },
+      {
+        "family": "Zhang",
+        "given": "Wenqiang"
+      },
+      {
+        "family": "Zhang",
+        "given": "Hongyu"
+      },
+      {
+        "family": "Cheng",
+        "given": "Yu"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2403.17927v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, code-repair, repository",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "mas_survey",
+    "type": "article",
+    "title": "Large Language Model based Multi-Agents: A Survey of Progress and Challenges",
+    "author": [
+      {
+        "family": "Guo",
+        "given": "Taicheng"
+      },
+      {
+        "family": "Chen",
+        "given": "Xiuying"
+      },
+      {
+        "family": "Wang",
+        "given": "Yaqi"
+      },
+      {
+        "family": "Chang",
+        "given": "Ruidi"
+      },
+      {
+        "family": "Pei",
+        "given": "Shichao"
+      },
+      {
+        "family": "Chawla",
+        "given": "Nitesh V."
+      },
+      {
+        "family": "Wiest",
+        "given": "Olaf"
+      },
+      {
+        "family": "Zhang",
+        "given": "Xiangliang"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2402.01680v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, survey",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "adas",
+    "type": "article",
+    "title": "Automated Design of Agentic Systems",
+    "author": [
+      {
+        "family": "Hu",
+        "given": "Shengran"
+      },
+      {
+        "family": "Lu",
+        "given": "Cong"
+      },
+      {
+        "family": "Clune",
+        "given": "Jeff"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2408.08435v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, automated-design, search",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "more_agents",
+    "type": "article",
+    "title": "More Agents Is All You Need",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Junyou"
+      },
+      {
+        "family": "Zhang",
+        "given": "Qin"
+      },
+      {
+        "family": "Yu",
+        "given": "Yangbin"
+      },
+      {
+        "family": "Fu",
+        "given": "Qiang"
+      },
+      {
+        "family": "Ye",
+        "given": "Deheng"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2402.05120v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, MAS, MAS, voting, cost",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "harness_effects",
+    "type": "article",
+    "title": "Beyond the Model: Demystifying Harness Effects in Software Engineering Agents",
+    "author": [
+      {
+        "family": "Hu",
+        "given": "Haichuan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Quanjun"
+      },
+      {
+        "family": "Yu",
+        "given": "Shengcheng"
+      },
+      {
+        "family": "Chen",
+        "given": "Zhifei"
+      },
+      {
+        "family": "Luo",
+        "given": "Tianyu"
+      },
+      {
+        "family": "Fang",
+        "given": "Chunrong"
+      },
+      {
+        "family": "Chen",
+        "given": "Zhenyu"
+      },
+      {
+        "family": "Xiao",
+        "given": "Liang"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2609.32459v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, ablation, evaluation",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "swe_agent",
+    "type": "article",
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "author": [
+      {
+        "family": "Yang",
+        "given": "John"
+      },
+      {
+        "family": "Jimenez",
+        "given": "Carlos E."
+      },
+      {
+        "family": "Wettig",
+        "given": "Alexander"
+      },
+      {
+        "family": "Lieret",
+        "given": "Kilian"
+      },
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      },
+      {
+        "family": "Press",
+        "given": "Ofir"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2405.15793v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, tool-interface, software-engineering",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "code_harness",
+    "type": "article",
+    "title": "Code as Agent Harness",
+    "author": [
+      {
+        "family": "Ning",
+        "given": "Xuying"
+      },
+      {
+        "family": "Tieu",
+        "given": "Katherine"
+      },
+      {
+        "family": "Fu",
+        "given": "Dongqi"
+      },
+      {
+        "family": "Wei",
+        "given": "Tianxin"
+      },
+      {
+        "family": "Li",
+        "given": "Zihao"
+      },
+      {
+        "family": "Bei",
+        "given": "Yuanchen"
+      },
+      {
+        "family": "Zou",
+        "given": "Jiaru"
+      },
+      {
+        "family": "Ai",
+        "given": "Mengting"
+      },
+      {
+        "family": "Liu",
+        "given": "Zhining"
+      },
+      {
+        "family": "Li",
+        "given": "Ting-Wei"
+      },
+      {
+        "family": "Chen",
+        "given": "Lingjie"
+      },
+      {
+        "family": "Zhao",
+        "given": "Yanjun"
+      },
+      {
+        "family": "Yang",
+        "given": "Ke"
+      },
+      {
+        "family": "Li",
+        "given": "Bingxuan"
+      },
+      {
+        "family": "Qian",
+        "given": "Cheng"
+      },
+      {
+        "family": "Li",
+        "given": "Gaotang"
+      },
+      {
+        "family": "Lin",
+        "given": "Xiao"
+      },
+      {
+        "family": "Zeng",
+        "given": "Zhichen"
+      },
+      {
+        "family": "Qiu",
+        "given": "Ruizhong"
+      },
+      {
+        "family": "Chen",
+        "given": "Sirui"
+      },
+      {
+        "family": "Sun",
+        "given": "Yifan"
+      },
+      {
+        "family": "Yang",
+        "given": "Xiyuan"
+      },
+      {
+        "family": "Wang",
+        "given": "Ruida"
+      },
+      {
+        "family": "Pan",
+        "given": "Rui"
+      },
+      {
+        "family": "Yang",
+        "given": "Chenyuan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Dylan"
+      },
+      {
+        "family": "Fang",
+        "given": "Liri"
+      },
+      {
+        "family": "Cui",
+        "given": "Zikun"
+      },
+      {
+        "family": "Cao",
+        "given": "Yang"
+      },
+      {
+        "family": "Chen",
+        "given": "Pan"
+      },
+      {
+        "family": "Sun",
+        "given": "Dorothy"
+      },
+      {
+        "family": "Chen",
+        "given": "Ren"
+      },
+      {
+        "family": "Srinivasan",
+        "given": "Mahesh"
+      },
+      {
+        "family": "Mathur",
+        "given": "Nipun"
+      },
+      {
+        "family": "Xia",
+        "given": "Yinglong"
+      },
+      {
+        "family": "Li",
+        "given": "Hong"
+      },
+      {
+        "family": "Yan",
+        "given": "Hong"
+      },
+      {
+        "family": "Lu",
+        "given": "Pan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Lingming"
+      },
+      {
+        "family": "Zhang",
+        "given": "Tong"
+      },
+      {
+        "family": "Tong",
+        "given": "Hanghang"
+      },
+      {
+        "family": "He",
+        "given": "Jingrui"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2605.18747v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, shared-artifacts, MAS",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "harness_anatomy",
+    "type": "article",
+    "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems",
+    "author": [
+      {
+        "family": "Barbaste",
+        "given": "Paul"
+      },
+      {
+        "family": "Darrigol",
+        "given": "Tristan"
+      },
+      {
+        "family": "Vu",
+        "given": "Germain"
+      },
+      {
+        "family": "Wiltberger",
+        "given": "Tom"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2609.00006v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, architecture, survey",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "harness_tests",
+    "type": "article",
+    "title": "Complex Agents, Shallow Tests: Demystifying and Enhancing Test Adequacy of Agent Harness in the Wild",
+    "author": [
+      {
+        "family": "Xiong",
+        "given": "Yifan"
+      },
+      {
+        "family": "Ge",
+        "given": "Jingyi"
+      },
+      {
+        "family": "Chen",
+        "given": "Zhenpeng"
+      },
+      {
+        "family": "Lou",
+        "given": "Yiling"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2610.04921v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, testing, reliability",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "longharness",
+    "type": "article",
+    "title": "LongHarness: Advancing Agentic Reasoning over 100M-Token Corpora via Stateful Evidence Management",
+    "author": [
+      {
+        "family": "Huang",
+        "given": "Songtao"
+      },
+      {
+        "family": "Zhong",
+        "given": "Zhijie"
+      },
+      {
+        "family": "He",
+        "given": "Xiaohan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Shuaiyu"
+      },
+      {
+        "family": "Yu",
+        "given": "Zhiyin"
+      },
+      {
+        "family": "Kang",
+        "given": "Li"
+      },
+      {
+        "family": "Zhou",
+        "given": "Heng"
+      },
+      {
+        "family": "Fan",
+        "given": "Yutao"
+      },
+      {
+        "family": "Yan",
+        "given": "Xiangchao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Bo"
+      },
+      {
+        "family": "Feng",
+        "given": "Shiyang"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2610.13075v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, evidence-management, long-context",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "openhands",
+    "type": "article",
+    "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Xingyao"
+      },
+      {
+        "family": "Li",
+        "given": "Boxuan"
+      },
+      {
+        "family": "Song",
+        "given": "Yufan"
+      },
+      {
+        "family": "Xu",
+        "given": "Frank F."
+      },
+      {
+        "family": "Tang",
+        "given": "Xiangru"
+      },
+      {
+        "family": "Zhuge",
+        "given": "Mingchen"
+      },
+      {
+        "family": "Pan",
+        "given": "Jiayi"
+      },
+      {
+        "family": "Song",
+        "given": "Yueqi"
+      },
+      {
+        "family": "Li",
+        "given": "Bowen"
+      },
+      {
+        "family": "Singh",
+        "given": "Jaskirat"
+      },
+      {
+        "family": "Tran",
+        "given": "Hoang H."
+      },
+      {
+        "family": "Li",
+        "given": "Fuqiang"
+      },
+      {
+        "family": "Ma",
+        "given": "Ren"
+      },
+      {
+        "family": "Zheng",
+        "given": "Mingzhang"
+      },
+      {
+        "family": "Qian",
+        "given": "Bill"
+      },
+      {
+        "family": "Shao",
+        "given": "Yanjun"
+      },
+      {
+        "family": "Muennighoff",
+        "given": "Niklas"
+      },
+      {
+        "family": "Zhang",
+        "given": "Yizhe"
+      },
+      {
+        "family": "Hui",
+        "given": "Binyuan"
+      },
+      {
+        "family": "Lin",
+        "given": "Junyang"
+      },
+      {
+        "family": "Brennan",
+        "given": "Robert"
+      },
+      {
+        "family": "Peng",
+        "given": "Hao"
+      },
+      {
+        "family": "Ji",
+        "given": "Heng"
+      },
+      {
+        "family": "Neubig",
+        "given": "Graham"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2407.16741v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, sandbox, framework",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "swe_search",
+    "type": "article",
+    "title": "SWE-Search: Enhancing Software Agents with Monte Carlo Tree Search and Iterative Refinement",
+    "author": [
+      {
+        "family": "Antoniades",
+        "given": "Antonis"
+      },
+      {
+        "family": "Örwall",
+        "given": "Albert"
+      },
+      {
+        "family": "Zhang",
+        "given": "Kexun"
+      },
+      {
+        "family": "Xie",
+        "given": "Yuxi"
+      },
+      {
+        "family": "Goyal",
+        "given": "Anirudh"
+      },
+      {
+        "family": "Wang",
+        "given": "William"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2410.20285v6",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, HARNESS, Harness, search, repair",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "agentless",
+    "type": "article",
+    "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+    "author": [
+      {
+        "family": "Xia",
+        "given": "Chunqiu Steven"
+      },
+      {
+        "family": "Deng",
+        "given": "Yinlin"
+      },
+      {
+        "family": "Dunn",
+        "given": "Soren"
+      },
+      {
+        "family": "Zhang",
+        "given": "Lingming"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2407.01489v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, Harness, simple-baseline, code-repair",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "clarifycodebench",
+    "type": "article",
+    "title": "ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation",
+    "author": [
+      {
+        "family": "Fang",
+        "given": "Zheng"
+      },
+      {
+        "family": "Jin",
+        "given": "Dongming"
+      },
+      {
+        "family": "Dong",
+        "given": "Yihong"
+      },
+      {
+        "family": "Li",
+        "given": "Yongmin"
+      },
+      {
+        "family": "Zhang",
+        "given": "Kechi"
+      },
+      {
+        "family": "Jin",
+        "given": "Zhi"
+      },
+      {
+        "family": "Li",
+        "given": "Ge"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2607.00711v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, clarification, benchmark, user-simulation",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "clarifygpt",
+    "type": "article",
+    "title": "ClarifyGPT: Empowering LLM-based Code Generation with Intention Clarification",
+    "author": [
+      {
+        "family": "Mu",
+        "given": "Fangwen"
+      },
+      {
+        "family": "Shi",
+        "given": "Lin"
+      },
+      {
+        "family": "Wang",
+        "given": "Song"
+      },
+      {
+        "family": "Yu",
+        "given": "Zhuohao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Binquan"
+      },
+      {
+        "family": "Wang",
+        "given": "Chenxue"
+      },
+      {
+        "family": "Liu",
+        "given": "Shichao"
+      },
+      {
+        "family": "Wang",
+        "given": "Qing"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2310.10996v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, clarification, code-generation, user-simulation",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "codet",
+    "type": "article",
+    "title": "CodeT: Code Generation with Generated Tests",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Bei"
+      },
+      {
+        "family": "Zhang",
+        "given": "Fengji"
+      },
+      {
+        "family": "Nguyen",
+        "given": "Anh"
+      },
+      {
+        "family": "Zan",
+        "given": "Daoguang"
+      },
+      {
+        "family": "Lin",
+        "given": "Zeqi"
+      },
+      {
+        "family": "Lou",
+        "given": "Jian-Guang"
+      },
+      {
+        "family": "Chen",
+        "given": "Weizhu"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2207.10397v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-generation, test-generation, selection",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "evalplus",
+    "type": "article",
+    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+    "author": [
+      {
+        "family": "Liu",
+        "given": "Jiawei"
+      },
+      {
+        "family": "Xia",
+        "given": "Chunqiu Steven"
+      },
+      {
+        "family": "Wang",
+        "given": "Yuyao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Lingming"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.01210v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-evaluation, test-coverage, benchmark",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "humaneval",
+    "type": "article",
+    "title": "Evaluating Large Language Models Trained on Code",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Mark"
+      },
+      {
+        "family": "Tworek",
+        "given": "Jerry"
+      },
+      {
+        "family": "Jun",
+        "given": "Heewoo"
+      },
+      {
+        "family": "Yuan",
+        "given": "Qiming"
+      },
+      {
+        "family": "Pinto",
+        "given": "Henrique Ponde de Oliveira"
+      },
+      {
+        "family": "Kaplan",
+        "given": "Jared"
+      },
+      {
+        "family": "Edwards",
+        "given": "Harri"
+      },
+      {
+        "family": "Burda",
+        "given": "Yuri"
+      },
+      {
+        "family": "Joseph",
+        "given": "Nicholas"
+      },
+      {
+        "family": "Brockman",
+        "given": "Greg"
+      },
+      {
+        "family": "Ray",
+        "given": "Alex"
+      },
+      {
+        "family": "Puri",
+        "given": "Raul"
+      },
+      {
+        "family": "Krueger",
+        "given": "Gretchen"
+      },
+      {
+        "family": "Petrov",
+        "given": "Michael"
+      },
+      {
+        "family": "Khlaaf",
+        "given": "Heidy"
+      },
+      {
+        "family": "Sastry",
+        "given": "Girish"
+      },
+      {
+        "family": "Mishkin",
+        "given": "Pamela"
+      },
+      {
+        "family": "Chan",
+        "given": "Brooke"
+      },
+      {
+        "family": "Gray",
+        "given": "Scott"
+      },
+      {
+        "family": "Ryder",
+        "given": "Nick"
+      },
+      {
+        "family": "Pavlov",
+        "given": "Mikhail"
+      },
+      {
+        "family": "Power",
+        "given": "Alethea"
+      },
+      {
+        "family": "Kaiser",
+        "given": "Lukasz"
+      },
+      {
+        "family": "Bavarian",
+        "given": "Mohammad"
+      },
+      {
+        "family": "Winter",
+        "given": "Clemens"
+      },
+      {
+        "family": "Tillet",
+        "given": "Philippe"
+      },
+      {
+        "family": "Such",
+        "given": "Felipe Petroski"
+      },
+      {
+        "family": "Cummings",
+        "given": "Dave"
+      },
+      {
+        "family": "Plappert",
+        "given": "Matthias"
+      },
+      {
+        "family": "Chantzis",
+        "given": "Fotios"
+      },
+      {
+        "family": "Barnes",
+        "given": "Elizabeth"
+      },
+      {
+        "family": "Herbert-Voss",
+        "given": "Ariel"
+      },
+      {
+        "family": "Guss",
+        "given": "William Hebgen"
+      },
+      {
+        "family": "Nichol",
+        "given": "Alex"
+      },
+      {
+        "family": "Paino",
+        "given": "Alex"
+      },
+      {
+        "family": "Tezak",
+        "given": "Nikolas"
+      },
+      {
+        "family": "Tang",
+        "given": "Jie"
+      },
+      {
+        "family": "Babuschkin",
+        "given": "Igor"
+      },
+      {
+        "family": "Balaji",
+        "given": "Suchir"
+      },
+      {
+        "family": "Jain",
+        "given": "Shantanu"
+      },
+      {
+        "family": "Saunders",
+        "given": "William"
+      },
+      {
+        "family": "Hesse",
+        "given": "Christopher"
+      },
+      {
+        "family": "Carr",
+        "given": "Andrew N."
+      },
+      {
+        "family": "Leike",
+        "given": "Jan"
+      },
+      {
+        "family": "Achiam",
+        "given": "Josh"
+      },
+      {
+        "family": "Misra",
+        "given": "Vedant"
+      },
+      {
+        "family": "Morikawa",
+        "given": "Evan"
+      },
+      {
+        "family": "Radford",
+        "given": "Alec"
+      },
+      {
+        "family": "Knight",
+        "given": "Matthew"
+      },
+      {
+        "family": "Brundage",
+        "given": "Miles"
+      },
+      {
+        "family": "Murati",
+        "given": "Mira"
+      },
+      {
+        "family": "Mayer",
+        "given": "Katie"
+      },
+      {
+        "family": "Welinder",
+        "given": "Peter"
+      },
+      {
+        "family": "McGrew",
+        "given": "Bob"
+      },
+      {
+        "family": "Amodei",
+        "given": "Dario"
+      },
+      {
+        "family": "McCandlish",
+        "given": "Sam"
+      },
+      {
+        "family": "Sutskever",
+        "given": "Ilya"
+      },
+      {
+        "family": "Zaremba",
+        "given": "Wojciech"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2107.03374v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-evaluation, pass@k, execution",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "self_debug",
+    "type": "article",
+    "title": "Teaching Large Language Models to Self-Debug",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Xinyun"
+      },
+      {
+        "family": "Lin",
+        "given": "Maxwell"
+      },
+      {
+        "family": "Schärli",
+        "given": "Nathanael"
+      },
+      {
+        "family": "Zhou",
+        "given": "Denny"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2304.05128v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-repair, feedback, execution",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "agentbench",
+    "type": "article",
+    "title": "AgentBench: Evaluating LLMs as Agents",
+    "author": [
+      {
+        "family": "Liu",
+        "given": "Xiao"
+      },
+      {
+        "family": "Yu",
+        "given": "Hao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Hanchen"
+      },
+      {
+        "family": "Xu",
+        "given": "Yifan"
+      },
+      {
+        "family": "Lei",
+        "given": "Xuanyu"
+      },
+      {
+        "family": "Lai",
+        "given": "Hanyu"
+      },
+      {
+        "family": "Gu",
+        "given": "Yu"
+      },
+      {
+        "family": "Ding",
+        "given": "Hangliang"
+      },
+      {
+        "family": "Men",
+        "given": "Kaiwen"
+      },
+      {
+        "family": "Yang",
+        "given": "Kejuan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Shudan"
+      },
+      {
+        "family": "Deng",
+        "given": "Xiang"
+      },
+      {
+        "family": "Zeng",
+        "given": "Aohan"
+      },
+      {
+        "family": "Du",
+        "given": "Zhengxiao"
+      },
+      {
+        "family": "Zhang",
+        "given": "Chenhui"
+      },
+      {
+        "family": "Shen",
+        "given": "Sheng"
+      },
+      {
+        "family": "Zhang",
+        "given": "Tianjun"
+      },
+      {
+        "family": "Su",
+        "given": "Yu"
+      },
+      {
+        "family": "Sun",
+        "given": "Huan"
+      },
+      {
+        "family": "Huang",
+        "given": "Minlie"
+      },
+      {
+        "family": "Dong",
+        "given": "Yuxiao"
+      },
+      {
+        "family": "Tang",
+        "given": "Jie"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2308.03688v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, Agent, evaluation, interaction",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "bigcodebench",
+    "type": "article",
+    "title": "BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions",
+    "author": [
+      {
+        "family": "Zhuo",
+        "given": "Terry Yue"
+      },
+      {
+        "family": "Vu",
+        "given": "Minh Chien"
+      },
+      {
+        "family": "Chim",
+        "given": "Jenny"
+      },
+      {
+        "family": "Hu",
+        "given": "Han"
+      },
+      {
+        "family": "Yu",
+        "given": "Wenhao"
+      },
+      {
+        "family": "Widyasari",
+        "given": "Ratnadira"
+      },
+      {
+        "family": "Yusuf",
+        "given": "Imam Nur Bani"
+      },
+      {
+        "family": "Zhan",
+        "given": "Haolan"
+      },
+      {
+        "family": "He",
+        "given": "Junda"
+      },
+      {
+        "family": "Paul",
+        "given": "Indraneil"
+      },
+      {
+        "family": "Brunner",
+        "given": "Simon"
+      },
+      {
+        "family": "Gong",
+        "given": "Chen"
+      },
+      {
+        "family": "Hoang",
+        "given": "Thong"
+      },
+      {
+        "family": "Zebaze",
+        "given": "Armel Randy"
+      },
+      {
+        "family": "Hong",
+        "given": "Xiaoheng"
+      },
+      {
+        "family": "Li",
+        "given": "Wen-Ding"
+      },
+      {
+        "family": "Kaddour",
+        "given": "Jean"
+      },
+      {
+        "family": "Xu",
+        "given": "Ming"
+      },
+      {
+        "family": "Zhang",
+        "given": "Zhihan"
+      },
+      {
+        "family": "Yadav",
+        "given": "Prateek"
+      },
+      {
+        "family": "Jain",
+        "given": "Naman"
+      },
+      {
+        "family": "Gu",
+        "given": "Alex"
+      },
+      {
+        "family": "Cheng",
+        "given": "Zhoujun"
+      },
+      {
+        "family": "Liu",
+        "given": "Jiawei"
+      },
+      {
+        "family": "Liu",
+        "given": "Qian"
+      },
+      {
+        "family": "Wang",
+        "given": "Zijian"
+      },
+      {
+        "family": "Hui",
+        "given": "Binyuan"
+      },
+      {
+        "family": "Muennighoff",
+        "given": "Niklas"
+      },
+      {
+        "family": "Lo",
+        "given": "David"
+      },
+      {
+        "family": "Fried",
+        "given": "Daniel"
+      },
+      {
+        "family": "Du",
+        "given": "Xiaoning"
+      },
+      {
+        "family": "de Vries",
+        "given": "Harm"
+      },
+      {
+        "family": "Von Werra",
+        "given": "Leandro"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2406.15877v4",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-evaluation, tool-libraries, benchmark",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "clarifycoder",
+    "type": "article",
+    "title": "Can Code Language Models Learn Clarification-Seeking Behaviors?",
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Jie JW"
+      },
+      {
+        "family": "Chaudhary",
+        "given": "Manav"
+      },
+      {
+        "family": "Abrahamyan",
+        "given": "Davit"
+      },
+      {
+        "family": "Khaku",
+        "given": "Arhaan"
+      },
+      {
+        "family": "Wei",
+        "given": "Anjiang"
+      },
+      {
+        "family": "Fard",
+        "given": "Fatemeh H."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2504.16331v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, clarification, evaluation, instruction-tuning",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "intercode",
+    "type": "article",
+    "title": "InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback",
+    "author": [
+      {
+        "family": "Yang",
+        "given": "John"
+      },
+      {
+        "family": "Prabhakar",
+        "given": "Akshara"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      },
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2306.14898v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-generation, interaction, execution",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "livecodebench",
+    "type": "article",
+    "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+    "author": [
+      {
+        "family": "Jain",
+        "given": "Naman"
+      },
+      {
+        "family": "Han",
+        "given": "King"
+      },
+      {
+        "family": "Gu",
+        "given": "Alex"
+      },
+      {
+        "family": "Li",
+        "given": "Wen-Ding"
+      },
+      {
+        "family": "Yan",
+        "given": "Fanjia"
+      },
+      {
+        "family": "Zhang",
+        "given": "Tianjun"
+      },
+      {
+        "family": "Wang",
+        "given": "Sida"
+      },
+      {
+        "family": "Solar-Lezama",
+        "given": "Armando"
+      },
+      {
+        "family": "Sen",
+        "given": "Koushik"
+      },
+      {
+        "family": "Stoica",
+        "given": "Ion"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2403.07974v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-evaluation, data-contamination, benchmark",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "mbpp",
+    "type": "article",
+    "title": "Program Synthesis with Large Language Models",
+    "author": [
+      {
+        "family": "Austin",
+        "given": "Jacob"
+      },
+      {
+        "family": "Odena",
+        "given": "Augustus"
+      },
+      {
+        "family": "Nye",
+        "given": "Maxwell"
+      },
+      {
+        "family": "Bosma",
+        "given": "Maarten"
+      },
+      {
+        "family": "Michalewski",
+        "given": "Henryk"
+      },
+      {
+        "family": "Dohan",
+        "given": "David"
+      },
+      {
+        "family": "Jiang",
+        "given": "Ellen"
+      },
+      {
+        "family": "Cai",
+        "given": "Carrie"
+      },
+      {
+        "family": "Terry",
+        "given": "Michael"
+      },
+      {
+        "family": "Le",
+        "given": "Quoc"
+      },
+      {
+        "family": "Sutton",
+        "given": "Charles"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2108.07732v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-generation, benchmark, datasets",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "swe_bench",
+    "type": "article",
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "author": [
+      {
+        "family": "Jimenez",
+        "given": "Carlos E."
+      },
+      {
+        "family": "Yang",
+        "given": "John"
+      },
+      {
+        "family": "Wettig",
+        "given": "Alexander"
+      },
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Pei",
+        "given": "Kexin"
+      },
+      {
+        "family": "Press",
+        "given": "Ofir"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2310.06770v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-evaluation, repository, benchmark",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "swe_rebench",
+    "type": "article",
+    "title": "SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents",
+    "author": [
+      {
+        "family": "Badertdinov",
+        "given": "Ibragim"
+      },
+      {
+        "family": "Golubev",
+        "given": "Alexander"
+      },
+      {
+        "family": "Nekrashevich",
+        "given": "Maksim"
+      },
+      {
+        "family": "Shevtsov",
+        "given": "Anton"
+      },
+      {
+        "family": "Karasik",
+        "given": "Simon"
+      },
+      {
+        "family": "Andriushchenko",
+        "given": "Andrei"
+      },
+      {
+        "family": "Trofimova",
+        "given": "Maria"
+      },
+      {
+        "family": "Litvintseva",
+        "given": "Daria"
+      },
+      {
+        "family": "Yangel",
+        "given": "Boris"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2505.20411v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-evaluation, data-contamination, datasets",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "tau_bench",
+    "type": "article",
+    "title": "$\\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "author": [
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Shinn",
+        "given": "Noah"
+      },
+      {
+        "family": "Razavi",
+        "given": "Pedram"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2406.12045v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, Agent, reliability, repeated-runs",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "alphacode",
+    "type": "article-journal",
+    "title": "Competition-level code generation with AlphaCode",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Yujia"
+      },
+      {
+        "family": "Choi",
+        "given": "David"
+      },
+      {
+        "family": "Chung",
+        "given": "Junyoung"
+      },
+      {
+        "family": "Kushman",
+        "given": "Nate"
+      },
+      {
+        "family": "Schrittwieser",
+        "given": "Julian"
+      },
+      {
+        "family": "Leblond",
+        "given": "Rémi"
+      },
+      {
+        "family": "Eccles",
+        "given": "Tom"
+      },
+      {
+        "family": "Keeling",
+        "given": "James"
+      },
+      {
+        "family": "Gimeno",
+        "given": "Felix"
+      },
+      {
+        "family": "Dal Lago",
+        "given": "Agustin"
+      },
+      {
+        "family": "Hubert",
+        "given": "Thomas"
+      },
+      {
+        "family": "Choy",
+        "given": "Peter"
+      },
+      {
+        "family": "de Masson d’Autume",
+        "given": "Cyprien"
+      },
+      {
+        "family": "Babuschkin",
+        "given": "Igor"
+      },
+      {
+        "family": "Chen",
+        "given": "Xinyun"
+      },
+      {
+        "family": "Huang",
+        "given": "Po-Sen"
+      },
+      {
+        "family": "Welbl",
+        "given": "Johannes"
+      },
+      {
+        "family": "Gowal",
+        "given": "Sven"
+      },
+      {
+        "family": "Cherepanov",
+        "given": "Alexey"
+      },
+      {
+        "family": "Molloy",
+        "given": "James"
+      },
+      {
+        "family": "Mankowitz",
+        "given": "Daniel J."
+      },
+      {
+        "family": "Sutherland Robson",
+        "given": "Esme"
+      },
+      {
+        "family": "Kohli",
+        "given": "Pushmeet"
+      },
+      {
+        "family": "de Freitas",
+        "given": "Nando"
+      },
+      {
+        "family": "Kavukcuoglu",
+        "given": "Koray"
+      },
+      {
+        "family": "Vinyals",
+        "given": "Oriol"
+      }
+    ],
+    "URL": "https://doi.org/10.1126/science.abq1158",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-generation, sampling, selection",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1126/science.abq1158",
+    "container-title": "Science",
+    "page": "1092-1097",
+    "volume": "378",
+    "issue": "6624",
+    "publisher": "American Association for the Advancement of Science (AAAS)"
+  },
+  {
+    "id": "code_rl",
+    "type": "article",
+    "title": "CodeRL: Mastering Code Generation through Pretrained Models and Deep Reinforcement Learning",
+    "author": [
+      {
+        "family": "Le",
+        "given": "Hung"
+      },
+      {
+        "family": "Wang",
+        "given": "Yue"
+      },
+      {
+        "family": "Gotmare",
+        "given": "Akhilesh Deepak"
+      },
+      {
+        "family": "Savarese",
+        "given": "Silvio"
+      },
+      {
+        "family": "Hoi",
+        "given": "Steven C. H."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2207.01780v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, CODE, code-generation, training, feedback",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "lost_middle",
+    "type": "article",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "author": [
+      {
+        "family": "Liu",
+        "given": "Nelson F."
+      },
+      {
+        "family": "Lin",
+        "given": "Kevin"
+      },
+      {
+        "family": "Hewitt",
+        "given": "John"
+      },
+      {
+        "family": "Paranjape",
+        "given": "Ashwin"
+      },
+      {
+        "family": "Bevilacqua",
+        "given": "Michele"
+      },
+      {
+        "family": "Petroni",
+        "given": "Fabio"
+      },
+      {
+        "family": "Liang",
+        "given": "Percy"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2307.03172v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, context, long-context",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "rag",
+    "type": "article",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "author": [
+      {
+        "family": "Lewis",
+        "given": "Patrick"
+      },
+      {
+        "family": "Perez",
+        "given": "Ethan"
+      },
+      {
+        "family": "Piktus",
+        "given": "Aleksandra"
+      },
+      {
+        "family": "Petroni",
+        "given": "Fabio"
+      },
+      {
+        "family": "Karpukhin",
+        "given": "Vladimir"
+      },
+      {
+        "family": "Goyal",
+        "given": "Naman"
+      },
+      {
+        "family": "Küttler",
+        "given": "Heinrich"
+      },
+      {
+        "family": "Lewis",
+        "given": "Mike"
+      },
+      {
+        "family": "Yih",
+        "given": "Wen-tau"
+      },
+      {
+        "family": "Rocktäschel",
+        "given": "Tim"
+      },
+      {
+        "family": "Riedel",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Kiela",
+        "given": "Douwe"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2005.11401v4",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, retrieval, knowledge-base",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "dpr",
+    "type": "article",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "author": [
+      {
+        "family": "Karpukhin",
+        "given": "Vladimir"
+      },
+      {
+        "family": "Oğuz",
+        "given": "Barlas"
+      },
+      {
+        "family": "Min",
+        "given": "Sewon"
+      },
+      {
+        "family": "Lewis",
+        "given": "Patrick"
+      },
+      {
+        "family": "Wu",
+        "given": "Ledell"
+      },
+      {
+        "family": "Edunov",
+        "given": "Sergey"
+      },
+      {
+        "family": "Chen",
+        "given": "Danqi"
+      },
+      {
+        "family": "Yih",
+        "given": "Wen-tau"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2004.04906v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, retrieval",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "rag_survey",
+    "type": "article",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "author": [
+      {
+        "family": "Gao",
+        "given": "Yunfan"
+      },
+      {
+        "family": "Xiong",
+        "given": "Yun"
+      },
+      {
+        "family": "Gao",
+        "given": "Xinyu"
+      },
+      {
+        "family": "Jia",
+        "given": "Kangxiang"
+      },
+      {
+        "family": "Pan",
+        "given": "Jinliu"
+      },
+      {
+        "family": "Bi",
+        "given": "Yuxi"
+      },
+      {
+        "family": "Dai",
+        "given": "Yi"
+      },
+      {
+        "family": "Sun",
+        "given": "Jiawei"
+      },
+      {
+        "family": "Wang",
+        "given": "Meng"
+      },
+      {
+        "family": "Wang",
+        "given": "Haofen"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2312.10997v5",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, survey",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "repo_coder",
+    "type": "article",
+    "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Fengji"
+      },
+      {
+        "family": "Chen",
+        "given": "Bei"
+      },
+      {
+        "family": "Zhang",
+        "given": "Yue"
+      },
+      {
+        "family": "Keung",
+        "given": "Jacky"
+      },
+      {
+        "family": "Liu",
+        "given": "Jin"
+      },
+      {
+        "family": "Zan",
+        "given": "Daoguang"
+      },
+      {
+        "family": "Mao",
+        "given": "Yi"
+      },
+      {
+        "family": "Lou",
+        "given": "Jian-Guang"
+      },
+      {
+        "family": "Chen",
+        "given": "Weizhu"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2303.12570v3",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, repository, code-generation",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "repoformer",
+    "type": "article",
+    "title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Di"
+      },
+      {
+        "family": "Ahmad",
+        "given": "Wasi Uddin"
+      },
+      {
+        "family": "Zhang",
+        "given": "Dejiao"
+      },
+      {
+        "family": "Ramanathan",
+        "given": "Murali Krishna"
+      },
+      {
+        "family": "Ma",
+        "given": "Xiaofei"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2403.10059v2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, selective-retrieval, cost",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "self_rag",
+    "type": "article",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "author": [
+      {
+        "family": "Asai",
+        "given": "Akari"
+      },
+      {
+        "family": "Wu",
+        "given": "Zeqiu"
+      },
+      {
+        "family": "Wang",
+        "given": "Yizhong"
+      },
+      {
+        "family": "Sil",
+        "given": "Avirup"
+      },
+      {
+        "family": "Hajishirzi",
+        "given": "Hannaneh"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2310.11511v1",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, RAG, RAG, on-demand-retrieval, training",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "arXiv"
+  },
+  {
+    "id": "intelligent_agents",
+    "type": "article-journal",
+    "title": "Intelligent agents: theory and practice",
+    "author": [
+      {
+        "family": "Wooldridge",
+        "given": "Michael"
+      },
+      {
+        "family": "Jennings",
+        "given": "Nicholas R."
+      }
+    ],
+    "URL": "https://doi.org/10.1017/S0269888900008122",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FOUNDATION, Agent, foundations, architecture",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "DOI": "10.1017/S0269888900008122",
+    "container-title": "The Knowledge Engineering Review",
+    "page": "115-152",
+    "volume": "10",
+    "issue": "2",
+    "publisher": "Maximum Academic Press"
+  },
+  {
+    "id": "manufacturing_review",
+    "type": "article-journal",
+    "title": "Agent-based manufacturing — review and expert evaluation",
+    "author": [
+      {
+        "family": "Pulikottil",
+        "given": "Terrin"
+      },
+      {
+        "family": "Estrada-Jimenez",
+        "given": "Luis A."
+      },
+      {
+        "family": "Ur Rehman",
+        "given": "Hamood"
+      },
+      {
+        "family": "Mo",
+        "given": "Fan"
+      },
+      {
+        "family": "Nikghadam-Hojjati",
+        "given": "Sanaz"
+      },
+      {
+        "family": "Barata",
+        "given": "Jose"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/s00170-023-11517-8",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FOUNDATION, MAS, manufacturing, survey",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1007/s00170-023-11517-8",
+    "container-title": "The International Journal of Advanced Manufacturing Technology",
+    "page": "2151-2180",
+    "volume": "127",
+    "issue": "5-6",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "id": "adacor",
+    "type": "article-journal",
+    "title": "ADACOR: A holonic architecture for agile and adaptive manufacturing control",
+    "author": [
+      {
+        "family": "Leitão",
+        "given": "Paulo"
+      },
+      {
+        "family": "Restivo",
+        "given": "Francisco"
+      }
+    ],
+    "URL": "https://doi.org/10.1016/j.compind.2005.05.005",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FOUNDATION, MAS, manufacturing, adaptation",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.compind.2005.05.005",
+    "container-title": "Computers in Industry",
+    "page": "121-130",
+    "volume": "57",
+    "issue": "2",
+    "publisher": "Elsevier BV"
+  },
+  {
+    "id": "contract_net",
+    "type": "article-journal",
+    "title": "The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver",
+    "author": [
+      {
+        "family": "Smith",
+        "given": "Reid G."
+      }
+    ],
+    "URL": "https://doi.org/10.1109/TC.1980.1675516",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FOUNDATION, MAS, foundations, task-allocation",
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "DOI": "10.1109/TC.1980.1675516",
+    "container-title": "IEEE Transactions on Computers",
+    "page": "1104-1113",
+    "volume": "C-29",
+    "issue": "12",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "id": "prosa",
+    "type": "article-journal",
+    "title": "Reference architecture for holonic manufacturing systems: PROSA",
+    "author": [
+      {
+        "family": "Van Brussel",
+        "given": "Hendrik"
+      },
+      {
+        "family": "Wyns",
+        "given": "Jo"
+      },
+      {
+        "family": "Valckenaers",
+        "given": "Paul"
+      },
+      {
+        "family": "Bongaerts",
+        "given": "Luc"
+      },
+      {
+        "family": "Peeters",
+        "given": "Patrick"
+      }
+    ],
+    "URL": "https://doi.org/10.1016/S0166-3615(98)00102-X",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FOUNDATION, MAS, manufacturing, architecture",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1016/S0166-3615(98)00102-X",
+    "container-title": "Computers in Industry",
+    "page": "255-274",
+    "volume": "37",
+    "issue": "3",
+    "publisher": "Elsevier BV"
+  },
+  {
+    "id": "fret_plc",
+    "type": "chapter",
+    "title": "From Natural Language Requirements to the Verification of Programmable Logic Controllers: Integrating FRET into PLCverif",
+    "author": [
+      {
+        "family": "Ádám",
+        "given": "Zsófia"
+      },
+      {
+        "family": "Lopez-Miguel",
+        "given": "Ignacio D."
+      },
+      {
+        "family": "Mavridou",
+        "given": "Anastasia"
+      },
+      {
+        "family": "Pressburger",
+        "given": "Thomas"
+      },
+      {
+        "family": "Bęś",
+        "given": "Marcin"
+      },
+      {
+        "family": "Blanco Viñuela",
+        "given": "Enrique"
+      },
+      {
+        "family": "Katis",
+        "given": "Andreas"
+      },
+      {
+        "family": "Tournier",
+        "given": "Jean-Charles"
+      },
+      {
+        "family": "Trinh",
+        "given": "Khanh V."
+      },
+      {
+        "family": "Fernández Adiego",
+        "given": "Borja"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/978-3-031-33170-1_21",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, PLC, requirements, formal-methods",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1007/978-3-031-33170-1_21",
+    "container-title": "Lecture Notes in Computer Science; NASA Formal Methods",
+    "page": "353-360",
+    "publisher": "Springer Nature Switzerland"
+  },
+  {
+    "id": "k_st",
+    "type": "article-journal",
+    "title": "K-ST: A Formal Executable Semantics of the Structured Text Language for PLCs",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "Kun"
+      },
+      {
+        "family": "Wang",
+        "given": "Jingyi"
+      },
+      {
+        "family": "Poskitt",
+        "given": "Christopher M."
+      },
+      {
+        "family": "Chen",
+        "given": "Xiangxiang"
+      },
+      {
+        "family": "Sun",
+        "given": "Jun"
+      },
+      {
+        "family": "Cheng",
+        "given": "Peng"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/TSE.2023.3315292",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, PLC, ST-semantics, formal-methods",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1109/TSE.2023.3315292",
+    "container-title": "IEEE Transactions on Software Engineering",
+    "page": "4796-4813",
+    "volume": "49",
+    "issue": "10",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "id": "nuxmv",
+    "type": "chapter",
+    "title": "The nuXmv Symbolic Model Checker",
+    "author": [
+      {
+        "family": "Cavada",
+        "given": "Roberto"
+      },
+      {
+        "family": "Cimatti",
+        "given": "Alessandro"
+      },
+      {
+        "family": "Dorigatti",
+        "given": "Michele"
+      },
+      {
+        "family": "Griggio",
+        "given": "Alberto"
+      },
+      {
+        "family": "Mariotti",
+        "given": "Alessandro"
+      },
+      {
+        "family": "Micheli",
+        "given": "Andrea"
+      },
+      {
+        "family": "Mover",
+        "given": "Sergio"
+      },
+      {
+        "family": "Roveri",
+        "given": "Marco"
+      },
+      {
+        "family": "Tonetta",
+        "given": "Stefano"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/978-3-319-08867-9_22",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, formal-methods, model-checking, tools",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/978-3-319-08867-9_22",
+    "container-title": "Lecture Notes in Computer Science; Computer Aided Verification",
+    "page": "334-342",
+    "publisher": "Springer International Publishing"
+  },
+  {
+    "id": "plcverif_paper",
+    "type": "paper-conference",
+    "title": "PLCverif: A Tool to Verify PLC Programs Based on Model Checking Techniques",
+    "author": [
+      {
+        "family": "Darvas",
+        "given": "Dániel"
+      },
+      {
+        "family": "Blanco Vinuela",
+        "given": "Enrique"
+      },
+      {
+        "family": "Fernández Adiego",
+        "given": "Borja"
+      }
+    ],
+    "URL": "https://doi.org/10.18429/JACoW-ICALEPCS2015-WEPGF092",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, PLC, model-checking, tools",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.18429/JACoW-ICALEPCS2015-WEPGF092",
+    "container-title": "Proceedings of ICALEPCS2015",
+    "page": "WEPGF092",
+    "publisher": "JACoW, Geneva, Switzerland"
+  },
+  {
+    "id": "bounded_checking",
+    "type": "chapter",
+    "title": "Symbolic Model Checking without BDDs",
+    "author": [
+      {
+        "family": "Biere",
+        "given": "Armin"
+      },
+      {
+        "family": "Cimatti",
+        "given": "Alessandro"
+      },
+      {
+        "family": "Clarke",
+        "given": "Edmund"
+      },
+      {
+        "family": "Zhu",
+        "given": "Yunshan"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/3-540-49059-0_14",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, formal-methods, BMC, counterexamples",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "DOI": "10.1007/3-540-49059-0_14",
+    "container-title": "Lecture Notes in Computer Science; Tools and Algorithms for the Construction and Analysis of Systems",
+    "page": "193-207",
+    "publisher": "Springer Berlin Heidelberg"
+  },
+  {
+    "id": "cegar",
+    "type": "chapter",
+    "title": "Counterexample-Guided Abstraction Refinement",
+    "author": [
+      {
+        "family": "Clarke",
+        "given": "Edmund"
+      },
+      {
+        "family": "Grumberg",
+        "given": "Orna"
+      },
+      {
+        "family": "Jha",
+        "given": "Somesh"
+      },
+      {
+        "family": "Lu",
+        "given": "Yuan"
+      },
+      {
+        "family": "Veith",
+        "given": "Helmut"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/10722167_15",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, formal-methods, CEGAR, counterexamples",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "DOI": "10.1007/10722167_15",
+    "container-title": "Lecture Notes in Computer Science; Computer Aided Verification",
+    "page": "154-169",
+    "publisher": "Springer Berlin Heidelberg"
+  },
+  {
+    "id": "plc_model_survey",
+    "type": "article-journal",
+    "title": "An overview of model checking practices on verification of PLC software",
+    "author": [
+      {
+        "family": "Ovatman",
+        "given": "Tolga"
+      },
+      {
+        "family": "Aral",
+        "given": "Atakan"
+      },
+      {
+        "family": "Polat",
+        "given": "Davut"
+      },
+      {
+        "family": "Ünver",
+        "given": "Ali Osman"
+      }
+    ],
+    "URL": "https://doi.org/10.1007/s10270-014-0448-7",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, PLC, model-checking, survey",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "DOI": "10.1007/s10270-014-0448-7",
+    "container-title": "Software &amp; Systems Modeling",
+    "page": "937-960",
+    "volume": "15",
+    "issue": "4",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "id": "temporal_logic",
+    "type": "paper-conference",
+    "title": "The temporal logic of programs",
+    "author": [
+      {
+        "family": "Pnueli",
+        "given": "Amir"
+      }
+    ],
+    "URL": "https://doi.org/10.1109/SFCS.1977.32",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, formal-methods, LTL, foundations",
+    "issued": {
+      "date-parts": [
+        [
+          1977
+        ]
+      ]
+    },
+    "DOI": "10.1109/SFCS.1977.32",
+    "container-title": "18th Annual Symposium on Foundations of Computer Science (sfcs 1977)",
+    "page": "46-57",
+    "publisher": "IEEE"
+  },
+  {
+    "id": "user_friendly_plc",
+    "type": "article-journal",
+    "title": "A User-Friendly Verification Approach for IEC 61131-3 PLC Programs",
+    "author": [
+      {
+        "family": "Xiong",
+        "given": "Jiawen"
+      },
+      {
+        "family": "Zhu",
+        "given": "Gang"
+      },
+      {
+        "family": "Huang",
+        "given": "Yanhong"
+      },
+      {
+        "family": "Shi",
+        "given": "Jianqi"
+      }
+    ],
+    "URL": "https://doi.org/10.3390/electronics9040572",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "scholarly, FORMAL, PLC, specification-mining, formal-methods",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "DOI": "10.3390/electronics9040572",
+    "container-title": "Electronics",
+    "page": "572",
+    "volume": "9",
+    "issue": "4",
+    "publisher": "MDPI AG"
+  },
+  {
+    "id": "better_figures",
+    "type": "article-journal",
+    "title": "Ten Simple Rules for Better Figures",
+    "author": [
+      {
+        "family": "Rougier",
+        "given": "Nicolas P."
+      },
+      {
+        "family": "Droettboom",
+        "given": "Michael"
+      },
+      {
+        "family": "Bourne",
+        "given": "Philip E."
+      }
+    ],
+    "URL": "https://doi.org/10.1371/journal.pcbi.1003833",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "scholarly, REPORTING, scientific-figures, visualization, reporting",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1371/journal.pcbi.1003833",
+    "container-title": "PLoS Computational Biology",
+    "page": "e1003833",
+    "volume": "10",
+    "issue": "9",
+    "publisher": "Public Library of Science (PLoS)"
+  },
+  {
+    "id": "colour_misuse",
+    "type": "article-journal",
+    "title": "The misuse of colour in science communication",
+    "author": [
+      {
+        "family": "Crameri",
+        "given": "Fabio"
+      },
+      {
+        "family": "Shephard",
+        "given": "Grace E."
+      },
+      {
+        "family": "Heron",
+        "given": "Philip J."
+      }
+    ],
+    "URL": "https://doi.org/10.1038/s41467-020-19160-7",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "scholarly, REPORTING, scientific-figures, visualization, reporting",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41467-020-19160-7",
+    "container-title": "Nature Communications",
+    "page": "5444",
+    "volume": "11",
+    "issue": "1",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "id": "anthropic_agents",
+    "type": "webpage",
+    "title": "Building effective agents",
+    "author": [
+      {
+        "literal": "Anthropic"
+      }
+    ],
+    "URL": "https://www.anthropic.com/research/building-effective-agents",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Agent, Harness, engineering-practice",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  {
+    "id": "anthropic_harness",
+    "type": "webpage",
+    "title": "Effective harnesses for long-running agents",
+    "author": [
+      {
+        "literal": "Anthropic"
+      }
+    ],
+    "URL": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, context, persistence",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "codesys_scripting",
+    "type": "webpage",
+    "title": "Scripting in CODESYS",
+    "author": [
+      {
+        "literal": "CODESYS"
+      }
+    ],
+    "URL": "https://content.helpme-codesys.com/en/CODESYS%20Scripting/_script_scripting_with_codesys.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, CODESYS, compilation"
+  },
+  {
+    "id": "codesys_st",
+    "type": "webpage",
+    "title": "Programming in Structured Text (ST)",
+    "author": [
+      {
+        "literal": "CODESYS"
+      }
+    ],
+    "URL": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_programming_in_st.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, CODESYS, ST"
+  },
+  {
+    "id": "codesys_tasks",
+    "type": "webpage",
+    "title": "Task Configuration",
+    "author": [
+      {
+        "literal": "CODESYS"
+      }
+    ],
+    "URL": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_f_task_configuration.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, CODESYS, scan-cycle"
+  },
+  {
+    "id": "iec61131_2025",
+    "type": "standard",
+    "title": "IEC 61131-3:2025 — Programmable controllers — Part 3: Programming languages",
+    "author": [
+      {
+        "literal": "International Electrotechnical Commission"
+      }
+    ],
+    "URL": "https://webstore.iec.ch/en/publication/68533",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "standard, DOCS, PLC, standard, IEC61131",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "plcverif_docs",
+    "type": "webpage",
+    "title": "PLCverif User Documentation",
+    "author": [
+      {
+        "literal": "CERN / PLCverif"
+      }
+    ],
+    "URL": "https://plcverif-oss.gitlab.io/plcverif-docs/userdocs/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, formal-methods, tools"
+  },
+  {
+    "id": "bbt_auto",
+    "type": "webpage",
+    "title": "Automatic export",
+    "author": [
+      {
+        "literal": "Better BibTeX"
+      }
+    ],
+    "URL": "https://retorque.re/zotero-better-bibtex/exporting/auto/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, local-management, BibTeX, export"
+  },
+  {
+    "id": "bbt_keys",
+    "type": "webpage",
+    "title": "Citation Keys",
+    "author": [
+      {
+        "literal": "Better BibTeX"
+      }
+    ],
+    "URL": "https://retorque.re/zotero-better-bibtex/citing/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, local-management, BibTeX, citations"
+  },
+  {
+    "id": "beremiz",
+    "type": "webpage",
+    "title": "Overview: IDE and runtime(s)",
+    "author": [
+      {
+        "literal": "Beremiz"
+      }
+    ],
+    "URL": "https://beremiz.readthedocs.io/en/latest/overview.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, MatIEC, open-source"
+  },
+  {
+    "id": "codesys_any",
+    "type": "webpage",
+    "title": "Data Type: ANY, ANY_<type>",
+    "author": [
+      {
+        "literal": "CODESYS"
+      }
+    ],
+    "URL": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_any.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, vendor-dialects, generic-types",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "codesys_arrays",
+    "type": "webpage",
+    "title": "Data Type: ARRAY OF",
+    "author": [
+      {
+        "literal": "CODESYS"
+      }
+    ],
+    "URL": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_datatype_array.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, arrays, vendor-dialects",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "git_commit_guidelines",
+    "type": "webpage",
+    "title": "Pro Git: Contributing to a Project",
+    "author": [
+      {
+        "literal": "Git project"
+      }
+    ],
+    "URL": "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, workflow, git, commit-message"
+  },
+  {
+    "id": "google_headings",
+    "type": "webpage",
+    "title": "Headings and titles",
+    "author": [
+      {
+        "literal": "Google"
+      }
+    ],
+    "URL": "https://developers.google.com/style/headings",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, writing, headings"
+  },
+  {
+    "id": "google_tone",
+    "type": "webpage",
+    "title": "Voice and tone",
+    "author": [
+      {
+        "literal": "Google"
+      }
+    ],
+    "URL": "https://developers.google.com/style/tone",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, writing, prose"
+  },
+  {
+    "id": "iec61131_2013",
+    "type": "standard",
+    "title": "IEC 61131-3:2013 — Programmable controllers — Part 3: Programming languages",
+    "author": [
+      {
+        "literal": "International Electrotechnical Commission"
+      }
+    ],
+    "URL": "https://webstore.iec.ch/en/publication/4552",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "standard, DOCS, PLC, standard, IEC61131",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    }
+  },
+  {
+    "id": "langgraph_persistence",
+    "type": "webpage",
+    "title": "Persistence",
+    "author": [
+      {
+        "literal": "LangChain"
+      }
+    ],
+    "URL": "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, persistence, framework"
+  },
+  {
+    "id": "matplotlib_colormaps",
+    "type": "webpage",
+    "title": "Choosing Colormaps in Matplotlib",
+    "author": [
+      {
+        "literal": "Matplotlib developers"
+      }
+    ],
+    "URL": "https://matplotlib.org/stable/users/explain/colors/colormaps.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, reporting, visualization"
+  },
+  {
+    "id": "matplotlib_layout",
+    "type": "webpage",
+    "title": "Constrained layout guide",
+    "author": [
+      {
+        "literal": "Matplotlib developers"
+      }
+    ],
+    "URL": "https://matplotlib.org/stable/users/explain/axes/constrainedlayout_guide.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, reporting, visualization"
+  },
+  {
+    "id": "mcp_spec",
+    "type": "webpage",
+    "title": "Model Context Protocol Specification (2025-11-25)",
+    "author": [
+      {
+        "literal": "Model Context Protocol"
+      }
+    ],
+    "URL": "https://modelcontextprotocol.io/specification/2025-11-25",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, MCP, tool-protocol",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mit_paper_planning",
+    "type": "webpage",
+    "title": "Journal or Conference Paper: Planning Your Paper",
+    "author": [
+      {
+        "literal": "MIT EECS Communication Lab"
+      }
+    ],
+    "URL": "https://mitcommlab.mit.edu/eecs/commkit/journal-or-conference-paper/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, writing, academic-writing, outline"
+  },
+  {
+    "id": "mit_results",
+    "type": "webpage",
+    "title": "Paper: Results",
+    "author": [
+      {
+        "literal": "MIT EECS Communication Lab"
+      }
+    ],
+    "URL": "https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, writing, academic-writing, evaluation"
+  },
+  {
+    "id": "nature_artwork",
+    "type": "webpage",
+    "title": "Guide to preparing final artwork",
+    "author": [
+      {
+        "literal": "Nature Research"
+      }
+    ],
+    "URL": "https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, reporting, visualization"
+  },
+  {
+    "id": "ncats_experimental_arm",
+    "type": "webpage",
+    "title": "Experimental arm",
+    "author": [
+      {
+        "literal": "National Center for Advancing Translational Sciences"
+      }
+    ],
+    "URL": "https://registries.ncats.nih.gov/glossary/experimental-arm/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, terminology, experimental-design"
+  },
+  {
+    "id": "nist_experimental_design",
+    "type": "webpage",
+    "title": "Choosing an experimental design",
+    "author": [
+      {
+        "literal": "NIST/SEMATECH"
+      }
+    ],
+    "URL": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3.htm",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, experimental-design, terminology, statistics"
+  },
+  {
+    "id": "nist_proportion_intervals",
+    "type": "webpage",
+    "title": "Confidence intervals for proportions",
+    "author": [
+      {
+        "literal": "NIST/SEMATECH"
+      }
+    ],
+    "URL": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, statistics, confidence-intervals"
+  },
+  {
+    "id": "okabe_ito_cud",
+    "type": "webpage",
+    "title": "Color Universal Design (CUD): How to make figures and presentations that are friendly to Colorblind people",
+    "author": [
+      {
+        "family": "Okabe",
+        "given": "Masataka"
+      },
+      {
+        "family": "Ito",
+        "given": "Kei"
+      }
+    ],
+    "URL": "https://jfly.uni-koeln.de/color/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, reporting, visualization",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    }
+  },
+  {
+    "id": "openai_code_review",
+    "type": "webpage",
+    "title": "Code review",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://learn.chatgpt.com/docs/code-review?surface=app",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, workflow, review, git"
+  },
+  {
+    "id": "openai_codex_cli",
+    "type": "webpage",
+    "title": "Command line options - Codex CLI",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://learn.chatgpt.com/docs/cli/reference",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, Codex, structured-output"
+  },
+  {
+    "id": "openai_context",
+    "type": "webpage",
+    "title": "Iterating Development Workflows with Codex",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, context, local-management",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "openai_docs_mcp",
+    "type": "webpage",
+    "title": "Docs MCP",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/learn/docs-mcp",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, MCP, official-documentation, local-management"
+  },
+  {
+    "id": "openai_evaluation_practices",
+    "type": "webpage",
+    "title": "Evaluation best practices",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, evaluation, official-documentation, reporting"
+  },
+  {
+    "id": "openai_file_search",
+    "type": "webpage",
+    "title": "File search",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/tools-file-search",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, RAG, official-documentation, file-search"
+  },
+  {
+    "id": "openai_noninteractive",
+    "type": "webpage",
+    "title": "Non-interactive mode",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://learn.chatgpt.com/docs/non-interactive-mode",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, structured-output",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "openai_prompt_engineering",
+    "type": "webpage",
+    "title": "Prompt engineering",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, writing, prompting, context"
+  },
+  {
+    "id": "openai_prompting",
+    "type": "webpage",
+    "title": "Prompting",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://learn.chatgpt.com/docs/prompting",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, writing, prompting"
+  },
+  {
+    "id": "openai_repair_loops",
+    "type": "webpage",
+    "title": "Build iterative repair loops with Codex",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, repair",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "openai_retrieval",
+    "type": "webpage",
+    "title": "Retrieval",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/retrieval",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, RAG, official-documentation, metadata"
+  },
+  {
+    "id": "openai_sdk",
+    "type": "webpage",
+    "title": "Agents SDK",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/agents/sdk",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Agent, MAS, official-documentation"
+  },
+  {
+    "id": "openai_structured",
+    "type": "webpage",
+    "title": "Structured model outputs",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, Harness, structured-output, official-documentation"
+  },
+  {
+    "id": "openai_trace_grading",
+    "type": "webpage",
+    "title": "Trace grading",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://developers.openai.com/api/docs/guides/trace-grading",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, traces, evaluation, official-documentation"
+  },
+  {
+    "id": "openai_worktrees",
+    "type": "webpage",
+    "title": "Worktrees",
+    "author": [
+      {
+        "literal": "OpenAI"
+      }
+    ],
+    "URL": "https://learn.chatgpt.com/docs/environments/git-worktrees",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, workflow, git, worktree"
+  },
+  {
+    "id": "rusty",
+    "type": "webpage",
+    "title": "RuSTy — Structured Text compiler",
+    "author": [
+      {
+        "literal": "PLC-lang Project"
+      }
+    ],
+    "URL": "https://github.com/PLC-lang/rusty/blob/master/README.md",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, PLC, compiler, open-source"
+  },
+  {
+    "id": "scipy_bootstrap",
+    "type": "webpage",
+    "title": "scipy.stats.bootstrap",
+    "author": [
+      {
+        "literal": "SciPy developers"
+      }
+    ],
+    "URL": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, statistics, bootstrap, paired-comparison"
+  },
+  {
+    "id": "statsmodels_mcnemar",
+    "type": "webpage",
+    "title": "statsmodels.stats.contingency_tables.mcnemar",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ],
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, statistics, paired-comparison"
+  },
+  {
+    "id": "statsmodels_multipletests",
+    "type": "webpage",
+    "title": "statsmodels.stats.multitest.multipletests",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ],
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          10
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, statistics, multiple-comparisons"
+  },
+  {
+    "id": "zotero_collections",
+    "type": "webpage",
+    "title": "Collections and Tags",
+    "author": [
+      {
+        "literal": "Zotero"
+      }
+    ],
+    "URL": "https://www.zotero.org/support/collections_and_tags",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, local-management, Zotero, classification"
+  },
+  {
+    "id": "zotero_export",
+    "type": "webpage",
+    "title": "How do I export my Zotero library?",
+    "author": [
+      {
+        "literal": "Zotero"
+      }
+    ],
+    "URL": "https://www.zotero.org/support/kb/exporting",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          28
+        ]
+      ]
+    },
+    "keyword": "documentation, DOCS, local-management, Zotero, export"
+  }
+]

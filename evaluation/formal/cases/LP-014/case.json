@@ -1,0 +1,24 @@
+{
+  "task_id": "LP-014",
+  "entry_point": "FB_LP_014",
+  "dialect": "Siemens SCL",
+  "original_source": "evaluation/results/codex-0.166.0-deepseek-v4-pro/tia-portal/agent/LP-014/attempt-00/tia/candidate.scl",
+  "original_source_sha256": "b435081fcb3b5bea5e339a1386dbc6c4de1717190e594116b85a934e7c77d794",
+  "reference": "reference.scl",
+  "specification_version": "2.0",
+  "property_ids": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "proof_method": "case-specific",
+  "repairs": [
+    "Keep strict exact-decimal 0.001 gap validation with a TwoSum residual and return exact Y at every knot.",
+    "Use self-contained exact IEEE binary64 order for endpoint, knot and interval selection, preserving all subnormal comparisons under Siemens DAZ/FTZ; retain strict exact-decimal TwoSum gap validation."
+  ],
+  "reference_sha256": "ed004b98b138ebaf532095368f401cd11afb806e5a94eb5d04e0aabd656f8ce0",
+  "original_source_commit": "af75cc1a882bf9e4e969cfb563c4ad71493a68ed"
+}

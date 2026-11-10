@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_WeldGapAlarm",
+  "pous": [
+    {
+      "name": "FB_WeldGapAlarm",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_WeldGapAlarm\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : '0.1'\nVAR_INPUT\n   Gap_Exceeded : Bool;\n   Weld_E_Stop_NC : Bool;\n   DebounceTime : Time;\nEND_VAR\nVAR_OUTPUT\n   Operator_Alert : Bool;\n   Weld_Soft_Start_Active : Bool;\nEND_VAR\nVAR\n   InitAge : Time;\n   DebounceAccum : Time;\nEND_VAR",
+      "implementation": "#Weld_Soft_Start_Active := #InitAge < T#5s;\nIF #Weld_Soft_Start_Active OR NOT #Weld_E_Stop_NC OR NOT #Gap_Exceeded THEN\n    #DebounceAccum := T#0ms;\nELSE\n    #DebounceAccum := #DebounceAccum + T#10ms;\n    IF #DebounceAccum > #DebounceTime THEN\n        #DebounceAccum := #DebounceTime;\n    END_IF;\nEND_IF;\n#Operator_Alert := NOT #Weld_Soft_Start_Active AND #Weld_E_Stop_NC AND #Gap_Exceeded AND (#DebounceAccum >= #DebounceTime);\n#InitAge := #InitAge + T#10ms;\nIF #InitAge > T#5s THEN\n    #InitAge := T#5s;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "No entry-point name was supplied, so the function block is named FB_WeldGapAlarm. Implements the 10 ms synthetic scan semantics: InitAge advances by T#10ms per invocation and is capped at T#5s; Weld_Soft_Start_Active reflects the pre-invocation age (age0 < T#5s), so the 501st invocation is the first monitoring call. DebounceAccum increments only on valid monitoring calls while Gap_Exceeded remains TRUE and is cleared on signal drop, emergency stop, or during initialization. No unsupported features were required."
+}

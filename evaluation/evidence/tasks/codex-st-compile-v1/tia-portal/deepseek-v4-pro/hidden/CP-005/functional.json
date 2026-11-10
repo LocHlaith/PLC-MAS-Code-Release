@@ -1,0 +1,287 @@
+{
+  "task_id": "CP-005",
+  "collection": "course_public",
+  "difficulty": "easy",
+  "status": "completed",
+  "solution_sha256": "7fb1fef6d5b21fcc4edb51bb5a45db2601d5443982309403cb8d4f7d3d8bac82",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "fail",
+      "assertions": 5
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 4
+    },
+    {
+      "id": "T04",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T05",
+      "status": "fail",
+      "assertions": 7
+    },
+    {
+      "id": "T06",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 9
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 9
+    }
+  ],
+  "assertions": 72,
+  "passed_assertions": 56,
+  "failed_assertions": [
+    {
+      "case_id": "T01",
+      "tick": 500,
+      "expression": "#subject1.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0001",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[1]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[1]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T01",
+      "tick": 501,
+      "expression": "#subject1.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0004",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[4]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[4]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T04",
+      "tick": 500,
+      "expression": "#subject4.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0014",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[14]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[14]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T04",
+      "tick": 500,
+      "expression": "#subject4.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0015",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[15]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[15]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 500,
+      "expression": "#subject5.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0021",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[21]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[21]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T05",
+      "tick": 500,
+      "expression": "#subject5.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0022",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[22]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[22]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 500,
+      "expression": "#subject6.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0028",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[28]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[28]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T06",
+      "tick": 501,
+      "expression": "#subject6.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0031",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[31]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[31]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 500,
+      "expression": "#subject7.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0037",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[37]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[37]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 501,
+      "expression": "#subject7.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0040",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[40]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[40]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 500,
+      "expression": "#subject8.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0046",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[46]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[46]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 502,
+      "expression": "#subject8.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0049",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[49]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[49]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 500,
+      "expression": "#subject9.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0055",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[55]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[55]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 504,
+      "expression": "#subject9.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0058",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[58]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[58]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 500,
+      "expression": "#subject10.Weld_Soft_Start_Active",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0064",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[64]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[64]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 509,
+      "expression": "#subject10.Operator_Alert",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0067",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[67]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[67]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    }
+  ]
+}

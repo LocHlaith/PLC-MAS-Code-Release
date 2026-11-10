@@ -1,0 +1,203 @@
+{
+  "task_id": "CP-015",
+  "collection": "course_public",
+  "difficulty": "hard",
+  "status": "completed",
+  "solution_sha256": "5c039c463e4ca451090325a2851801e387ead59c28b3dd8e71c3663737a73f89",
+  "cases": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T02",
+      "status": "fail",
+      "assertions": 20
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "assertions": 25
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "assertions": 30
+    },
+    {
+      "id": "T07",
+      "status": "fail",
+      "assertions": 25
+    },
+    {
+      "id": "T08",
+      "status": "fail",
+      "assertions": 25
+    },
+    {
+      "id": "T09",
+      "status": "fail",
+      "assertions": 25
+    },
+    {
+      "id": "T10",
+      "status": "fail",
+      "assertions": 25
+    }
+  ],
+  "assertions": 250,
+  "passed_assertions": 240,
+  "failed_assertions": [
+    {
+      "case_id": "T02",
+      "tick": 3,
+      "expression": "#subject2.valveCRun",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0043",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[43]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[43]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T02",
+      "tick": 3,
+      "expression": "#subject2.mixMotorRun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0045",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[45]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[45]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 6,
+      "expression": "#subject7.valveARun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0166",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[166]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[166]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T07",
+      "tick": 8,
+      "expression": "#subject7.valveARun",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0171",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[171]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[171]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 6,
+      "expression": "#subject8.valveDRun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0194",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[194]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[194]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T08",
+      "tick": 8,
+      "expression": "#subject8.valveDRun",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0199",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[199]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[199]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 6,
+      "expression": "#subject9.mixMotorRun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0220",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[220]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[220]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T09",
+      "tick": 8,
+      "expression": "#subject9.mixMotorRun",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0225",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[225]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[225]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 6,
+      "expression": "#subject10.valveCRun",
+      "expected": "FALSE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0243",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[243]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[243]",
+      "executed": true,
+      "passed": false,
+      "actual": "TRUE"
+    },
+    {
+      "case_id": "T10",
+      "tick": 8,
+      "expression": "#subject10.valveCRun",
+      "expected": "TRUE",
+      "tolerance": null,
+      "actual_tag": "\"PLC_MAS_TestDB\".actual0248",
+      "actual_type": "Bool",
+      "passed_tag": "\"PLC_MAS_TestDB\".testPassed[248]",
+      "executed_tag": "\"PLC_MAS_TestDB\".testExecuted[248]",
+      "executed": true,
+      "passed": false,
+      "actual": "FALSE"
+    }
+  ]
+}

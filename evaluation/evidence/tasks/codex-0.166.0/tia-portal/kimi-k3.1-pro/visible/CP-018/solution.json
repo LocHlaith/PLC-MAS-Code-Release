@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_FIFO",
+  "pous": [
+    {
+      "name": "FB_FIFO",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_FIFO\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 1.0\nVAR_INPUT\n    enqueue : BOOL;\n    dequeue : BOOL;\n    reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    elementCount : DINT;\n    status : WORD;\nEND_VAR\nVAR_IN_OUT\n    item : VARIANT;\n    buffer : VARIANT;\nEND_VAR\nVAR\n    previousEnqueue : BOOL;\n    previousDequeue : BOOL;\n    isInitialized : BOOL;\n    headIndex : DINT;\n    tailIndex : DINT;\n    queueCount : DINT;\n    capacity : DINT;\nEND_VAR\nVAR_TEMP\n    enqueueRising : BOOL;\n    dequeueRising : BOOL;\n    moveResult : INT;\nEND_VAR",
+      "implementation": "#enqueueRising := #enqueue AND NOT #previousEnqueue;\n#dequeueRising := #dequeue AND NOT #previousDequeue;\n#previousEnqueue := #enqueue;\n#previousDequeue := #dequeue;\n\n#status := WORD#16#0000;\n\nIF NOT #isInitialized THEN\n    #headIndex := 0;\n    #tailIndex := 0;\n    #queueCount := 0;\n    #capacity := CountOfElements(#buffer);\n    #isInitialized := TRUE;\nEND_IF;\n\nIF #reset THEN\n    #headIndex := 0;\n    #tailIndex := 0;\n    #queueCount := 0;\nELSIF #enqueueRising THEN\n    IF #queueCount = #capacity THEN\n        #status := WORD#16#8002;\n    ELSE\n        #moveResult := MOVE_BLK_VARIANT(SRC := #item,\n                                        SRC_INDEX := 0,\n                                        COUNT := 1,\n                                        DEST_INDEX := #tailIndex,\n                                        DEST => #buffer);\n        #tailIndex := #tailIndex + 1;\n        IF #tailIndex = #capacity THEN\n            #tailIndex := 0;\n        END_IF;\n        #queueCount := #queueCount + 1;\n    END_IF;\nELSIF #dequeueRising THEN\n    IF #queueCount = 0 THEN\n        #status := WORD#16#8001;\n    ELSE\n        #moveResult := MOVE_BLK_VARIANT(SRC := #buffer,\n                                        SRC_INDEX := #headIndex,\n                                        COUNT := 1,\n                                        DEST_INDEX := 0,\n                                        DEST => #item);\n        #headIndex := #headIndex + 1;\n        IF #headIndex = #capacity THEN\n            #headIndex := 0;\n        END_IF;\n        #queueCount := #queueCount - 1;\n    END_IF;\nEND_IF;\n\n#elementCount := #queueCount;"
+    }
+  ],
+  "duts": [],
+  "notes": "No unsupported features are required. CountOfElements derives the fixed buffer capacity on the first invocation. MOVE_BLK_VARIANT provides type-generic single-element transfers using zero-based offsets, independent of the array's declared bounds. Edge histories are updated on every invocation, including reset and rejected operations."
+}

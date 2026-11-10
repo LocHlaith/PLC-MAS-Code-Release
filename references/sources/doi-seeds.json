@@ -1,0 +1,142 @@
+[
+  {
+    "id": "intelligent_agents",
+    "doi": "10.1017/S0269888900008122",
+    "category": "FOUNDATION"
+  },
+  {
+    "id": "contract_net",
+    "doi": "10.1109/TC.1980.1675516",
+    "category": "FOUNDATION"
+  },
+  {
+    "id": "prosa",
+    "doi": "10.1016/S0166-3615(98)00102-X",
+    "category": "FOUNDATION"
+  },
+  {
+    "id": "adacor",
+    "doi": "10.1016/j.compind.2005.05.005",
+    "category": "FOUNDATION"
+  },
+  {
+    "id": "manufacturing_review",
+    "doi": "10.1007/s00170-023-11517-8",
+    "category": "FOUNDATION"
+  },
+  {
+    "id": "k_st",
+    "doi": "10.1109/TSE.2023.3315292",
+    "category": "FORMAL"
+  },
+  {
+    "id": "plc_rag",
+    "doi": "10.1145/3643795.3648384",
+    "category": "PLC"
+  },
+  {
+    "id": "autoplc",
+    "doi": "10.1109/ASE63991.2025.00297",
+    "category": "PLC"
+  },
+  {
+    "id": "spec2control",
+    "doi": "10.1145/3786583.3786897",
+    "category": "PLC"
+  },
+  {
+    "id": "mpc_coder",
+    "doi": "10.3390/sym18020248",
+    "category": "PLC"
+  },
+  {
+    "id": "prompt_plc",
+    "doi": "10.1016/j.mlwa.2025.100804",
+    "category": "PLC"
+  },
+  {
+    "id": "nuxmv",
+    "doi": "10.1007/978-3-319-08867-9_22",
+    "category": "FORMAL"
+  },
+  {
+    "id": "temporal_logic",
+    "doi": "10.1109/SFCS.1977.32",
+    "category": "FORMAL"
+  },
+  {
+    "id": "bounded_checking",
+    "doi": "10.1007/3-540-49059-0_14",
+    "category": "FORMAL"
+  },
+  {
+    "id": "cegar",
+    "doi": "10.1007/10722167_15",
+    "category": "FORMAL"
+  },
+  {
+    "id": "user_friendly_plc",
+    "doi": "10.3390/electronics9040572",
+    "category": "FORMAL"
+  },
+  {
+    "id": "fret_plc",
+    "doi": "10.1007/978-3-031-33170-1_21",
+    "category": "FORMAL"
+  },
+  {
+    "id": "plc_model_survey",
+    "doi": "10.1007/s10270-014-0448-7",
+    "category": "FORMAL"
+  },
+  {
+    "id": "agents4plc_published",
+    "doi": "10.1109/TSE.2026.3667895",
+    "category": "PLC"
+  },
+  {
+    "id": "llm4plc_published",
+    "doi": "10.1145/3639477.3639743",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "graphic_plc_published",
+    "doi": "10.1109/INDIN58382.2024.10774464",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "ld_to_sfc_published",
+    "doi": "10.1109/ETFA65518.2025.11205542",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "vendor_aware_plc_published",
+    "doi": "10.1109/ICIT64854.2026.11491098",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "plant_aware_published",
+    "doi": "10.1109/ETFA68377.2026.11725227",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "llm_agent_survey_published",
+    "doi": "10.1007/s11704-024-40231-1",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "alphacode_published",
+    "doi": "10.1126/science.abq1158",
+    "category": "PUBLICATION_METADATA"
+  },
+  {
+    "id": "better_figures",
+    "doi": "10.1371/journal.pcbi.1003833",
+    "category": "REPORTING"
+  },
+  {
+    "id": "colour_misuse",
+    "doi": "10.1038/s41467-020-19160-7",
+    "category": "REPORTING"
+  }
+]

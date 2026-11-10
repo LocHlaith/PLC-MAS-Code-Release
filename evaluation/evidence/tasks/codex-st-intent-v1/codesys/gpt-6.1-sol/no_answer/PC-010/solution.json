@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_PC_010",
+  "notes": "Pending demand follows the current sampled levels of Demand and Manual. A request must still be active on the call that starts the pump.",
+  "pous": [
+    {
+      "name": "FB_PC_010",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_PC_010\nVAR_INPUT\n    Demand : BOOL;\n    Manual : BOOL;\n    Permit : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Pump : BOOL := FALSE;\n    Starts : UINT := UINT#0;\nEND_VAR\nVAR CONSTANT\n    localMinimumStoppedTicks : UINT := UINT#100;\n    localMinimumRunningTicks : UINT := UINT#200;\n    localMaximumStarts : UINT := UINT#65535;\nEND_VAR\nVAR\n    localElapsedTicks : UINT := UINT#100;\n    localRequest : BOOL;\n    localPermit : BOOL;\n    localNextPump : BOOL;\nEND_VAR",
+      "implementation": "localRequest := Demand OR Manual;\nlocalPermit := Permit;\n\nIF Pump THEN\n    IF localElapsedTicks < localMinimumRunningTicks THEN\n        localElapsedTicks := localElapsedTicks + UINT#1;\n    END_IF;\n    localNextPump := localPermit AND (localRequest OR (localElapsedTicks < localMinimumRunningTicks));\nELSE\n    IF localElapsedTicks < localMinimumStoppedTicks THEN\n        localElapsedTicks := localElapsedTicks + UINT#1;\n    END_IF;\n    localNextPump := localPermit AND localRequest AND (localElapsedTicks >= localMinimumStoppedTicks);\nEND_IF;\n\nIF localNextPump <> Pump THEN\n    localElapsedTicks := UINT#0;\n    IF localNextPump AND (Starts < localMaximumStarts) THEN\n        Starts := Starts + UINT#1;\n    END_IF;\nEND_IF;\n\nPump := localNextPump;"
+    }
+  ],
+  "duts": []
+}

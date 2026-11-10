@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_013",
+  "pous": [
+    {
+      "name": "FB_LP_013",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_013\nVAR_INPUT\n\tValues : ARRAY[0..15] OF INT;\n\tCount : USINT;\nEND_VAR\nVAR_OUTPUT\n\tBins : ARRAY[0..3] OF USINT;\n\tOutside : USINT;\n\tError : BOOL;\nEND_VAR\nVAR\n\ti : USINT;\nEND_VAR",
+      "implementation": "Bins[0] := 0;\nBins[1] := 0;\nBins[2] := 0;\nBins[3] := 0;\nOutside := 0;\nError := (Count > 16);\n\nIF Count <= 16 THEN\n    i := 0;\n    WHILE i < Count DO\n        IF Values[i] >= 0 AND Values[i] < 10 THEN\n            Bins[0] := Bins[0] + 1;\n        ELSIF Values[i] >= 10 AND Values[i] < 20 THEN\n            Bins[1] := Bins[1] + 1;\n        ELSIF Values[i] >= 20 AND Values[i] < 30 THEN\n            Bins[2] := Bins[2] + 1;\n        ELSIF Values[i] >= 30 AND Values[i] <= 40 THEN\n            Bins[3] := Bins[3] + 1;\n        ELSE\n            Outside := Outside + 1;\n        END_IF\n        i := i + 1;\n    END_WHILE\nEND_IF"
+    }
+  ],
+  "duts": [],
+  "notes": "Uses only IEC 61131-3 standard operators and built-ins; no external libraries, platform-specific functions, or retained history are required. Input data is only read, never modified."
+}

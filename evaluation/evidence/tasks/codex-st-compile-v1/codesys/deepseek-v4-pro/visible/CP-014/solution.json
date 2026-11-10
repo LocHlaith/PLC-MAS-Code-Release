@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_ipv4_parsing_with_format_and_range_checks",
+  "notes": "No platform incompatibilities identified. The task did not supply an explicit task ID, so the entry-point name follows the slugified task title per the naming convention.",
+  "pous": [
+    {
+      "name": "FB_ipv4_parsing_with_format_and_range_checks",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_ipv4_parsing_with_format_and_range_checks\nVAR_INPUT\n    ipText : STRING(254);\nEND_VAR\nVAR_OUTPUT\n    ipValue : UDINT;\nEND_VAR\nVAR\n    localIndex : INT;\n    localLen : INT;\n    localChar : BYTE;\n    localDigits : INT;\n    localSegValue : UDINT;\n    localDotCount : INT;\n    localResult : UDINT;\n    localValid : BOOL;\nEND_VAR",
+      "implementation": "localLen := Standard.LEN(ipText);\nlocalDigits := 0;\nlocalSegValue := UDINT#0;\nlocalDotCount := 0;\nlocalResult := UDINT#0;\nlocalValid := TRUE;\n\nFOR localIndex := 0 TO localLen - 1 DO\n    localChar := ipText[localIndex];\n    IF (localChar >= BYTE#48) AND (localChar <= BYTE#57) THEN\n        IF localDigits >= 3 THEN\n            localValid := FALSE;\n        ELSE\n            localSegValue := (localSegValue * UDINT#10) + INT_TO_UDINT(BYTE_TO_INT(localChar) - 48);\n            localDigits := localDigits + 1;\n        END_IF\n    ELSIF localChar = BYTE#46 THEN\n        IF (localDigits < 1) OR (localSegValue > UDINT#255) OR (localDotCount >= 3) THEN\n            localValid := FALSE;\n        ELSE\n            localResult := (SHL(localResult, 8) OR localSegValue);\n            localSegValue := UDINT#0;\n            localDigits := 0;\n            localDotCount := localDotCount + 1;\n        END_IF\n    ELSE\n        localValid := FALSE;\n    END_IF\nEND_FOR\n\nIF localValid THEN\n    IF (localDigits < 1) OR (localSegValue > UDINT#255) OR (localDotCount <> 3) THEN\n        localValid := FALSE;\n    END_IF\nEND_IF\n\nIF localValid THEN\n    localResult := (SHL(localResult, 8) OR localSegValue);\n    ipValue := localResult;\nELSE\n    ipValue := UDINT#0;\nEND_IF"
+    }
+  ],
+  "duts": []
+}

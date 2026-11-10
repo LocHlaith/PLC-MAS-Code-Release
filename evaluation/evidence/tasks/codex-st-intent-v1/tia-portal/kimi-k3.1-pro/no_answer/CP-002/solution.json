@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Dual_Word_Edge_Detection",
+  "pous": [
+    {
+      "name": "FB_Dual_Word_Edge_Detection",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Dual_Word_Edge_Detection\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    value : DWORD;\nEND_VAR\nVAR_OUTPUT\n    hasChanged : BOOL;\n    hasRisingEdges : BOOL;\n    risingBits : DWORD;\n    noOfRisingBits : USINT;\n    hasFallingEdges : BOOL;\n    fallingBits : DWORD;\n    noOfFallingBits : USINT;\nEND_VAR\nVAR\n    previousValue : DWORD := DWORD#16#0000_0000;\nEND_VAR\nVAR_TEMP\n    changeMask : DWORD;\n    risingMask : DWORD;\n    fallingMask : DWORD;\n    risingWork : DWORD;\n    fallingWork : DWORD;\n    risingCount : INT;\n    fallingCount : INT;\n    bitIndex : INT;\nEND_VAR",
+      "implementation": "#changeMask := #value XOR #previousValue;\n#risingMask := #changeMask AND #value;\n#fallingMask := #changeMask AND (NOT #previousValue);\n\n#hasChanged := #changeMask <> DWORD#16#0000_0000;\n#hasRisingEdges := #risingMask <> DWORD#16#0000_0000;\n#hasFallingEdges := #fallingMask <> DWORD#16#0000_0000;\n\n#risingBits := #risingMask;\n#fallingBits := #fallingMask;\n\n#risingWork := #risingMask;\n#fallingWork := #fallingMask;\n#risingCount := 0;\n#fallingCount := 0;\n\nFOR #bitIndex := 0 TO 31 DO\n    IF (#risingWork AND DWORD#16#0000_0001) <> DWORD#16#0000_0000 THEN\n        #risingCount := #risingCount + 1;\n    END_IF;\n    IF (#fallingWork AND DWORD#16#0000_0001) <> DWORD#16#0000_0000 THEN\n        #fallingCount := #fallingCount + 1;\n    END_IF;\n    #risingWork := SHR(IN := #risingWork, N := 1);\n    #fallingWork := SHR(IN := #fallingWork, N := 1);\nEND_FOR;\n\n#noOfRisingBits := INT_TO_USINT(#risingCount);\n#noOfFallingBits := INT_TO_USINT(#fallingCount);\n\n#previousValue := #value;"
+    }
+  ],
+  "duts": [],
+  "notes": "The retained previous sample starts at zero, so set bits in the first sample are reported as rising edges. All outputs are recomputed from adjacent samples on each 10 ms invocation and are not latched. No external libraries or unsupported features are required."
+}

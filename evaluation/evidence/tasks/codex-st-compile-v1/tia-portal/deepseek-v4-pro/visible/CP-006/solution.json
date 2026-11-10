@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Aeration_Blower_Delayed_Start",
+  "pous": [
+    {
+      "name": "FB_Aeration_Blower_Delayed_Start",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_Aeration_Blower_Delayed_Start\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\nVAR_INPUT\n    DO_LOW : Bool;\n    AERATION_E_STOP_NC : Bool;\nEND_VAR\nVAR_OUTPUT\n    BLOWER_RUN : Bool;\n    AERATION_BLOWER_CYCLE_COUNT : UInt;\nEND_VAR\nVAR\n    timerCounter : UInt;\n    previousRun : Bool;\nEND_VAR",
+      "implementation": "IF (#DO_LOW AND #AERATION_E_STOP_NC) THEN\n    #timerCounter := #timerCounter + UINT#1;\n    IF #timerCounter > UINT#500 THEN\n        #timerCounter := UINT#500;\n    END_IF;\nELSE\n    #timerCounter := UINT#0;\nEND_IF;\n\n#BLOWER_RUN := (#timerCounter = UINT#500);\n\nIF #BLOWER_RUN AND NOT #previousRun THEN\n    IF #AERATION_BLOWER_CYCLE_COUNT < UINT#65535 THEN\n        #AERATION_BLOWER_CYCLE_COUNT := #AERATION_BLOWER_CYCLE_COUNT + UINT#1;\n    END_IF;\nEND_IF;\n\n#previousRun := #BLOWER_RUN;"
+    }
+  ],
+  "duts": [],
+  "notes": "Implemented as a single function block using the 10 ms scan convention: the start delay is 500 consecutive qualifying scans (5 seconds). The timer resets immediately when either DO_LOW is FALSE or the emergency stop is active, and the cycle count increments once per FALSE-to-TRUE transition of BLOWER_RUN with saturation at 65535."
+}

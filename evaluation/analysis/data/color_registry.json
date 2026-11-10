@@ -1,0 +1,48 @@
+{
+  "scope": "Entire article: quantitative figures, architecture prompts and table identity cells",
+  "identities": [
+    {
+      "meaning": "Baseline",
+      "color": "#313E96",
+      "fill": "#D9DCF1"
+    },
+    {
+      "meaning": "Compiler context",
+      "color": "#2F8F83",
+      "fill": "#DCEFEB"
+    },
+    {
+      "meaning": "Intent clarification",
+      "color": "#B86758",
+      "fill": "#F2DFDB"
+    },
+    {
+      "meaning": "Formal verification",
+      "color": "#7C5CFF",
+      "fill": "#E9E2FF"
+    },
+    {
+      "meaning": "Course public",
+      "color": "#4D6BFE",
+      "fill": "#E1E7FF"
+    },
+    {
+      "meaning": "Library primitives",
+      "color": "#C85A9A",
+      "fill": "#F2DDEC"
+    },
+    {
+      "meaning": "Process coordination",
+      "color": "#B8954B",
+      "fill": "#F1E6C8"
+    }
+  ],
+  "structural": {
+    "text": "#3E3E3E",
+    "axes": "#9E9A93",
+    "grid": "#E3DFD8",
+    "table_header": "#F3F1EE"
+  },
+  "rule": "Color never independently encodes outcome, significance, platform or model. Paired fills retain the same identity; structural neutrals carry no experimental category.",
+  "dataset_palette_source": "Urology-MAS-Exam-Paper, 绘图参数.md, OPTIONAL_COLOR_PAIRS: vivid blue-purple, magenta, ochre; exact main/fill pairs."
+}

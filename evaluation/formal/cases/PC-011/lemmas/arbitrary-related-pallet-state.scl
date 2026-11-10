@@ -1,0 +1,312 @@
+//#COMPATIBLITY_LEVEL Tia1500
+FUNCTION_BLOCK "FB_PC_011"
+VERSION : '1.0'
+VAR_INPUT
+    Put : BOOL;
+    Take : BOOL;
+    PalletId : USINT;
+    Reset : BOOL;
+END_VAR
+VAR_OUTPUT
+    Slots : ARRAY[1..2, 1..3] OF USINT;
+    TakenId : USINT;
+    Count : USINT;
+    Status : WORD;
+END_VAR
+VAR
+    prevPut : BOOL;
+    prevTake : BOOL;
+END_VAR
+VAR_TEMP
+    row : INT;
+    col : INT;
+    found : BOOL;
+    dup : BOOL;
+    full : BOOL;
+    cnt : USINT;
+END_VAR
+BEGIN
+IF #Reset THEN
+            #Slots[1, 1] := 0;
+            #Slots[1, 2] := 0;
+            #Slots[1, 3] := 0;
+            #Slots[2, 1] := 0;
+            #Slots[2, 2] := 0;
+            #Slots[2, 3] := 0;
+
+    #TakenId := 0;
+    #Status := 0;
+    #prevPut := #Put;
+    #prevTake := #Take;
+ELSE
+    #TakenId := 0;
+    #Status := 0;
+    IF (#Put AND NOT #prevPut) AND (#Take AND NOT #prevTake) THEN
+        #Status := W#16#8003;
+    ELSIF (#Put AND NOT #prevPut) THEN
+        IF #PalletId = 0 THEN
+            #Status := W#16#8004;
+        ELSE
+            #dup := FALSE;
+                    IF #Slots[1, 1] = #PalletId THEN
+                        #dup := TRUE;
+                    END_IF;
+                    IF #Slots[1, 2] = #PalletId THEN
+                        #dup := TRUE;
+                    END_IF;
+                    IF #Slots[1, 3] = #PalletId THEN
+                        #dup := TRUE;
+                    END_IF;
+                    IF #Slots[2, 1] = #PalletId THEN
+                        #dup := TRUE;
+                    END_IF;
+                    IF #Slots[2, 2] = #PalletId THEN
+                        #dup := TRUE;
+                    END_IF;
+                    IF #Slots[2, 3] = #PalletId THEN
+                        #dup := TRUE;
+                    END_IF;
+
+            IF #dup THEN
+                #Status := W#16#8005;
+            ELSE
+                #full := TRUE;
+                        IF #Slots[1, 1] = 0 THEN
+                            #full := FALSE;
+                        END_IF;
+                        IF #Slots[1, 2] = 0 THEN
+                            #full := FALSE;
+                        END_IF;
+                        IF #Slots[1, 3] = 0 THEN
+                            #full := FALSE;
+                        END_IF;
+                        IF #Slots[2, 1] = 0 THEN
+                            #full := FALSE;
+                        END_IF;
+                        IF #Slots[2, 2] = 0 THEN
+                            #full := FALSE;
+                        END_IF;
+                        IF #Slots[2, 3] = 0 THEN
+                            #full := FALSE;
+                        END_IF;
+
+                IF #full THEN
+                    #Status := W#16#8001;
+                ELSE
+                    #found := FALSE;
+                            IF (NOT #found) AND (#Slots[2, 3] = 0) THEN
+                                #Slots[2, 3] := #PalletId;
+                                #found := TRUE;
+                            END_IF;
+                            IF (NOT #found) AND (#Slots[2, 2] = 0) THEN
+                                #Slots[2, 2] := #PalletId;
+                                #found := TRUE;
+                            END_IF;
+                            IF (NOT #found) AND (#Slots[2, 1] = 0) THEN
+                                #Slots[2, 1] := #PalletId;
+                                #found := TRUE;
+                            END_IF;
+                            IF (NOT #found) AND (#Slots[1, 3] = 0) THEN
+                                #Slots[1, 3] := #PalletId;
+                                #found := TRUE;
+                            END_IF;
+                            IF (NOT #found) AND (#Slots[1, 2] = 0) THEN
+                                #Slots[1, 2] := #PalletId;
+                                #found := TRUE;
+                            END_IF;
+                            IF (NOT #found) AND (#Slots[1, 1] = 0) THEN
+                                #Slots[1, 1] := #PalletId;
+                                #found := TRUE;
+                            END_IF;
+
+                END_IF;
+            END_IF;
+        END_IF;
+    ELSIF (#Take AND NOT #prevTake) THEN
+        #found := FALSE;
+                IF (NOT #found) AND (#Slots[1, 1] <> 0) THEN
+                    #TakenId := #Slots[1, 1];
+                    #Slots[1, 1] := 0;
+                    #found := TRUE;
+                END_IF;
+                IF (NOT #found) AND (#Slots[1, 2] <> 0) THEN
+                    #TakenId := #Slots[1, 2];
+                    #Slots[1, 2] := 0;
+                    #found := TRUE;
+                END_IF;
+                IF (NOT #found) AND (#Slots[1, 3] <> 0) THEN
+                    #TakenId := #Slots[1, 3];
+                    #Slots[1, 3] := 0;
+                    #found := TRUE;
+                END_IF;
+                IF (NOT #found) AND (#Slots[2, 1] <> 0) THEN
+                    #TakenId := #Slots[2, 1];
+                    #Slots[2, 1] := 0;
+                    #found := TRUE;
+                END_IF;
+                IF (NOT #found) AND (#Slots[2, 2] <> 0) THEN
+                    #TakenId := #Slots[2, 2];
+                    #Slots[2, 2] := 0;
+                    #found := TRUE;
+                END_IF;
+                IF (NOT #found) AND (#Slots[2, 3] <> 0) THEN
+                    #TakenId := #Slots[2, 3];
+                    #Slots[2, 3] := 0;
+                    #found := TRUE;
+                END_IF;
+
+        IF NOT #found THEN
+            #Status := W#16#8002;
+        END_IF;
+    END_IF;
+    #prevPut := #Put;
+    #prevTake := #Take;
+END_IF;
+
+#cnt := 0;
+        IF #Slots[1, 1] <> 0 THEN
+            #cnt := #cnt + 1;
+        END_IF;
+        IF #Slots[1, 2] <> 0 THEN
+            #cnt := #cnt + 1;
+        END_IF;
+        IF #Slots[1, 3] <> 0 THEN
+            #cnt := #cnt + 1;
+        END_IF;
+        IF #Slots[2, 1] <> 0 THEN
+            #cnt := #cnt + 1;
+        END_IF;
+        IF #Slots[2, 2] <> 0 THEN
+            #cnt := #cnt + 1;
+        END_IF;
+        IF #Slots[2, 3] <> 0 THEN
+            #cnt := #cnt + 1;
+        END_IF;
+
+#Count := #cnt;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK FV_Contract
+VAR_INPUT
+    Put : BOOL;
+    Take : BOOL;
+    PalletId : USINT;
+    Reset : BOOL;
+    oldPut : BOOL;
+    oldTake : BOOL;
+    s11 : USINT;
+    s12 : USINT;
+    s13 : USINT;
+    s21 : USINT;
+    s22 : USINT;
+    s23 : USINT;
+END_VAR
+VAR_OUTPUT
+    fv_ok : BOOL;
+END_VAR
+VAR
+    subject : "FB_PC_011";
+END_VAR
+VAR_TEMP
+    admissible : BOOL;
+    p : BOOL;
+    t : BOOL;
+    duplicate : BOOL;
+    full : BOOL;
+    empty : BOOL;
+    expectedStatus : WORD;
+    expectedTaken : USINT;
+    expectedCount : USINT;
+    e11 : USINT;
+    e12 : USINT;
+    e13 : USINT;
+    e21 : USINT;
+    e22 : USINT;
+    e23 : USINT;
+END_VAR
+BEGIN
+#admissible := #PalletId <= 7;
+#admissible := #admissible AND #s11 <= 7;
+#admissible := #admissible AND #s12 <= 7;
+#admissible := #admissible AND #s13 <= 7;
+#admissible := #admissible AND #s21 <= 7;
+#admissible := #admissible AND #s22 <= 7;
+#admissible := #admissible AND #s23 <= 7;
+#admissible := #admissible AND (#s11=0 OR #s12=0 OR #s11<>#s12);
+#admissible := #admissible AND (#s11=0 OR #s13=0 OR #s11<>#s13);
+#admissible := #admissible AND (#s11=0 OR #s21=0 OR #s11<>#s21);
+#admissible := #admissible AND (#s11=0 OR #s22=0 OR #s11<>#s22);
+#admissible := #admissible AND (#s11=0 OR #s23=0 OR #s11<>#s23);
+#admissible := #admissible AND (#s12=0 OR #s13=0 OR #s12<>#s13);
+#admissible := #admissible AND (#s12=0 OR #s21=0 OR #s12<>#s21);
+#admissible := #admissible AND (#s12=0 OR #s22=0 OR #s12<>#s22);
+#admissible := #admissible AND (#s12=0 OR #s23=0 OR #s12<>#s23);
+#admissible := #admissible AND (#s13=0 OR #s21=0 OR #s13<>#s21);
+#admissible := #admissible AND (#s13=0 OR #s22=0 OR #s13<>#s22);
+#admissible := #admissible AND (#s13=0 OR #s23=0 OR #s13<>#s23);
+#admissible := #admissible AND (#s21=0 OR #s22=0 OR #s21<>#s22);
+#admissible := #admissible AND (#s21=0 OR #s23=0 OR #s21<>#s23);
+#admissible := #admissible AND (#s22=0 OR #s23=0 OR #s22<>#s23);
+#subject.Slots[1,1] := #s11;
+#e11 := #s11;
+#subject.Slots[1,2] := #s12;
+#e12 := #s12;
+#subject.Slots[1,3] := #s13;
+#e13 := #s13;
+#subject.Slots[2,1] := #s21;
+#e21 := #s21;
+#subject.Slots[2,2] := #s22;
+#e22 := #s22;
+#subject.Slots[2,3] := #s23;
+#e23 := #s23;
+#subject.prevPut := #oldPut; #subject.prevTake := #oldTake;
+#subject.Put := #Put; #subject.Take := #Take; #subject.PalletId := #PalletId; #subject.Reset := #Reset;
+#p := #Put AND NOT #oldPut; #t := #Take AND NOT #oldTake;
+#duplicate := (#s11=#PalletId) OR (#s12=#PalletId) OR (#s13=#PalletId) OR (#s21=#PalletId) OR (#s22=#PalletId) OR (#s23=#PalletId);
+#full := (#s11<>0) AND (#s12<>0) AND (#s13<>0) AND (#s21<>0) AND (#s22<>0) AND (#s23<>0);
+#empty := (#s11=0) AND (#s12=0) AND (#s13=0) AND (#s21=0) AND (#s22=0) AND (#s23=0);
+#expectedStatus := 0; #expectedTaken := 0;
+IF #Reset THEN
+    #e11 := 0;
+    #e12 := 0;
+    #e13 := 0;
+    #e21 := 0;
+    #e22 := 0;
+    #e23 := 0;
+ELSIF #p AND #t THEN
+    #expectedStatus := 16#8003;
+ELSIF #p THEN
+    IF #PalletId=0 THEN #expectedStatus := 16#8004;
+    ELSIF #duplicate THEN #expectedStatus := 16#8005;
+    ELSIF #full THEN #expectedStatus := 16#8001;
+    ELSE
+        IF #s23=0 THEN #e23 := #PalletId;
+        ELSIF #s22=0 THEN #e22 := #PalletId;
+        ELSIF #s21=0 THEN #e21 := #PalletId;
+        ELSIF #s13=0 THEN #e13 := #PalletId;
+        ELSIF #s12=0 THEN #e12 := #PalletId;
+        ELSIF #s11=0 THEN #e11 := #PalletId;
+        END_IF;
+    END_IF;
+ELSIF #t THEN
+    IF #empty THEN #expectedStatus := 16#8002;
+    ELSE
+        IF #s11<>0 THEN #expectedTaken := #s11; #e11 := 0;
+        ELSIF #s12<>0 THEN #expectedTaken := #s12; #e12 := 0;
+        ELSIF #s13<>0 THEN #expectedTaken := #s13; #e13 := 0;
+        ELSIF #s21<>0 THEN #expectedTaken := #s21; #e21 := 0;
+        ELSIF #s22<>0 THEN #expectedTaken := #s22; #e22 := 0;
+        ELSIF #s23<>0 THEN #expectedTaken := #s23; #e23 := 0;
+        END_IF;
+    END_IF;
+END_IF;
+#expectedCount := 0;
+IF #e11<>0 THEN #expectedCount := #expectedCount+1; END_IF;
+IF #e12<>0 THEN #expectedCount := #expectedCount+1; END_IF;
+IF #e13<>0 THEN #expectedCount := #expectedCount+1; END_IF;
+IF #e21<>0 THEN #expectedCount := #expectedCount+1; END_IF;
+IF #e22<>0 THEN #expectedCount := #expectedCount+1; END_IF;
+IF #e23<>0 THEN #expectedCount := #expectedCount+1; END_IF;
+#subject();
+#fv_ok := NOT #admissible OR (#subject.Status=#expectedStatus AND #subject.TakenId=#expectedTaken AND #subject.Count=#expectedCount AND #subject.prevPut=#Put AND #subject.prevTake=#Take AND #subject.Slots[1,1]=#e11 AND #subject.Slots[1,2]=#e12 AND #subject.Slots[1,3]=#e13 AND #subject.Slots[2,1]=#e21 AND #subject.Slots[2,2]=#e22 AND #subject.Slots[2,3]=#e23);
+END_FUNCTION_BLOCK

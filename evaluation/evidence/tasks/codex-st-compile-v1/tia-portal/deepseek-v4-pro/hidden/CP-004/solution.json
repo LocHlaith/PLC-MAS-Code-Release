@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_JamPumpDebouncing",
+  "notes": "No entry name was specified in the task, so FB_JamPumpDebouncing was chosen. All requested public names, directions and types are preserved. The viscosity debounce accumulates only while VISCOSITY_OK and PASTE_E_STOP_NC are both TRUE; a completed debounce survives an emergency stop, while an incomplete debounce is cleared and held at zero while the E-stop is active. VFD_RUN is recomputed each call from the valid-viscosity flag and the E-stop input. Runtime accumulates in LINT milliseconds and is exposed on PUMP_RUNTIME_ACC as LTIME via LINT_TO_LTIME; the 500-hour maintenance latch is informational only. No unsupported library or feature is required.",
+  "pous": [
+    {
+      "name": "FB_JamPumpDebouncing",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_JamPumpDebouncing\"\nVERSION : 0.1\nVAR_INPUT\n    VISCOSITY_OK : BOOL;\n    PASTE_E_STOP_NC : BOOL;\n    DebounceTime : TIME;\n    CycleTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    VFD_RUN : BOOL;\n    PUMP_MAINT_DUE : BOOL;\n    PUMP_RUNTIME_ACC : LTIME;\nEND_VAR\nVAR\n    DebounceAccMs : LINT := LINT#0;\n    ViscosityValid : BOOL := FALSE;\n    RuntimeAccMs : LINT := LINT#0;\nEND_VAR\nVAR_TEMP\n    CycleTimeMs : LINT;\n    DebounceTimeMs : LINT;\nEND_VAR",
+      "implementation": "#CycleTimeMs := DINT_TO_LINT(TIME_TO_DINT(#CycleTime));\n#DebounceTimeMs := DINT_TO_LINT(TIME_TO_DINT(#DebounceTime));\nIF NOT #VISCOSITY_OK THEN\n    #DebounceAccMs := LINT#0;\n    #ViscosityValid := FALSE;\nELSIF NOT #PASTE_E_STOP_NC THEN\n    IF #DebounceAccMs < #DebounceTimeMs THEN\n        #DebounceAccMs := LINT#0;\n        #ViscosityValid := FALSE;\n    END_IF;\nELSE\n    IF NOT #ViscosityValid THEN\n        #DebounceAccMs := #DebounceAccMs + #CycleTimeMs;\n        IF #DebounceAccMs >= #DebounceTimeMs THEN\n            #DebounceAccMs := #DebounceTimeMs;\n            #ViscosityValid := TRUE;\n        END_IF;\n    END_IF;\nEND_IF;\n#VFD_RUN := #ViscosityValid AND #PASTE_E_STOP_NC;\nIF #VFD_RUN THEN\n    #RuntimeAccMs := #RuntimeAccMs + #CycleTimeMs;\n    #PUMP_RUNTIME_ACC := LINT_TO_LTIME(#RuntimeAccMs * LINT#1000000);\n    IF #RuntimeAccMs >= LINT#1800000000 THEN\n        #PUMP_MAINT_DUE := TRUE;\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

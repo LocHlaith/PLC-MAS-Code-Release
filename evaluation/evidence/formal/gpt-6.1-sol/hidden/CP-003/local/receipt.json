@@ -1,0 +1,14 @@
+{
+  "original_candidate_sha256": "40bce488bf0bb8fa48e5cf08e7fb1efd315d5afa98e6c17be8c644d2d0300934",
+  "contract_sha256": "6a09b838bc3b5474117aae37bf4ff8dbada9a5c53b92acc35b5f77f5f45a5ae4",
+  "review_complete": true,
+  "inputs": {
+    "candidate.scl": "acb5dd951b33d921ccf83f45f83c6cb4e54824f7b3becdeacff25358a9d01e5e",
+    "kit.json": "85c93b0e729e72b1af5eb441a7202e4aac71afb853c6e33fcd039e854bf4ec0c",
+    "attempt-01/evidence.zip": "77fda882edf70448e0f0d1f6c4193688244f65e856bcc33496a99d2616cb0627",
+    "attempt-01/manifest.json": "81be1975b0a8782f0ce7f621562189a4517231745b3e9d92bb9f6e7cd1a2f1e6",
+    "attempt-01/result.json": "2e9f0eb01e0169acfe6bdadac57f6989e11f6bc3969884ec7962bc9799329b91",
+    "attempt-01/review.md": "7c076d4aa8ae7a861d621f9a8606a1567c96f03f2a4286820662720f7ccffe87",
+    "binding.md": "e3bd6d2913ec478cf3ee71982f6e8c18fc4fbf404faf833624d7d6021d3aac88"
+  }
+}

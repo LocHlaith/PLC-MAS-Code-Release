@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_009",
+  "notes": "No platform incompatibilities. Fixed 10 ms cycle (0.01 s). When an interval would exceed 1.0E9 L, Volume is preserved, Error is set, that interval's continuity is broken, and the current in-range sample remains valid to anchor the next interval.",
+  "pous": [
+    {
+      "name": "FB_LP_009",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_009\nVAR_INPUT\n    Flow : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    Volume : LREAL;\n    Error : BOOL;\nEND_VAR\nVAR\n    LastFlow : LREAL;\n    HasLast : BOOL;\n    DeltaVolume : LREAL;\nEND_VAR",
+      "implementation": "IF Reset THEN\n    Volume := 0.0;\n    Error := FALSE;\n    HasLast := FALSE;\n    LastFlow := 0.0;\nELSIF NOT Enable THEN\n    Error := FALSE;\n    HasLast := FALSE;\n    LastFlow := 0.0;\nELSIF (Flow < 0.0) OR (Flow > 1000.0) THEN\n    Error := TRUE;\n    HasLast := FALSE;\n    LastFlow := 0.0;\nELSE\n    Error := FALSE;\n    IF HasLast THEN\n        DeltaVolume := (LastFlow + Flow) * 0.5 * 0.01;\n        IF (Volume + DeltaVolume) > 1.0E9 THEN\n            Error := TRUE;\n        ELSE\n            Volume := Volume + DeltaVolume;\n        END_IF;\n    END_IF;\n    LastFlow := Flow;\n    HasLast := TRUE;\nEND_IF"
+    }
+  ],
+  "duts": []
+}

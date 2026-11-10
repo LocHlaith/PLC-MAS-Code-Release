@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_015",
+  "pous": [
+    {
+      "name": "FB_LP_015",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK \"FB_LP_015\"\nVERSION : '1.0'\nVAR_INPUT\n    Packed : WORD;\nEND_VAR\nVAR_OUTPUT\n    BatchNumber : UINT;\n    Error : BOOL;\nEND_VAR\nVAR_TEMP\n    tmpWord : WORD;\n    thousands : UINT;\n    hundreds : UINT;\n    tens : UINT;\n    units : UINT;\nEND_VAR",
+      "implementation": "#tmpWord := SHR(IN := #Packed, N := UINT#12);\n#tmpWord := #tmpWord AND WORD#16#000F;\n#thousands := WORD_TO_UINT(#tmpWord);\n\n#tmpWord := SHR(IN := #Packed, N := UINT#8);\n#tmpWord := #tmpWord AND WORD#16#000F;\n#hundreds := WORD_TO_UINT(#tmpWord);\n\n#tmpWord := SHR(IN := #Packed, N := UINT#4);\n#tmpWord := #tmpWord AND WORD#16#000F;\n#tens := WORD_TO_UINT(#tmpWord);\n\n#tmpWord := #Packed AND WORD#16#000F;\n#units := WORD_TO_UINT(#tmpWord);\n\nIF (#thousands > UINT#9) OR (#hundreds > UINT#9) OR (#tens > UINT#9) OR (#units > UINT#9) THEN\n    #BatchNumber := UINT#0;\n    #Error := TRUE;\nELSE\n    #BatchNumber := #thousands * UINT#1000 + #hundreds * UINT#100 + #tens * UINT#10 + #units;\n    #Error := FALSE;\nEND_IF;"
+    }
+  ],
+  "duts": [],
+  "notes": "Decodes Packed as four packed-BCD nibbles (thousands bits 15..12, hundreds 11..8, tens 7..4, units 3..0). Every nibble is validated, including leading positions; any nibble value 16#A..16#F sets Error TRUE and BatchNumber 0. Leading zeros are retained only numerically (16#0009 yields 9). The block is combinational with no retained state or timing dependence, so each 10 ms call recomputes both outputs from the current sample. Uses only native SCL SHR, AND, WORD_TO_UINT and UINT arithmetic; no helper POU, DUT or library is required."
+}

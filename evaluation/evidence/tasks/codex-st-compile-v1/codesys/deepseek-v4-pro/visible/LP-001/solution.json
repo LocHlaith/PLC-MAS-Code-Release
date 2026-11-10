@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_001",
+  "pous": [
+    {
+      "name": "FB_LP_001",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_001\nVAR_INPUT\n    Actual : DWORD;\n    Expected : DWORD;\n    Mask : DWORD;\nEND_VAR\nVAR_OUTPUT\n    Match : BOOL;\n    MismatchCount : USINT;\nEND_VAR\nVAR\n    localDiff : DWORD;\n    localIndex : INT;\nEND_VAR",
+      "implementation": "localDiff := (Actual XOR Expected) AND Mask;\nMismatchCount := 0;\nFOR localIndex := 0 TO 31 DO\n    IF (localDiff AND DWORD#1) <> DWORD#0 THEN\n        MismatchCount := MismatchCount + USINT#1;\n    END_IF;\n    localDiff := SHR(localDiff, 1);\nEND_FOR;\nMatch := (MismatchCount = 0);"
+    }
+  ],
+  "duts": [],
+  "notes": "The function block implements a per-invocation masked comparison with no retained state. The selected bits are extracted with a DWORD AND, counted by shifting right through all 32 positions, and Match is derived from MismatchCount being zero."
+}

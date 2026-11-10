@@ -1,0 +1,26 @@
+{
+  "retrieved": "2026-11-10",
+  "currency": "USD",
+  "unit": "per million provider tokens",
+  "scope": "Current-tariff sensitivity on retained allocated generation receipts, not billed expenditure; excludes private tests, proof work, unretained recovery calls, tax and cache-write fees.",
+  "models": {
+    "gpt-6.1-sol": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "basis": "Standard short-context API input/output subtotal, counterfactual for ChatGPT account access. Cache writes are not identifiable in retained receipts and are excluded. Per-call prompt counts must be at most 272000.",
+      "scenarios": [{"name": "standard input/output subtotal", "input": 2.0, "cached": 0.1, "output": 10.0}]
+    },
+    "deepseek-v4-pro": {
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813",
+      "basis": "Current off-peak and peak scenarios; no reconstruction of the historical time-of-day bill.",
+      "scenarios": [
+        {"name": "off-peak", "input": 0.66, "cached": 0.022, "output": 1.98},
+        {"name": "peak", "input": 1.32, "cached": 0.044, "output": 3.96}
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "source": "https://platform.kimi.ai/docs/pricing/chat",
+      "basis": "Retrieved HTML and Markdown describe billing and cache-write charges but expose an empty numeric pricing table. No verified numeric tariff is available from this retrieval; do not substitute a different model.",
+      "scenarios": []
+    }
+  }
+}

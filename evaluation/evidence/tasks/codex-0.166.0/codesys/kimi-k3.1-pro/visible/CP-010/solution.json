@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_Temperature_Logic_Control",
+  "pous": [
+    {
+      "name": "FB_Temperature_Logic_Control",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_Temperature_Logic_Control\nVAR_INPUT\n    TemperatureSensorInput : REAL;\n    SetTemperature : REAL;\nEND_VAR\nVAR_OUTPUT\n    CurrentTemperature : REAL;\n    SetTempDisplay : REAL;\n    HeaterStatus : BOOL;\n    OverheatProtection : BOOL;\n    HeaterOutput : BOOL;\nEND_VAR\nVAR\n    HeatingScanCount : UINT;\n    CoolingScanCount : UINT;\n    PreviousHeaterOutput : BOOL;\n    Trip : BOOL;\nEND_VAR",
+      "implementation": "CurrentTemperature := TemperatureSensorInput;\nSetTempDisplay := SetTemperature;\n\nPreviousHeaterOutput := HeaterOutput;\nTrip := NOT OverheatProtection\n        AND PreviousHeaterOutput\n        AND (HeatingScanCount >= 500);\n\nIF Trip THEN\n    OverheatProtection := TRUE;\n    CoolingScanCount := 1;\nELSIF OverheatProtection AND (CoolingScanCount < 300) THEN\n    OverheatProtection := TRUE;\n    CoolingScanCount := CoolingScanCount + 1;\nELSE\n    OverheatProtection := FALSE;\n    CoolingScanCount := 0;\nEND_IF;\n\nIF OverheatProtection\n        OR (TemperatureSensorInput < 0.0)\n        OR (TemperatureSensorInput > 100.0) THEN\n    HeaterOutput := FALSE;\nELSIF TemperatureSensorInput < SetTemperature THEN\n    HeaterOutput := TRUE;\nELSIF TemperatureSensorInput > SetTemperature THEN\n    HeaterOutput := FALSE;\nEND_IF;\n\nIF HeaterOutput THEN\n    IF PreviousHeaterOutput THEN\n        HeatingScanCount := HeatingScanCount + 1;\n    ELSE\n        HeatingScanCount := 1;\n    END_IF;\nELSE\n    HeatingScanCount := 0;\nEND_IF;\n\nHeaterStatus := HeaterOutput;"
+    }
+  ],
+  "duts": [],
+  "notes": "Timing uses scan counters based on the specified 10 ms invocation interval. No external libraries or platform-specific features are required."
+}

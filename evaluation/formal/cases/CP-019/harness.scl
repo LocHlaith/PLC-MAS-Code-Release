@@ -1,0 +1,76 @@
+FUNCTION_BLOCK "FV_Contract"
+VAR_INPUT
+ManualMode : Bool;
+    SingleStepMode : Bool;
+    SingleCycleMode : Bool;
+    ContinuousMode : Bool;
+    EmergencyStop : Bool;
+    Start : Bool;
+    DownButton : Bool;
+    UpButton : Bool;
+    LeftButton : Bool;
+    RightButton : Bool;
+    GripButton : Bool;
+    ReleaseButton : Bool;
+    DownLimitSwitch : Bool;
+    UpLimitSwitch : Bool;
+    LeftLimitSwitch : Bool;
+    RightLimitSwitch : Bool;
+    GripLimitSwitch : Bool;
+    ReleaseLimitSwitch : Bool;
+END_VAR
+VAR_OUTPUT
+fv_ok : BOOL;
+fv_p00 : BOOL;
+fv_p01 : BOOL;
+fv_p02 : BOOL;
+fv_p05 : BOOL;
+END_VAR
+VAR
+fv_candidate : "FB_mechanical_arm_control";
+fv_first : BOOL := TRUE;
+fv_domain : BOOL := TRUE;
+fv_history_ManualMode : Bool := FALSE;
+fv_history_SingleStepMode : Bool := FALSE;
+fv_history_SingleCycleMode : Bool := FALSE;
+fv_history_ContinuousMode : Bool := FALSE;
+fv_running : BOOL := FALSE;
+fv_action : INT := 0;
+fv_complete : BOOL;
+fv_history_Start : Bool := FALSE;
+END_VAR
+BEGIN
+#fv_p00 := (NOT (#fv_first)) OR ((((#fv_candidate.MoveDown = FALSE)) AND ((#fv_candidate.MoveUp = FALSE) AND (#fv_candidate.MoveLeft = FALSE))) AND (((#fv_candidate.MoveRight = FALSE)) AND ((#fv_candidate.ActivateGrip = FALSE) AND (#fv_candidate.ActivateRelease = FALSE))));
+#fv_domain := #fv_domain AND (((((NOT (#ManualMode AND #SingleStepMode))) AND ((NOT (#ManualMode AND #SingleCycleMode)) AND (NOT (#ManualMode AND #ContinuousMode)))) AND (((NOT (#SingleStepMode AND #SingleCycleMode))) AND ((NOT (#SingleStepMode AND #ContinuousMode)) AND (NOT (#SingleCycleMode AND #ContinuousMode))))));
+#fv_complete := (#fv_action = 0 AND #DownLimitSwitch) OR (#fv_action = 1 AND #GripLimitSwitch) OR (#fv_action = 2 AND #UpLimitSwitch) OR (#fv_action = 3 AND #RightLimitSwitch) OR (#fv_action = 4 AND #DownLimitSwitch) OR (#fv_action = 5 AND #ReleaseLimitSwitch) OR (#fv_action = 6 AND #UpLimitSwitch) OR (#fv_action = 7 AND #LeftLimitSwitch);
+IF NOT #EmergencyStop OR ((NOT #fv_first) AND ((#ManualMode <> #fv_history_ManualMode) OR (#SingleStepMode <> #fv_history_SingleStepMode) OR (#SingleCycleMode <> #fv_history_SingleCycleMode) OR (#ContinuousMode <> #fv_history_ContinuousMode))) OR NOT (#ManualMode OR #SingleStepMode OR #SingleCycleMode OR #ContinuousMode) THEN #fv_running := FALSE; #fv_action := 0; ELSIF #ManualMode THEN #fv_running := FALSE; #fv_action := 0; ELSIF NOT #fv_running THEN IF ((#Start) AND (NOT #fv_history_Start)) AND (#fv_action <> 0 OR (#UpLimitSwitch AND #LeftLimitSwitch)) THEN #fv_running := TRUE; END_IF; ELSIF #fv_complete THEN IF #SingleStepMode THEN #fv_running := FALSE; #fv_action := (#fv_action + 1) MOD 8; ELSIF #fv_action = 7 AND #SingleCycleMode THEN #fv_running := FALSE; #fv_action := 0; ELSE #fv_action := (#fv_action + 1) MOD 8; END_IF; END_IF;
+#fv_candidate.ManualMode := #ManualMode;
+#fv_candidate.SingleStepMode := #SingleStepMode;
+#fv_candidate.SingleCycleMode := #SingleCycleMode;
+#fv_candidate.ContinuousMode := #ContinuousMode;
+#fv_candidate.EmergencyStop := #EmergencyStop;
+#fv_candidate.Start := #Start;
+#fv_candidate.DownButton := #DownButton;
+#fv_candidate.UpButton := #UpButton;
+#fv_candidate.LeftButton := #LeftButton;
+#fv_candidate.RightButton := #RightButton;
+#fv_candidate.GripButton := #GripButton;
+#fv_candidate.ReleaseButton := #ReleaseButton;
+#fv_candidate.DownLimitSwitch := #DownLimitSwitch;
+#fv_candidate.UpLimitSwitch := #UpLimitSwitch;
+#fv_candidate.LeftLimitSwitch := #LeftLimitSwitch;
+#fv_candidate.RightLimitSwitch := #RightLimitSwitch;
+#fv_candidate.GripLimitSwitch := #GripLimitSwitch;
+#fv_candidate.ReleaseLimitSwitch := #ReleaseLimitSwitch;
+#fv_candidate();
+#fv_p01 := (NOT (NOT #EmergencyStop OR ((NOT #fv_first) AND ((#ManualMode <> #fv_history_ManualMode) OR (#SingleStepMode <> #fv_history_SingleStepMode) OR (#SingleCycleMode <> #fv_history_SingleCycleMode) OR (#ContinuousMode <> #fv_history_ContinuousMode))) OR NOT (#ManualMode OR #SingleStepMode OR #SingleCycleMode OR #ContinuousMode))) OR ((((#fv_candidate.MoveDown = FALSE)) AND ((#fv_candidate.MoveUp = FALSE) AND (#fv_candidate.MoveLeft = FALSE))) AND (((#fv_candidate.MoveRight = FALSE)) AND ((#fv_candidate.ActivateGrip = FALSE) AND (#fv_candidate.ActivateRelease = FALSE))));
+#fv_p02 := (NOT (((#EmergencyStop)) AND ((NOT ((NOT #fv_first) AND ((#ManualMode <> #fv_history_ManualMode) OR (#SingleStepMode <> #fv_history_SingleStepMode) OR (#SingleCycleMode <> #fv_history_SingleCycleMode) OR (#ContinuousMode <> #fv_history_ContinuousMode)))) AND (#ManualMode)))) OR ((((#fv_candidate.MoveDown = (#DownButton AND NOT #UpButton AND NOT #DownLimitSwitch))) AND ((#fv_candidate.MoveUp = (#UpButton AND NOT #DownButton AND NOT #UpLimitSwitch)) AND (#fv_candidate.MoveLeft = (#LeftButton AND NOT #RightButton AND NOT #LeftLimitSwitch)))) AND (((#fv_candidate.MoveRight = (#RightButton AND NOT #LeftButton AND NOT #RightLimitSwitch))) AND ((#fv_candidate.ActivateGrip = (#GripButton AND NOT #ReleaseButton AND NOT #GripLimitSwitch)) AND (#fv_candidate.ActivateRelease = (#ReleaseButton AND NOT #GripButton AND NOT #ReleaseLimitSwitch)))));
+#fv_p05 := (NOT (((#EmergencyStop)) AND ((NOT ((NOT #fv_first) AND ((#ManualMode <> #fv_history_ManualMode) OR (#SingleStepMode <> #fv_history_SingleStepMode) OR (#SingleCycleMode <> #fv_history_SingleCycleMode) OR (#ContinuousMode <> #fv_history_ContinuousMode)))) AND (#SingleStepMode OR #SingleCycleMode OR #ContinuousMode)))) OR ((((#fv_candidate.MoveDown = (#fv_running AND (#fv_action = 0 OR #fv_action = 4) AND NOT #DownLimitSwitch))) AND ((#fv_candidate.MoveUp = (#fv_running AND (#fv_action = 2 OR #fv_action = 6) AND NOT #UpLimitSwitch)) AND (#fv_candidate.MoveLeft = (#fv_running AND (#fv_action = 7) AND NOT #LeftLimitSwitch)))) AND (((#fv_candidate.MoveRight = (#fv_running AND (#fv_action = 3) AND NOT #RightLimitSwitch))) AND ((#fv_candidate.ActivateGrip = (#fv_running AND (#fv_action = 1) AND NOT #GripLimitSwitch)) AND (#fv_candidate.ActivateRelease = (#fv_running AND (#fv_action = 5) AND NOT #ReleaseLimitSwitch)))));
+#fv_ok := (NOT (#fv_domain)) OR (((#fv_p00) AND (#fv_p01)) AND ((#fv_p02) AND (#fv_p05)));
+#fv_history_ManualMode := #ManualMode;
+#fv_history_SingleStepMode := #SingleStepMode;
+#fv_history_SingleCycleMode := #SingleCycleMode;
+#fv_history_ContinuousMode := #ContinuousMode;
+#fv_history_Start := #Start;
+#fv_first := FALSE;
+END_FUNCTION_BLOCK

@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_LP_007",
+  "notes": "Reset forces the output to zero even when disabled or a rate is invalid. Error reports the current rate validity on every call.",
+  "pous": [
+    {
+      "name": "FB_LP_007",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_LP_007\nVAR_INPUT\n    Target : LREAL;\n    UpPerSecond : LREAL;\n    DownPerSecond : LREAL;\n    Enable : BOOL;\n    Reset : BOOL;\nEND_VAR\nVAR_OUTPUT\n    OutputValue : LREAL := LREAL#0.0;\n    Error : BOOL;\nEND_VAR\nVAR\n    localTarget : LREAL;\nEND_VAR",
+      "implementation": "Error := (UpPerSecond <= LREAL#0.0) OR (UpPerSecond > LREAL#10000.0)\n    OR (DownPerSecond <= LREAL#0.0) OR (DownPerSecond > LREAL#10000.0);\n\nIF Reset THEN\n    OutputValue := LREAL#0.0;\nELSIF Enable AND NOT Error THEN\n    localTarget := LIMIT(LREAL#0.0, Target, LREAL#100.0);\n    IF localTarget > OutputValue THEN\n        OutputValue := MIN(localTarget, OutputValue + (UpPerSecond / LREAL#100.0));\n    ELSIF localTarget < OutputValue THEN\n        OutputValue := MAX(localTarget, OutputValue - (DownPerSecond / LREAL#100.0));\n    END_IF;\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

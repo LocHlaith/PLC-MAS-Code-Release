@@ -1,0 +1,13 @@
+{
+  "entry_point": "FB_weld_gap_alarm_and_startup_inhibition",
+  "notes": "The entry-point name is derived from the task title. The startup clock continues during an emergency stop. A stop clears both partial and completed qualification, so a high gap on release starts a fresh run. Each eligible call credits 10 ms and compares the accumulated duration with the DebounceTime sampled on that call. Changing DebounceTime preserves the accumulated duration.",
+  "pous": [
+    {
+      "name": "FB_weld_gap_alarm_and_startup_inhibition",
+      "kind": "function_block",
+      "declaration": "FUNCTION_BLOCK FB_weld_gap_alarm_and_startup_inhibition\nVAR_INPUT\n    Gap_Exceeded : BOOL;\n    Weld_E_Stop_NC : BOOL;\n    DebounceTime : TIME;\nEND_VAR\nVAR_OUTPUT\n    Operator_Alert : BOOL;\n    Weld_Soft_Start_Active : BOOL;\nEND_VAR\nVAR\n    localStartupClockStarted : BOOL;\n    localStartupElapsedMs : ULINT;\n    localGapElapsedMs : ULINT;\nEND_VAR\nVAR CONSTANT\n    localScanMs : ULINT := ULINT#10;\n    localStartupDurationMs : ULINT := ULINT#5000;\n    (* First 10 ms tick that covers the maximum TIME value. *)\n    localGapCapMs : ULINT := ULINT#4294967300;\nEND_VAR",
+      "implementation": "IF NOT localStartupClockStarted THEN\n    localStartupClockStarted := TRUE;\n    localStartupElapsedMs := ULINT#0;\nELSIF localStartupElapsedMs < localStartupDurationMs THEN\n    localStartupElapsedMs := localStartupElapsedMs + localScanMs;\nEND_IF;\nWeld_Soft_Start_Active := localStartupElapsedMs < localStartupDurationMs;\n\nIF (NOT Weld_E_Stop_NC) OR Weld_Soft_Start_Active OR (NOT Gap_Exceeded) THEN\n    localGapElapsedMs := ULINT#0;\n    Operator_Alert := FALSE;\nELSE\n    IF localGapElapsedMs < localGapCapMs THEN\n        localGapElapsedMs := localGapElapsedMs + localScanMs;\n    END_IF;\n    Operator_Alert := localGapElapsedMs >= UDINT_TO_ULINT(TIME_TO_UDINT(DebounceTime));\nEND_IF;"
+    }
+  ],
+  "duts": []
+}

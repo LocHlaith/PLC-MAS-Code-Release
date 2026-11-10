@@ -1,0 +1,106 @@
+FUNCTION_BLOCK "FB_PC_008"
+VERSION : 0.1
+VAR_INPUT
+    Start : Bool;
+    PartPresent : Bool;
+    Destination : USInt;
+    AtStation : Array[1..3] of Bool;
+    Unloaded : Array[1..3] of Bool;
+    Permit : Bool;
+    Reset : Bool;
+END_VAR
+VAR_OUTPUT
+    Conveyor : Bool;
+    Unload : Array[1..3] of Bool;
+    Delivered : Array[1..3] of UInt;
+    State : USInt;
+    Fault : Bool;
+END_VAR
+VAR
+    d : USInt;
+    t : UInt;
+    u : UInt;
+    StartPrev : Bool;
+END_VAR
+VAR_TEMP
+    q0 : USInt;
+    d0 : USInt;
+    StartRise : Bool;
+    i : Int;
+END_VAR
+BEGIN
+#q0 := #State;
+#d0 := #d;
+#StartRise := #Start AND NOT #StartPrev;
+
+IF #Reset THEN
+    #State := 0;
+    #Fault := FALSE;
+    #Conveyor := FALSE;
+    #d := 0;
+    #t := 0;
+    #u := 0;
+    FOR #i := 1 TO 3 DO
+        #Unload[#i] := FALSE;
+        #Delivered[#i] := 0;
+    END_FOR;
+ELSIF NOT #Permit THEN
+    #State := 3;
+    #Fault := TRUE;
+    #Conveyor := FALSE;
+    FOR #i := 1 TO 3 DO
+        #Unload[#i] := FALSE;
+    END_FOR;
+ELSE
+    IF #q0 = 0 THEN
+        IF #StartRise THEN
+            IF #PartPresent AND (#Destination >= 1) AND (#Destination <= 3) THEN
+                #State := 1;
+                #d := #Destination;
+                #t := 0;
+                #u := 0;
+            ELSE
+                #State := 3;
+            END_IF;
+        ELSE
+            #State := 0;
+        END_IF;
+    ELSIF #q0 = 1 THEN
+        IF #AtStation[#d0] THEN
+            #State := 2;
+            #u := 0;
+        ELSE
+            #t := #t + 1;
+            IF #t >= 500 THEN
+                #State := 3;
+            ELSE
+                #State := 1;
+            END_IF;
+        END_IF;
+    ELSIF #q0 = 2 THEN
+        IF #Unloaded[#d0] THEN
+            #State := 0;
+            IF #Delivered[#d0] < 65535 THEN
+                #Delivered[#d0] := #Delivered[#d0] + 1;
+            END_IF;
+        ELSE
+            #u := #u + 1;
+            IF #u >= 200 THEN
+                #State := 3;
+            ELSE
+                #State := 2;
+            END_IF;
+        END_IF;
+    ELSE
+        #State := 3;
+    END_IF;
+
+    #Fault := (#State = 3);
+    #Conveyor := (#State = 1);
+    #Unload[1] := (#State = 2) AND (#d = 1);
+    #Unload[2] := (#State = 2) AND (#d = 2);
+    #Unload[3] := (#State = 2) AND (#d = 3);
+END_IF;
+
+#StartPrev := #Start;
+END_FUNCTION_BLOCK
