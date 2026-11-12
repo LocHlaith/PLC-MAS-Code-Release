@@ -1,0 +1,7 @@
+interface:
+  display_name: "kimi-k3.1-pro · PLC Compiler"
+  short_description: "Compiler context using kimi-k3.1-pro"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#2F8F83"
+  default_prompt: "Use $compile-kimi for my PLC requirements."

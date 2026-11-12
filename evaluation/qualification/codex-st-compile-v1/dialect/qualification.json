@@ -1,0 +1,63 @@
+{
+  "status": "pass",
+  "started_at": "2026-11-04T16:53:47.116160+00:00",
+  "template_sha256": "096c1502efdda7cbe2884847943ba1d682bdc23255b4211fad7a60ce67d69844",
+  "fixture_source_sha256": "6300e068bf68ecb46e7b5962f86dbbb8fa47bd592297e1fffd4d7c25bdbea5ab",
+  "outcomes": {
+    "valid_dialect": {
+      "expected": "pass",
+      "observed": "pass",
+      "solution_sha256": "cbd02073f969c7536aea176751bbf22a6a66f905a7726759fbc178bf7b55bede",
+      "result_sha256": "31f1880e06f40a6166cc9b1cd79b65914c22546bf012f0aada6cab64262fbc3a"
+    },
+    "valid_open_array": {
+      "expected": "pass",
+      "observed": "pass",
+      "solution_sha256": "4ec36fff29f193b9371ab4663bac01e8ccd8dd301dbdadf7ff665408979abe77",
+      "result_sha256": "36f86d3a661ad1dbc58f4839ae0e8ad7e1fb24cfeccc60dc69e06fde9b3dcd73"
+    },
+    "invalid_inline_var": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "36f5f9f0ca42a67481e5a4b3db6353de5c028a6b0411c32a13a541a0ec11b578",
+      "result_sha256": "277fd64155ab33bf5b526dc3cb5023889490d53799e7ddd045d81b7c2e0ff4c7"
+    },
+    "invalid_downto": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "3c0af1ee116882da7ee838e0cb22a43e5981c3078da190a9cdc8930ede399d00",
+      "result_sha256": "8a81308571f71650f9ed3460ff181fd05a13635bec008f6612ca4756f2b4b317"
+    },
+    "invalid_infix_div": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "696785997794e3b979e5def3189ef44a044ba179888c029f378a15d479f0ab5d",
+      "result_sha256": "715b7809d5059de537ff72c840146725fb666bad792643ca5d995ce51de8ed56"
+    },
+    "invalid_string_case": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "1b9d6cd1148ad03a8dfc16c3e6a7c2eb2de62c9803c297e046e56fce69aef2ac",
+      "result_sha256": "12f0b2bb48cd59e00936f6dc36c80a0ca593d124861bcd56af9ede344608e0f1"
+    },
+    "invalid_shadowed_len": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "618149555dfeb8ff704786002ed67cafc5b1499a7d972203634c62bfc38763cb",
+      "result_sha256": "47cdb5a5e4472916f8b9a3da15b7493a5bf03a9878e6cfe2737a5fdffaf01ece"
+    },
+    "invalid_missing_semicolon": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "3fe75cb43b98b34cad5e34a15608ecadd4c296838a3d82451ab0e2a498ed4b42",
+      "result_sha256": "df0b8f280b373e013398763d13847d23cfda0f5f28ad3e38ff910876700c5ed5"
+    },
+    "invalid_variant": {
+      "expected": "compile_error",
+      "observed": "compile_error",
+      "solution_sha256": "a2edd2b6841b79b22b15c97e856466819b79f67ab8896721d84edc3dbed6ea08",
+      "result_sha256": "5c96fba23ff8649494e9d0ee13ee2bf16dd74ac9b0af8a70c662421580375074"
+    }
+  },
+  "finished_at": "2026-11-04T16:55:52.246011+00:00"
+}

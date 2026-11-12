@@ -1,0 +1,7 @@
+interface:
+  display_name: "kimi-k3.1-pro · PLC Formal"
+  short_description: "Formal verification using kimi-k3.1-pro"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#7C5CFF"
+  default_prompt: "Use $formal-kimi for my PLC requirements."

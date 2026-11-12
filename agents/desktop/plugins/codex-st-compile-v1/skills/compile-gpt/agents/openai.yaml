@@ -1,0 +1,7 @@
+interface:
+  display_name: "gpt-6.1-sol · PLC Compiler"
+  short_description: "Compiler context using gpt-6.1-sol"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#2F8F83"
+  default_prompt: "Use $compile-gpt for my PLC requirements."

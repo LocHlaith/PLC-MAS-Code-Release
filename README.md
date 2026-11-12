@@ -13,6 +13,7 @@ The package contains executable implementations and a compact record of the repo
 | `agents/codex-st-compile-v1/` | Deterministic selection of target-language guidance |
 | `agents/codex-st-intent-v1/` | Source-based planning and bounded clarification |
 | `agents/codex-st-formal-v1/` | Candidate retention, proof authoring, native verification and correspondence review |
+| `agents/desktop/` | Native Codex plugins, nine agent/model choices, execution progress and interactive clarification |
 | `evaluation/` | Generation, compiler, functional-test and formal adapters; native templates |
 | `evaluation/analysis/` | Statistical inputs, estimates, resource accounting and reproducible scripts |
 | `evaluation/evidence/` | Candidate programs, per-case outcomes and selected native formal evidence |
@@ -20,6 +21,7 @@ The package contains executable implementations and a compact record of the repo
 | `third_party/` | Dependency versions, upstream source identifiers, notices and installation instructions |
 | `secrets/` | Instructions for supplying provider credentials locally |
 | `.agents/skills/` | Runtime instructions used by the formal-verification workflow |
+| `.agents/plugins/` | Local marketplace for the three native desktop agents |
 
 The report's Appendices A-F cover task provenance, implementation, behavioral results, resources, formal outcomes and reproduction. Task identifiers such as CP-003, LP-009 and PC-006 are shared by the report, task files and evidence index.
 
@@ -53,6 +55,16 @@ Native workflows use Python 3.12 or later, including Windows junction checks in 
 Adapt the selected JSON configuration in `evaluation/` or the relevant agent's `configs/` directory. `codex_executable` and `codex_home` use example locations `C:/PLC-MAS-Tools/codex.exe` and `C:/PLC-MAS-Auth/codex`. Set the CODESYS executable/profile/template or TIA API/compiler/template fields for the local installation. Configure the PLCverif tools in `agents/codex-st-formal-v1/tools.json`. Keep the declared model, reasoning setting, task population and information policy when reproducing a reported condition.
 
 Supply credentials as described in `secrets/README.md`, qualify the compiler and runtime on that host, and use a fresh output directory. See `evaluation/README.md` for native commands and each agent README for its role interfaces. New generation or simulation produces new observations; it does not replace the retained results.
+
+## Use the desktop agents
+
+Open this directory in the official Codex desktop app. With Python 3.12 or later,
+run `python -B agents/desktop/install.py`, then open a fresh chat or reload the app.
+The native input menu offers PLC Compiler, PLC Intent and PLC Formal. Type
+`$compile`, `$intent` or `$formal` to choose the corresponding model skill:
+`gpt-6.1-sol`, `deepseek-v4-pro` or `kimi-k3.1-pro`. Supply a task ID or supported
+custom requirements in the same conversation. `agents/desktop/README.md` covers
+installation, inputs, progress states, result files and the verification scope.
 
 ## Task construction and information access
 

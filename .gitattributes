@@ -1,2 +1,7 @@
 # Preserve evidence and manifest byte identities across platforms.
 * -text
+*.pdf binary
+*.png binary
+*.zip binary
+*.project binary
+*.opt binary

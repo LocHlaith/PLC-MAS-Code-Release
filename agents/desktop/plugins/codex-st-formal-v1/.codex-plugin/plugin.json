@@ -1,0 +1,25 @@
+{
+  "name": "codex-st-formal-v1",
+  "version": "1.0.0",
+  "description": "Plan and compile, then check a fixed candidate with PLCverif and PLCModelChecker.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PLC Formal",
+    "shortDescription": "Plan and compile, then check a fixed candidate with PLCverif and PLCModelChecker.",
+    "longDescription": "Plan and compile, then check a fixed candidate with PLCverif and PLCModelChecker. Choose gpt-6.1-sol, deepseek-v4-pro or kimi-k3.1-pro inside Codex.",
+    "developerName": "PLC-MAS",
+    "category": "Developer tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use codex-st-formal-v1 with gpt-6.1-sol for my PLC requirements.",
+      "Use codex-st-formal-v1 with deepseek-v4-pro for my PLC requirements.",
+      "Use codex-st-formal-v1 with kimi-k3.1-pro for my PLC requirements."
+    ],
+    "brandColor": "#7C5CFF",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "plc-mas",
+  "plugins": [
+    {
+      "name": "codex-st-compile-v1",
+      "source": {
+        "source": "local",
+        "path": "./agents/desktop/plugins/codex-st-compile-v1"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    },
+    {
+      "name": "codex-st-intent-v1",
+      "source": {
+        "source": "local",
+        "path": "./agents/desktop/plugins/codex-st-intent-v1"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    },
+    {
+      "name": "codex-st-formal-v1",
+      "source": {
+        "source": "local",
+        "path": "./agents/desktop/plugins/codex-st-formal-v1"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    }
+  ]
+}

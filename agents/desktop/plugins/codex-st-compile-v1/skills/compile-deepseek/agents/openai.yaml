@@ -1,0 +1,7 @@
+interface:
+  display_name: "deepseek-v4-pro · PLC Compiler"
+  short_description: "Compiler context using deepseek-v4-pro"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#2F8F83"
+  default_prompt: "Use $compile-deepseek for my PLC requirements."

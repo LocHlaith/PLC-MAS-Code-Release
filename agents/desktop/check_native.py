@@ -1,0 +1,77 @@
+"""Exercise native Codex plugin discovery and MCP calls without a model request."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from catalog import ROOT, MODELS
+
+
+def check(codex):
+    with tempfile.TemporaryDirectory(prefix='plc-desktop-check-') as temporary:
+        home = Path(temporary)
+        (home / 'config.toml').write_text(
+            '[projects.' + json.dumps(str(ROOT)) + ']\ntrust_level = "trusted"\n', encoding='utf-8')
+        env = dict(os.environ, CODEX_HOME=str(home))
+        with (home / 'stderr.log').open('wb') as errors:
+            process = subprocess.Popen([codex, 'app-server'], cwd=ROOT, env=env,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
+                text=True, encoding='utf-8', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            inbox = queue.Queue()
+            def collect():
+                for line in process.stdout:
+                    inbox.put(json.loads(line))
+            thread = threading.Thread(target=collect, daemon=True)
+            thread.start()
+            serial = 0
+            def call(method, params):
+                nonlocal serial
+                serial += 1
+                process.stdin.write(json.dumps(dict(id=serial, method=method, params=params)) + '\n')
+                process.stdin.flush()
+                deadline = time.monotonic() + 50
+                while time.monotonic() < deadline:
+                    message = inbox.get(timeout=max(.01, deadline - time.monotonic()))
+                    if message.get('id') == serial:
+                        if 'error' in message:
+                            raise RuntimeError(message['error'])
+                        return message['result']
+                raise TimeoutError(method)
+            try:
+                call('initialize', dict(clientInfo=dict(name='plc-integration-check', version='1.0.0'),
+                                        capabilities=dict(experimentalApi=True)))
+                session = call('thread/start', dict(cwd=str(ROOT), ephemeral=True,
+                                approvalPolicy='never', sandbox='read-only'))
+                thread_id = session['thread']['id']
+                inventory = call('mcpServerStatus/list', dict(threadId=thread_id, serverName='plc_mas'))
+                found = next(s for s in inventory['data'] if s['name'] == 'plc_mas')
+                assert len(found['tools']) == 8, found
+                catalog = call('mcpServer/tool/call', dict(threadId=thread_id, server='plc_mas',
+                                                        tool='list_choices', arguments={}))
+                assert not catalog.get('isError'), catalog
+                value = catalog.get('structuredContent') or json.loads(catalog['content'][0]['text'])
+                assert [m['id'] for m in value['models']] == list(MODELS)
+                invalid = call('mcpServer/tool/call', dict(threadId=thread_id, server='plc_mas',
+                    tool='start_formal', arguments=dict(model='invalid', task_id='CP-003')))
+                assert invalid.get('isError'), invalid
+                return dict(status='pass', client='Codex app-server', tools=len(found['tools']),
+                            models=list(MODELS), model_calls=0, persisted_chats=0)
+            finally:
+                process.terminate()
+                process.wait(timeout=10)
+                process.stdin.close()
+                process.stdout.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--codex', required=True)
+    print(json.dumps(check(parser.parse_args().codex), indent=2))

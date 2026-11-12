@@ -1,0 +1,7 @@
+interface:
+  display_name: "kimi-k3.1-pro · PLC Intent"
+  short_description: "Intent clarification using kimi-k3.1-pro"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#B86758"
+  default_prompt: "Use $intent-kimi for my PLC requirements."

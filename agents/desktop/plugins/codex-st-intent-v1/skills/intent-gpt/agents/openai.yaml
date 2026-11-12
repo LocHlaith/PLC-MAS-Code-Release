@@ -1,0 +1,7 @@
+interface:
+  display_name: "gpt-6.1-sol · PLC Intent"
+  short_description: "Intent clarification using gpt-6.1-sol"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#B86758"
+  default_prompt: "Use $intent-gpt for my PLC requirements."

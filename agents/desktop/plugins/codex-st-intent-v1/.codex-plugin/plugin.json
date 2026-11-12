@@ -1,0 +1,25 @@
+{
+  "name": "codex-st-intent-v1",
+  "version": "1.0.0",
+  "description": "Plan behavior, clarify ambiguous requirements, then generate and compile.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PLC Intent",
+    "shortDescription": "Plan behavior, clarify ambiguous requirements, then generate and compile.",
+    "longDescription": "Plan behavior, clarify ambiguous requirements, then generate and compile. Choose gpt-6.1-sol, deepseek-v4-pro or kimi-k3.1-pro inside Codex.",
+    "developerName": "PLC-MAS",
+    "category": "Developer tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use codex-st-intent-v1 with gpt-6.1-sol for my PLC requirements.",
+      "Use codex-st-intent-v1 with deepseek-v4-pro for my PLC requirements.",
+      "Use codex-st-intent-v1 with kimi-k3.1-pro for my PLC requirements."
+    ],
+    "brandColor": "#B86758",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "gpt-6.1-sol · PLC Formal"
+  short_description: "Formal verification using gpt-6.1-sol"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#7C5CFF"
+  default_prompt: "Use $formal-gpt for my PLC requirements."

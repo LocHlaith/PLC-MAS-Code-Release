@@ -1,0 +1,67 @@
+{
+  "status": "compile_error",
+  "simulation": true,
+  "device": "DeviceID(type=4097, Id='0000 000a', Version='3.5.22.40')",
+  "libraries": [
+    {
+      "resolved": "Standard, 3.5.22.0 (System)",
+      "reference": "Standard, * (System)"
+    },
+    {
+      "reference": "#BreakpointLogging"
+    },
+    {
+      "reference": "#IoStandard"
+    },
+    {
+      "reference": "#3SLicense"
+    },
+    {
+      "reference": "#CAA Device Diagnosis"
+    }
+  ],
+  "warning_count": 0,
+  "error_count": 1,
+  "elapsed_seconds": 5.656,
+  "messages": [
+    {
+      "severity": "Text",
+      "text": "------ Build started: Application: PLCWinNT.Sim.PLCWinNT.Application -------",
+      "category": "Build"
+    },
+    {
+      "severity": "Text",
+      "text": "Typify code...",
+      "category": "Build"
+    },
+    {
+      "severity": "Error",
+      "text": "Unknown type: 'VARIANT'",
+      "category": "Build"
+    },
+    {
+      "severity": "Text",
+      "text": "Compile complete -- 1 errors, 0 warnings",
+      "category": "Build"
+    },
+    {
+      "severity": "Text",
+      "text": "Additional code checks ...",
+      "category": "Additional code checks"
+    },
+    {
+      "severity": "Text",
+      "text": "Additional code checks complete -- 0 errors",
+      "category": "Additional code checks"
+    }
+  ],
+  "process": {
+    "status": "completed",
+    "exit_code": 0,
+    "pid": 10892,
+    "elapsed_seconds": 13.453
+  },
+  "solution_sha256": "a2edd2b6841b79b22b15c97e856466819b79f67ab8896721d84edc3dbed6ea08",
+  "adapter_sha256": "19ab458ec1fec564c1e9d70d57611821f3a5a2abd555de0d11a897d582916a38",
+  "template_sha256": "096c1502efdda7cbe2884847943ba1d682bdc23255b4211fad7a60ce67d69844"
+}

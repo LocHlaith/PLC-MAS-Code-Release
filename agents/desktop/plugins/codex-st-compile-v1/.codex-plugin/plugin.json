@@ -1,0 +1,25 @@
+{
+  "name": "codex-st-compile-v1",
+  "version": "1.0.0",
+  "description": "Select dialect guidance, generate ST/SCL and repair native compiler errors.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PLC Compiler",
+    "shortDescription": "Select dialect guidance, generate ST/SCL and repair native compiler errors.",
+    "longDescription": "Select dialect guidance, generate ST/SCL and repair native compiler errors. Choose gpt-6.1-sol, deepseek-v4-pro or kimi-k3.1-pro inside Codex.",
+    "developerName": "PLC-MAS",
+    "category": "Developer tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use codex-st-compile-v1 with gpt-6.1-sol for my PLC requirements.",
+      "Use codex-st-compile-v1 with deepseek-v4-pro for my PLC requirements.",
+      "Use codex-st-compile-v1 with kimi-k3.1-pro for my PLC requirements."
+    ],
+    "brandColor": "#2F8F83",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

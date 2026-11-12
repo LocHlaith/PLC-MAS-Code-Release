@@ -1,0 +1,7 @@
+interface:
+  display_name: "deepseek-v4-pro · PLC Formal"
+  short_description: "Formal verification using deepseek-v4-pro"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#7C5CFF"
+  default_prompt: "Use $formal-deepseek for my PLC requirements."
