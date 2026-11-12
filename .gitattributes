@@ -5,3 +5,4 @@
 *.zip binary
 *.project binary
 *.opt binary
+/evaluation/qualification/** -text -whitespace
