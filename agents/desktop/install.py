@@ -10,8 +10,9 @@ import subprocess
 import sys
 import threading
 import time
-if sys.version_info < (3, 12):
-    raise SystemExit('Python 3.12 or later is required. Select that interpreter, then run agents/desktop/install.py.')
+from runtime import ensure_runtime, select_runtime
+if __name__ == '__main__':
+    ensure_runtime()
 import tomllib
 
 from catalog import ROOT, AGENTS, config_path, read
@@ -83,9 +84,10 @@ def register_plugins(codex):
 
 def install(check=False, codex=None):
     build(check=True)
+    runtime = select_runtime()
     path = ROOT / '.codex/config.toml'
     current = path.read_text(encoding='utf-8') if path.exists() else ''
-    expected = configuration(current)
+    expected = configuration(current, python=runtime['executable'])
     if check:
         if current != expected:
             raise ValueError('Run install.py to register this checkout')
@@ -96,7 +98,7 @@ def install(check=False, codex=None):
         if not Path(codex).is_file():
             raise ValueError('Configuration registered. Supply --codex with the installed Codex executable to install the plugins.')
         register_plugins(codex)
-    return dict(status='pass', config=str(path), plugins=list(info['id'] for info in AGENTS.values()),
+    return dict(status='pass', config=str(path), runtime=runtime, plugins=list(info['id'] for info in AGENTS.values()),
                 models=['gpt-6.1-sol', 'deepseek-v4-pro', 'kimi-k3.1-pro'],
                 next_action='Open a fresh chat or reload Codex to discover the registered plugins and tools.')
 

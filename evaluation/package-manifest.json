@@ -5,7 +5,7 @@
   "planned_cases": 18800,
   "content_scope": "Executable sources, task definitions, compact observations, candidates, selected native proof archives and numerical analysis.",
   "checks": {
-    "files_scanned": 6460,
+    "files_scanned": 6463,
     "archives_inspected": true,
     "known_credentials_found": 0,
     "key_shaped_tokens_found": 0,
@@ -581,8 +581,8 @@
       "bytes": 1080
     },
     "agents/desktop/README.md": {
-      "sha256": "21921dcfa31a57dc02b713028b9e8d6e567541e8147b7abdc945a468e03ef4a9",
-      "bytes": 6524
+      "sha256": "1af2b6281baba8f7105fa08dafa4a0b6c648ed58eebfa02e41faf9ab6dd4084d",
+      "bytes": 8054
     },
     "agents/desktop/assets/compile.svg": {
       "sha256": "84363a1183a19d5211e6344c283683a8172d9a01830a1bb0684a0b7e3bee5277",
@@ -597,24 +597,32 @@
       "bytes": 425
     },
     "agents/desktop/build_plugins.py": {
-      "sha256": "4b1d6a55979694046b23804693da4c7a796a49c387d658eeda0a4f62013489de",
-      "bytes": 6642
+      "sha256": "b0c3afd35175051f5abf5018c89ca34c9ab23d676662cf727eeb82ccd1ffb5ff",
+      "bytes": 7459
     },
     "agents/desktop/catalog.py": {
       "sha256": "dda80e3be7878359797fe1a89425bdad3f90710651100a9941f2b68ab372c057",
       "bytes": 7188
     },
     "agents/desktop/check_native.py": {
-      "sha256": "92a955a86f549aca2bf212cad164881834099b1d395f0e1f4df11f5d84ad9b3e",
-      "bytes": 3790
+      "sha256": "78cbe249ebc8ee07a495d92fd2d27942cea9118a4c97700c1833dbe4faaf7c19",
+      "bytes": 5246
+    },
+    "agents/desktop/control.py": {
+      "sha256": "8ab67f24d7d5e4ba1045d314bdadc4c5ee5f9d3363c8ae5bcc4794fa054ba56e",
+      "bytes": 898
     },
     "agents/desktop/install.py": {
-      "sha256": "835b8a2626770bb4a17870aeaf790f4ac067f468a611e45e6091f35d95ee3c9c",
-      "bytes": 4857
+      "sha256": "1097583adf7350f44413e36b34a959bc18727c90254d6a78e6a778fa042b0265",
+      "bytes": 4884
     },
     "agents/desktop/jobs.py": {
-      "sha256": "3c98aca251a450d1ef7dea930f49ec28d931dd55fcd5a0999e44986911d54d0a",
-      "bytes": 7035
+      "sha256": "6535ebd31baa92dd931720cecc96cbcb565224dc4a2f06382349d418871c2e7e",
+      "bytes": 8058
+    },
+    "agents/desktop/launch.py": {
+      "sha256": "01fc6c29e95571b6d5a7dc013d1d28e317dd8e272b64b1a904bf4efcf7b8835c",
+      "bytes": 1006
     },
     "agents/desktop/plugins/codex-st-compile-v1/.codex-plugin/plugin.json": {
       "sha256": "644f53351fad13d44bf2790eb21655af1e59cb99ccd5cb3b09ac26949cb81726",
@@ -661,8 +669,8 @@
       "bytes": 332
     },
     "agents/desktop/plugins/codex-st-compile-v1/workflow.md": {
-      "sha256": "8e8101d1241806a62c7005c38fa6f86df145c90729069302b3fb071e698ba89d",
-      "bytes": 3116
+      "sha256": "ee1c4343310fa10ccd62f1714f84c97c3f222dfac979486e1f7516291ffcc79d",
+      "bytes": 3933
     },
     "agents/desktop/plugins/codex-st-formal-v1/.codex-plugin/plugin.json": {
       "sha256": "8680d3637d44dd0b380c0434cc04e747b74cbe4ffdf0dacc1730a9a240b6b9f3",
@@ -709,8 +717,8 @@
       "bytes": 379
     },
     "agents/desktop/plugins/codex-st-formal-v1/workflow.md": {
-      "sha256": "8e8101d1241806a62c7005c38fa6f86df145c90729069302b3fb071e698ba89d",
-      "bytes": 3116
+      "sha256": "ee1c4343310fa10ccd62f1714f84c97c3f222dfac979486e1f7516291ffcc79d",
+      "bytes": 3933
     },
     "agents/desktop/plugins/codex-st-intent-v1/.codex-plugin/plugin.json": {
       "sha256": "b8fd60a384fc2b991fb76d4e7b904ded178320d5e43e9639521aec4637c9b419",
@@ -757,24 +765,28 @@
       "bytes": 425
     },
     "agents/desktop/plugins/codex-st-intent-v1/workflow.md": {
-      "sha256": "8e8101d1241806a62c7005c38fa6f86df145c90729069302b3fb071e698ba89d",
-      "bytes": 3116
+      "sha256": "ee1c4343310fa10ccd62f1714f84c97c3f222dfac979486e1f7516291ffcc79d",
+      "bytes": 3933
     },
     "agents/desktop/route_fixture.py": {
       "sha256": "88a400858c6110800db7579d039b6627df2682027ec5d1164c31c05851c08da5",
       "bytes": 5101
     },
+    "agents/desktop/runtime.py": {
+      "sha256": "68c1e64578d066741dd144cdcf5745d015803e9360ae98c73122cbd78f4655a8",
+      "bytes": 3077
+    },
     "agents/desktop/server.py": {
-      "sha256": "bab40c7e84095f9a91e0ba8e6cdb26e3eb80161f25cd9b5c84f06f15e5b8916e",
-      "bytes": 6609
+      "sha256": "9f5789e3f905d73ad5f9af815022474a1ae224c9c833090f9248c4a1552ba7d8",
+      "bytes": 7726
     },
     "agents/desktop/test_desktop.py": {
-      "sha256": "bf163fdaeac25055606257e0b4e288719c8e954e0cc8f17ee56722b55145ed11",
-      "bytes": 10243
+      "sha256": "8c6aab7f845d59d99202fab0fef5449acc597d86b1771ba055a98c5436775228",
+      "bytes": 15217
     },
     "agents/desktop/worker.py": {
-      "sha256": "9504447dac03709d24434f8417eb6a3b4fddf38f5d7f1c12d890bf6fbb2e37e4",
-      "bytes": 14866
+      "sha256": "f7214da866823804eb74d2fc3577e8a98c674928c3f0131bb94cd6bb154dd715",
+      "bytes": 14949
     },
     "baselines/codex/README.md": {
       "sha256": "87e68742efc787e3dd2698463603f28d76c0ea407c0ebcabaa86c62fc12a7191",
@@ -25512,6 +25524,14 @@
       "sha256": "25e4dc07faab0c5a74331002381817fa6aaa42c13b9d20fa378f4593ee928c78",
       "bytes": 16063
     },
+    "evaluation/qualification/codex-st-compile-v1/dialect/invalid_variant/codesys/result.json": {
+      "sha256": "5c96fba23ff8649494e9d0ee13ee2bf16dd74ac9b0af8a70c662421580375074",
+      "bytes": 1744
+    },
+    "evaluation/qualification/codex-st-compile-v1/dialect/qualification.json": {
+      "sha256": "43c2e1dc88a3fe8c40eea688042f8c3dab33dbd173a1959a94624b8c51edea13",
+      "bytes": 2946
+    },
     "evaluation/qualify.py": {
       "sha256": "93fadffdead145e25da388484ef93645a64cea83c0da438b8618c1b19bc19cf4",
       "bytes": 2583
@@ -25843,14 +25863,6 @@
     "third_party/plcverif/installation.json": {
       "sha256": "b494d4ca28bbf4a031e0a4cc0b1520288584ba6409958a261074654e74584ad3",
       "bytes": 6582
-    },
-    "evaluation/qualification/codex-st-compile-v1/dialect/invalid_variant/codesys/result.json": {
-      "sha256": "5c96fba23ff8649494e9d0ee13ee2bf16dd74ac9b0af8a70c662421580375074",
-      "bytes": 1744
-    },
-    "evaluation/qualification/codex-st-compile-v1/dialect/qualification.json": {
-      "sha256": "43c2e1dc88a3fe8c40eea688042f8c3dab33dbd173a1959a94624b8c51edea13",
-      "bytes": 2946
     }
   }
 }

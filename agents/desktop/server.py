@@ -7,6 +7,10 @@ from pathlib import Path
 import sys
 import threading
 
+from runtime import ensure_runtime
+if __name__ == '__main__':
+    ensure_runtime()
+
 import catalog
 import jobs
 
@@ -20,6 +24,7 @@ def schema(properties, required=()):
 
 RUN_ID = dict(type='string', pattern='^[a-f0-9]{32}$')
 CHOICES = dict(
+    request_id=dict(type='string', pattern='^[a-f0-9]{32}$', description='Generate once before starting. Reuse the same UUID hex and arguments on a timeout; the run ID equals this value and no second worker is started.'),
     model=dict(type='string', enum=list(catalog.MODELS), description='The exact model used for all generation and proof roles.'),
     platform=dict(type='string', enum=['codesys', 'tia'], default='codesys'),
     task_id=dict(type='string', description='One catalog task, such as CP-003. Omit when supplying a prompt.'),
@@ -103,6 +108,16 @@ def dispatch(message):
 def reply(message):
     if 'id' not in message:
         return
+    # Metadata only: never log prompts, replies, contracts or credential values.
+    label = message.get('method')
+    label = label if isinstance(label, str) else 'unknown_method'
+    if label == 'tools/call':
+        params = message.get('params')
+        name = params.get('name') if isinstance(params, dict) else None
+        label = name if isinstance(name, str) and name in {t['name'] for t in tools()} else 'unknown_tool'
+    if label not in {'initialize', 'ping', 'tools/list', 'unknown_tool'} | {t['name'] for t in tools()}:
+        label = 'unknown_method'
+    print('PLC-MAS received ' + label, file=sys.stderr, flush=True)
     try:
         value = dict(jsonrpc='2.0', id=message['id'], result=dispatch(message))
     except Exception:
@@ -110,9 +125,12 @@ def reply(message):
     with _output_lock:
         sys.stdout.write(json.dumps(value, ensure_ascii=True) + '\n')
         sys.stdout.flush()
+    print('PLC-MAS replied ' + label, file=sys.stderr, flush=True)
 
 
 if __name__ == '__main__':
+    sys.stdin.reconfigure(encoding='utf-8')
+    sys.stdout.reconfigure(encoding='utf-8', write_through=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
         for line in sys.stdin:
             try:

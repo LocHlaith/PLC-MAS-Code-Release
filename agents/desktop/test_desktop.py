@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import queue
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,8 @@ import jobs
 import server
 import worker
 import install
+import launch
+import runtime
 from build_plugins import build
 
 
@@ -186,6 +189,84 @@ class DesktopTests(unittest.TestCase):
 
     def test_generated_plugins_match_sources(self):
         self.assertEqual(build(check=True), 37)
+
+    def test_runtime_probe_rejects_mislabelled_python(self):
+        info = dict(executable='labelled-3.13/python.exe', version=[3, 10, 19],
+                    implementation='CPython', compiler='MSC v.1944')
+        with patch.object(runtime.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout=json.dumps(info))):
+            self.assertIsNone(runtime.probe(info['executable']))
+        with patch.object(runtime.subprocess, 'run', return_value=SimpleNamespace(returncode=1, stdout='')):
+            self.assertIsNone(runtime.probe('missing-tomllib/python.exe'))
+
+    def test_retries_share_one_worker_and_reject_changed_inputs(self):
+        args = dict(agent='intent', model='gpt-6.1-sol', task_id='CP-003', request_id='b' * 32)
+        runtime.select_runtime()  # Probe real Python before replacing the worker's process boundary.
+        with patch.object(jobs.subprocess, 'Popen', return_value=SimpleNamespace(pid=12345)) as spawn:
+            first = jobs.start(args)
+            second = jobs.start(args)
+            self.assertEqual(first['run_id'], args['request_id'])
+            self.assertEqual(second['run_id'], first['run_id'])
+            self.assertEqual(spawn.call_count, 1)
+            self.assertIn('launch.py', ' '.join(spawn.call_args.args[0]))
+            with self.assertRaises(ValueError):
+                jobs.start(dict(args, model='kimi-k3.1-pro'))
+        for invalid in ('../escape', '', 'A' * 32):
+            with self.assertRaises(ValueError):
+                jobs.start(dict(args, request_id=invalid))
+
+    def test_worker_spawn_and_import_failures_are_terminal(self):
+        args = dict(agent='intent', model='gpt-6.1-sol', task_id='CP-003', request_id='c' * 32)
+        runtime.select_runtime()
+        with patch.object(jobs.subprocess, 'Popen', side_effect=OSError('unavailable')):
+            self.assertEqual(jobs.start(args)['phase'], 'failed')
+        jobs.phase(self.work, 'queued')
+        with patch.dict(sys.modules, worker=None), patch('sys.stderr', io.StringIO()):
+            self.assertEqual(launch.launch(self.work), 1)
+        self.assertEqual(jobs.status(self.work.name)['phase'], 'failed')
+
+    def test_bootstrap_retains_redirected_stdio(self):
+        script = ('import sys; sys.path.insert(0,' + repr(str(Path(__file__).parent.resolve())) + '); '
+                  'import runtime; runtime.supported=lambda info: False; '
+                  'runtime.select_runtime=lambda: dict(executable=sys.executable); '
+                  'sys.argv=[' + repr(str(Path(server.__file__))) + ']; runtime.ensure_runtime()')
+        message = json.dumps(dict(jsonrpc='2.0', id=1, method='initialize', params=dict(protocolVersion='2025-06-18')))
+        result = subprocess.run([sys.executable, '-B', '-c', script], input=message + '\n',
+                                capture_output=True, text=True, encoding='utf-8', timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['result']['serverInfo']['name'], 'plc-mas')
+
+    def test_open_stdio_connection_unicode_and_concurrent_poll(self):
+        state = jobs.phase(self.work, 'queued')
+        script = ('import sys,runpy; sys.path.insert(0,' + repr(str(Path(__file__).parent.resolve())) + '); '
+                  'import jobs; from pathlib import Path; jobs.RUNS=Path(' + repr(str(self.root)) + '); '
+                  'runpy.run_module("server",run_name="__main__")')
+        process = subprocess.Popen([sys.executable, '-u', '-B', '-c', script], stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding='utf-8')
+        inbox = queue.Queue()
+        def collect():
+            for line in process.stdout:
+                inbox.put(json.loads(line))
+        reader = threading.Thread(target=collect, daemon=True)
+        reader.start()
+        def send(ident, method, **params):
+            process.stdin.write(json.dumps(dict(jsonrpc='2.0', id=ident, method=method, params=params), ensure_ascii=False) + '\n')
+            process.stdin.flush()
+        try:
+            send(1, 'initialize', protocolVersion='2025-06-18')
+            self.assertEqual(inbox.get(timeout=5)['id'], 1)
+            send(2, 'tools/call', name='read_run', arguments=dict(run_id=self.work.name, after_revision=state['revision'], wait_seconds=2))
+            send(3, 'tools/call', name='list_choices', arguments={}, _meta={'label': '中文连接检查'})
+            reply = inbox.get(timeout=1.5)
+            self.assertEqual(reply['id'], 3)
+            self.assertFalse(reply['result']['isError'])
+            self.assertEqual(inbox.get(timeout=4)['id'], 2)
+            send(4, 'ping')
+            self.assertEqual(inbox.get(timeout=2)['id'], 4)
+        finally:
+            process.stdin.close()
+            process.wait(timeout=5)
+            reader.join(timeout=2)
+            process.stdout.close()
 
 
 if __name__ == '__main__':

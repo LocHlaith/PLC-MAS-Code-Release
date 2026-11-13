@@ -20,7 +20,7 @@ outcomes.
 
 ## Install
 
-Use Windows, Python 3.12 or later, and a Codex desktop version supporting local
+Use Windows, standalone CPython 3.12 or later, and a Codex desktop version supporting local
 plugins, skills and stdio MCP servers. Configure the agent JSON files for the
 installed Codex CLI and engineering tools as described in each agent README.
 Compiler and intent runs need the selected engineering installation. Formal
@@ -35,7 +35,11 @@ python -B agents/desktop/install.py
 
 The installer registers `plc_mas` and enables the three local plugins in
 `.codex/config.toml`. It preserves unrelated settings and records the selected
-Python executable and checkout location. Run it again after moving the checkout
+Python executable and checkout location. It probes the interpreter's actual
+version and `tomllib` support, including CPython installations managed by uv.
+The entry points can bootstrap from an older Python launcher. On Windows they
+select native MSVC CPython, excluding versioned Store runtimes and Store aliases.
+Run it again after moving the checkout
 or changing Python. Open a fresh chat or reload Codex after registration so the
 app discovers the current tool connection and plugin files.
 
@@ -91,6 +95,20 @@ produces `candidate.st` or `candidate.scl`. The conversation returns the code an
 artifact locations. Retain the run ID to resume progress inspection after
 closing the conversation.
 
+Each start accepts a `request_id` (a fresh UUID in lowercase hexadecimal). The
+skills retain this value before submitting the request; it becomes the run ID.
+Repeating the same request returns that run, while different inputs under the
+same ID are rejected. Worker import failures are recorded as failed runs.
+
+If a conversation's MCP connection times out, the skills continue through
+`python -B agents/desktop/control.py TOOL --arguments-file PATH`, using the same
+tool names and a UTF-8 JSON arguments file. They first inspect the retained run
+ID, then retry a missing start with the same ID. This avoids duplicate model
+calls even if the original request arrives late. The local entry point also
+supports progress, clarification replies, cancellation and website collection.
+Reinstall and open a fresh chat to refresh the MCP connection. Active workers
+and retained artifacts survive a connection refresh.
+
 For Formal, the candidate and contract are sealed before verification. The
 conversation executes the bundled PLCModelChecker skill using the handoff's
 exact output directory, then collects the local and website assessments.
@@ -106,14 +124,18 @@ python -B agents/desktop/build_plugins.py --check
 python -B agents/desktop/install.py --check
 python -B -m unittest discover -s agents/desktop -p test_desktop.py
 python -B agents/desktop/check_native.py --codex C:/path/to/codex.exe
+# Optional: inspect the actual account configuration and an existing run.
+python -B agents/desktop/check_native.py --codex C:/path/to/codex.exe --current-home --run-id RUN_ID
 ```
 
 The unit checks exercise all fifteen supported agent/model/platform routes
 with simulated external operations, input boundaries, clarification, cancellation,
-account configuration preservation and website-result collection. The native
+account configuration preservation, runtime selection, startup failures,
+duplicate-request handling and concurrent stdio polling. The native
 check starts an isolated ephemeral Codex app-server session, discovers all eight
 MCP tools and calls them without requesting model generation or creating a
-persisted chat. Native compiler and provider behavior require separate live
+persisted chat. Its optional account check reads existing configuration and run
+state without modifying either. Native compiler and provider behavior require separate live
 observations.
 
 `catalog.py` owns choices and public projections. `build_plugins.py` generates

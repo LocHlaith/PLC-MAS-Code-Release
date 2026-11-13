@@ -27,9 +27,19 @@ conversation's hosting model does not replace the selected execution model.
 2. Call the selected start tool with the exact model. Supply one task_id OR one
    prompt. Use clarification="interactive" unless the user requests no replies
    or the catalog's automatic answer bank. Do not start a batch or other models.
-   If tools are missing, run `python -B agents/desktop/install.py` with Python 3.12
-   or later in the checkout
-   and explain that a fresh chat/reload is needed to discover the local tools.
+   Generate one UUID hex request_id before the call and retain it. Reuse that
+   request_id and the exact arguments on any retry; it is also the run_id.
+   If tools are missing or a call times out, use the same local implementation:
+   save the tool arguments as UTF-8 JSON, then run
+   `python -B agents/desktop/control.py TOOL --arguments-file PATH` in the checkout.
+   The launcher probes an installed compatible CPython; do not trust `py -3.13`
+   or another launcher's version label. Do not invoke worker.py manually.
+   After a start timeout, inspect read_run with the retained request_id first.
+   If it is unknown, retry start through control.py with that same request_id.
+   This returns the existing run if a delayed MCP request has already started it.
+   Use control.py for subsequent calls on the broken connection, without
+   repeating MCP timeouts. Repair registration with `python -B agents/desktop/install.py`;
+   a fresh chat/reload discovers the updated connection. Existing runs continue.
 3. Retain the run_id and use read_run with after_revision and wait_seconds=25.
    Continue until a terminal outcome or real user input is required. Report
    phase changes using the returned title and the selected agent's icon. Keep

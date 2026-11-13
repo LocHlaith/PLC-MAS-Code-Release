@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -15,13 +16,15 @@ import time
 from catalog import ROOT, MODELS
 
 
-def check(codex):
-    with tempfile.TemporaryDirectory(prefix='plc-desktop-check-') as temporary:
+def check(codex, current_home=False, run_id=None):
+    context = nullcontext(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))) if current_home else tempfile.TemporaryDirectory(prefix='plc-desktop-check-')
+    with context as temporary:
         home = Path(temporary)
-        (home / 'config.toml').write_text(
-            '[projects.' + json.dumps(str(ROOT)) + ']\ntrust_level = "trusted"\n', encoding='utf-8')
+        if not current_home:
+            (home / 'config.toml').write_text(
+                '[projects.' + json.dumps(str(ROOT)) + ']\ntrust_level = "trusted"\n', encoding='utf-8')
         env = dict(os.environ, CODEX_HOME=str(home))
-        with (home / 'stderr.log').open('wb') as errors:
+        with tempfile.TemporaryFile() as errors:
             process = subprocess.Popen([codex, 'app-server'], cwd=ROOT, env=env,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
                 text=True, encoding='utf-8', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
@@ -62,8 +65,19 @@ def check(codex):
                 invalid = call('mcpServer/tool/call', dict(threadId=thread_id, server='plc_mas',
                     tool='start_formal', arguments=dict(model='invalid', task_id='CP-003')))
                 assert invalid.get('isError'), invalid
+                if run_id:
+                    state = call('mcpServer/tool/call', dict(threadId=thread_id, server='plc_mas',
+                        tool='read_run', arguments=dict(run_id=run_id)))
+                    assert not state.get('isError'), state
+                    value = state.get('structuredContent') or json.loads(state['content'][0]['text'])
+                    polled = call('mcpServer/tool/call', dict(threadId=thread_id, server='plc_mas',
+                        tool='read_run', arguments=dict(run_id=run_id, after_revision=value['revision'], wait_seconds=2)))
+                    assert not polled.get('isError'), polled
+                repeated = call('mcpServer/tool/call', dict(threadId=thread_id, server='plc_mas', tool='list_choices', arguments={}))
+                assert not repeated.get('isError'), repeated
                 return dict(status='pass', client='Codex app-server', tools=len(found['tools']),
-                            models=list(MODELS), model_calls=0, persisted_chats=0)
+                            models=list(MODELS), model_calls=0, persisted_chats=0,
+                            configuration='current account' if current_home else 'isolated', run_read=bool(run_id))
             finally:
                 process.terminate()
                 process.wait(timeout=10)
@@ -74,4 +88,7 @@ def check(codex):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--codex', required=True)
-    print(json.dumps(check(parser.parse_args().codex), indent=2))
+    parser.add_argument('--current-home', action='store_true', help='Read the current account configuration without changing it')
+    parser.add_argument('--run-id', help='Also read and long-poll this existing run; never start or change it')
+    args = parser.parse_args()
+    print(json.dumps(check(args.codex, args.current_home, args.run_id), indent=2))

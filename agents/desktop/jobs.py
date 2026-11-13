@@ -12,6 +12,7 @@ import uuid
 from datetime import datetime, timezone
 
 from catalog import ROOT, PHASES, read, request
+from runtime import select_runtime
 
 RUNS = ROOT / 'evaluation/desktop-runs'
 TERMINAL = {'completed', 'failed', 'cancelled', 'awaiting_web'}
@@ -59,20 +60,38 @@ def phase(work, name, **fields):
 
 
 def start(args):
+    args = dict(args)
+    request_id = args.pop('request_id', None)
+    if request_id is not None and (not isinstance(request_id, str) or not re.fullmatch(r'[a-f0-9]{32}', request_id)):
+        raise ValueError('request_id must be a fresh 32-character lowercase UUID hex string')
     payload = request(args)
-    work = RUNS / uuid.uuid4().hex
-    work.mkdir(parents=True)
+    work = RUNS / (request_id or uuid.uuid4().hex)
+    def existing():
+        until = time.monotonic() + 3
+        while not (work / 'status.json').exists() and time.monotonic() < until:
+            time.sleep(.05)
+        if not (work / 'status.json').exists():
+            raise ValueError('This request is still being registered. Retain its request_id and inspect it before retrying.')
+        if read(work / 'request.json') != payload:
+            raise ValueError('request_id already belongs to different inputs; use read_run to inspect it')
+        return status(work.name)
+    if work.exists():
+        return existing()
+    runtime = select_runtime()
+    try:
+        work.mkdir(parents=True)
+    except FileExistsError:
+        return existing()
     write(work / 'request.json', payload)
     phase(work, 'queued', agent=payload['agent_id'], model=payload['model'], platform=payload['platform'])
     try:
         with (work / 'worker.log').open('wb') as log:
-            child = subprocess.Popen([sys.executable, '-B', str(Path(__file__).with_name('worker.py')), str(work)],
+            child = subprocess.Popen([runtime['executable'], '-u', '-B', str(Path(__file__).with_name('launch.py')), str(work)],
                                      cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                                      creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        write(work / 'process.json', dict(pid=child.pid, started_at=now()))
+        write(work / 'process.json', dict(pid=child.pid, started_at=now(), runtime=runtime))
     except Exception:
         phase(work, 'failed', error='The desktop worker could not be started')
-        raise
     return status(work.name)
 
 

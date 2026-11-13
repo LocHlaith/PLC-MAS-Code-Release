@@ -12,6 +12,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from runtime import ensure_runtime
+if __name__ == '__main__':
+    ensure_runtime()
 import tomllib
 
 from catalog import ROOT, read
