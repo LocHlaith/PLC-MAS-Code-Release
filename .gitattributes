@@ -6,3 +6,4 @@
 *.project binary
 *.opt binary
 /evaluation/qualification/** -text -whitespace
+*.mp4 filter=lfs diff=lfs merge=lfs -text
