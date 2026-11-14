@@ -9,7 +9,8 @@
     "archives_inspected": true,
     "known_credentials_found": 0,
     "key_shaped_tokens_found": 0,
-    "project_repository_urls_found": 0
+    "project_repository_urls_found": 0,
+    "scope": "Original release audit; the file manifest also includes subsequent documentation updates."
   },
   "files": {
     ".agents/plugins/marketplace.json": {
@@ -53,8 +54,16 @@
       "bytes": 152
     },
     "README.md": {
-      "sha256": "8631553cba3c4456b2098b7b3baf0bba1c3abd70ae96538578e8fc8b6bb97481",
-      "bytes": 7399
+      "sha256": "a2524ef8650c70f64740778dc97ded020d783dfc9f4d3fe8d06fdaa5a8595f01",
+      "bytes": 3966
+    },
+    "Tianyu Zhang et al. PLC-MAS Agent-Guided Generation of PLC Programs, Cross-Platform Testing, and Source-Level Verification.pdf": {
+      "sha256": "467409eb47b7d88007911473fecb39e61ee2746c469d8370fd4f17b034e61abc",
+      "bytes": 1111921
+    },
+    "Tianyu Zhang et al. PLC-MAS Agent-Guided Generation of PLC Programs, Cross-Platform Testing, and Source-Level Verification.pptx": {
+      "sha256": "08d049c4711e40bc37f6bfde212ee8ed8358d7c60b6f0cc5642790b8c14a9827",
+      "bytes": 26827277
     },
     "agents/codex-st-compile-v1/README.md": {
       "sha256": "667cf9490f20f16fdcd403ce26541f401e3fd0cb99f10e902cb2be02a22ea221",
@@ -1396,9 +1405,21 @@
       "sha256": "2c69ce26107e158aea4a9f1bd2efad272b994a9d5207f5e2b20500fdef6e2100",
       "bytes": 317165
     },
+    "docs/assets/README.md": {
+      "sha256": "71fe3d589d3a6cb31b6e71751cfd3ebc02bd9c018b50aadac2433cefcd259ac1",
+      "bytes": 5189
+    },
+    "docs/assets/plc-mas-banner.png": {
+      "sha256": "44924542e6f697c8ca12073edcb5c623c3724b11db31f08fef398a2173f307d9",
+      "bytes": 1392915
+    },
+    "docs/assets/plc-mas-workflow.png": {
+      "sha256": "803246604b1f147cbaa0ca8914aa949915acd754e91bc3243435da22bf4447cf",
+      "bytes": 1569793
+    },
     "evaluation/README.md": {
-      "sha256": "3ebb9855d0f2c7e7899fc953c886d6e57c34ed08cc58214e06bd1ba303f371bf",
-      "bytes": 4224
+      "sha256": "8c55ef4be2919b55e8e550e9f6d91160b4e192095af005e5e69442d0d5011a1a",
+      "bytes": 4439
     },
     "evaluation/analysis/README.md": {
       "sha256": "773a08ffc1b73cc1fd010aeae1d4409aa2aad03753a57e5fe9e910b9feae77f0",
@@ -25745,12 +25766,8 @@
       "bytes": 3546
     },
     "evaluation/verify_package.py": {
-      "sha256": "eaa5263b99bee86318e4fa8d170254bfd023b8379ac322566b675870d9ee4c03",
-      "bytes": 2419
-    },
-    "plc-mas-report.pdf": {
-      "sha256": "467409eb47b7d88007911473fecb39e61ee2746c469d8370fd4f17b034e61abc",
-      "bytes": 1111921
+      "sha256": "e0cd1220e9556096698ed97324c80d43bc10deb7f442e525ccd8a71c5f984ebf",
+      "bytes": 2558
     },
     "references/README.md": {
       "sha256": "1de10e1b8fcda2bda4ef73b4813e5858b66906b8cae10cbde4a3b6da2ed1e22f",

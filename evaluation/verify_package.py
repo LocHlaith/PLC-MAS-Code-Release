@@ -4,6 +4,10 @@ import hashlib
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / (
+    'Tianyu Zhang et al. PLC-MAS Agent-Guided Generation of PLC Programs, '
+    'Cross-Platform Testing, and Source-Level Verification.pdf'
+)
 
 
 def read(name):
@@ -46,7 +50,7 @@ def main():
             assert sum(r[key] for r in rows) == c[key], (c['condition_id'], key)
     print(json.dumps(dict(verified_files=len(manifest['files']), conditions=40,
                          task_records=1880, planned_cases=18800, candidates=solutions,
-                         report_sha256=hashlib.sha256((ROOT/'plc-mas-report.pdf').read_bytes()).hexdigest()), indent=2))
+                         report_sha256=hashlib.sha256(REPORT.read_bytes()).hexdigest()), indent=2))
 
 
 if __name__ == '__main__':

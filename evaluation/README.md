@@ -14,7 +14,10 @@ Run `py -3 -B evaluation/verify_package.py` to check package hashes and evidence
 
 Configure a local engineering installation in one of the `config.*.json` files. Model identifiers are `gpt-6.1-sol`, `deepseek-v4-pro` and `kimi-k3.1-pro`; reasoning levels are retained in the configurations. Set executable and authentication-cache paths before running preflight. Credential instructions are in `secrets/README.md`.
 
-For a CODESYS condition, run compiler and functional controls into new directories:
+For a CODESYS condition, run compiler and functional controls into new directories.
+Both qualification scripts read `evaluation/config.codesys.deepseek-v4-pro.json`
+directly: configure its engineering paths even when generation uses another model.
+Qualification itself makes no model-provider call.
 
 ```powershell
 py -3 -B evaluation/qualify.py --output evaluation/qualification/codesys/compiler
